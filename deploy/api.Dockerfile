@@ -19,8 +19,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends git ca-certific
 RUN groupadd -g 10001 nightproof && useradd -u 10001 -g nightproof -m nightproof
 COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/packages ./packages
-COPY --from=builder /app/scripts ./scripts
-COPY --from=builder /app/.tirion ./.tirion
+COPY scripts ./scripts
+COPY .tirion ./.tirion
 COPY --from=builder /app/ml ./ml
 COPY --from=builder /app/omega.*.json ./
 USER 10001
