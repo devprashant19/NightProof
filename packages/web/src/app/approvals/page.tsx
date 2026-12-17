@@ -78,7 +78,9 @@ export default function ApprovalsPage() {
         </label>
         <input
           id="judge-token"
+          name="judgeToken"
           type="password"
+          autoComplete="off"
           value={token}
           onChange={(e) => setToken(e.target.value)}
           placeholder="JUDGE_DEMO_TOKEN (required to mutate wait nodes)"
