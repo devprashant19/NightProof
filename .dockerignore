@@ -1,0 +1,16 @@
+node_modules
+.git
+.next
+dist
+coverage
+ml/.venv
+ml/data
+runs
+targets
+.worktrees
+phases
+memory.md
+*.db*
+*.wav
+*.tsbuildinfo
+.env
