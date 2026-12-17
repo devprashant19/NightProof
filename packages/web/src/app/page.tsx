@@ -8,6 +8,7 @@ import { GlossaryBar } from '@/components/GlossaryBar';
 import { SponsorSymbiosisBar } from '@/components/SponsorSymbiosisBar';
 import { PipelineDiagram } from '@/components/PipelineDiagram';
 import { BenchmarkScorecard } from '@/components/BenchmarkScorecard';
+import { JudgeReadinessStrip } from '@/components/JudgeReadinessStrip';
 
 interface StatePayload {
   handover: {
@@ -113,6 +114,7 @@ export default function CommandCenterPage() {
         <div className="mt-6 space-y-6">
           <GlossaryBar />
           <BenchmarkScorecard />
+          <JudgeReadinessStrip />
           <SponsorSymbiosisBar />
           <PipelineDiagram
             stageCounts={{

@@ -16,6 +16,7 @@ import { ComplianceExportBar } from './ComplianceExportBar.js';
 import { CostStrategyGrid } from './CostStrategyGrid.js';
 import { CrashRecoveryTimeline } from './CrashRecoveryTimeline.js';
 import { GlossaryBar } from './GlossaryBar.js';
+import { JudgeReadinessView, type JudgeVerifyStripPayload } from './JudgeReadinessStrip.js';
 import { MemoryLifecycleBar } from './MemoryLifecycleBar.js';
 import { MlDashboardView, type MlPayload } from './MlDashboardView.js';
 import { EmptyBanner, ErrorBanner, PageHeader, TelemetrySkeleton } from './PageState.js';
@@ -113,6 +114,14 @@ describe('NightProof Mission Control UI Components', () => {
         />,
       ),
       renderToStaticMarkup(<TelemetryDashboardView data={null} error="offline" />),
+      renderToStaticMarkup(
+        <JudgeReadinessView
+          payload={JSON.parse(
+            readFileSync(join(process.cwd(), 'packages', 'web', 'public', 'snapshot', 'judge-verify.json'), 'utf8'),
+          ) as JudgeVerifyStripPayload}
+        />,
+      ),
+      renderToStaticMarkup(<JudgeReadinessView payload={null} />),
     ];
 
     const combined = htmlBlocks.join('\n');
