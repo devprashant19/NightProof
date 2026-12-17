@@ -71,7 +71,7 @@ function collectSourceFiles(rootDir: string): string[] {
   }
 
   walk(rootDir);
-  return results.sort();
+  return results.sort((a, b) => a.localeCompare(b));
 }
 
 function estimateCyclomaticComplexity(sf: SourceFile): number {
