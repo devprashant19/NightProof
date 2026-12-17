@@ -5,6 +5,7 @@ import { DownloadSimple, Eye } from '@phosphor-icons/react';
 import { fetchApi } from '@/lib/api';
 import { EmptyBanner, ErrorBanner, PageHeader, TelemetrySkeleton } from '@/components/PageState';
 import { BlastRadiusBreakdown } from '@/components/BlastRadiusBreakdown';
+import { ComplianceExportBar } from '@/components/ComplianceExportBar';
 import { SeverityBreakdownBar } from '@/components/SeverityBreakdownBar';
 import { VexInspectorDrawer } from '@/components/VexInspectorDrawer';
 
@@ -34,8 +35,8 @@ interface ReachabilityPayload {
 export default function ReachabilityPage() {
   const [data, setData] = useState<ReachabilityPayload | null>(null);
   const [metrics, setMetrics] = useState<{
-    savingsPct: number;
-    byRepo: Array<{ repo: string; advisories: number; unreachable: number; verified: number }>;
+    noiseReductionPct: number;
+    byRepo: Array<{ repo: string; total: number; silenced: number; reachable: number; patched: number }>;
   } | null>(null);
   const [filter, setFilter] = useState<'ALL' | 'REACHABLE' | 'UNREACHABLE'>('ALL');
   const [selectedVex, setSelectedVex] = useState<{ file: string; data: unknown } | null>(null);
@@ -45,8 +46,8 @@ export default function ReachabilityPage() {
     Promise.all([
       fetchApi<ReachabilityPayload>('/api/reachability'),
       fetchApi<{
-        savingsPct: number;
-        byRepo: Array<{ repo: string; advisories: number; unreachable: number; verified: number }>;
+        noiseReductionPct: number;
+        byRepo: Array<{ repo: string; total: number; silenced: number; reachable: number; patched: number }>;
       }>('/api/metrics/summary').catch(() => null),
     ])
       .then(([reach, summary]) => {
@@ -104,8 +105,12 @@ export default function ReachabilityPage() {
 
       {data ? (
         <div className="mt-6 space-y-8">
+          <ComplianceExportBar />
           {metrics ? (
-            <SeverityBreakdownBar byRepo={metrics.byRepo} savingsPct={metrics.savingsPct} />
+            <SeverityBreakdownBar
+              byRepo={metrics.byRepo}
+              noiseReductionPct={metrics.noiseReductionPct}
+            />
           ) : null}
           <BlastRadiusBreakdown />
 
