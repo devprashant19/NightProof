@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   assertCapability,
+  resolveSafeExecutable,
   sha256Hex,
   type CveJobRow,
   type DurableFsmCheckpointer,
@@ -40,20 +41,22 @@ export function prepareWorktreeAndRedRepro(
   mkdirSync(join(repoDir, '.worktrees'), { recursive: true });
 
   if (!existsSync(worktreePath)) {
+    const gitExec = resolveSafeExecutable('git');
     const branchExists = spawnSync(
-      'git',
+      gitExec.command,
       ['-C', repoDir, 'rev-parse', '--verify', branchName],
-      { encoding: 'utf8' },
+      { encoding: 'utf8', env: gitExec.env },
     );
     if (branchExists.status === 0) {
-      execFileSync('git', ['-C', repoDir, 'worktree', 'add', worktreePath, branchName], {
+      execFileSync(gitExec.command, ['-C', repoDir, 'worktree', 'add', worktreePath, branchName], {
         stdio: 'pipe',
+        env: gitExec.env,
       });
     } else {
       execFileSync(
-        'git',
+        gitExec.command,
         ['-C', repoDir, 'worktree', 'add', '-b', branchName, worktreePath],
-        { stdio: 'pipe' },
+        { stdio: 'pipe', env: gitExec.env },
       );
     }
   }
