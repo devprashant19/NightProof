@@ -1,0 +1,13 @@
+{
+  "framework": "nextjs",
+  "installCommand": "cd ../.. && npm ci --ignore-scripts",
+  "buildCommand": "cd ../.. && npm run build",
+  "headers": [
+    {
+      "source": "/snapshot/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=60, stale-while-revalidate=300" }
+      ]
+    }
+  ]
+}
