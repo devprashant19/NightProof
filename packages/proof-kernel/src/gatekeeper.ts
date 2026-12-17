@@ -30,8 +30,15 @@ export interface GatekeeperAuditResult {
   reason: string;
 }
 
+const sonarCache = new Map<
+  string,
+  { at: number; value: { status: 'OK' | 'ERROR' | 'NONE'; details: string } }
+>();
+const SONAR_CACHE_TTL_MS = 30_000;
+
 /**
- * Query live SonarCloud Quality Gate status for a configured projectKey.
+ * Query live SonarCloud Quality Gate status for a configured projectKey
+ * with a 4s network timeout and 30s TTL cache for fast UI/judge telemetry.
  */
 export async function fetchSonarQualityGateStatus(
   projectKey: string,
@@ -40,12 +47,17 @@ export async function fetchSonarQualityGateStatus(
   if (!token) {
     return { status: 'NONE', details: 'SONAR_TOKEN not set' };
   }
+  const cached = sonarCache.get(projectKey);
+  if (cached && Date.now() - cached.at < SONAR_CACHE_TTL_MS) {
+    return cached.value;
+  }
   try {
     const auth = Buffer.from(`${token}:`).toString('base64');
     const res = await fetch(
       `https://sonarcloud.io/api/qualitygates/project_status?projectKey=${encodeURIComponent(projectKey)}`,
       {
         headers: { Authorization: `Basic ${auth}` },
+        signal: AbortSignal.timeout(4000),
       },
     );
     if (!res.ok) {
@@ -55,12 +67,14 @@ export async function fetchSonarQualityGateStatus(
       projectStatus?: { status?: 'OK' | 'ERROR' | 'NONE'; conditions?: unknown[] };
     };
     const st = json.projectStatus?.status ?? 'NONE';
-    return {
+    const result = {
       status: st,
       details: `SonarCloud gate=${st} conditions=${json.projectStatus?.conditions?.length ?? 0}`,
     };
+    sonarCache.set(projectKey, { at: Date.now(), value: result });
+    return result;
   } catch (err) {
-    return { status: 'NONE', details: (err as Error).message };
+    return cached?.value ?? { status: 'NONE', details: (err as Error).message };
   }
 }
 

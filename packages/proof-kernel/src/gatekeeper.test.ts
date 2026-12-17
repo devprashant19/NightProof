@@ -1,7 +1,7 @@
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   DurableFsmCheckpointer,
   NightProofDb,
@@ -94,6 +94,26 @@ describe('GatekeeperVerifier', () => {
         gatekeeperLineage: 'groq-gatekeeper',
       });
       expect(failedIntegrity.passed).toBe(false);
+
+      // Verify SonarCloud TTL cache and timeout fallback cleanly
+      process.env.SONAR_TOKEN = 'test-sonar-token';
+      const fetchMock = vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({ projectStatus: { status: 'OK', conditions: [1, 2] } }),
+      });
+      vi.stubGlobal('fetch', fetchMock);
+      const first = await fetchSonarQualityGateStatus('sonar-cache-test-key');
+      const second = await fetchSonarQualityGateStatus('sonar-cache-test-key');
+      expect(first.status).toBe('OK');
+      expect(second.status).toBe('OK');
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+
+      vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('timeout')));
+      const fallback = await fetchSonarQualityGateStatus('sonar-err-key');
+      expect(fallback.status).toBe('NONE');
+      vi.unstubAllGlobals();
+      if (prevToken) process.env.SONAR_TOKEN = prevToken;
+      else delete process.env.SONAR_TOKEN;
     } finally {
       db.close();
     }
