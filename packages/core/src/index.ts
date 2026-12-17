@@ -1,4 +1,5 @@
 export * from './atomic.js';
+export * from './exec.js';
 export * from './db.js';
 export * from './fsm.js';
 export * from './budget.js';
