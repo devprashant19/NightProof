@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { CheckCircle, SpeakerHigh, WarningOctagon } from '@phosphor-icons/react';
 import { API_BASE, fetchApi } from '@/lib/api';
 import { EmptyBanner, ErrorBanner, PageHeader, TelemetrySkeleton } from '@/components/PageState';
+import { ReachabilityFunnel } from '@/components/ReachabilityFunnel';
 
 interface HandoverPayload {
   generatedAt: string;
@@ -62,6 +63,14 @@ export default function HandoverPage() {
 
       {data ? (
         <div className="mt-6 space-y-8">
+          <ReachabilityFunnel
+            totalAlerts={data.funnel.totalAlerts}
+            unreachableSilenced={data.funnel.unreachableSilenced}
+            reachableOrEscalated={data.funnel.reachableOrEscalated}
+            draftPrsReady={data.funnel.draftPrsReady}
+            quarantinedCount={data.funnel.quarantinedCount}
+          />
+
           <section className="border border-slate-800 rounded-lg bg-[#0c1322] p-5">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-800/80">
               <div className="flex items-center gap-2.5">
@@ -73,7 +82,7 @@ export default function HandoverPage() {
               <audio
                 controls
                 preload="none"
-                src={`${API_BASE}${data.audioUrl}`}
+                src={data.audioUrl.startsWith('/snapshot/') ? data.audioUrl : `${API_BASE}${data.audioUrl}`}
                 className="w-full lg:w-96 h-9"
               />
             </div>
@@ -87,7 +96,7 @@ export default function HandoverPage() {
               Data-Driven 4-Panel Shift Comic Strip
             </h2>
             <img
-              src={`${API_BASE}${data.comicUrl}`}
+              src={data.comicUrl.startsWith('/snapshot/') ? data.comicUrl : `${API_BASE}${data.comicUrl}`}
               alt="NightProof 4-panel overnight telemetry summary"
               className="w-full h-auto rounded border border-slate-800/80"
             />
