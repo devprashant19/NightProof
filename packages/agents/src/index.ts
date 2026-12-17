@@ -1,4 +1,5 @@
 export * from './mailbox.js';
+export * from './worker-pool.js';
 export * from './queue.js';
 export * from './society-debate.js';
 export * from './organs.js';
