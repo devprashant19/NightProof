@@ -9,4 +9,5 @@ export * from './saga.js';
 export * from './router.js';
 export * from './jsonl.js';
 export * from './otel.js';
+export * from './ml-inference.js';
 export * from './memory.js';
