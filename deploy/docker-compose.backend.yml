@@ -8,7 +8,7 @@ services:
     environment:
       - NIGHTPROOF_DOMAIN=${NIGHTPROOF_DOMAIN:-localhost}
     volumes:
-      - ./deploy/Caddyfile.api:/etc/caddy/Caddyfile:ro
+      - ./Caddyfile.api:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
       - caddy_config:/config
     depends_on:
@@ -16,7 +16,7 @@ services:
 
   api:
     build:
-      context: .
+      context: ..
       dockerfile: deploy/api.Dockerfile
     restart: unless-stopped
     cap_drop:
