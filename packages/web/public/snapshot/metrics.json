@@ -3,7 +3,7 @@
   "unreachableCount": 59,
   "reachableCount": 21,
   "noiseReductionPct": 73.8,
-  "draftPrCount": 4,
+  "draftPrCount": 6,
   "quarantinedCount": 0,
   "avgCvssReachable": 8.49,
   "avgCvssUnreachable": 8.6,
@@ -33,16 +33,16 @@
       "total": 20,
       "silenced": 18,
       "reachable": 2,
-      "patched": 1
+      "patched": 2
     },
     {
       "repo": "devprashant19/lyricstify",
       "total": 20,
       "silenced": 7,
       "reachable": 13,
-      "patched": 1
+      "patched": 2
     }
   ],
-  "vortexAuditCount": 9,
-  "receiptCount": 8
+  "vortexAuditCount": 13,
+  "receiptCount": 12
 }

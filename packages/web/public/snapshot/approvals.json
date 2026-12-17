@@ -1,6 +1,30 @@
 {
   "gates": [
     {
+      "workflow_run_id": "wfr-job-cve-2026-42033-a8bd1e7f97bd854d",
+      "job_id": "job-cve-2026-42033-a8bd1e7f97bd854d",
+      "repo": "devprashant19/lyricstify",
+      "cve_id": "CVE-2026-42033",
+      "pr_url": "https://github.com/devprashant19/lyricstify/pull/1",
+      "status": "waiting",
+      "approver": null,
+      "reason": null,
+      "decided_at": null,
+      "created_at": "2026-12-17T10:35:34.239Z"
+    },
+    {
+      "workflow_run_id": "wfr-job-ghsa-2464-fhr4-w9xw-60aa36f42935815b",
+      "job_id": "job-ghsa-2464-fhr4-w9xw-60aa36f42935815b",
+      "repo": "devprashant19/leetcode-clone-youtube",
+      "cve_id": "GHSA-2464-fhr4-w9xw",
+      "pr_url": "https://github.com/devprashant19/leetcode-clone-youtube/pull/1",
+      "status": "waiting",
+      "approver": null,
+      "reason": null,
+      "decided_at": null,
+      "created_at": "2026-12-17T10:35:22.730Z"
+    },
+    {
       "workflow_run_id": "wfr-job-cve-2026-92081-aced341901a1b718",
       "job_id": "job-cve-2026-92081-aced341901a1b718",
       "repo": "devprashant19/fastify-typescript",

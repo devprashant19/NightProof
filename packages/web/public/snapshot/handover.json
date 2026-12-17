@@ -1,24 +1,38 @@
 {
-  "generatedAt": "2026-12-17T10:06:21.542Z",
+  "generatedAt": "2026-12-17T10:36:41.691Z",
   "shift": {
     "shift_id": "shift-2026-12-17",
     "started_at": "2026-12-17T09:48:27.168Z",
-    "ended_at": "2026-12-17T09:52:17.156Z",
+    "ended_at": "2026-12-17T10:35:34.384Z",
     "status": "completed",
-    "crash_count": 1,
-    "recovered_count": 1,
-    "total_usd": 0.002694,
+    "crash_count": 3,
+    "recovered_count": 3,
+    "total_usd": 0.003691,
     "max_run_usd": 8,
-    "token_savings_pct": 29.85
+    "token_savings_pct": 24.7
   },
   "funnel": {
     "totalAlerts": 80,
     "unreachableSilenced": 59,
     "reachableOrEscalated": 21,
-    "draftPrsReady": 4,
+    "draftPrsReady": 6,
     "quarantinedCount": 0
   },
   "greenPrs": [
+    {
+      "jobId": "job-ghsa-2464-fhr4-w9xw-60aa36f42935815b",
+      "repo": "devprashant19/leetcode-clone-youtube",
+      "cveId": "GHSA-2464-fhr4-w9xw",
+      "packageName": "next",
+      "cvss": 9.8,
+      "prUrl": "https://github.com/devprashant19/leetcode-clone-youtube/pull/1",
+      "branchName": "nightproof/job-ghsa-2464-fhr4-w9xw-60aa36f42935815b",
+      "receiptIds": [
+        "opr-c4a7ceef5d500b78",
+        "opr-e6e7a6fa83152076"
+      ],
+      "approvalStatus": "waiting"
+    },
     {
       "jobId": "job-cve-2019-18413-ee002eea1d857345",
       "repo": "devprashant19/express-typescript-starter",
@@ -44,6 +58,20 @@
       "receiptIds": [
         "opr-c1e8027500e2e96d",
         "opr-30aba08b63dec3b9"
+      ],
+      "approvalStatus": "waiting"
+    },
+    {
+      "jobId": "job-cve-2026-42033-a8bd1e7f97bd854d",
+      "repo": "devprashant19/lyricstify",
+      "cveId": "CVE-2026-42033",
+      "packageName": "axios",
+      "cvss": 9,
+      "prUrl": "https://github.com/devprashant19/lyricstify/pull/1",
+      "branchName": "nightproof/job-cve-2026-42033-a8bd1e7f97bd854d",
+      "receiptIds": [
+        "opr-d4b66131441acc9b",
+        "opr-648997581a34f2ef"
       ],
       "approvalStatus": "waiting"
     },
@@ -77,9 +105,9 @@
     }
   ],
   "hallOfShame": [],
-  "vortexBlockedCount": 4,
-  "receiptCount": 8,
-  "briefingScript": "Good morning. Here is your 07:00 AM NightProof security watch briefing. Overnight, ReachabilityScout scanned 80 real CVE advisories across your repositories. Static AST call-graph tracing proved 59 transitive alerts unreachable and sealed them with signed CycloneDX VEX documents. For the 21 reachable vulnerabilities, ReproArchitect locked failing exploitability tests and TirionSurgeon ran inside sandboxed worktrees under Sonar Vortex. Your worker survived 1 hard crash recovery drills with zero repeated steps. By 7 AM, 4 Draft PRs passed independent Proof Kernel validation with 8 cryptographic receipts, while 0 complex upgrades were honestly quarantined for review. Total shift spend was $0.00 with 30 percent token savings. Your approval wait nodes are ready.",
+  "vortexBlockedCount": 6,
+  "receiptCount": 12,
+  "briefingScript": "Good morning. Here is your 07:00 AM NightProof security watch briefing. Overnight, ReachabilityScout scanned 80 real CVE advisories across your repositories. Static AST call-graph tracing proved 59 transitive alerts unreachable and sealed them with signed CycloneDX VEX documents. For the 21 reachable vulnerabilities, ReproArchitect locked failing exploitability tests and TirionSurgeon ran inside sandboxed worktrees under Sonar Vortex. Your worker survived 3 hard crash recovery drills with zero repeated steps. By 7 AM, 6 Draft PRs passed independent Proof Kernel validation with 12 cryptographic receipts, while 0 complex upgrades were honestly quarantined for review. Total shift spend was $0.00 with 25 percent token savings. Your approval wait nodes are ready.",
   "comicUrl": "/snapshot/handover-comic.svg",
   "audioUrl": "/snapshot/handover-briefing.wav"
 }
