@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { ShiftCommander, type ShiftTargetRepo } from '@nightproof/agents';
 import { buildNightWatchHandover, writeNightWatchComicSvg } from '@nightproof/handover';
 
@@ -30,22 +31,36 @@ function readNumFlag(name: string, fallback: number): number {
  * heartbeat checkpoints, periodic OSV/AST rescans, and Dreaming consolidation
  * across multi-hour overnight windows.
  */
-async function main(): Promise<void> {
-  const rootDir = process.cwd();
+export async function runContinuousShift(options: {
+  rootDir?: string;
+  runsDir?: string;
+  maxCycles?: number;
+  intervalMinutes?: number;
+  shiftId?: string;
+  targets?: ShiftTargetRepo[];
+} = {}): Promise<void> {
+  const rootDir = options.rootDir ?? process.cwd();
   loadDotEnv(rootDir);
 
   const hours = readNumFlag('--hours', 6.5);
-  const intervalMinutes = readNumFlag('--interval-min', 30);
-  const maxCycles = readNumFlag('--max-cycles', Math.max(1, Math.ceil((hours * 60) / intervalMinutes)));
-  const runsDir = resolve(rootDir, 'runs');
-  const shiftId = process.env.NIGHTPROOF_SHIFT_ID ?? `shift-${new Date().toISOString().slice(0, 10)}`;
+  const intervalMinutes = options.intervalMinutes ?? readNumFlag('--interval-min', 30);
+  const maxCycles =
+    options.maxCycles ??
+    readNumFlag('--max-cycles', Math.max(1, Math.ceil((hours * 60) / intervalMinutes)));
+  const runsDir = options.runsDir ?? resolve(rootDir, 'runs');
+  const shiftId =
+    options.shiftId ??
+    process.env.NIGHTPROOF_SHIFT_ID ??
+    `shift-${new Date().toISOString().slice(0, 10)}`;
 
-  const targets: ShiftTargetRepo[] = [
-    { slug: 'devprashant19/express-typescript-starter', dir: resolve(rootDir, 'targets/express-typescript-starter') },
-    { slug: 'devprashant19/fastify-typescript', dir: resolve(rootDir, 'targets/fastify-typescript') },
-    { slug: 'devprashant19/leetcode-clone-youtube', dir: resolve(rootDir, 'targets/leetcode-clone-youtube') },
-    { slug: 'devprashant19/lyricstify', dir: resolve(rootDir, 'targets/lyricstify') },
-  ].filter((t) => existsSync(t.dir));
+  const targets: ShiftTargetRepo[] =
+    options.targets ??
+    [
+      { slug: 'devprashant19/express-typescript-starter', dir: resolve(rootDir, 'targets/express-typescript-starter') },
+      { slug: 'devprashant19/fastify-typescript', dir: resolve(rootDir, 'targets/fastify-typescript') },
+      { slug: 'devprashant19/leetcode-clone-youtube', dir: resolve(rootDir, 'targets/leetcode-clone-youtube') },
+      { slug: 'devprashant19/lyricstify', dir: resolve(rootDir, 'targets/lyricstify') },
+    ].filter((t) => existsSync(t.dir));
 
   const commander = await ShiftCommander.create({
     shiftId,
@@ -90,7 +105,9 @@ async function main(): Promise<void> {
   }
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  runContinuousShift().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}
