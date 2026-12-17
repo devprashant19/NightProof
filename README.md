@@ -56,7 +56,7 @@ NightProof never delegates vulnerability prioritization or breaking-change risk 
 | Model | Corpus & Split | Held-Out ROC-AUC | PR-AUC | Brier / ECE | ONNX Parity Max Diff |
 | :--- | :--- | :---: | :---: | :---: | :---: |
 | `ExploitabilityPriorityModel` (Isotonic LightGBM) | **387,557** CVEs (FIRST EPSS + 261,841 OSV + 1,850 CISA KEV + `deps.dev`; `232,146` train / `155,411` held-out) | **0.9699** | **0.4629** | `0.00217` / `0.00134` | `7.0e-8` |
-| `MigrationBreakagePredictor` (LightGBM) | **19,471** SemVer-paired OSV advisories (`2,787` train / `11,258` held-out; `18.7%` base rate) | **0.7126** | **0.7572** | `0.19215` / — | `1.3e-7` |
+| `MigrationBreakagePredictor` (LightGBM) | **19,471** SemVer-paired OSV advisories (`8,213` train / `11,258` held-out; `62.9%` base rate) | **0.7126** | **0.7572** | `0.19215` / — | `1.3e-7` |
 
 ### 8-Layer Automated Verification Matrix
 
