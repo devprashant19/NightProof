@@ -1,0 +1,833 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "NightProof",
+          "informationUri": "https://github.com/devprashant19/NightProof",
+          "version": "1.0.0",
+          "rules": [
+            {
+              "id": "CVE-2026-42033",
+              "name": "ReachableCVE_axios",
+              "shortDescription": {
+                "text": "CVE-2026-42033 in axios@1.6.8 (CVSS 9)"
+              }
+            },
+            {
+              "id": "GHSA-2464-fhr4-w9xw",
+              "name": "ReachableCVE_next",
+              "shortDescription": {
+                "text": "GHSA-2464-fhr4-w9xw in next@13.2.4 (CVSS 9.8)"
+              }
+            },
+            {
+              "id": "CVE-2026-92081",
+              "name": "ReachableCVE_fastify",
+              "shortDescription": {
+                "text": "CVE-2026-92081 in fastify@4.28.1 (CVSS 9)"
+              }
+            },
+            {
+              "id": "CVE-2026-42264",
+              "name": "ReachableCVE_axios",
+              "shortDescription": {
+                "text": "CVE-2026-42264 in axios@1.6.8 (CVSS 9)"
+              }
+            },
+            {
+              "id": "CVE-2019-18413",
+              "name": "ReachableCVE_class-validator",
+              "shortDescription": {
+                "text": "CVE-2019-18413 in class-validator@0.13.1 (CVSS 9.8)"
+              }
+            },
+            {
+              "id": "GHSA-2xp9-vwfh-vxw4",
+              "name": "ReachableCVE_next",
+              "shortDescription": {
+                "text": "GHSA-2xp9-vwfh-vxw4 in next@13.2.4 (CVSS 9.8)"
+              }
+            },
+            {
+              "id": "CVE-2026-101902",
+              "name": "ReachableCVE_axios",
+              "shortDescription": {
+                "text": "CVE-2026-101902 in axios@1.6.8 (CVSS 7.9)"
+              }
+            },
+            {
+              "id": "CVE-2026-44490",
+              "name": "ReachableCVE_axios",
+              "shortDescription": {
+                "text": "CVE-2026-44490 in axios@1.6.8 (CVSS 7.9)"
+              }
+            },
+            {
+              "id": "CVE-2026-67319",
+              "name": "ReachableCVE_axios",
+              "shortDescription": {
+                "text": "CVE-2026-67319 in axios@1.6.8 (CVSS 7.9)"
+              }
+            },
+            {
+              "id": "CVE-2026-42039",
+              "name": "ReachableCVE_axios",
+              "shortDescription": {
+                "text": "CVE-2026-42039 in axios@1.6.8 (CVSS 7.9)"
+              }
+            },
+            {
+              "id": "CVE-2025-58754",
+              "name": "ReachableCVE_axios",
+              "shortDescription": {
+                "text": "CVE-2025-58754 in axios@1.6.8 (CVSS 7.9)"
+              }
+            },
+            {
+              "id": "CVE-2026-25639",
+              "name": "ReachableCVE_axios",
+              "shortDescription": {
+                "text": "CVE-2026-25639 in axios@1.6.8 (CVSS 7.9)"
+              }
+            },
+            {
+              "id": "CVE-2025-62718",
+              "name": "ReachableCVE_axios",
+              "shortDescription": {
+                "text": "CVE-2025-62718 in axios@1.6.8 (CVSS 7.9)"
+              }
+            },
+            {
+              "id": "CVE-2026-44495",
+              "name": "ReachableCVE_axios",
+              "shortDescription": {
+                "text": "CVE-2026-44495 in axios@1.6.8 (CVSS 7.9)"
+              }
+            },
+            {
+              "id": "CVE-2026-42035",
+              "name": "ReachableCVE_axios",
+              "shortDescription": {
+                "text": "CVE-2026-42035 in axios@1.6.8 (CVSS 9)"
+              }
+            },
+            {
+              "id": "CVE-2026-42044",
+              "name": "ReachableCVE_axios",
+              "shortDescription": {
+                "text": "CVE-2026-42044 in axios@1.6.8 (CVSS 9)"
+              }
+            },
+            {
+              "id": "CVE-2026-44494",
+              "name": "ReachableCVE_axios",
+              "shortDescription": {
+                "text": "CVE-2026-44494 in axios@1.6.8 (CVSS 9)"
+              }
+            },
+            {
+              "id": "CVE-2026-84504",
+              "name": "ReachableCVE_fastify",
+              "shortDescription": {
+                "text": "CVE-2026-84504 in fastify@4.28.1 (CVSS 8)"
+              }
+            },
+            {
+              "id": "CVE-2026-12590",
+              "name": "ReachableCVE_body-parser",
+              "shortDescription": {
+                "text": "CVE-2026-12590 in body-parser@1.19.0 (CVSS 7.9)"
+              }
+            },
+            {
+              "id": "CVE-2024-45590",
+              "name": "ReachableCVE_body-parser",
+              "shortDescription": {
+                "text": "CVE-2024-45590 in body-parser@1.19.0 (CVSS 7.9)"
+              }
+            },
+            {
+              "id": "CVE-2026-111181",
+              "name": "ReachableCVE_body-parser",
+              "shortDescription": {
+                "text": "CVE-2026-111181 in body-parser@1.19.0 (CVSS 7.9)"
+              }
+            },
+            {
+              "id": "VORTEX_VERIFY_CLEAN",
+              "name": "VORTEX_VERIFY_CLEAN",
+              "shortDescription": {
+                "text": "Sonar Vortex (verify) rule VORTEX_VERIFY_CLEAN"
+              }
+            },
+            {
+              "id": "typescript:S5604",
+              "name": "typescript:S5604",
+              "shortDescription": {
+                "text": "Sonar Vortex (guide) rule typescript:S5604"
+              }
+            },
+            {
+              "id": "VORTEX_GUIDE_OK",
+              "name": "VORTEX_GUIDE_OK",
+              "shortDescription": {
+                "text": "Sonar Vortex (guide) rule VORTEX_GUIDE_OK"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "CVE-2026-42033",
+          "level": "error",
+          "message": {
+            "text": "[STAGE_5A_PR_WAITING] CVE-2026-42033 (axios@1.6.8) -> 0.31.1"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "devprashant19/lyricstify/package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GHSA-2464-fhr4-w9xw",
+          "level": "error",
+          "message": {
+            "text": "[STAGE_5A_PR_WAITING] GHSA-2464-fhr4-w9xw (next@13.2.4) -> 16.4.1"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "devprashant19/leetcode-clone-youtube/package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-92081",
+          "level": "error",
+          "message": {
+            "text": "[STAGE_5A_PR_WAITING] CVE-2026-92081 (fastify@4.28.1) -> 5.12.5"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "devprashant19/fastify-typescript/package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-42264",
+          "level": "error",
+          "message": {
+            "text": "[STAGE_5A_PR_WAITING] CVE-2026-42264 (axios@1.6.8) -> 1.15.2"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "devprashant19/lyricstify/package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2019-18413",
+          "level": "error",
+          "message": {
+            "text": "[STAGE_5A_PR_WAITING] CVE-2019-18413 (class-validator@0.13.1) -> 0.14.0"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "devprashant19/express-typescript-starter/package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GHSA-2xp9-vwfh-vxw4",
+          "level": "error",
+          "message": {
+            "text": "[STAGE_5A_PR_WAITING] GHSA-2xp9-vwfh-vxw4 (next@13.2.4) -> 16.3.3"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "devprashant19/leetcode-clone-youtube/package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-101902",
+          "level": "error",
+          "message": {
+            "text": "[STAGE_1_MAPPED] CVE-2026-101902 (axios@1.6.8) -> 1.20.0"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "devprashant19/lyricstify/package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-44490",
+          "level": "error",
+          "message": {
+            "text": "[STAGE_1_MAPPED] CVE-2026-44490 (axios@1.6.8) -> 0.32.0"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "devprashant19/lyricstify/package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-67319",
+          "level": "error",
+          "message": {
+            "text": "[STAGE_1_MAPPED] CVE-2026-67319 (axios@1.6.8) -> 1.18.0"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "devprashant19/lyricstify/package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-42039",
+          "level": "error",
+          "message": {
+            "text": "[STAGE_1_MAPPED] CVE-2026-42039 (axios@1.6.8) -> 0.31.1"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "devprashant19/lyricstify/package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2025-58754",
+          "level": "error",
+          "message": {
+            "text": "[STAGE_1_MAPPED] CVE-2025-58754 (axios@1.6.8) -> 0.30.2"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "devprashant19/lyricstify/package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-25639",
+          "level": "error",
+          "message": {
+            "text": "[STAGE_1_MAPPED] CVE-2026-25639 (axios@1.6.8) -> 0.30.3"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "devprashant19/lyricstify/package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2025-62718",
+          "level": "error",
+          "message": {
+            "text": "[STAGE_1_MAPPED] CVE-2025-62718 (axios@1.6.8) -> 0.31.0"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "devprashant19/lyricstify/package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-44495",
+          "level": "error",
+          "message": {
+            "text": "[STAGE_1_MAPPED] CVE-2026-44495 (axios@1.6.8) -> 0.31.1"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "devprashant19/lyricstify/package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-42035",
+          "level": "error",
+          "message": {
+            "text": "[STAGE_1_MAPPED] CVE-2026-42035 (axios@1.6.8) -> 0.31.1"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "devprashant19/lyricstify/package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-42044",
+          "level": "error",
+          "message": {
+            "text": "[STAGE_1_MAPPED] CVE-2026-42044 (axios@1.6.8) -> 1.15.2"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "devprashant19/lyricstify/package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-44494",
+          "level": "error",
+          "message": {
+            "text": "[STAGE_1_MAPPED] CVE-2026-44494 (axios@1.6.8) -> 1.16.0"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "devprashant19/lyricstify/package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-84504",
+          "level": "error",
+          "message": {
+            "text": "[STAGE_1_MAPPED] CVE-2026-84504 (fastify@4.28.1) -> 5.12.2"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "devprashant19/fastify-typescript/package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-12590",
+          "level": "error",
+          "message": {
+            "text": "[STAGE_1_MAPPED] CVE-2026-12590 (body-parser@1.19.0) -> 2.3.0"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "devprashant19/express-typescript-starter/package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2024-45590",
+          "level": "error",
+          "message": {
+            "text": "[STAGE_1_MAPPED] CVE-2024-45590 (body-parser@1.19.0) -> 1.20.3"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "devprashant19/express-typescript-starter/package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-111181",
+          "level": "error",
+          "message": {
+            "text": "[STAGE_1_MAPPED] CVE-2026-111181 (body-parser@1.19.0) -> 1.20.9"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "devprashant19/express-typescript-starter/package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VORTEX_VERIFY_CLEAN",
+          "level": "note",
+          "message": {
+            "text": "Sonar Vortex [verify] VORTEX_VERIFY_CLEAN (INFO)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "typescript:S5604",
+          "level": "error",
+          "message": {
+            "text": "Sonar Vortex [guide] typescript:S5604 (CRITICAL)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VORTEX_VERIFY_CLEAN",
+          "level": "note",
+          "message": {
+            "text": "Sonar Vortex [verify] VORTEX_VERIFY_CLEAN (INFO)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "typescript:S5604",
+          "level": "error",
+          "message": {
+            "text": "Sonar Vortex [guide] typescript:S5604 (CRITICAL)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VORTEX_VERIFY_CLEAN",
+          "level": "note",
+          "message": {
+            "text": "Sonar Vortex [verify] VORTEX_VERIFY_CLEAN (INFO)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "typescript:S5604",
+          "level": "error",
+          "message": {
+            "text": "Sonar Vortex [guide] typescript:S5604 (CRITICAL)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VORTEX_VERIFY_CLEAN",
+          "level": "note",
+          "message": {
+            "text": "Sonar Vortex [verify] VORTEX_VERIFY_CLEAN (INFO)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "typescript:S5604",
+          "level": "error",
+          "message": {
+            "text": "Sonar Vortex [guide] typescript:S5604 (CRITICAL)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VORTEX_VERIFY_CLEAN",
+          "level": "note",
+          "message": {
+            "text": "Sonar Vortex [verify] VORTEX_VERIFY_CLEAN (INFO)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VORTEX_GUIDE_OK",
+          "level": "note",
+          "message": {
+            "text": "Sonar Vortex [guide] VORTEX_GUIDE_OK (INFO)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VORTEX_VERIFY_CLEAN",
+          "level": "note",
+          "message": {
+            "text": "Sonar Vortex [verify] VORTEX_VERIFY_CLEAN (INFO)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "typescript:S5604",
+          "level": "error",
+          "message": {
+            "text": "Sonar Vortex [guide] typescript:S5604 (CRITICAL)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "typescript:S5604",
+          "level": "error",
+          "message": {
+            "text": "Sonar Vortex [guide] typescript:S5604 (CRITICAL)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

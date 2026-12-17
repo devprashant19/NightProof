@@ -1,0 +1,18 @@
+{
+  "generatedAt": "2026-12-17T11:02:55.006Z",
+  "shiftId": "shift-2026-12-17",
+  "noiseReductionPct": 73.8,
+  "zeroRepeatRecoveryPct": 100,
+  "costPerVerifiedPrUsd": 0.000615,
+  "avgPrReadinessScore": 86.7,
+  "gateVerifiedRatePct": 28.6,
+  "totalAlerts": 80,
+  "silencedVexCount": 59,
+  "verifiedDraftPrs": 6,
+  "receiptCount": 12,
+  "ledgerValid": true,
+  "totalUsd": 0.003691,
+  "tokenSavingsPct": 24.7,
+  "crashCount": 3,
+  "recoveredCount": 3
+}
