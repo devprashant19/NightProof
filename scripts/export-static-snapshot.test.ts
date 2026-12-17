@@ -49,6 +49,9 @@ describe('exportStaticSnapshot', () => {
       'memory.json',
       'governance.json',
       'approvals.json',
+      'ml.json',
+      'telemetry-spans.json',
+      'judge-verify.json',
       'handover-comic.svg',
     ]) {
       expect(existsSync(join(outDir, file))).toBe(true);

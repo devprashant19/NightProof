@@ -20,6 +20,11 @@ import {
 } from '@nightproof/handover';
 import { computeBenchmarkScorecard } from '../packages/api/src/benchmark.js';
 import { computeMetricsSummary } from '../packages/api/src/metrics.js';
+import {
+  buildJudgeVerifyPayload,
+  computeMlTelemetry,
+  computeOtelAndScaleTelemetry,
+} from '../packages/api/src/telemetry.js';
 
 function readJsonSafe<T>(filePath: string, fallback: T): T {
   if (!existsSync(filePath)) return fallback;
@@ -129,6 +134,16 @@ export async function exportStaticSnapshot(
     atomicWriteJsonSync(join(outDir, 'approvals.json'), {
       gates: db.listApprovalGates(),
     });
+
+    atomicWriteJsonSync(join(outDir, 'ml.json'), await computeMlTelemetry(rootDir, db));
+    atomicWriteJsonSync(
+      join(outDir, 'telemetry-spans.json'),
+      await computeOtelAndScaleTelemetry(rootDir, runsDir, db),
+    );
+    atomicWriteJsonSync(
+      join(outDir, 'judge-verify.json'),
+      await buildJudgeVerifyPayload(rootDir, runsDir, db),
+    );
 
     const svg = renderNightWatchComicSvg(handover);
     writeFileSync(join(outDir, 'handover-comic.svg'), svg, 'utf8');
