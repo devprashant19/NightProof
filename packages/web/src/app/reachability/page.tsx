@@ -1,9 +1,11 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { DownloadSimple } from '@phosphor-icons/react';
+import { DownloadSimple, Eye } from '@phosphor-icons/react';
 import { fetchApi } from '@/lib/api';
 import { EmptyBanner, ErrorBanner, PageHeader, TelemetrySkeleton } from '@/components/PageState';
+import { BlastRadiusBreakdown } from '@/components/BlastRadiusBreakdown';
+import { VexInspectorDrawer } from '@/components/VexInspectorDrawer';
 
 interface ReachabilityPayload {
   jobs: Array<{
@@ -31,6 +33,7 @@ interface ReachabilityPayload {
 export default function ReachabilityPage() {
   const [data, setData] = useState<ReachabilityPayload | null>(null);
   const [filter, setFilter] = useState<'ALL' | 'REACHABLE' | 'UNREACHABLE'>('ALL');
+  const [selectedVex, setSelectedVex] = useState<{ file: string; data: unknown } | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -87,6 +90,8 @@ export default function ReachabilityPage() {
 
       {data ? (
         <div className="mt-6 space-y-8">
+          <BlastRadiusBreakdown />
+
           {data.vexDocs.length > 0 ? (
             <section className="border border-slate-800 rounded-lg bg-[#0c1322] p-5">
               <h2 className="text-sm font-semibold text-slate-100 mb-3">
@@ -94,19 +99,30 @@ export default function ReachabilityPage() {
               </h2>
               <div className="flex flex-wrap gap-3">
                 {data.vexDocs.map((v) => (
-                  <button
-                    key={v.file}
-                    type="button"
-                    onClick={() => downloadVex(v.file, v.data)}
-                    className="inline-flex items-center gap-2 px-3 py-2 rounded-md border border-slate-700 bg-slate-900 hover:border-emerald-500/50 text-xs font-mono text-slate-200"
-                  >
-                    <DownloadSimple size={15} className="text-emerald-400" />
-                    <span>{v.file}</span>
-                  </button>
+                  <div key={v.file} className="inline-flex rounded-md border border-slate-700 bg-slate-900 overflow-hidden">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedVex(v)}
+                      className="inline-flex items-center gap-2 px-3 py-2 hover:bg-slate-800 text-xs font-mono text-slate-200"
+                    >
+                      <Eye size={15} className="text-emerald-400" />
+                      <span>{v.file}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => downloadVex(v.file, v.data)}
+                      aria-label={`Download ${v.file}`}
+                      className="px-2.5 py-2 border-l border-slate-700 hover:bg-slate-800 text-slate-400 hover:text-emerald-300"
+                    >
+                      <DownloadSimple size={15} />
+                    </button>
+                  </div>
                 ))}
               </div>
             </section>
           ) : null}
+
+          <VexInspectorDrawer doc={selectedVex} onClose={() => setSelectedVex(null)} />
 
           {jobs.length === 0 ? (
             <EmptyBanner title="No CVE reachability records match this filter" command="npm run scan:targets" />
