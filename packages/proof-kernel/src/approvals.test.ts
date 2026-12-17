@@ -47,7 +47,7 @@ describe('Approval Wait Nodes', () => {
         fixed_version: '7.5.10',
         cvss: 7.5,
         reachable: 1,
-        reachability_status: 'REACHABLE',
+        reachability_status: 'REACHABLE' as const,
         blast_radius: 8,
         stage: 'STAGE_4_GATE_VERIFIED' as const,
         worktree_path: worktreeDir,
