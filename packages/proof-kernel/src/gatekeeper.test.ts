@@ -52,7 +52,7 @@ describe('GatekeeperVerifier', () => {
       fixed_version: '4.17.21',
       cvss: 8.1,
       reachable: 1,
-      reachability_status: 'REACHABLE',
+      reachability_status: 'REACHABLE' as const,
       blast_radius: 12,
       stage: 'STAGE_3_TIRION_PATCHED' as const,
       worktree_path: dir,
