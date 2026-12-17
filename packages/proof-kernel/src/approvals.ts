@@ -1,6 +1,7 @@
 import { execFileSync, spawnSync } from 'node:child_process';
 import {
   assertCapability,
+  resolveSafeExecutable,
   type ApprovalGateRow,
   type CveJobRow,
   type DurableFsmCheckpointer,
@@ -30,14 +31,21 @@ export function publishDraftPrAndWaitNode(params: {
 }): DraftPrWaitResult {
   assertCapability('GatekeeperVerifier', 'git:push_draft_pr');
 
+  const gitExec = resolveSafeExecutable('git');
+  const ghExec = resolveSafeExecutable('gh');
+
   try {
-    execFileSync('git', ['-C', params.worktreePath, 'add', '-A'], { stdio: 'pipe' });
-    const status = execFileSync('git', ['-C', params.worktreePath, 'status', '--porcelain'], {
+    execFileSync(gitExec.command, ['-C', params.worktreePath, 'add', '-A'], {
+      stdio: 'pipe',
+      env: gitExec.env,
+    });
+    const status = execFileSync(gitExec.command, ['-C', params.worktreePath, 'status', '--porcelain'], {
       encoding: 'utf8',
+      env: gitExec.env,
     }).trim();
     if (status.length > 0) {
       execFileSync(
-        'git',
+        gitExec.command,
         [
           '-C',
           params.worktreePath,
@@ -45,7 +53,7 @@ export function publishDraftPrAndWaitNode(params: {
           '-m',
           `fix(security): patch ${params.job.cve_id} in ${params.job.package}`,
         ],
-        { stdio: 'pipe' },
+        { stdio: 'pipe', env: gitExec.env },
       );
     }
   } catch {
@@ -57,15 +65,15 @@ export function publishDraftPrAndWaitNode(params: {
 
   if (params.pushRemote) {
     const pushRes = spawnSync(
-      'git',
+      gitExec.command,
       ['-C', params.worktreePath, 'push', '-u', 'origin', params.branchName],
-      { encoding: 'utf8', timeout: 30_000 },
+      { encoding: 'utf8', timeout: 30_000, env: gitExec.env },
     );
     if (pushRes.status === 0) {
       pushedBranch = true;
       if (!prUrl) {
         const prRes = spawnSync(
-          'gh',
+          ghExec.command,
           [
             'pr',
             'create',
@@ -86,7 +94,7 @@ export function publishDraftPrAndWaitNode(params: {
               `- **PoR Lock SHA-256:** \`${params.job.repro_hash ?? 'locked'}\``,
             ].join('\n'),
           ],
-          { encoding: 'utf8', timeout: 30_000 },
+          { encoding: 'utf8', timeout: 30_000, env: ghExec.env },
         );
         if (prRes.status === 0 && prRes.stdout.trim()) {
           prUrl = prRes.stdout.trim().split(/\r?\n/).pop() ?? null;
