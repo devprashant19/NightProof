@@ -1,4 +1,4 @@
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import {
   NightProofDb,
@@ -116,9 +116,7 @@ async function main(): Promise<void> {
     });
 
     const svg = renderNightWatchComicSvg(handover);
-    import('node:fs').then((fs) => {
-      fs.writeFileSync(join(outDir, 'handover-comic.svg'), svg, 'utf8');
-    });
+    writeFileSync(join(outDir, 'handover-comic.svg'), svg, 'utf8');
 
     const wavSrc = join(runsDir, 'handover-briefing.wav');
     if (existsSync(wavSrc)) {
