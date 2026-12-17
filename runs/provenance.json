@@ -1,7 +1,7 @@
 {
   "project": "NightProof",
   "shiftId": "shift-2026-12-17",
-  "completedAt": "2026-12-17T09:52:45.314Z",
+  "completedAt": "2026-12-17T10:36:08.240Z",
   "targets": [
     {
       "repo": "devprashant19/express-typescript-starter",
@@ -32,9 +32,9 @@
       "vexPath": "G:\\NightProof\\runs\\vex\\devprashant19_lyricstify-shift-2026-12-17.cdx.json"
     }
   ],
-  "patchedCount": 4,
+  "patchedCount": 2,
   "quarantinedCount": 0,
-  "dreamId": "dream_1137de57-134c-413f-a1ff-5c72e510b577",
+  "dreamId": "dream_11198912-9016-4804-9b29-8c10be1e38d1",
   "ttsProvider": "gemini-tts",
   "webhook": {
     "channel": "none",
