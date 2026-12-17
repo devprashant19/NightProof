@@ -1,7 +1,3 @@
-{
-  auto_https prefer_wildcard
-}
-
 {$NIGHTPROOF_DOMAIN:localhost} {
   encode zstd gzip
 
