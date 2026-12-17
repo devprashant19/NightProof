@@ -1,9 +1,10 @@
-import { mkdtempSync, rmSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { NightProofDb } from '@nightproof/core';
-import { decideApprovalGate } from './approvals.js';
+import { DurableFsmCheckpointer, NightProofDb, resolveSafeExecutable } from '@nightproof/core';
+import { decideApprovalGate, publishDraftPrAndWaitNode } from './approvals.js';
 
 const tempDirs: string[] = [];
 
@@ -14,17 +15,29 @@ afterEach(() => {
   }
 });
 
-describe('decideApprovalGate', () => {
-  it('updates parked wait node decision and appends WAIT_NODE_DECISION audit event', () => {
+describe('Approval Wait Nodes', () => {
+  it('commits verified patch in local worktree, parks Recipe 35 Wait Node, and records decision audit', () => {
     const dir = mkdtempSync(join(tmpdir(), 'nightproof-apr-test-'));
     tempDirs.push(dir);
+    const worktreeDir = join(dir, 'wt');
+    const git = resolveSafeExecutable('git');
+    execFileSync(git.command, ['init', worktreeDir], { stdio: 'pipe', env: git.env });
+    execFileSync(git.command, ['-C', worktreeDir, 'config', 'user.email', 'test@nightproof.local'], { stdio: 'pipe', env: git.env });
+    execFileSync(git.command, ['-C', worktreeDir, 'config', 'user.name', 'NightProof Test'], { stdio: 'pipe', env: git.env });
+    writeFileSync(join(worktreeDir, 'package.json'), '{"name":"demo","version":"1.0.0"}\n', 'utf8');
+    execFileSync(git.command, ['-C', worktreeDir, 'add', 'package.json'], { stdio: 'pipe', env: git.env });
+    execFileSync(git.command, ['-C', worktreeDir, 'commit', '-m', 'chore: init'], { stdio: 'pipe', env: git.env });
+
+    writeFileSync(join(worktreeDir, 'package.json'), '{"name":"demo","version":"1.0.1"}\n', 'utf8');
+
     const db = new NightProofDb(join(dir, 'apr.db'));
+    const fsm = new DurableFsmCheckpointer(db, join(dir, 'snapshots'));
     try {
       expect(() =>
         decideApprovalGate(db, 'wfr-missing', 'rejected', 'judge', 'not found'),
       ).toThrow('Approval wait node not found: wfr-missing');
 
-      db.upsertJob({
+      const job = {
         job_id: 'job-apr-1',
         shift_id: 'shift-apr',
         repo: 'devprashant19/demo',
@@ -36,30 +49,34 @@ describe('decideApprovalGate', () => {
         reachable: 1,
         reachability_status: 'REACHABLE',
         blast_radius: 8,
-        stage: 'STAGE_5A_PR_WAITING',
-        worktree_path: null,
+        stage: 'STAGE_4_GATE_VERIFIED' as const,
+        worktree_path: worktreeDir,
         branch_name: 'nightproof/cve-2025-2222',
-        pr_url: 'https://github.com/devprashant19/demo/pull/4',
+        pr_url: null,
         tirion_session_id: 'tirion-1',
         repro_hash: 'deadbeef',
         stage_1_runs: 1,
         attempts: 1,
         error_message: null,
         updated_at: new Date().toISOString(),
+      };
+      db.upsertJob(job);
+
+      const waitRes = publishDraftPrAndWaitNode({
+        db,
+        fsm,
+        job,
+        worktreePath: worktreeDir,
+        branchName: 'nightproof/cve-2025-2222',
+        executionReceiptId: 'opr-exec-1',
+        strongReceiptId: 'opr-strong-1',
+        pushRemote: false,
       });
 
-      db.upsertApprovalGate({
-        workflow_run_id: 'wfr-job-apr-1',
-        job_id: 'job-apr-1',
-        repo: 'devprashant19/demo',
-        cve_id: 'CVE-2025-2222',
-        pr_url: 'https://github.com/devprashant19/demo/pull/4',
-        status: 'waiting',
-        approver: null,
-        reason: null,
-        decided_at: null,
-        created_at: new Date().toISOString(),
-      });
+      expect(waitRes.workflowRunId).toBe('wfr-job-apr-1');
+      expect(waitRes.pushedBranch).toBe(false);
+      expect(waitRes.gate.status).toBe('waiting');
+      expect(db.getJob('job-apr-1')?.stage).toBe('STAGE_5A_PR_WAITING');
 
       const updated = decideApprovalGate(
         db,
