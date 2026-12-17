@@ -10,16 +10,20 @@ import {
   getCapabilityMatrix,
 } from '@nightproof/core';
 import {
+  buildSarifReport,
+  computeProofLedgerMerkleRoot,
   decideApprovalGate,
   fetchSonarQualityGateStatus,
   verifyProofLedgerFile,
 } from '@nightproof/proof-kernel';
+import { buildVexComplianceBundle } from '@nightproof/reachability';
 import {
   buildBriefingScript,
   buildNightWatchHandover,
   generateMorningVoiceBriefing,
   renderNightWatchComicSvg,
 } from '@nightproof/handover';
+import { computeBenchmarkScorecard, renderPrometheusMetrics } from './benchmark.js';
 import { computeMetricsSummary } from './metrics.js';
 
 export interface ApiServerOptions {
@@ -32,6 +36,11 @@ const DecideSchema = z.object({
   decision: z.enum(['approved', 'rejected']),
   approver: z.string().min(1).default('judge-operator'),
   reason: z.string().min(1),
+});
+
+const MemorySearchSchema = z.object({
+  query: z.string().min(1).max(200),
+  limit: z.number().int().min(1).max(25).default(8),
 });
 
 function readJsonSafe<T>(filePath: string, fallback: T): T {
@@ -292,17 +301,76 @@ export async function createNightProofApiServer(
     return { verification, ledger: ledgerData };
   });
 
+  app.get('/api/ledger/verify', async () => {
+    const verification = verifyProofLedgerFile(ledgerPath);
+    const merkle = computeProofLedgerMerkleRoot(ledgerPath);
+    return { verification, merkle };
+  });
+
+  app.get('/api/sarif', async () => {
+    const db = getDb();
+    try {
+      return buildSarifReport(db);
+    } finally {
+      db.close();
+    }
+  });
+
+  app.get('/api/vex/bundle', async () => {
+    return buildVexComplianceBundle(vexDir);
+  });
+
+  app.get('/api/benchmark', async () => {
+    const db = getDb();
+    try {
+      const ledger = verifyProofLedgerFile(ledgerPath);
+      return computeBenchmarkScorecard(db, ledger);
+    } finally {
+      db.close();
+    }
+  });
+
+  app.get('/metrics', async (_req, reply) => {
+    const db = getDb();
+    try {
+      const ledger = verifyProofLedgerFile(ledgerPath);
+      const card = computeBenchmarkScorecard(db, ledger);
+      return reply
+        .type('text/plain; version=0.0.4; charset=utf-8')
+        .send(renderPrometheusMetrics(card));
+    } finally {
+      db.close();
+    }
+  });
+
   app.get('/api/memory', async () => {
     const mem = await NightProofMemory.open(memoryDbPath, dreamPath);
     try {
       const records = await mem.listAll();
       const dreams = await mem.listDreamReceipts(10);
+      const stats = await mem.getBiTemporalStats();
       return {
         backendKind: mem.backendKind,
+        stats,
         records,
         dreams,
         blockedAttempts: mem.blockedLog,
       };
+    } finally {
+      mem.close();
+    }
+  });
+
+  app.post('/api/memory/search', async (req, reply) => {
+    const parsed = MemorySearchSchema.safeParse(req.body);
+    if (!parsed.success) {
+      return reply.code(400).send({ error: parsed.error.flatten() });
+    }
+    const mem = await NightProofMemory.open(memoryDbPath, dreamPath);
+    try {
+      const hits = await mem.recallActive(parsed.data.query, parsed.data.limit);
+      const stats = await mem.getBiTemporalStats();
+      return { query: parsed.data.query, stats, hits };
     } finally {
       mem.close();
     }
@@ -389,12 +457,18 @@ export async function createNightProofApiServer(
       'X-Accel-Buffering': 'no',
     });
 
+    let seq = Number(req.headers['last-event-id'] ?? 0);
+    if (!Number.isFinite(seq) || seq < 0) seq = 0;
+
     const pushSnapshot = (): void => {
       const db = getDb();
       try {
+        seq += 1;
         const handover = buildNightWatchHandover(db);
         const events = db.listAuditEvents(15);
-        reply.raw.write(`event: telemetry\ndata: ${JSON.stringify({ handover, events })}\n\n`);
+        reply.raw.write(
+          `id: ${seq}\nevent: telemetry\ndata: ${JSON.stringify({ handover, events })}\n\n`,
+        );
       } finally {
         db.close();
       }
@@ -402,8 +476,12 @@ export async function createNightProofApiServer(
 
     pushSnapshot();
     const timer = setInterval(pushSnapshot, 3000);
+    const keepAlive = setInterval(() => {
+      reply.raw.write(': keepalive\n\n');
+    }, 15_000);
     req.raw.on('close', () => {
       clearInterval(timer);
+      clearInterval(keepAlive);
     });
   });
 

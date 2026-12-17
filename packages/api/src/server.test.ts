@@ -38,6 +38,11 @@ describe('NightProof API Validation & Telemetry Routes', () => {
         '/api/reachability',
         '/api/surgery',
         '/api/ledger',
+        '/api/ledger/verify',
+        '/api/sarif',
+        '/api/vex/bundle',
+        '/api/benchmark',
+        '/metrics',
         '/api/memory',
         '/api/governance',
         '/api/approvals',
@@ -69,6 +74,21 @@ describe('NightProof API Validation & Telemetry Routes', () => {
         url: '/api/chaos/pull-the-plug',
       });
       expect(unauthChaos.statusCode).toBe(401);
+
+      const memSearch = await app.inject({
+        method: 'POST',
+        url: '/api/memory/search',
+        payload: { query: 'fastify', limit: 5 },
+      });
+      expect(memSearch.statusCode).toBe(200);
+      expect(JSON.parse(memSearch.body).query).toBe('fastify');
+
+      const badSearch = await app.inject({
+        method: 'POST',
+        url: '/api/memory/search',
+        payload: { query: '' },
+      });
+      expect(badSearch.statusCode).toBe(400);
     } finally {
       await app.close();
     }
