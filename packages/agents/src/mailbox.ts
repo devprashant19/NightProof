@@ -129,6 +129,32 @@ export class NightProofMailbox {
   }
 
   /**
+   * Extend an active claimed mailbox lease during long-running Tirion surgeries.
+   */
+  async renewLease(
+    deliveryId: string,
+    workerId: string,
+    extensionMs = 120_000,
+  ): Promise<AgentMailboxDelivery | null> {
+    if (!this.session) return null;
+    const all = await this.store.listDeliveries({ sessionId: this.session.id });
+    const existing = all.find((d) => d.id === deliveryId);
+    if (!existing || existing.status !== 'claimed' || existing.claimedBy?.id !== workerId) {
+      return null;
+    }
+    const renewed: AgentMailboxDelivery = {
+      ...existing,
+      claimExpiresAt: new Date(Date.now() + extensionMs).toISOString(),
+    };
+    const nextList = all.map((d) => (d.id === deliveryId ? renewed : d));
+    atomicWriteJsonSync(this.snapshotPath, {
+      session: this.session,
+      deliveries: nextList,
+    });
+    return renewed;
+  }
+
+  /**
    * Sweep expired or crashed worker leases after SIGKILL and reclaim them for retry.
    */
   async reclaimCrashedLeases(newOwnerId: string): Promise<number> {
