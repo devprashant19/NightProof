@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
+import { SnapshotModeBanner } from '@/components/SnapshotModeBanner';
 import {
   Pulse,
   Brain,
@@ -111,6 +112,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
 
       <main className="flex-1 min-w-0">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
+          <SnapshotModeBanner />
           {children}
         </div>
       </main>
