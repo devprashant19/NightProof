@@ -1,0 +1,36 @@
+# NightProof Tirion Governance & Cost Optimization Profile
+
+[sandbox]
+mode = "required"
+linux_engine = "bubblewrap"
+read_only_paths = [".git/config", ".git/hooks"]
+net_allowlist = [
+  "registry.npmjs.org",
+  "api.github.com",
+  "github.com",
+  "api.osv.dev",
+  "sonarcloud.io",
+  "api.sonarcloud.io",
+  "generativelanguage.googleapis.com",
+  "api.groq.com",
+  "openrouter.ai"
+]
+
+[tools]
+checkpoints_enabled = true
+ignore_index_globs = [".env", ".env.*", "*.pem", "*.key", "runs/*.db*"]
+
+[cost_savings]
+enabled = true
+profile = "all-41-strategies"
+track_ledger = "runs/cost-savings.json"
+
+[models]
+planner_and_surgeon = "gemini-2.5-pro"
+scout_and_vex = "gemini-2.5-flash"
+independent_reviewer = "llama-3.3-70b-versatile"
+
+[mcp.sonarqube]
+toolsets_scout = ["dependency-risks", "security-hotspots", "issues"]
+toolsets_surgeon = ["vortex", "rules", "coverage"]
+toolsets_gatekeeper = ["quality-gates", "measures", "duplications"]
