@@ -5,6 +5,7 @@ import { DownloadSimple, Eye } from '@phosphor-icons/react';
 import { fetchApi } from '@/lib/api';
 import { EmptyBanner, ErrorBanner, PageHeader, TelemetrySkeleton } from '@/components/PageState';
 import { BlastRadiusBreakdown } from '@/components/BlastRadiusBreakdown';
+import { SeverityBreakdownBar } from '@/components/SeverityBreakdownBar';
 import { VexInspectorDrawer } from '@/components/VexInspectorDrawer';
 
 interface ReachabilityPayload {
@@ -32,13 +33,26 @@ interface ReachabilityPayload {
 
 export default function ReachabilityPage() {
   const [data, setData] = useState<ReachabilityPayload | null>(null);
+  const [metrics, setMetrics] = useState<{
+    savingsPct: number;
+    byRepo: Array<{ repo: string; advisories: number; unreachable: number; verified: number }>;
+  } | null>(null);
   const [filter, setFilter] = useState<'ALL' | 'REACHABLE' | 'UNREACHABLE'>('ALL');
   const [selectedVex, setSelectedVex] = useState<{ file: string; data: unknown } | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    fetchApi<ReachabilityPayload>('/api/reachability')
-      .then(setData)
+    Promise.all([
+      fetchApi<ReachabilityPayload>('/api/reachability'),
+      fetchApi<{
+        savingsPct: number;
+        byRepo: Array<{ repo: string; advisories: number; unreachable: number; verified: number }>;
+      }>('/api/metrics/summary').catch(() => null),
+    ])
+      .then(([reach, summary]) => {
+        setData(reach);
+        if (summary) setMetrics(summary);
+      })
       .catch((err: Error) => setError(err.message));
   }, []);
 
@@ -90,6 +104,9 @@ export default function ReachabilityPage() {
 
       {data ? (
         <div className="mt-6 space-y-8">
+          {metrics ? (
+            <SeverityBreakdownBar byRepo={metrics.byRepo} savingsPct={metrics.savingsPct} />
+          ) : null}
           <BlastRadiusBreakdown />
 
           {data.vexDocs.length > 0 ? (
