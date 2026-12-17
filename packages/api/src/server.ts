@@ -20,6 +20,7 @@ import {
   generateMorningVoiceBriefing,
   renderNightWatchComicSvg,
 } from '@nightproof/handover';
+import { computeMetricsSummary } from './metrics.js';
 
 export interface ApiServerOptions {
   rootDir: string;
@@ -177,6 +178,37 @@ export async function createNightProofApiServer(
         costEntries: costRows,
         capabilities: getCapabilityMatrix(),
       };
+    } finally {
+      db.close();
+    }
+  });
+
+  app.get('/api/metrics/summary', async () => {
+    const db = getDb();
+    try {
+      return computeMetricsSummary(db);
+    } finally {
+      db.close();
+    }
+  });
+
+  app.get('/api/vortex/rules', async () => {
+    const db = getDb();
+    try {
+      const audits = db.listVortexAudits();
+      const byRule = new Map<string, { ruleKey: string; phase: string; severity: string; count: number }>();
+      for (const a of audits) {
+        const key = `${a.phase}:${a.rule_key}`;
+        const cur = byRule.get(key) ?? {
+          ruleKey: a.rule_key,
+          phase: a.phase,
+          severity: a.severity,
+          count: 0,
+        };
+        cur.count += 1;
+        byRule.set(key, cur);
+      }
+      return { totalAudits: audits.length, rules: [...byRule.values()] };
     } finally {
       db.close();
     }

@@ -64,6 +64,14 @@ describe('NightProof Fastify API', () => {
       });
       expect(unauth.statusCode).toBe(401);
 
+      const metrics = await app.inject({ method: 'GET', url: '/api/metrics/summary' });
+      expect(metrics.statusCode).toBe(200);
+      expect(JSON.parse(metrics.body).totalJobs).toBe(0);
+
+      const rules = await app.inject({ method: 'GET', url: '/api/vortex/rules' });
+      expect(rules.statusCode).toBe(200);
+      expect(JSON.parse(rules.body).totalAudits).toBe(0);
+
       const authed = await app.inject({
         method: 'POST',
         url: '/api/approvals/wfr-test-1/decide',
