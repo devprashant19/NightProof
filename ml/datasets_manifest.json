@@ -1,0 +1,41 @@
+{
+  "generatedAt": "2026-12-17T13:24:31.039553+00:00",
+  "datasets": [
+    {
+      "id": "first_epss",
+      "source": "https://epss.empiricalsecurity.com/epss_scores-current.csv.gz",
+      "filename": "epss_scores-current.csv.gz",
+      "bytes": 2999799,
+      "sha256": "3d5d3d4e34c2fb8cc82fe0468617605cc4dfe4b3c84cd8b206c6abc36a76e6b0"
+    },
+    {
+      "id": "cisa_kev",
+      "source": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "filename": "cisa_kev.json",
+      "bytes": 1980560,
+      "sha256": "e0db6314adf0ad784753d9afb371cf848a98ecd849be06aa226b7de25ec86ffa"
+    },
+    {
+      "id": "osv_npm",
+      "source": "https://osv-vulnerabilities.storage.googleapis.com/npm/all.zip",
+      "filename": "osv_npm_all.zip",
+      "bytes": 224585049,
+      "sha256": "7aba38b6fe88c0eaf8e41ea47900bca2a503fe331dc80e2837f99ceb72d4369f"
+    },
+    {
+      "id": "osv_pypi",
+      "source": "https://osv-vulnerabilities.storage.googleapis.com/PyPI/all.zip",
+      "filename": "osv_pypi_all.zip",
+      "bytes": 38736300,
+      "sha256": "8f345150d404ad309675a0db2f9189d8428d40dc2b0ca226306b6b41cfbbc800"
+    },
+    {
+      "id": "deps_dev",
+      "source": "https://api.deps.dev/v3",
+      "filename": "deps_dev_scores.json",
+      "bytes": 3104,
+      "sha256": "b841e4f857588fdb3d613d6e38de4155c50393c8b7f8ed00fe1d8b1964a3de1f",
+      "packageCount": 20
+    }
+  ]
+}
