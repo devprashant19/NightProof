@@ -1,0 +1,40 @@
+# Local planning, memory, and raw blueprint (never push to GitHub)
+phases/
+memory.md
+nightproof-complete-*.md
+
+# Secrets and local environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.credentials.json
+
+# Dependencies & build artifacts
+node_modules/
+dist/
+build/
+.next/
+out/
+coverage/
+.turbo/
+
+# Runtime state, worktrees, and local SQLite sidecars
+.worktrees/
+targets/
+*.db
+*.db-wal
+*.db-shm
+*.wav
+runs/snapshots/
+runs/mailbox.json
+runs/subagent-sessions.json
+runs/*.records.json
+.omega/
+.tirion/sessions/
+tmp/
+logs/
+*.log
+!runs/night-shift.log

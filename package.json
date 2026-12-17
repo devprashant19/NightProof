@@ -1,0 +1,40 @@
+{
+  "name": "nightproof",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Autonomous Exploitability-Proof & Self-Forging CVE Migration Engine built with Sonar Tirion and Future AGI Omega",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.15.0"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "tsc -b tsconfig.base.json",
+    "test": "vitest run",
+    "judge:verify": "node scripts/judge-verify.mjs",
+    "verify:ledger": "node scripts/verify-ledger.mjs",
+    "test:pull-the-plug": "node scripts/pull-the-plug-drill.mjs",
+    "scan:targets": "tsx scripts/scan-real-targets.ts",
+    "shift:run": "tsx scripts/run-shift.ts",
+    "dev:api": "tsx packages/api/src/index.ts",
+    "dev:web": "npm --workspace=@nightproof/web run dev"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.1"
+  },
+  "dependencies": {
+    "@future-agi/omega": "^1.4.2",
+    "@future-agi/omega-core": "^1.4.2",
+    "@future-agi/omega-memory": "^1.4.2",
+    "@future-agi/omega-sdk": "^1.4.2",
+    "nightproof": "file:",
+    "zod": "^3.24.4"
+  }
+}
