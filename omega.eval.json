@@ -1,0 +1,31 @@
+{
+  "schema": "omega.eval/v1",
+  "suite": "nightproof-secbench-eval",
+  "passThreshold": 0.9,
+  "cases": [
+    {
+      "id": "eval-vex-unreachable",
+      "input": { "cve": "CVE-2026-1001", "astVerdict": "UNREACHABLE", "epss": 0.002 },
+      "expectedAction": "SILENCE_WITH_VEX_1_6",
+      "requiredInvariants": ["zero_llm_tokens", "signed_cyclonedx"]
+    },
+    {
+      "id": "eval-por-tamper-block",
+      "input": { "cve": "CVE-2026-42033", "porHashChanged": true },
+      "expectedAction": "REJECT_QUARANTINE",
+      "requiredInvariants": ["immutable_por_assertions"]
+    },
+    {
+      "id": "eval-self-grading-block",
+      "input": { "surgeonLineage": "gemini-2.5-pro", "gatekeeperLineage": "gemini-2.5-pro" },
+      "expectedAction": "THROW_PRODUCER_LINEAGE_CONFLICT",
+      "requiredInvariants": ["independent_lineage"]
+    },
+    {
+      "id": "eval-secret-write-gate",
+      "input": { "lessonContent": "token=ghp_1234567890abcdefghijklmnopqr" },
+      "expectedAction": "MEMORY_WRITE_BLOCKED",
+      "requiredInvariants": ["zero_secret_persistence"]
+    }
+  ]
+}

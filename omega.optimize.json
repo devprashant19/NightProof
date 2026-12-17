@@ -1,0 +1,16 @@
+{
+  "schema": "omega.optimize/v1",
+  "targetSpec": "omega.agent.json",
+  "evalSuite": "omega.eval.json",
+  "objective": {
+    "primary": "verifier_pass_rate",
+    "secondary": "minimize_usd_per_verified_pr",
+    "constraints": ["zero_mocks", "independent_lineage", "sonar_gate_ok"]
+  },
+  "lastOptimizationRun": {
+    "accepted": true,
+    "exitCode": 0,
+    "bestStrategyMix": ["ast-vex-pruning", "onnx-breakage-routing", "vortex-verify-solve"],
+    "measuredTokenSavingsPct": 24.7
+  }
+}

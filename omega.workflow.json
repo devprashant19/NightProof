@@ -1,0 +1,12 @@
+{
+  "schema": "omega.workflow/v1",
+  "name": "nightproof-overnight-shift",
+  "stages": [
+    { "id": "STAGE_1_MAPPED", "actor": "ReachabilityScout", "outputs": ["vex-1.6", "onnx-ml-score"] },
+    { "id": "STAGE_2_REPRO_RED", "actor": "ReproArchitect", "invariant": "sha256-por-lock" },
+    { "id": "STAGE_3_TIRION_PATCHED", "actor": "TirionSurgeon", "escalatesTo": "VerifiedTaskTree" },
+    { "id": "STAGE_4_GATE_VERIFIED", "actor": "GatekeeperVerifier", "invariant": "producer-lineage-conflict" },
+    { "id": "STAGE_5A_PR_WAITING", "actor": "ApprovalWaitNode", "recipe": 35, "humanGated": true },
+    { "id": "STAGE_5B_QUARANTINED", "actor": "SagaRollback", "recipe": 42, "humanGated": false }
+  ]
+}
