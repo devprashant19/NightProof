@@ -1,0 +1,138 @@
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import {
+  NightProofDb,
+  NightProofMemory,
+  atomicWriteJsonSync,
+  getCapabilityMatrix,
+} from '@nightproof/core';
+import { verifyProofLedgerFile } from '@nightproof/proof-kernel';
+import {
+  buildBriefingScript,
+  buildNightWatchHandover,
+  renderNightWatchComicSvg,
+} from '@nightproof/handover';
+import { computeMetricsSummary } from '../packages/api/src/metrics.js';
+
+function readJsonSafe<T>(filePath: string, fallback: T): T {
+  if (!existsSync(filePath)) return fallback;
+  try {
+    return JSON.parse(readFileSync(filePath, 'utf8')) as T;
+  } catch {
+    return fallback;
+  }
+}
+
+/**
+ * Export sanitized live SQLite/JSONL telemetry into packages/web/public/snapshot/
+ * so the Mission Control frontend also works seamlessly as a static Vercel deployment.
+ */
+async function main(): Promise<void> {
+  const rootDir = process.cwd();
+  const runsDir = resolve(rootDir, 'runs');
+  const outDir = resolve(rootDir, 'packages', 'web', 'public', 'snapshot');
+  mkdirSync(outDir, { recursive: true });
+
+  const db = new NightProofDb(join(runsDir, 'nightproof.db'));
+  const mem = await NightProofMemory.open(
+    join(runsDir, 'omega-memory.db'),
+    join(runsDir, 'dream-receipts.json'),
+  );
+
+  try {
+    const ledgerPath = join(runsDir, 'evidence', 'ledger.json');
+    const ledgerSummary = verifyProofLedgerFile(ledgerPath);
+    const ledgerData = readJsonSafe(ledgerPath, { protocol: 'nightproof-proof-ledger/v1', entries: [] });
+    const handover = buildNightWatchHandover(db);
+    const metrics = computeMetricsSummary(db);
+
+    atomicWriteJsonSync(join(outDir, 'state.json'), {
+      handover,
+      ledgerSummary,
+      events: db.listAuditEvents(60),
+      costEntries: db.db.prepare('SELECT * FROM cost_ledger ORDER BY created_at DESC LIMIT 50').all(),
+      capabilities: getCapabilityMatrix(),
+    });
+
+    atomicWriteJsonSync(join(outDir, 'metrics.json'), metrics);
+    atomicWriteJsonSync(join(outDir, 'handover.json'), {
+      ...handover,
+      briefingScript: buildBriefingScript(handover),
+      comicUrl: '/snapshot/handover-comic.svg',
+      audioUrl: '/snapshot/handover-briefing.wav',
+    });
+
+    const vexDir = join(runsDir, 'vex');
+    const vexDocs = existsSync(vexDir)
+      ? readdirSync(vexDir)
+          .filter((f) => f.endsWith('.cdx.json'))
+          .map((f) => ({ file: f, data: readJsonSafe(join(vexDir, f), null) }))
+      : [];
+
+    atomicWriteJsonSync(join(outDir, 'reachability.json'), {
+      jobs: db.listJobs(),
+      debates: db.db.prepare('SELECT * FROM debate_records ORDER BY created_at DESC').all(),
+      vexDocs,
+    });
+
+    atomicWriteJsonSync(join(outDir, 'surgery.json'), {
+      jobs: db.listJobs().filter((j) => j.reachable === 1),
+      vortexAudits: db.listVortexAudits(),
+      forgedTools: db.db.prepare('SELECT * FROM tool_forge_records ORDER BY created_at DESC').all(),
+      replayDiffs: db.db.prepare('SELECT * FROM replay_diffs ORDER BY created_at DESC').all(),
+    });
+
+    atomicWriteJsonSync(join(outDir, 'ledger.json'), {
+      verification: ledgerSummary,
+      ledger: ledgerData,
+    });
+
+    atomicWriteJsonSync(join(outDir, 'memory.json'), {
+      backendKind: mem.backendKind,
+      records: await mem.listAll(),
+      dreams: await mem.listDreamReceipts(10),
+      blockedAttempts: mem.blockedLog,
+    });
+
+    const skillsDir = join(rootDir, '.tirion', 'skills');
+    const skills = existsSync(skillsDir)
+      ? readdirSync(skillsDir).map((name) => ({
+          name,
+          content: existsSync(join(skillsDir, name, 'SKILL.md'))
+            ? readFileSync(join(skillsDir, name, 'SKILL.md'), 'utf8')
+            : '',
+        }))
+      : [];
+
+    atomicWriteJsonSync(join(outDir, 'governance.json'), {
+      hooks: readJsonSafe(join(rootDir, '.tirion', 'hooks.json'), {}),
+      skills,
+      costSavings: readJsonSafe(join(runsDir, 'cost-savings.json'), {}),
+      capabilities: getCapabilityMatrix(),
+    });
+
+    atomicWriteJsonSync(join(outDir, 'approvals.json'), {
+      gates: db.listApprovalGates(),
+    });
+
+    const svg = renderNightWatchComicSvg(handover);
+    import('node:fs').then((fs) => {
+      fs.writeFileSync(join(outDir, 'handover-comic.svg'), svg, 'utf8');
+    });
+
+    const wavSrc = join(runsDir, 'handover-briefing.wav');
+    if (existsSync(wavSrc)) {
+      copyFileSync(wavSrc, join(outDir, 'handover-briefing.wav'));
+    }
+
+    console.log(`Exported static Mission Control snapshot to ${outDir}`);
+  } finally {
+    mem.close();
+    db.close();
+  }
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
