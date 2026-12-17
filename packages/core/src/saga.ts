@@ -2,6 +2,7 @@ import { existsSync, rmSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import type { DurableFsmCheckpointer } from './fsm.js';
 import type { NightProofDb } from './db.js';
+import { resolveSafeExecutable } from './exec.js';
 
 export interface SagaQuarantineInput {
   jobId: string;
@@ -22,12 +23,13 @@ export function executeSagaQuarantine(
   fsm: DurableFsmCheckpointer,
   input: SagaQuarantineInput,
 ): void {
+  const gitExec = resolveSafeExecutable('git');
   if (input.worktreePath && existsSync(input.worktreePath)) {
     try {
       execFileSync(
-        'git',
+        gitExec.command,
         ['-C', input.repoDir, 'worktree', 'remove', '--force', input.worktreePath],
-        { stdio: 'pipe' },
+        { stdio: 'pipe', env: gitExec.env },
       );
     } catch {
       rmSync(input.worktreePath, { recursive: true, force: true });
@@ -35,7 +37,10 @@ export function executeSagaQuarantine(
   }
 
   try {
-    execFileSync('git', ['-C', input.repoDir, 'worktree', 'prune'], { stdio: 'pipe' });
+    execFileSync(gitExec.command, ['-C', input.repoDir, 'worktree', 'prune'], {
+      stdio: 'pipe',
+      env: gitExec.env,
+    });
   } catch {
     // Non-fatal if repoDir does not yet contain worktrees
   }
