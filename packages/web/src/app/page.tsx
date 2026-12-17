@@ -4,6 +4,9 @@ import { useEffect, useState } from 'react';
 import { Pulse, ShieldCheck, CurrencyDollar, Wrench } from '@phosphor-icons/react';
 import { API_BASE, fetchApi, formatUsd, shortHash } from '@/lib/api';
 import { EmptyBanner, ErrorBanner, PageHeader, TelemetrySkeleton } from '@/components/PageState';
+import { GlossaryBar } from '@/components/GlossaryBar';
+import { SponsorSymbiosisBar } from '@/components/SponsorSymbiosisBar';
+import { PipelineDiagram } from '@/components/PipelineDiagram';
 
 interface StatePayload {
   handover: {
@@ -106,7 +109,19 @@ export default function CommandCenterPage() {
       {!data && !error ? <TelemetrySkeleton /> : null}
 
       {data ? (
-        <div className="mt-6 space-y-8">
+        <div className="mt-6 space-y-6">
+          <GlossaryBar />
+          <SponsorSymbiosisBar />
+          <PipelineDiagram
+            stageCounts={{
+              STAGE_1_MAPPED: data.handover.funnel.unreachableSilenced,
+              STAGE_2_REPRO_RED: data.handover.funnel.reachableOrEscalated,
+              STAGE_3_TIRION_PATCHED: data.handover.funnel.draftPrsReady,
+              STAGE_4_GATE_VERIFIED: data.handover.receiptCount > 0 ? data.handover.funnel.draftPrsReady : 0,
+              STAGE_5A_PR_WAITING: data.handover.funnel.draftPrsReady,
+            }}
+          />
+
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-slate-800/90 rounded-lg divide-y sm:divide-y-0 sm:divide-x divide-slate-800/90 bg-[#0c1322]">
             <div className="p-5">
               <div className="flex items-center justify-between text-xs font-mono text-slate-400">
