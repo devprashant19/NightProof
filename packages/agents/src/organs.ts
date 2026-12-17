@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { sha256Hex } from '@nightproof/core';
+import { sha256Hex, resolveSafeExecutable } from '@nightproof/core';
 
 /**
  * Context Manager organ: keeps working prompts bounded across 6+ hour runs.
@@ -67,8 +67,10 @@ export function verifyWorktreeIntegrity(
     };
   }
 
-  const diffOut = execFileSync('git', ['-C', worktreeDir, 'diff', '--name-only'], {
+  const gitExec = resolveSafeExecutable('git');
+  const diffOut = execFileSync(gitExec.command, ['-C', worktreeDir, 'diff', '--name-only'], {
     encoding: 'utf8',
+    env: gitExec.env,
   });
   const changedFiles = diffOut
     .split(/\r?\n/)
