@@ -3,6 +3,7 @@ export * from './exec.js';
 export * from './db.js';
 export * from './fsm.js';
 export * from './budget.js';
+export * from './spend-guard.js';
 export * from './firewall.js';
 export * from './saga.js';
 export * from './router.js';
