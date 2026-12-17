@@ -1,0 +1,12 @@
+name = "sonar-gate-watch"
+description = "Zero-cost pre-check polling SonarCloud Quality Gate and resuming Tirion only when issues appear"
+
+[triggers]
+schedule = "*/30 * * * *"
+precheck_command = "node scripts/precheck-advisories.mjs --sonar-only"
+
+[session]
+works_in = "worktree"
+skills = ["sonar-hotspot-remediator"]
+allow_network = ["sonarcloud.io", "api.github.com"]
+human_gate_queue = "needs_you"
