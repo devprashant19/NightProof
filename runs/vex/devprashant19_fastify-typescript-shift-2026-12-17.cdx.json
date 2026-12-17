@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:32e5be35-747f-46fc-aa9f-5f24cedcfddd",
+  "serialNumber": "urn:uuid:1b91797c-5a92-4193-af8b-9446b3ddd851",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-17T09:51:10.310Z",
+    "timestamp": "2026-12-17T10:34:51.207Z",
     "tools": {
       "components": [
         {
@@ -46,7 +46,7 @@
         "response": [
           "will_not_fix"
         ],
-        "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
+        "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=32, entrypoints=6, ast_sha256=cached)"
       }
     },
     {
@@ -73,7 +73,7 @@
         "response": [
           "will_not_fix"
         ],
-        "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
+        "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=32, entrypoints=6, ast_sha256=cached)"
       }
     },
     {
@@ -100,7 +100,7 @@
         "response": [
           "will_not_fix"
         ],
-        "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
+        "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=32, entrypoints=6, ast_sha256=cached)"
       }
     },
     {
@@ -127,7 +127,7 @@
         "response": [
           "will_not_fix"
         ],
-        "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
+        "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=32, entrypoints=6, ast_sha256=cached)"
       }
     },
     {
@@ -154,7 +154,7 @@
         "response": [
           "will_not_fix"
         ],
-        "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
+        "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=32, entrypoints=6, ast_sha256=cached)"
       }
     },
     {
@@ -181,7 +181,7 @@
         "response": [
           "will_not_fix"
         ],
-        "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
+        "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=32, entrypoints=6, ast_sha256=cached)"
       }
     },
     {
@@ -208,7 +208,7 @@
         "response": [
           "will_not_fix"
         ],
-        "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
+        "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=32, entrypoints=6, ast_sha256=cached)"
       }
     },
     {
@@ -235,7 +235,7 @@
         "response": [
           "will_not_fix"
         ],
-        "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
+        "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=32, entrypoints=6, ast_sha256=cached)"
       }
     },
     {
@@ -262,7 +262,7 @@
         "response": [
           "will_not_fix"
         ],
-        "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
+        "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=32, entrypoints=6, ast_sha256=cached)"
       }
     },
     {
@@ -289,7 +289,7 @@
         "response": [
           "will_not_fix"
         ],
-        "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
+        "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=32, entrypoints=6, ast_sha256=cached)"
       }
     },
     {
@@ -316,7 +316,7 @@
         "response": [
           "will_not_fix"
         ],
-        "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
+        "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=32, entrypoints=6, ast_sha256=cached)"
       }
     },
     {
@@ -343,7 +343,7 @@
         "response": [
           "will_not_fix"
         ],
-        "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
+        "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=32, entrypoints=6, ast_sha256=cached)"
       }
     },
     {
@@ -370,7 +370,7 @@
         "response": [
           "will_not_fix"
         ],
-        "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
+        "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=32, entrypoints=6, ast_sha256=cached)"
       }
     },
     {
@@ -397,7 +397,7 @@
         "response": [
           "will_not_fix"
         ],
-        "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
+        "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=32, entrypoints=6, ast_sha256=cached)"
       }
     },
     {
@@ -424,7 +424,7 @@
         "response": [
           "will_not_fix"
         ],
-        "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
+        "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=32, entrypoints=6, ast_sha256=cached)"
       }
     },
     {
@@ -451,7 +451,7 @@
         "response": [
           "will_not_fix"
         ],
-        "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
+        "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=32, entrypoints=6, ast_sha256=cached)"
       }
     },
     {
@@ -478,7 +478,7 @@
         "response": [
           "will_not_fix"
         ],
-        "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
+        "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=32, entrypoints=6, ast_sha256=cached)"
       }
     },
     {
@@ -505,12 +505,12 @@
         "response": [
           "will_not_fix"
         ],
-        "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
+        "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=32, entrypoints=6, ast_sha256=cached)"
       }
     }
   ],
   "signature": {
     "algorithm": "SHA-256",
-    "value": "a687c3be11a1f3bdff292ce5f72980a671b54e993dcf5de6e7cda7f3e9aaf690"
+    "value": "395a90463a0ef53db0418768ac66c177e4766e102ed3b2c1f4c9bf4cb2e49ba6"
   }
 }
