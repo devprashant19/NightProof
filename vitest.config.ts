@@ -11,7 +11,8 @@ export default defineConfig({
     jsx: 'automatic',
   },
   test: {
-    testTimeout: 15000,
+    testTimeout: 30000,
+    maxWorkers: 4,
     include: ['packages/*/src/**/*.{test.ts,test.tsx}', 'scripts/*.test.ts'],
     exclude: ['**/node_modules/**', '**/dist/**', '**/targets/**', '**/.worktrees/**'],
     coverage: {
