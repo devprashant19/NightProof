@@ -1,0 +1,45 @@
+{
+  "project": "NightProof",
+  "shiftId": "shift-2026-12-17",
+  "completedAt": "2026-12-17T09:52:45.314Z",
+  "targets": [
+    {
+      "repo": "devprashant19/express-typescript-starter",
+      "totalAdvisories": 57,
+      "unreachableCount": 16,
+      "reachableCount": 4,
+      "vexPath": "G:\\NightProof\\runs\\vex\\devprashant19_express-typescript-starter-shift-2026-12-17.cdx.json"
+    },
+    {
+      "repo": "devprashant19/fastify-typescript",
+      "totalAdvisories": 94,
+      "unreachableCount": 18,
+      "reachableCount": 2,
+      "vexPath": "G:\\NightProof\\runs\\vex\\devprashant19_fastify-typescript-shift-2026-12-17.cdx.json"
+    },
+    {
+      "repo": "devprashant19/leetcode-clone-youtube",
+      "totalAdvisories": 127,
+      "unreachableCount": 18,
+      "reachableCount": 2,
+      "vexPath": "G:\\NightProof\\runs\\vex\\devprashant19_leetcode-clone-youtube-shift-2026-12-17.cdx.json"
+    },
+    {
+      "repo": "devprashant19/lyricstify",
+      "totalAdvisories": 90,
+      "unreachableCount": 7,
+      "reachableCount": 13,
+      "vexPath": "G:\\NightProof\\runs\\vex\\devprashant19_lyricstify-shift-2026-12-17.cdx.json"
+    }
+  ],
+  "patchedCount": 4,
+  "quarantinedCount": 0,
+  "dreamId": "dream_1137de57-134c-413f-a1ff-5c72e510b577",
+  "ttsProvider": "gemini-tts",
+  "webhook": {
+    "channel": "none",
+    "sent": false,
+    "statusCode": null,
+    "detail": "No SLACK_WEBHOOK_URL or DISCORD_WEBHOOK_URL configured; saved locally only."
+  }
+}

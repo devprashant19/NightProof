@@ -1,0 +1,40 @@
+2026-12-17T09:48:27.171Z [INFO] [ReachabilityScout] (STAGE_1_MAPPED) Scanning devprashant19/express-typescript-starter against live OSV.dev and ts-morph AST
+2026-12-17T09:49:18.605Z [INFO] [ReachabilityScout] (STAGE_1_MAPPED) Mapped devprashant19/express-typescript-starter: advisories=57, unreachable_vex=16, reachable=4
+2026-12-17T09:49:18.607Z [INFO] [ReachabilityScout] (STAGE_1_MAPPED) Scanning devprashant19/fastify-typescript against live OSV.dev and ts-morph AST
+2026-12-17T09:49:21.367Z [INFO] [ReachabilityScout] (STAGE_1_MAPPED) Mapped devprashant19/fastify-typescript: advisories=94, unreachable_vex=18, reachable=2
+2026-12-17T09:49:21.368Z [INFO] [ReachabilityScout] (STAGE_1_MAPPED) Scanning devprashant19/leetcode-clone-youtube against live OSV.dev and ts-morph AST
+2026-12-17T09:49:23.486Z [INFO] [ReachabilityScout] (STAGE_1_MAPPED) Mapped devprashant19/leetcode-clone-youtube: advisories=127, unreachable_vex=18, reachable=2
+2026-12-17T09:49:23.487Z [INFO] [ReachabilityScout] (STAGE_1_MAPPED) Scanning devprashant19/lyricstify against live OSV.dev and ts-morph AST
+2026-12-17T09:49:28.429Z [INFO] [ReachabilityScout] (STAGE_1_MAPPED) Mapped devprashant19/lyricstify: advisories=90, unreachable_vex=7, reachable=13
+2026-12-17T09:49:28.432Z [INFO] [ShiftCommander] [job-ghsa-2xp9-vwfh-vxw4-107dec7564f59f9f] (STAGE_1_MAPPED) Dispatching GHSA-2xp9-vwfh-vxw4 (next@13.2.4) in devprashant19/leetcode-clone-youtube
+2026-12-17T09:49:55.240Z [WARN] [ShiftCommander] Crash recovery completed: swept=0 stale sessions, reclaimed=1 mailbox leases
+2026-12-17T09:49:55.241Z [INFO] [ReachabilityScout] (STAGE_1_MAPPED) Scanning devprashant19/express-typescript-starter against live OSV.dev and ts-morph AST
+2026-12-17T09:49:58.330Z [INFO] [ReachabilityScout] (STAGE_1_MAPPED) Mapped devprashant19/express-typescript-starter: advisories=57, unreachable_vex=16, reachable=4
+2026-12-17T09:49:58.332Z [INFO] [ReachabilityScout] (STAGE_1_MAPPED) Scanning devprashant19/fastify-typescript against live OSV.dev and ts-morph AST
+2026-12-17T09:50:00.253Z [INFO] [ReachabilityScout] (STAGE_1_MAPPED) Mapped devprashant19/fastify-typescript: advisories=94, unreachable_vex=18, reachable=2
+2026-12-17T09:50:00.255Z [INFO] [ReachabilityScout] (STAGE_1_MAPPED) Scanning devprashant19/leetcode-clone-youtube against live OSV.dev and ts-morph AST
+2026-12-17T09:50:01.958Z [INFO] [ReachabilityScout] (STAGE_1_MAPPED) Mapped devprashant19/leetcode-clone-youtube: advisories=127, unreachable_vex=18, reachable=2
+2026-12-17T09:50:01.960Z [INFO] [ReachabilityScout] (STAGE_1_MAPPED) Scanning devprashant19/lyricstify against live OSV.dev and ts-morph AST
+2026-12-17T09:50:04.063Z [INFO] [ReachabilityScout] (STAGE_1_MAPPED) Mapped devprashant19/lyricstify: advisories=90, unreachable_vex=7, reachable=13
+2026-12-17T09:50:04.066Z [INFO] [ShiftCommander] [job-ghsa-2xp9-vwfh-vxw4-107dec7564f59f9f] (STAGE_2_REPRO_RED) Dispatching GHSA-2xp9-vwfh-vxw4 (next@13.2.4) in devprashant19/leetcode-clone-youtube
+2026-12-17T09:50:25.930Z [INFO] [ReachabilityScout] (STAGE_1_MAPPED) Scanning devprashant19/express-typescript-starter against live OSV.dev and ts-morph AST
+2026-12-17T09:50:29.690Z [INFO] [ReachabilityScout] (STAGE_1_MAPPED) Mapped devprashant19/express-typescript-starter: advisories=57, unreachable_vex=16, reachable=4
+2026-12-17T09:50:29.692Z [INFO] [ReachabilityScout] (STAGE_1_MAPPED) Scanning devprashant19/fastify-typescript against live OSV.dev and ts-morph AST
+2026-12-17T09:50:32.035Z [INFO] [ReachabilityScout] (STAGE_1_MAPPED) Mapped devprashant19/fastify-typescript: advisories=94, unreachable_vex=18, reachable=2
+2026-12-17T09:50:32.037Z [INFO] [ReachabilityScout] (STAGE_1_MAPPED) Scanning devprashant19/leetcode-clone-youtube against live OSV.dev and ts-morph AST
+2026-12-17T09:50:38.635Z [INFO] [ReachabilityScout] (STAGE_1_MAPPED) Mapped devprashant19/leetcode-clone-youtube: advisories=127, unreachable_vex=18, reachable=2
+2026-12-17T09:50:38.636Z [INFO] [ReachabilityScout] (STAGE_1_MAPPED) Scanning devprashant19/lyricstify against live OSV.dev and ts-morph AST
+2026-12-17T09:50:43.538Z [INFO] [ReachabilityScout] (STAGE_1_MAPPED) Mapped devprashant19/lyricstify: advisories=90, unreachable_vex=7, reachable=13
+2026-12-17T09:50:43.540Z [INFO] [ShiftCommander] [job-ghsa-2xp9-vwfh-vxw4-107dec7564f59f9f] (STAGE_2_REPRO_RED) Dispatching GHSA-2xp9-vwfh-vxw4 (next@13.2.4) in devprashant19/leetcode-clone-youtube
+2026-12-17T09:51:04.162Z [INFO] [ReachabilityScout] (STAGE_1_MAPPED) Scanning devprashant19/express-typescript-starter against live OSV.dev and ts-morph AST
+2026-12-17T09:51:06.719Z [INFO] [ReachabilityScout] (STAGE_1_MAPPED) Mapped devprashant19/express-typescript-starter: advisories=57, unreachable_vex=16, reachable=4
+2026-12-17T09:51:06.721Z [INFO] [ReachabilityScout] (STAGE_1_MAPPED) Scanning devprashant19/fastify-typescript against live OSV.dev and ts-morph AST
+2026-12-17T09:51:10.315Z [INFO] [ReachabilityScout] (STAGE_1_MAPPED) Mapped devprashant19/fastify-typescript: advisories=94, unreachable_vex=18, reachable=2
+2026-12-17T09:51:10.317Z [INFO] [ReachabilityScout] (STAGE_1_MAPPED) Scanning devprashant19/leetcode-clone-youtube against live OSV.dev and ts-morph AST
+2026-12-17T09:51:15.330Z [INFO] [ReachabilityScout] (STAGE_1_MAPPED) Mapped devprashant19/leetcode-clone-youtube: advisories=127, unreachable_vex=18, reachable=2
+2026-12-17T09:51:15.332Z [INFO] [ReachabilityScout] (STAGE_1_MAPPED) Scanning devprashant19/lyricstify against live OSV.dev and ts-morph AST
+2026-12-17T09:51:21.513Z [INFO] [ReachabilityScout] (STAGE_1_MAPPED) Mapped devprashant19/lyricstify: advisories=90, unreachable_vex=7, reachable=13
+2026-12-17T09:51:21.515Z [INFO] [ShiftCommander] [job-ghsa-2xp9-vwfh-vxw4-107dec7564f59f9f] (STAGE_3_TIRION_PATCHED) Dispatching GHSA-2xp9-vwfh-vxw4 (next@13.2.4) in devprashant19/leetcode-clone-youtube
+2026-12-17T09:51:28.482Z [INFO] [ShiftCommander] [job-cve-2019-18413-ee002eea1d857345] (STAGE_1_MAPPED) Dispatching CVE-2019-18413 (class-validator@0.13.1) in devprashant19/express-typescript-starter
+2026-12-17T09:51:48.526Z [INFO] [ShiftCommander] [job-cve-2026-42264-016e144604153a14] (STAGE_1_MAPPED) Dispatching CVE-2026-42264 (axios@1.6.8) in devprashant19/lyricstify
+2026-12-17T09:52:01.875Z [INFO] [ShiftCommander] [job-cve-2026-92081-aced341901a1b718] (STAGE_1_MAPPED) Dispatching CVE-2026-92081 (fastify@4.28.1) in devprashant19/fastify-typescript

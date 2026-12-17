@@ -1,0 +1,24 @@
+{
+  "shiftId": "shift-2026-12-17",
+  "savings": {
+    "totalUsd": 0.002694,
+    "maxRunUsd": 8,
+    "promptTokens": 3949,
+    "completionTokens": 2956,
+    "savedTokens": 1680,
+    "savingsPct": 29.85
+  },
+  "strategiesActiveCount": 41,
+  "coreStrategies": [
+    "ast-symbol-slice",
+    "lockfile-delta-trim",
+    "ansi-noise-strip",
+    "vortex-guide-preflight",
+    "git-history-pin-check",
+    "role-model-tiering",
+    "prompt-prefix-cache",
+    "bounded-context-organ",
+    "single-file-verify-scope",
+    "deterministic-por-gate"
+  ]
+}

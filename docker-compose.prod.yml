@@ -1,0 +1,69 @@
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - web
+      - api
+
+  web:
+    build:
+      context: .
+      dockerfile: deploy/web.Dockerfile
+    restart: unless-stopped
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      - NODE_ENV=production
+
+  api:
+    build:
+      context: .
+      dockerfile: deploy/api.Dockerfile
+    restart: unless-stopped
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      - NIGHTPROOF_ROOT=/app
+      - NIGHTPROOF_RUNS_DIR=/var/lib/nightproof/runs
+      - JUDGE_DEMO_TOKEN=${JUDGE_DEMO_TOKEN}
+      - SONAR_TOKEN=${SONAR_TOKEN}
+      - SONAR_PROJECT_KEY=${SONAR_PROJECT_KEY}
+    volumes:
+      - /var/lib/nightproof/runs:/var/lib/nightproof/runs
+
+  omega-server:
+    image: ghcr.io/future-agi/omega-server:latest
+    restart: unless-stopped
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "127.0.0.1:4100:4100"
+
+  omega-studio:
+    image: ghcr.io/future-agi/omega-server:latest
+    command: ["omega", "studio", "--host", "0.0.0.0", "--port", "4110"]
+    restart: unless-stopped
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "127.0.0.1:4110:4110"
+
+volumes:
+  caddy_data:
+  caddy_config:
