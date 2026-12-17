@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import ApprovalsPage from '../app/approvals/page.js';
@@ -15,6 +17,7 @@ import { CostStrategyGrid } from './CostStrategyGrid.js';
 import { CrashRecoveryTimeline } from './CrashRecoveryTimeline.js';
 import { GlossaryBar } from './GlossaryBar.js';
 import { MemoryLifecycleBar } from './MemoryLifecycleBar.js';
+import { MlDashboardView, type MlPayload } from './MlDashboardView.js';
 import { EmptyBanner, ErrorBanner, PageHeader, TelemetrySkeleton } from './PageState.js';
 import { PipelineDiagram } from './PipelineDiagram.js';
 import { ReceiptInspector } from './ReceiptInspector.js';
@@ -22,6 +25,7 @@ import { ReachabilityFunnel } from './ReachabilityFunnel.js';
 import { SeverityBreakdownBar } from './SeverityBreakdownBar.js';
 import { SnapshotModeBanner } from './SnapshotModeBanner.js';
 import { SponsorSymbiosisBar } from './SponsorSymbiosisBar.js';
+import { TelemetryDashboardView, type TelemetrySpansPayload } from './TelemetryDashboardView.js';
 import { VexInspectorDrawer } from './VexInspectorDrawer.js';
 import { WaitNodeFlow } from './WaitNodeFlow.js';
 import { WorktreeDiffPanel } from './WorktreeDiffPanel.js';
@@ -86,6 +90,29 @@ describe('NightProof Mission Control UI Components', () => {
       renderToStaticMarkup(<ReachabilityPage />),
       renderToStaticMarkup(<ResiliencePage />),
       renderToStaticMarkup(<SurgeryPage />),
+      renderToStaticMarkup(
+        <MlDashboardView
+          data={JSON.parse(
+            readFileSync(join(process.cwd(), 'packages', 'web', 'public', 'snapshot', 'ml.json'), 'utf8'),
+          ) as MlPayload}
+          error={null}
+        />,
+      ),
+      renderToStaticMarkup(
+        <MlDashboardView
+          data={{ available: false, manifestGeneratedAt: null, datasetsManifest: [], evalReport: null, jobPredictions: [] }}
+          error={null}
+        />,
+      ),
+      renderToStaticMarkup(
+        <TelemetryDashboardView
+          data={JSON.parse(
+            readFileSync(join(process.cwd(), 'packages', 'web', 'public', 'snapshot', 'telemetry-spans.json'), 'utf8'),
+          ) as TelemetrySpansPayload}
+          error={null}
+        />,
+      ),
+      renderToStaticMarkup(<TelemetryDashboardView data={null} error="offline" />),
     ];
 
     const combined = htmlBlocks.join('\n');
