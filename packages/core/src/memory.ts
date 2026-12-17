@@ -177,6 +177,50 @@ export class NightProofMemory {
     });
   }
 
+  /**
+   * Bi-temporal recall filtering out lessons whose TTL expiresAt timestamp has elapsed.
+   */
+  async recallActive(
+    queryText: string,
+    limit = 8,
+    nowMs = Date.now(),
+  ): Promise<MemorySearchResult[]> {
+    const raw = await this.recall(queryText, limit * 2);
+    return raw
+      .filter((hit) => {
+        const exp = (hit.record.metadata as Record<string, unknown> | undefined)?.expiresAt;
+        if (typeof exp !== 'string') return true;
+        const parsed = Date.parse(exp);
+        return Number.isNaN(parsed) || parsed > nowMs;
+      })
+      .slice(0, limit);
+  }
+
+  async getBiTemporalStats(nowMs = Date.now()): Promise<{
+    totalRecords: number;
+    activeRecords: number;
+    expiredRecords: number;
+    blockedWritesCount: number;
+  }> {
+    const all = await this.listAll();
+    let expiredRecords = 0;
+    for (const r of all) {
+      const exp = (r.metadata as Record<string, unknown> | undefined)?.expiresAt;
+      if (typeof exp === 'string') {
+        const parsed = Date.parse(exp);
+        if (!Number.isNaN(parsed) && parsed <= nowMs) {
+          expiredRecords += 1;
+        }
+      }
+    }
+    return {
+      totalRecords: all.length,
+      activeRecords: all.length - expiredRecords,
+      expiredRecords,
+      blockedWritesCount: this.blockedLog.length,
+    };
+  }
+
   async listAll(): Promise<MemoryRecord[]> {
     return this.store.list('global');
   }
