@@ -1,5 +1,6 @@
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import {
   NightProofDb,
   NightProofMemory,
@@ -27,10 +28,11 @@ function readJsonSafe<T>(filePath: string, fallback: T): T {
  * Export sanitized live SQLite/JSONL telemetry into packages/web/public/snapshot/
  * so the Mission Control frontend also works seamlessly as a static Vercel deployment.
  */
-async function main(): Promise<void> {
-  const rootDir = process.cwd();
-  const runsDir = resolve(rootDir, 'runs');
-  const outDir = resolve(rootDir, 'packages', 'web', 'public', 'snapshot');
+export async function exportStaticSnapshot(
+  rootDir = process.cwd(),
+  runsDir = resolve(rootDir, 'runs'),
+  outDir = resolve(rootDir, 'packages', 'web', 'public', 'snapshot'),
+): Promise<void> {
   mkdirSync(outDir, { recursive: true });
 
   const db = new NightProofDb(join(runsDir, 'nightproof.db'));
@@ -130,7 +132,9 @@ async function main(): Promise<void> {
   }
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  exportStaticSnapshot().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}
