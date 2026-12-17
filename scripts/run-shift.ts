@@ -1,7 +1,13 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { atomicWriteJsonSync } from '@nightproof/core';
-import { ShiftCommander, TIRION_41_STRATEGIES, type ShiftTargetRepo } from '@nightproof/agents';
+import { atomicWriteJsonSync, executeSagaQuarantine } from '@nightproof/core';
+import {
+  ShiftCommander,
+  TIRION_41_STRATEGIES,
+  forgeAndAdmitCodemod,
+  runBreakingUpgradeTaskTree,
+  type ShiftTargetRepo,
+} from '@nightproof/agents';
 import {
   issueAndRecordProofReceipts,
   learnFromNightShiftTrace,
@@ -125,6 +131,30 @@ async function main(): Promise<void> {
 
       if (!audit.passed) {
         quarantinedCount += 1;
+        await runBreakingUpgradeTaskTree({
+          router: commander.router,
+          jobId: job.job_id,
+          repo: job.repo,
+          cveId: job.cve_id,
+          packageName: job.package,
+          impactedModules: [repoDir],
+        });
+        forgeAndAdmitCodemod({
+          db: commander.db,
+          jobId: job.job_id,
+          forgeDir: join(runsDir, 'forged-tools'),
+          packageName: job.package,
+          fromSymbol: `${job.package}_legacy`,
+          toSymbol: `${job.package}_vNext`,
+        });
+        executeSagaQuarantine(commander.db, commander.fsm, {
+          jobId: job.job_id,
+          repoDir,
+          worktreePath: surge.worktreePath,
+          branchName: refreshed.branch_name,
+          reason: audit.reason,
+          actor: 'GatekeeperVerifier',
+        });
         commander.logger.log({
           shiftId,
           jobId: job.job_id,
