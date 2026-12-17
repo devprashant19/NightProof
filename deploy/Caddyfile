@@ -26,6 +26,10 @@
     reverse_proxy api:4000
   }
 
+  handle /metrics {
+    reverse_proxy api:4000
+  }
+
   handle /healthz {
     reverse_proxy api:4000
   }
