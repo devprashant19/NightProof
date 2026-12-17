@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Check, X } from '@phosphor-icons/react';
 import { fetchApi } from '@/lib/api';
 import { EmptyBanner, ErrorBanner, PageHeader, TelemetrySkeleton } from '@/components/PageState';
+import { WaitNodeFlow } from '@/components/WaitNodeFlow';
 
 interface GateRow {
   workflow_run_id: string;
@@ -66,6 +67,10 @@ export default function ApprovalsPage() {
         title="Morning Approval Wait Nodes"
         subtitle="Verified Draft PR workflows park here in waiting status until an engineer or Judge approves or rejects promotion."
       />
+
+      <div className="mt-6">
+        <WaitNodeFlow />
+      </div>
 
       <div className="mt-6 border border-slate-800 rounded-lg bg-[#0c1322] p-4 flex flex-col sm:flex-row sm:items-center gap-3">
         <label htmlFor="judge-token" className="font-mono text-xs text-slate-300 shrink-0">
