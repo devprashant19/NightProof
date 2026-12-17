@@ -7,6 +7,7 @@ import { EmptyBanner, ErrorBanner, PageHeader, TelemetrySkeleton } from '@/compo
 import { GlossaryBar } from '@/components/GlossaryBar';
 import { SponsorSymbiosisBar } from '@/components/SponsorSymbiosisBar';
 import { PipelineDiagram } from '@/components/PipelineDiagram';
+import { BenchmarkScorecard } from '@/components/BenchmarkScorecard';
 
 interface StatePayload {
   handover: {
@@ -111,6 +112,7 @@ export default function CommandCenterPage() {
       {data ? (
         <div className="mt-6 space-y-6">
           <GlossaryBar />
+          <BenchmarkScorecard />
           <SponsorSymbiosisBar />
           <PipelineDiagram
             stageCounts={{
