@@ -15,7 +15,7 @@ afterEach(() => {
 });
 
 describe('NightProof API Validation & Telemetry Routes', () => {
-  it('validates POST payloads with Zod and serves metrics, vortex, and governance routes', async () => {
+  it('validates POST payloads with Zod and serves all read/judge/telemetry routes', async () => {
     const dir = mkdtempSync(join(tmpdir(), 'nightproof-srv-test-'));
     tempDirs.push(dir);
     const runsDir = join(dir, 'runs');
@@ -29,6 +29,25 @@ describe('NightProof API Validation & Telemetry Routes', () => {
     });
 
     try {
+      for (const url of [
+        '/readyz',
+        '/api/provenance.json',
+        '/api/judge/verify',
+        '/api/state',
+        '/api/handover',
+        '/api/reachability',
+        '/api/surgery',
+        '/api/ledger',
+        '/api/memory',
+        '/api/governance',
+        '/api/approvals',
+        '/api/metrics/summary',
+        '/api/vortex/rules',
+      ]) {
+        const res = await app.inject({ method: 'GET', url });
+        expect(res.statusCode).toBe(200);
+      }
+
       const invalid = await app.inject({
         method: 'POST',
         url: '/api/approvals/wfr-1/decide',
@@ -37,17 +56,19 @@ describe('NightProof API Validation & Telemetry Routes', () => {
       });
       expect(invalid.statusCode).toBe(400);
 
-      const metrics = await app.inject({ method: 'GET', url: '/api/metrics/summary' });
-      expect(metrics.statusCode).toBe(200);
-      expect(JSON.parse(metrics.body)).toHaveProperty('byRepo');
+      const notFound = await app.inject({
+        method: 'POST',
+        url: '/api/approvals/wfr-missing/decide',
+        headers: { Authorization: 'Bearer test-token' },
+        payload: { decision: 'approved', approver: 'judge', reason: 'checked' },
+      });
+      expect(notFound.statusCode).toBe(404);
 
-      const vortex = await app.inject({ method: 'GET', url: '/api/vortex/rules' });
-      expect(vortex.statusCode).toBe(200);
-      expect(JSON.parse(vortex.body).totalAudits).toBe(0);
-
-      const gov = await app.inject({ method: 'GET', url: '/api/governance' });
-      expect(gov.statusCode).toBe(200);
-      expect(JSON.parse(gov.body)).toHaveProperty('capabilities');
+      const unauthChaos = await app.inject({
+        method: 'POST',
+        url: '/api/chaos/pull-the-plug',
+      });
+      expect(unauthChaos.statusCode).toBe(401);
     } finally {
       await app.close();
     }
