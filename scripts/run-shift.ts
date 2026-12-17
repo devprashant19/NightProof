@@ -32,7 +32,9 @@ async function main(): Promise<void> {
   const rootDir = process.cwd();
   loadDotEnv(rootDir);
 
-  const runsDir = resolve(rootDir, 'runs');
+  const runsDir = process.env.NIGHTPROOF_RUNS_DIR
+    ? resolve(process.env.NIGHTPROOF_RUNS_DIR)
+    : resolve(rootDir, 'runs');
   const maxJobsToPatch = Number(process.env.NIGHTPROOF_MAX_JOBS ?? 4);
   const pushRemote = process.env.NIGHTPROOF_PUSH_PR === '1';
   const shiftId = process.env.NIGHTPROOF_SHIFT_ID ?? `shift-${new Date().toISOString().slice(0, 10)}`;
