@@ -1,6 +1,27 @@
 export const API_BASE =
   process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, '') ?? 'http://localhost:4000';
 
+export type TelemetrySource = 'connecting' | 'live' | 'snapshot';
+
+let currentSource: TelemetrySource = 'connecting';
+const sourceListeners = new Set<(source: TelemetrySource) => void>();
+
+function setTelemetrySource(next: TelemetrySource) {
+  if (currentSource === next) return;
+  currentSource = next;
+  for (const listener of sourceListeners) {
+    listener(next);
+  }
+}
+
+export function subscribeTelemetrySource(listener: (source: TelemetrySource) => void): () => void {
+  sourceListeners.add(listener);
+  listener(currentSource);
+  return () => {
+    sourceListeners.delete(listener);
+  };
+}
+
 const SNAPSHOT_MAP: Record<string, string> = {
   '/api/state': '/snapshot/state.json',
   '/api/metrics/summary': '/snapshot/metrics.json',
@@ -23,6 +44,7 @@ export async function fetchApi<T>(path: string, init?: RequestInit): Promise<T> 
       const text = await res.text();
       throw new Error(`API ${path} failed (${res.status}): ${text.slice(0, 200)}`);
     }
+    setTelemetrySource('live');
     return (await res.json()) as T;
   } catch (err) {
     const isReadGet = !init?.method || init.method.toUpperCase() === 'GET';
@@ -30,6 +52,7 @@ export async function fetchApi<T>(path: string, init?: RequestInit): Promise<T> 
     if (fallback && typeof window !== 'undefined') {
       const snapRes = await fetch(fallback, { cache: 'no-store' });
       if (snapRes.ok) {
+        setTelemetrySource('snapshot');
         return (await snapRes.json()) as T;
       }
     }
