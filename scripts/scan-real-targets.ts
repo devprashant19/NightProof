@@ -20,7 +20,7 @@ async function main(): Promise<void> {
   const rootDir = process.cwd();
   loadDotEnv(rootDir);
 
-  const runsDir = resolve(rootDir, 'runs');
+  const runsDir = process.env.NIGHTPROOF_RUNS_DIR ? resolve(process.env.NIGHTPROOF_RUNS_DIR) : resolve(rootDir, 'runs');
   const shiftId = `shift-${new Date().toISOString().slice(0, 10)}`;
   const targets: ShiftTargetRepo[] = [
     { slug: 'devprashant19/express-typescript-starter', dir: resolve(rootDir, 'targets/express-typescript-starter') },

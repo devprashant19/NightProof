@@ -47,7 +47,7 @@ export async function runContinuousShift(options: {
   const maxCycles =
     options.maxCycles ??
     readNumFlag('--max-cycles', Math.max(1, Math.ceil((hours * 60) / intervalMinutes)));
-  const runsDir = options.runsDir ?? resolve(rootDir, 'runs');
+  const runsDir = options.runsDir ?? (process.env.NIGHTPROOF_RUNS_DIR ? resolve(process.env.NIGHTPROOF_RUNS_DIR) : resolve(rootDir, 'runs'));
   const shiftId =
     options.shiftId ??
     process.env.NIGHTPROOF_SHIFT_ID ??
