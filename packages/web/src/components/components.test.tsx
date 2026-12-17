@@ -6,7 +6,9 @@ import MemoryPage from '../app/memory/page.js';
 import ReachabilityPage from '../app/reachability/page.js';
 import ResiliencePage from '../app/resilience/page.js';
 import SurgeryPage from '../app/surgery/page.js';
+import { BenchmarkScorecard } from './BenchmarkScorecard.js';
 import { BlastRadiusBreakdown } from './BlastRadiusBreakdown.js';
+import { ComplianceExportBar } from './ComplianceExportBar.js';
 import { CostStrategyGrid } from './CostStrategyGrid.js';
 import { CrashRecoveryTimeline } from './CrashRecoveryTimeline.js';
 import { GlossaryBar } from './GlossaryBar.js';
@@ -38,10 +40,12 @@ describe('NightProof Mission Control UI Components', () => {
         />,
       ),
       renderToStaticMarkup(<BlastRadiusBreakdown />),
+      renderToStaticMarkup(<BenchmarkScorecard />),
+      renderToStaticMarkup(<ComplianceExportBar />),
       renderToStaticMarkup(
         <SeverityBreakdownBar
-          byRepo={[{ repo: 'devprashant19/demo', advisories: 20, unreachable: 15, verified: 2 }]}
-          savingsPct={30.5}
+          byRepo={[{ repo: 'devprashant19/demo', total: 20, silenced: 15, patched: 2 }]}
+          noiseReductionPct={75.0}
         />,
       ),
       renderToStaticMarkup(
@@ -86,6 +90,7 @@ describe('NightProof Mission Control UI Components', () => {
     expect(combined).toContain('Deterministic Red-to-Green Worktree Surgery Protocol');
     expect(combined).toContain('Pull-the-Plug Survival Protocol');
     expect(combined).toContain('Human-in-the-Loop Morning Sign-Off Architecture');
+    expect(combined).toContain('Machine-Readable Compliance &amp; Merkle Exports');
     expect(combined).toContain('CYCLONEDX VEX 1.6 PROOF');
     expect(combined).toContain('Inspect Omega Receipt Assertions');
     expect(/[\u{1F300}-\u{1FAFF}]/u.test(combined)).toBe(false);
