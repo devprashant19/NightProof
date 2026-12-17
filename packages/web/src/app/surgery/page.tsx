@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { fetchApi, shortHash } from '@/lib/api';
 import { EmptyBanner, ErrorBanner, PageHeader, TelemetrySkeleton } from '@/components/PageState';
+import { WorktreeDiffPanel } from '@/components/WorktreeDiffPanel';
 
 interface SurgeryPayload {
   jobs: Array<{
@@ -63,6 +64,7 @@ export default function SurgeryPage() {
 
       {data ? (
         <div className="mt-6 space-y-8">
+          <WorktreeDiffPanel />
           {data.jobs.length === 0 ? (
             <EmptyBanner title="No reachable CVE surgery jobs recorded yet" command="npm run shift:run" />
           ) : (
