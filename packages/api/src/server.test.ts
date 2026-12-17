@@ -96,6 +96,16 @@ describe('NightProof API Validation & Telemetry Routes', () => {
         payload: { query: '' },
       });
       expect(badSearch.statusCode).toBe(400);
+
+      const sseRes = await app.inject({
+        method: 'GET',
+        url: '/api/stream',
+        headers: { Origin: 'https://night-proof.vercel.app' },
+        payloadAsStream: true,
+      });
+      expect(sseRes.statusCode).toBe(200);
+      expect(sseRes.headers['access-control-allow-origin']).toBe('https://night-proof.vercel.app');
+      sseRes.stream().destroy();
     } finally {
       await app.close();
     }

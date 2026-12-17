@@ -71,6 +71,16 @@ function checkJudgeAuth(authHeader: string | undefined, expectedToken: string): 
   return authHeader === `Bearer ${expectedToken}`;
 }
 
+function resolveAllowedOrigin(origin: string | undefined): string | null {
+  if (!origin) return null;
+  if (process.env.NIGHTPROOF_ALLOWED_ORIGIN && origin === process.env.NIGHTPROOF_ALLOWED_ORIGIN) {
+    return origin;
+  }
+  if (/^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(origin)) return origin;
+  if (/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin)) return origin;
+  return null;
+}
+
 export async function createNightProofApiServer(
   opts: ApiServerOptions,
 ): Promise<FastifyInstance> {
@@ -459,11 +469,18 @@ export async function createNightProofApiServer(
   });
 
   app.get('/api/stream', async (req, reply) => {
+    const allowedOrigin = resolveAllowedOrigin(req.headers.origin);
     reply.raw.writeHead(200, {
       'Content-Type': 'text/event-stream; charset=utf-8',
       'Cache-Control': 'no-cache, no-transform',
       Connection: 'keep-alive',
       'X-Accel-Buffering': 'no',
+      ...(allowedOrigin
+        ? {
+            'Access-Control-Allow-Origin': allowedOrigin,
+            Vary: 'Origin',
+          }
+        : {}),
     });
 
     let seq = Number(req.headers['last-event-id'] ?? 0);
