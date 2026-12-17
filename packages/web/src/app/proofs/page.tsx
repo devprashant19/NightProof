@@ -5,6 +5,7 @@ import { ShieldCheck, ShieldWarning } from '@phosphor-icons/react';
 import { fetchApi, shortHash } from '@/lib/api';
 import { EmptyBanner, ErrorBanner, PageHeader, TelemetrySkeleton } from '@/components/PageState';
 import { ReceiptInspector } from '@/components/ReceiptInspector';
+import { ComplianceExportBar } from '@/components/ComplianceExportBar';
 
 interface LedgerEntry {
   receiptId: string;
@@ -106,11 +107,13 @@ export default function ProofsPage() {
       ) : null}
 
       {data ? (
-        data.ledger.entries.length === 0 ? (
-          <EmptyBanner title="No opr-* proof receipts emitted yet" command="npm run shift:run" />
-        ) : (
-          <div className="mt-6 space-y-3">
-            {data.ledger.entries.map((e, idx) => (
+        <div className="mt-6 space-y-4">
+          <ComplianceExportBar />
+          {data.ledger.entries.length === 0 ? (
+            <EmptyBanner title="No opr-* proof receipts emitted yet" command="npm run shift:run" />
+          ) : (
+            <div className="space-y-3">
+              {data.ledger.entries.map((e, idx) => (
               <div
                 key={e.receiptId}
                 className={`border rounded-lg p-4 bg-[#0c1322] flex flex-col lg:flex-row lg:items-center justify-between gap-4 ${
@@ -142,7 +145,8 @@ export default function ProofsPage() {
               </div>
             ))}
           </div>
-        )
+          )}
+        </div>
       ) : null}
     </div>
   );
