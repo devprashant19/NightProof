@@ -59,7 +59,21 @@ npm run scan:targets
 # 2. Run full CVE surgery, Proof Kernel, Dreaming, and 07:00 AM Handover
 npm run shift:run
 
-# 3. Launch API (:4000) and Next.js Mission Control (:3000)
+# 3. Or run continuous unattended daemon cycles (for 6+ hour shifts)
+npm run shift:daemon
+
+# 4. Export latest real telemetry snapshot for standalone Vercel deployment
+npm run web:export-snapshot
+
+# 5. Run full unified verification suite (typecheck, test, ledger, judge, kill -9)
+npm run verify:all
+
+# 6. Launch API (:4000) and Next.js Mission Control (:3000)
 npm run dev:api
 npm run dev:web
 ```
+
+### Deployment Topology
+
+- **Frontend Demo (Vercel):** Deploy `packages/web` directly using `packages/web/vercel.json`. When `NEXT_PUBLIC_API_URL` is unset or unreachable, Mission Control gracefully renders the committed read-only verified shift snapshot (`packages/web/public/snapshot/`) without any mocked data.
+- **Full Autonomous Backend (Optional VM / Docker):** Use `docker-compose.prod.yml` with `deploy/Caddyfile` and `deploy/nightproof-worker.service` (`bubblewrap` + Tirion + live Draft PR creation + Bearer-authenticated Judge Chaos & Approval mutations).
