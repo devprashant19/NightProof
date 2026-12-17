@@ -1,8 +1,8 @@
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { NightProofDb } from '@nightproof/core';
+import { NightProofDb, ShiftLogger } from '@nightproof/core';
 import { createNightProofApiServer } from './index.js';
 
 const tempDirs: string[] = [];
@@ -42,6 +42,8 @@ describe('NightProof API Validation & Telemetry Routes', () => {
         '/api/sarif',
         '/api/vex/bundle',
         '/api/benchmark',
+        '/api/ml',
+        '/api/telemetry/spans',
         '/metrics',
         '/api/memory',
         '/api/governance',
@@ -52,6 +54,11 @@ describe('NightProof API Validation & Telemetry Routes', () => {
         const res = await app.inject({ method: 'GET', url });
         expect(res.statusCode).toBe(200);
       }
+
+      const judgeBody = JSON.parse((await app.inject({ method: 'GET', url: '/api/judge/verify' })).body);
+      expect(judgeBody.verificationLayers.length).toBe(8);
+      expect(judgeBody.omegaSpecs).toBeDefined();
+      expect(judgeBody.telemetry).toBeDefined();
 
       const invalid = await app.inject({
         method: 'POST',
@@ -89,6 +96,100 @@ describe('NightProof API Validation & Telemetry Routes', () => {
         payload: { query: '' },
       });
       expect(badSearch.statusCode).toBe(400);
+    } finally {
+      await app.close();
+    }
+  });
+
+  it('serves real ONNX calibration metrics, job predictions, and OTLP spans from /api/ml and /api/telemetry/spans', async () => {
+    const runsDir = mkdtempSync(join(tmpdir(), 'nightproof-ml-api-'));
+    tempDirs.push(runsDir);
+    const repoRoot = resolve(process.cwd());
+
+    const db = new NightProofDb(join(runsDir, 'nightproof.db'));
+    const nowIso = new Date().toISOString();
+    db.upsertShiftRun({
+      shift_id: 'shift-ml-test',
+      started_at: nowIso,
+      ended_at: null,
+      status: 'running',
+      crash_count: 0,
+      recovered_count: 0,
+      total_usd: 0.02,
+      max_run_usd: 1.5,
+      token_savings_pct: 64,
+    });
+    db.upsertJob({
+      job_id: 'job-ml-1',
+      shift_id: 'shift-ml-test',
+      repo: 'devprashant19/alpha',
+      cve_id: 'CVE-2024-39338',
+      package: 'axios',
+      installed_version: '1.6.0',
+      fixed_version: '1.7.4',
+      stage: 'STAGE_5A_PR_WAITING',
+      cvss: 8.6,
+      reachable: 1,
+      reachability_status: 'REACHABLE',
+      blast_radius: 4,
+      worktree_path: null,
+      branch_name: 'nightproof/axios-cve',
+      pr_url: 'https://github.com/devprashant19/alpha/pull/12',
+      tirion_session_id: 'tirion-sess-1',
+      repro_hash: 'sha256-repro-1',
+      stage_1_runs: 1,
+      attempts: 1,
+      error_message: null,
+      updated_at: nowIso,
+    });
+    db.close();
+
+    const logger = new ShiftLogger(
+      join(runsDir, 'night-shift-2026-12-17.jsonl'),
+      join(runsDir, 'night-shift-2026-12-17.log'),
+    );
+    logger.log({
+      shiftId: 'shift-ml-test',
+      jobId: 'job-ml-1',
+      level: 'INFO',
+      stage: 'STAGE_1_MAPPED',
+      actor: 'ReachabilityScout',
+      message: 'Reachability AST path traced',
+      data: { durationMs: 42 },
+    });
+    logger.log({
+      shiftId: 'shift-ml-test',
+      jobId: 'job-ml-1',
+      level: 'INFO',
+      stage: 'STAGE_3_TIRION_PATCHED',
+      actor: 'TirionSurgeon',
+      message: 'Applied patch in bubblewrap',
+      data: { durationMs: 118 },
+    });
+
+    const app = await createNightProofApiServer({
+      rootDir: repoRoot,
+      runsDir,
+      judgeToken: 'test-token',
+    });
+
+    try {
+      const mlRes = await app.inject({ method: 'GET', url: '/api/ml' });
+      expect(mlRes.statusCode).toBe(200);
+      const mlBody = JSON.parse(mlRes.body);
+      expect(mlBody.available).toBe(true);
+      expect(mlBody.datasetsManifest.length).toBeGreaterThanOrEqual(4);
+      expect(mlBody.evalReport.priorityModel.metrics.rocAuc).toBeGreaterThan(0.9);
+      expect(mlBody.jobPredictions.length).toBe(1);
+      expect(mlBody.jobPredictions[0].priority.topDrivers.length).toBeGreaterThan(0);
+
+      const spansRes = await app.inject({ method: 'GET', url: '/api/telemetry/spans' });
+      expect(spansRes.statusCode).toBe(200);
+      const spansBody = JSON.parse(spansRes.body);
+      expect(spansBody.otel.spanCount).toBe(2);
+      expect(spansBody.cluster.duplicateGrants).toBe(0);
+      expect(spansBody.ciWatch.length).toBe(1);
+      expect(spansBody.automations.length).toBeGreaterThanOrEqual(2);
     } finally {
       await app.close();
     }

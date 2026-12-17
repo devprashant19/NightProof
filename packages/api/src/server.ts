@@ -13,7 +13,6 @@ import {
   buildSarifReport,
   computeProofLedgerMerkleRoot,
   decideApprovalGate,
-  fetchSonarQualityGateStatus,
   verifyProofLedgerFile,
 } from '@nightproof/proof-kernel';
 import { buildVexComplianceBundle } from '@nightproof/reachability';
@@ -25,6 +24,11 @@ import {
 } from '@nightproof/handover';
 import { computeBenchmarkScorecard, renderPrometheusMetrics } from './benchmark.js';
 import { computeMetricsSummary } from './metrics.js';
+import {
+  buildJudgeVerifyPayload,
+  computeMlTelemetry,
+  computeOtelAndScaleTelemetry,
+} from './telemetry.js';
 
 export interface ApiServerOptions {
   rootDir: string;
@@ -152,20 +156,25 @@ export async function createNightProofApiServer(
   app.get('/api/judge/verify', async () => {
     const db = getDb();
     try {
-      const ledger = verifyProofLedgerFile(ledgerPath);
-      const handover = buildNightWatchHandover(db);
-      const sonar = await fetchSonarQualityGateStatus(
-        process.env.SONAR_PROJECT_KEY ?? 'devprashant19_NightProof',
-      );
-      return {
-        ok: ledger.valid,
-        checkedAt: new Date().toISOString(),
-        ledger,
-        sonarGate: sonar,
-        shift: handover.shift,
-        funnel: handover.funnel,
-        receiptCount: handover.receiptCount,
-      };
+      return await buildJudgeVerifyPayload(opts.rootDir, opts.runsDir, db);
+    } finally {
+      db.close();
+    }
+  });
+
+  app.get('/api/ml', async () => {
+    const db = getDb();
+    try {
+      return await computeMlTelemetry(opts.rootDir, db);
+    } finally {
+      db.close();
+    }
+  });
+
+  app.get('/api/telemetry/spans', async () => {
+    const db = getDb();
+    try {
+      return await computeOtelAndScaleTelemetry(opts.rootDir, opts.runsDir, db);
     } finally {
       db.close();
     }
