@@ -7,12 +7,18 @@ import {
   atomicWriteJsonSync,
   getCapabilityMatrix,
 } from '@nightproof/core';
-import { verifyProofLedgerFile } from '@nightproof/proof-kernel';
+import {
+  buildSarifReport,
+  computeProofLedgerMerkleRoot,
+  verifyProofLedgerFile,
+} from '@nightproof/proof-kernel';
+import { buildVexComplianceBundle } from '@nightproof/reachability';
 import {
   buildBriefingScript,
   buildNightWatchHandover,
   renderNightWatchComicSvg,
 } from '@nightproof/handover';
+import { computeBenchmarkScorecard } from '../packages/api/src/benchmark.js';
 import { computeMetricsSummary } from '../packages/api/src/metrics.js';
 
 function readJsonSafe<T>(filePath: string, fallback: T): T {
@@ -57,6 +63,13 @@ export async function exportStaticSnapshot(
     });
 
     atomicWriteJsonSync(join(outDir, 'metrics.json'), metrics);
+    atomicWriteJsonSync(join(outDir, 'benchmark.json'), computeBenchmarkScorecard(db, ledgerSummary));
+    atomicWriteJsonSync(join(outDir, 'sarif.json'), buildSarifReport(db));
+    atomicWriteJsonSync(join(outDir, 'vex-bundle.json'), buildVexComplianceBundle(join(runsDir, 'vex')));
+    atomicWriteJsonSync(join(outDir, 'ledger-verify.json'), {
+      verification: ledgerSummary,
+      merkle: computeProofLedgerMerkleRoot(ledgerPath),
+    });
     atomicWriteJsonSync(join(outDir, 'handover.json'), {
       ...handover,
       briefingScript: buildBriefingScript(handover),

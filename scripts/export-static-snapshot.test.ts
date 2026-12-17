@@ -38,6 +38,10 @@ describe('exportStaticSnapshot', () => {
     for (const file of [
       'state.json',
       'metrics.json',
+      'benchmark.json',
+      'sarif.json',
+      'vex-bundle.json',
+      'ledger-verify.json',
       'handover.json',
       'reachability.json',
       'surgery.json',
