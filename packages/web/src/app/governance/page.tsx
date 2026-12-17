@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { fetchApi } from '@/lib/api';
 import { ErrorBanner, PageHeader, TelemetrySkeleton } from '@/components/PageState';
+import { CostStrategyGrid } from '@/components/CostStrategyGrid';
 
 interface GovernancePayload {
   hooks: Record<string, unknown>;
@@ -38,6 +39,11 @@ export default function GovernancePage() {
 
       {data ? (
         <div className="mt-6 space-y-8">
+          <CostStrategyGrid
+            strategiesActiveCount={data.costSavings.strategiesActiveCount}
+            coreStrategies={data.costSavings.coreStrategies}
+            savings={data.costSavings.savings}
+          />
           <section className="border border-slate-800 rounded-lg bg-[#0c1322] p-5">
             <h2 className="text-sm font-semibold text-slate-100 mb-3">
               Default-Deny Agent Capability Matrix
