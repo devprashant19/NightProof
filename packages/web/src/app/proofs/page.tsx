@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { ShieldCheck, ShieldWarning } from '@phosphor-icons/react';
 import { fetchApi, shortHash } from '@/lib/api';
 import { EmptyBanner, ErrorBanner, PageHeader, TelemetrySkeleton } from '@/components/PageState';
+import { ReceiptInspector } from '@/components/ReceiptInspector';
 
 interface LedgerEntry {
   receiptId: string;
@@ -11,6 +12,7 @@ interface LedgerEntry {
   trustTier: string;
   oracleKind: string;
   passed: boolean;
+  receipt?: Record<string, unknown>;
   prevHash: string;
   entryHash: string;
   createdAt: string;
@@ -128,6 +130,7 @@ export default function ProofsPage() {
                   <p className="font-mono text-xs text-slate-400">
                     job={e.jobId} · prev={shortHash(e.prevHash, 10)} · hash={shortHash(e.entryHash, 14)}
                   </p>
+                  <ReceiptInspector receipt={e.receipt as Parameters<typeof ReceiptInspector>[0]['receipt']} />
                 </div>
                 <button
                   type="button"
