@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { fetchApi } from '@/lib/api';
 import { EmptyBanner, ErrorBanner, PageHeader, TelemetrySkeleton } from '@/components/PageState';
+import { MemoryLifecycleBar } from '@/components/MemoryLifecycleBar';
 
 interface MemoryPayload {
   backendKind: string;
@@ -57,6 +58,7 @@ export default function MemoryPage() {
 
       {data ? (
         <div className="mt-6 space-y-8">
+          <MemoryLifecycleBar />
           <section className="border border-slate-800 rounded-lg bg-[#0c1322] p-5">
             <h2 className="text-sm font-semibold text-slate-100 mb-3">
               Admitted Procedural Playbooks ({data.records.length})
