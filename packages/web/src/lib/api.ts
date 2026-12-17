@@ -34,6 +34,9 @@ const SNAPSHOT_MAP: Record<string, string> = {
   '/api/sarif': '/snapshot/sarif.json',
   '/api/vex/bundle': '/snapshot/vex-bundle.json',
   '/api/memory': '/snapshot/memory.json',
+  '/api/ml': '/snapshot/ml.json',
+  '/api/telemetry/spans': '/snapshot/telemetry-spans.json',
+  '/api/judge/verify': '/snapshot/judge-verify.json',
   '/api/governance': '/snapshot/governance.json',
   '/api/approvals': '/snapshot/approvals.json',
 };

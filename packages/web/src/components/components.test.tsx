@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest';
 import ApprovalsPage from '../app/approvals/page.js';
 import GovernancePage from '../app/governance/page.js';
 import MemoryPage from '../app/memory/page.js';
+import MlCalibrationPage from '../app/ml/page.js';
+import OtelScaleTelemetryPage from '../app/telemetry/page.js';
 import ReachabilityPage from '../app/reachability/page.js';
 import ResiliencePage from '../app/resilience/page.js';
 import SurgeryPage from '../app/surgery/page.js';
@@ -79,6 +81,8 @@ describe('NightProof Mission Control UI Components', () => {
       renderToStaticMarkup(<ApprovalsPage />),
       renderToStaticMarkup(<GovernancePage />),
       renderToStaticMarkup(<MemoryPage />),
+      renderToStaticMarkup(<MlCalibrationPage />),
+      renderToStaticMarkup(<OtelScaleTelemetryPage />),
       renderToStaticMarkup(<ReachabilityPage />),
       renderToStaticMarkup(<ResiliencePage />),
       renderToStaticMarkup(<SurgeryPage />),

@@ -7,7 +7,9 @@ import { SnapshotModeBanner } from '@/components/SnapshotModeBanner';
 import {
   Pulse,
   Brain,
+  ChartLineUp,
   CheckSquareOffset,
+  Cpu,
   FirstAidKit,
   GitBranch,
   Key,
@@ -26,6 +28,8 @@ const NAV_ITEMS = [
   { href: '/proofs', label: 'Proof Ledger', icon: ShieldCheck },
   { href: '/resilience', label: 'SIGKILL Audit', icon: TerminalWindow },
   { href: '/memory', label: 'Governed Memory', icon: Brain },
+  { href: '/ml', label: 'ML Calibration', icon: ChartLineUp },
+  { href: '/telemetry', label: 'OTel & Scale', icon: Cpu },
   { href: '/governance', label: 'Hooks & Savings', icon: Key },
   { href: '/approvals', label: 'Wait Nodes', icon: CheckSquareOffset },
 ] as const;
