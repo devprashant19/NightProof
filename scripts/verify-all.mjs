@@ -11,6 +11,10 @@ const STEPS = [
   { name: 'verify:ledger', script: 'verify:ledger' },
   { name: 'judge:verify', script: 'judge:verify' },
   { name: 'test:pull-the-plug', script: 'test:pull-the-plug' },
+  { name: 'test:omega', script: 'test:omega' },
+  { name: 'test:proof-kernel', script: 'test:proof-kernel' },
+  { name: 'test:redteam', script: 'test:redteam' },
+  { name: 'test:multinode', script: 'test:multinode' },
 ];
 
 const results = [];
