@@ -2,6 +2,7 @@ import { resolve } from 'node:path';
 import { createNightProofApiServer } from './server.js';
 
 export * from './server.js';
+export * from './benchmark.js';
 
 const isDirectRun =
   process.argv[1] &&
