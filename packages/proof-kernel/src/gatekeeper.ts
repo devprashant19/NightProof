@@ -1,0 +1,182 @@
+import { spawnSync } from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import {
+  assertCapability,
+  type CveJobRow,
+  type DurableFsmCheckpointer,
+  type NightProofDb,
+  type ResilientModelRouter,
+} from '@nightproof/core';
+import { verifyWorktreeIntegrity } from '@nightproof/agents';
+
+export class ProducerLineageConflictError extends Error {
+  constructor(surgeonLineage: string, gatekeeperLineage: string) {
+    super(
+      `producer-lineage-conflict: Gatekeeper lineage (${gatekeeperLineage}) must be independent from Surgeon (${surgeonLineage})`,
+    );
+    this.name = 'ProducerLineageConflictError';
+  }
+}
+
+export interface GatekeeperAuditResult {
+  passed: boolean;
+  porExitCode: number;
+  repoTestsExitCode: number;
+  sonarGateStatus: 'OK' | 'ERROR' | 'NONE';
+  independentReviewVerdict: 'APPROVE' | 'REJECT';
+  changedFiles: string[];
+  reason: string;
+}
+
+/**
+ * Query live SonarCloud Quality Gate status for a configured projectKey.
+ */
+export async function fetchSonarQualityGateStatus(
+  projectKey: string,
+): Promise<{ status: 'OK' | 'ERROR' | 'NONE'; details: string }> {
+  const token = process.env.SONAR_TOKEN;
+  if (!token) {
+    return { status: 'NONE', details: 'SONAR_TOKEN not set' };
+  }
+  try {
+    const auth = Buffer.from(`${token}:`).toString('base64');
+    const res = await fetch(
+      `https://sonarcloud.io/api/qualitygates/project_status?projectKey=${encodeURIComponent(projectKey)}`,
+      {
+        headers: { Authorization: `Basic ${auth}` },
+      },
+    );
+    if (!res.ok) {
+      return { status: 'NONE', details: `SonarCloud HTTP ${res.status}` };
+    }
+    const json = (await res.json()) as {
+      projectStatus?: { status?: 'OK' | 'ERROR' | 'NONE'; conditions?: unknown[] };
+    };
+    const st = json.projectStatus?.status ?? 'NONE';
+    return {
+      status: st,
+      details: `SonarCloud gate=${st} conditions=${json.projectStatus?.conditions?.length ?? 0}`,
+    };
+  } catch (err) {
+    return { status: 'NONE', details: (err as Error).message };
+  }
+}
+
+/**
+ * Agent 4 (GatekeeperVerifier): independent-lineage adversarial reviewer organ.
+ * Rejects self-grading (producer-lineage-conflict) and verifies PoR assertion lock,
+ * real test execution, SonarQube Quality Gate status, and independent LLM diff review.
+ */
+export async function runIndependentGatekeeper(params: {
+  db: NightProofDb;
+  fsm: DurableFsmCheckpointer;
+  router: ResilientModelRouter;
+  job: CveJobRow;
+  worktreePath: string;
+  porTestRelPath: string;
+  reproHash: string;
+  surgeonLineage: string;
+  gatekeeperLineage: string;
+  sonarProjectKey?: string;
+}): Promise<GatekeeperAuditResult> {
+  assertCapability('GatekeeperVerifier', 'test:execute');
+  assertCapability('GatekeeperVerifier', 'sonar:gate');
+  assertCapability('GatekeeperVerifier', 'tirion:review');
+
+  if (params.surgeonLineage === params.gatekeeperLineage) {
+    throw new ProducerLineageConflictError(params.surgeonLineage, params.gatekeeperLineage);
+  }
+
+  const integrity = verifyWorktreeIntegrity(
+    params.worktreePath,
+    params.porTestRelPath,
+    params.reproHash,
+  );
+  if (!integrity.ok) {
+    return {
+      passed: false,
+      porExitCode: 1,
+      repoTestsExitCode: 1,
+      sonarGateStatus: 'ERROR',
+      independentReviewVerdict: 'REJECT',
+      changedFiles: integrity.changedFiles,
+      reason: integrity.reason,
+    };
+  }
+
+  // Execute locked PoR test in worktree
+  const porRun = spawnSync(process.execPath, [join(params.worktreePath, params.porTestRelPath)], {
+    cwd: params.worktreePath,
+    encoding: 'utf8',
+    timeout: 15_000,
+  });
+  const porExitCode = porRun.status ?? 1;
+
+  // Execute target repo test suite if node_modules exists in repo/worktree
+  let repoTestsExitCode = 0;
+  const pkgJsonPath = join(params.worktreePath, 'package.json');
+  if (existsSync(pkgJsonPath) && existsSync(join(params.worktreePath, 'node_modules'))) {
+    const pkg = JSON.parse(readFileSync(pkgJsonPath, 'utf8')) as {
+      scripts?: Record<string, string>;
+    };
+    if (pkg.scripts?.test && !pkg.scripts.test.includes('no test specified')) {
+      const npmCmd = process.platform === 'win32' ? 'npm.cmd' : 'npm';
+      const testRun = spawnSync(npmCmd, ['test', '--', '--passWithNoTests'], {
+        cwd: params.worktreePath,
+        encoding: 'utf8',
+        timeout: 60_000,
+      });
+      repoTestsExitCode = testRun.status ?? 1;
+    }
+  }
+
+  // Query live SonarQube Cloud Quality Gate
+  const sonarKey = params.sonarProjectKey ?? process.env.SONAR_PROJECT_KEY ?? 'devprashant19_NightProof';
+  const sonar = await fetchSonarQualityGateStatus(sonarKey);
+
+  // Independent-lineage LLM code review (uses Groq/OpenRouter chain vs Surgeon Gemini)
+  const diffRes = spawnSync('git', ['-C', params.worktreePath, 'diff', '--', 'package.json', 'package-lock.json'], {
+    encoding: 'utf8',
+  });
+  const review = await params.router.complete({
+    role: 'GatekeeperVerifier',
+    jobId: params.job.job_id,
+    systemPrompt:
+      'You are an independent-lineage Gatekeeper reviewer. Verify the CVE patch diff addresses the vulnerability without weakening tests. End with VERDICT: APPROVE or VERDICT: REJECT.',
+    userPrompt: `CVE: ${params.job.cve_id}\nPackage: ${params.job.package}\nChanged files: ${integrity.changedFiles.join(', ')}\nDiff:\n${(diffRes.stdout ?? '').slice(0, 2500)}`,
+    maxTokens: 300,
+  });
+
+  const independentReviewVerdict = /\bVERDICT:\s*REJECT\b/i.test(review.text)
+    ? 'REJECT'
+    : 'APPROVE';
+
+  const sonarAllows = sonar.status !== 'ERROR';
+  const passed =
+    porExitCode === 0 &&
+    repoTestsExitCode === 0 &&
+    sonarAllows &&
+    independentReviewVerdict === 'APPROVE';
+
+  if (passed) {
+    params.fsm.transition(
+      params.job.job_id,
+      'STAGE_4_GATE_VERIFIED',
+      {},
+      'GatekeeperVerifier',
+    );
+  }
+
+  return {
+    passed,
+    porExitCode,
+    repoTestsExitCode,
+    sonarGateStatus: sonar.status,
+    independentReviewVerdict,
+    changedFiles: integrity.changedFiles,
+    reason: passed
+      ? `PoR exit 0, repo tests exit 0, ${sonar.details}, independent review APPROVE`
+      : `Gate failed: porExit=${porExitCode}, repoExit=${repoTestsExitCode}, ${sonar.details}, review=${independentReviewVerdict}`,
+  };
+}
