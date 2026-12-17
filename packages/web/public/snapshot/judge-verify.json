@@ -1,0 +1,108 @@
+{
+  "ok": true,
+  "checkedAt": "2026-12-17T13:39:55.573Z",
+  "ledger": {
+    "valid": true,
+    "totalEntries": 12,
+    "brokenIndex": null,
+    "reason": "Verified 12 hash-chained Omega Proof Receipts"
+  },
+  "sonarGate": {
+    "status": "NONE",
+    "details": "SONAR_TOKEN not set"
+  },
+  "shift": {
+    "shift_id": "shift-2026-12-17",
+    "started_at": "2026-12-17T09:48:27.168Z",
+    "ended_at": "2026-12-17T10:35:34.384Z",
+    "status": "completed",
+    "crash_count": 3,
+    "recovered_count": 3,
+    "total_usd": 0.003691,
+    "max_run_usd": 8,
+    "token_savings_pct": 24.7
+  },
+  "funnel": {
+    "totalAlerts": 80,
+    "unreachableSilenced": 59,
+    "reachableOrEscalated": 21,
+    "draftPrsReady": 6,
+    "quarantinedCount": 0
+  },
+  "receiptCount": 12,
+  "omegaSpecs": {
+    "valid": true,
+    "filesChecked": [
+      "omega.agent.json",
+      "omega.workflow.json",
+      "omega.eval.json",
+      "omega.simulation.json",
+      "omega.optimize.json"
+    ],
+    "missingFiles": [],
+    "simulationScenarios": 3,
+    "evalCases": 4,
+    "optimizationAccepted": true
+  },
+  "mlMetrics": {
+    "priorityRocAuc": 0.969918,
+    "priorityPrAuc": 0.462905,
+    "priorityBrier": 0.002173,
+    "priorityEce": 0.001336,
+    "breakageRocAuc": 0.712617,
+    "breakagePrAuc": 0.757173,
+    "totalPriorityRecords": 387557,
+    "totalBreakageRecords": 19471
+  },
+  "telemetry": {
+    "spanCount": 64,
+    "stageLatencies": [
+      {
+        "stage": "ShiftCommander",
+        "count": 3,
+        "p50Ms": 3,
+        "p95Ms": 6,
+        "maxMs": 6
+      },
+      {
+        "stage": "STAGE_1_MAPPED",
+        "count": 54,
+        "p50Ms": 2097,
+        "p95Ms": 26808,
+        "maxMs": 300000
+      },
+      {
+        "stage": "STAGE_2_REPRO_RED",
+        "count": 2,
+        "p50Ms": 20622,
+        "p95Ms": 21864,
+        "maxMs": 21864
+      },
+      {
+        "stage": "STAGE_3_TIRION_PATCHED",
+        "count": 3,
+        "p50Ms": 6967,
+        "p95Ms": 14750,
+        "maxMs": 14750
+      },
+      {
+        "stage": "STAGE_5B_QUARANTINED",
+        "count": 2,
+        "p50Ms": 1,
+        "p95Ms": 300000,
+        "maxMs": 300000
+      }
+    ],
+    "totalShiftEvents": 64
+  },
+  "verificationLayers": [
+    "npm run test:unit",
+    "npm run test:integration",
+    "npm run test:omega",
+    "npm run test:tirion",
+    "npm run test:pull-the-plug",
+    "npm run test:proof-kernel",
+    "npm run test:redteam",
+    "npm run test:multinode"
+  ]
+}
