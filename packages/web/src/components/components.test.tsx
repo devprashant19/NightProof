@@ -1,5 +1,11 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
+import ApprovalsPage from '../app/approvals/page.js';
+import GovernancePage from '../app/governance/page.js';
+import MemoryPage from '../app/memory/page.js';
+import ReachabilityPage from '../app/reachability/page.js';
+import ResiliencePage from '../app/resilience/page.js';
+import SurgeryPage from '../app/surgery/page.js';
 import { BlastRadiusBreakdown } from './BlastRadiusBreakdown.js';
 import { CostStrategyGrid } from './CostStrategyGrid.js';
 import { CrashRecoveryTimeline } from './CrashRecoveryTimeline.js';
@@ -66,6 +72,12 @@ describe('NightProof Mission Control UI Components', () => {
       renderToStaticMarkup(<TelemetrySkeleton />),
       renderToStaticMarkup(<ErrorBanner message="offline" />),
       renderToStaticMarkup(<EmptyBanner title="Empty" command="npm run shift:run" />),
+      renderToStaticMarkup(<ApprovalsPage />),
+      renderToStaticMarkup(<GovernancePage />),
+      renderToStaticMarkup(<MemoryPage />),
+      renderToStaticMarkup(<ReachabilityPage />),
+      renderToStaticMarkup(<ResiliencePage />),
+      renderToStaticMarkup(<SurgeryPage />),
     ];
 
     const combined = htmlBlocks.join('\n');
