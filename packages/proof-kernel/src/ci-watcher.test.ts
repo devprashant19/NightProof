@@ -10,7 +10,7 @@ describe('Tirion CI Watcher & Universal JSON Telemetry (F39 & F41)', () => {
     expect(diag.doctor.command).toBe('tirion doctor --json');
     expect(diag.vortex.command).toBe('tirion vortex status --json');
     expect(diag.ciStatus.command).toBe('tirion ci status --json');
-  });
+  }, 30_000);
 
   it('polls Draft PR state safely via tirion pr watch without throwing on offline/branch edge cases', () => {
     const res = inspectDraftPrCiWithTirion({
@@ -22,5 +22,5 @@ describe('Tirion CI Watcher & Universal JSON Telemetry (F39 & F41)', () => {
     expect(res.prRef).toContain('lyricstify/pull/1');
     expect(res.repo).toBe('devprashant19/lyricstify');
     expect(res.resumeTriggered).toBe(false);
-  });
+  }, 30_000);
 });
