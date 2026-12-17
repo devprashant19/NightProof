@@ -1,16 +1,40 @@
 export const API_BASE =
   process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, '') ?? 'http://localhost:4000';
 
+const SNAPSHOT_MAP: Record<string, string> = {
+  '/api/state': '/snapshot/state.json',
+  '/api/metrics/summary': '/snapshot/metrics.json',
+  '/api/handover': '/snapshot/handover.json',
+  '/api/reachability': '/snapshot/reachability.json',
+  '/api/surgery': '/snapshot/surgery.json',
+  '/api/ledger': '/snapshot/ledger.json',
+  '/api/memory': '/snapshot/memory.json',
+  '/api/governance': '/snapshot/governance.json',
+  '/api/approvals': '/snapshot/approvals.json',
+};
+
 export async function fetchApi<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`${API_BASE}${path}`, {
-    cache: 'no-store',
-    ...init,
-  });
-  if (!res.ok) {
-    const text = await res.text();
-    throw new Error(`API ${path} failed (${res.status}): ${text.slice(0, 200)}`);
+  try {
+    const res = await fetch(`${API_BASE}${path}`, {
+      cache: 'no-store',
+      ...init,
+    });
+    if (!res.ok) {
+      const text = await res.text();
+      throw new Error(`API ${path} failed (${res.status}): ${text.slice(0, 200)}`);
+    }
+    return (await res.json()) as T;
+  } catch (err) {
+    const isReadGet = !init?.method || init.method.toUpperCase() === 'GET';
+    const fallback = isReadGet ? SNAPSHOT_MAP[path] : undefined;
+    if (fallback && typeof window !== 'undefined') {
+      const snapRes = await fetch(fallback, { cache: 'no-store' });
+      if (snapRes.ok) {
+        return (await snapRes.json()) as T;
+      }
+    }
+    throw err;
   }
-  return (await res.json()) as T;
 }
 
 export function formatUsd(n: number | undefined | null): string {
