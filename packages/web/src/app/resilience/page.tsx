@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Lightning } from '@phosphor-icons/react';
 import { fetchApi } from '@/lib/api';
 import { ErrorBanner, PageHeader, TelemetrySkeleton } from '@/components/PageState';
+import { CrashRecoveryTimeline } from '@/components/CrashRecoveryTimeline';
 
 interface ResilienceState {
   handover: {
@@ -73,6 +74,7 @@ export default function ResiliencePage() {
 
       {data ? (
         <div className="mt-6 space-y-6">
+          <CrashRecoveryTimeline />
           <div className="grid grid-cols-1 sm:grid-cols-3 border border-slate-800 rounded-lg divide-y sm:divide-y-0 sm:divide-x divide-slate-800 bg-[#0c1322]">
             <div className="p-5">
               <p className="font-mono text-xs text-slate-400">SHIFT STATUS</p>
