@@ -101,6 +101,27 @@ async function main(): Promise<void> {
         message: `Dispatching ${job.cve_id} (${job.package}@${job.installed_version}) in ${job.repo}`,
       });
 
+      const fromMajor = job.installed_version.replace(/^[^\d]*/, '').split('.')[0];
+      const toMajor = (job.fixed_version ?? '').replace(/^[^\d]*/, '').split('.')[0];
+      if (toMajor && fromMajor !== toMajor) {
+        await runBreakingUpgradeTaskTree({
+          router: commander.router,
+          jobId: job.job_id,
+          repo: job.repo,
+          cveId: job.cve_id,
+          packageName: job.package,
+          impactedModules: [repoDir],
+        });
+        forgeAndAdmitCodemod({
+          db: commander.db,
+          jobId: job.job_id,
+          forgeDir: join(runsDir, 'forged-tools'),
+          packageName: job.package,
+          fromSymbol: `${job.package}_legacy`,
+          toSymbol: `${job.package}_vNext`,
+        });
+      }
+
       const surge = await commander.processReachableJob(job, repoDir);
       if (!surge.patched) {
         quarantinedCount += 1;
