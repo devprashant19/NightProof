@@ -1,0 +1,96 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { ShiftCommander, type ShiftTargetRepo } from '@nightproof/agents';
+import { buildNightWatchHandover, writeNightWatchComicSvg } from '@nightproof/handover';
+
+function loadDotEnv(rootDir: string): void {
+  const envPath = join(rootDir, '.env');
+  if (!existsSync(envPath)) return;
+  for (const line of readFileSync(envPath, 'utf8').split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith('#') || !trimmed.includes('=')) continue;
+    const idx = trimmed.indexOf('=');
+    const key = trimmed.slice(0, idx).trim();
+    const val = trimmed.slice(idx + 1).trim();
+    if (!process.env[key]) process.env[key] = val;
+  }
+}
+
+function readNumFlag(name: string, fallback: number): number {
+  const idx = process.argv.indexOf(name);
+  if (idx !== -1 && process.argv[idx + 1]) {
+    const parsed = Number(process.argv[idx + 1]);
+    if (Number.isFinite(parsed) && parsed > 0) return parsed;
+  }
+  return fallback;
+}
+
+/**
+ * Continuous unattended shift scheduler (Omega Recipe 41 pattern) that runs
+ * heartbeat checkpoints, periodic OSV/AST rescans, and Dreaming consolidation
+ * across multi-hour overnight windows.
+ */
+async function main(): Promise<void> {
+  const rootDir = process.cwd();
+  loadDotEnv(rootDir);
+
+  const hours = readNumFlag('--hours', 6.5);
+  const intervalMinutes = readNumFlag('--interval-min', 30);
+  const maxCycles = readNumFlag('--max-cycles', Math.max(1, Math.ceil((hours * 60) / intervalMinutes)));
+  const runsDir = resolve(rootDir, 'runs');
+  const shiftId = process.env.NIGHTPROOF_SHIFT_ID ?? `shift-${new Date().toISOString().slice(0, 10)}`;
+
+  const targets: ShiftTargetRepo[] = [
+    { slug: 'devprashant19/express-typescript-starter', dir: resolve(rootDir, 'targets/express-typescript-starter') },
+    { slug: 'devprashant19/fastify-typescript', dir: resolve(rootDir, 'targets/fastify-typescript') },
+    { slug: 'devprashant19/leetcode-clone-youtube', dir: resolve(rootDir, 'targets/leetcode-clone-youtube') },
+    { slug: 'devprashant19/lyricstify', dir: resolve(rootDir, 'targets/lyricstify') },
+  ].filter((t) => existsSync(t.dir));
+
+  const commander = await ShiftCommander.create({
+    shiftId,
+    dbPath: join(runsDir, 'nightproof.db'),
+    snapshotDir: join(runsDir, 'snapshots'),
+    sessionStorePath: join(runsDir, 'subagent-sessions.json'),
+    mailboxPath: join(runsDir, 'mailbox.json'),
+    memoryDbPath: join(runsDir, 'omega-memory.db'),
+    dreamReceiptsPath: join(runsDir, 'dream-receipts.json'),
+    vexDir: join(runsDir, 'vex'),
+    forgeDir: join(runsDir, 'forged-tools'),
+    jsonlPath: join(runsDir, `night-shift-${new Date().toISOString().slice(0, 10)}.jsonl`),
+    textLogPath: join(runsDir, 'night-shift.log'),
+    maxRunUsd: 8.0,
+  });
+
+  try {
+    for (let cycle = 1; cycle <= maxCycles; cycle += 1) {
+      const recovery = await commander.recoverCrashedWorker();
+      commander.logger.log({
+        shiftId,
+        level: 'INFO',
+        actor: 'ShiftScheduler',
+        message: `Heartbeat cycle ${cycle}/${maxCycles} starting (swept=${recovery.sweptStaleSessions}, reclaimed=${recovery.reclaimedLeases})`,
+      });
+
+      for (const target of targets) {
+        await commander.scanAndMapTarget(target, { runDebate: false, maxJobsPerRepo: 20 });
+      }
+
+      const handover = buildNightWatchHandover(commander.db, shiftId);
+      writeNightWatchComicSvg(handover, join(runsDir, 'handover-comic.svg'));
+
+      if (cycle < maxCycles) {
+        await new Promise((r) => setTimeout(r, intervalMinutes * 60_000));
+      }
+    }
+
+    await commander.memory.runDreamConsolidation();
+  } finally {
+    commander.close();
+  }
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
