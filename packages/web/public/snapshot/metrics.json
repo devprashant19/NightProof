@@ -1,0 +1,48 @@
+{
+  "totalJobs": 80,
+  "unreachableCount": 59,
+  "reachableCount": 21,
+  "noiseReductionPct": 73.8,
+  "draftPrCount": 4,
+  "quarantinedCount": 0,
+  "avgCvssReachable": 8.49,
+  "avgCvssUnreachable": 8.6,
+  "bySeverity": {
+    "critical": 34,
+    "high": 46,
+    "medium": 0,
+    "low": 0
+  },
+  "byRepo": [
+    {
+      "repo": "devprashant19/express-typescript-starter",
+      "total": 20,
+      "silenced": 16,
+      "reachable": 4,
+      "patched": 1
+    },
+    {
+      "repo": "devprashant19/fastify-typescript",
+      "total": 20,
+      "silenced": 18,
+      "reachable": 2,
+      "patched": 1
+    },
+    {
+      "repo": "devprashant19/leetcode-clone-youtube",
+      "total": 20,
+      "silenced": 18,
+      "reachable": 2,
+      "patched": 1
+    },
+    {
+      "repo": "devprashant19/lyricstify",
+      "total": 20,
+      "silenced": 7,
+      "reachable": 13,
+      "patched": 1
+    }
+  ],
+  "vortexAuditCount": 9,
+  "receiptCount": 8
+}

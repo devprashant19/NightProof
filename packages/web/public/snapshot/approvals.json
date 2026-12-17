@@ -1,0 +1,52 @@
+{
+  "gates": [
+    {
+      "workflow_run_id": "wfr-job-cve-2026-92081-aced341901a1b718",
+      "job_id": "job-cve-2026-92081-aced341901a1b718",
+      "repo": "devprashant19/fastify-typescript",
+      "cve_id": "CVE-2026-92081",
+      "pr_url": null,
+      "status": "waiting",
+      "approver": null,
+      "reason": null,
+      "decided_at": null,
+      "created_at": "2026-12-17T09:52:17.125Z"
+    },
+    {
+      "workflow_run_id": "wfr-job-cve-2026-42264-016e144604153a14",
+      "job_id": "job-cve-2026-42264-016e144604153a14",
+      "repo": "devprashant19/lyricstify",
+      "cve_id": "CVE-2026-42264",
+      "pr_url": null,
+      "status": "waiting",
+      "approver": null,
+      "reason": null,
+      "decided_at": null,
+      "created_at": "2026-12-17T09:52:01.862Z"
+    },
+    {
+      "workflow_run_id": "wfr-job-cve-2019-18413-ee002eea1d857345",
+      "job_id": "job-cve-2019-18413-ee002eea1d857345",
+      "repo": "devprashant19/express-typescript-starter",
+      "cve_id": "CVE-2019-18413",
+      "pr_url": null,
+      "status": "waiting",
+      "approver": null,
+      "reason": null,
+      "decided_at": null,
+      "created_at": "2026-12-17T09:51:48.406Z"
+    },
+    {
+      "workflow_run_id": "wfr-job-ghsa-2xp9-vwfh-vxw4-107dec7564f59f9f",
+      "job_id": "job-ghsa-2xp9-vwfh-vxw4-107dec7564f59f9f",
+      "repo": "devprashant19/leetcode-clone-youtube",
+      "cve_id": "GHSA-2xp9-vwfh-vxw4",
+      "pr_url": null,
+      "status": "waiting",
+      "approver": null,
+      "reason": null,
+      "decided_at": null,
+      "created_at": "2026-12-17T09:51:28.334Z"
+    }
+  ]
+}

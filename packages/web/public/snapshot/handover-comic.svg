@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 310" role="img" aria-label="NightProof Overnight Shift 4-Panel Comic Summary">
+  <rect width="1120" height="310" rx="14" fill="#090D16"/>
+  <text x="20" y="34" fill="#F8FAFC" font-family="Geist, Inter, sans-serif" font-weight="700" font-size="16">NIGHTPROOF 07:00 AM SHIFT DISPATCH</text>
+  <text x="1100" y="34" text-anchor="end" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="11">2026-12-17T10:01:57.641Z</text>
+  
+  <g transform="translate(20, 54)">
+    <rect width="256" height="236" rx="10" fill="#111827" stroke="#273244" stroke-width="1.5"/>
+    <rect x="0" y="0" width="256" height="6" rx="3" fill="#38BDF8"/>
+    <text x="16" y="28" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">00:15 UTC</text>
+    <text x="16" y="52" fill="#F8FAFC" font-family="Geist, Inter, sans-serif" font-weight="700" font-size="13">1. ALERT FLOOD SILENCED</text>
+    <rect x="16" y="68" width="224" height="44" rx="6" fill="#0B1220" stroke="#1E293B"/>
+    <text x="26" y="95" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-weight="700" font-size="13">80 CVEs -&gt; 59 VEX</text>
+    <text x="16" y="140" fill="#CBD5E1" font-family="Geist, Inter, sans-serif" font-size="12">AST traced 80 real alerts.</text>
+    <text x="16" y="164" fill="#CBD5E1" font-family="Geist, Inter, sans-serif" font-size="12">59 unreachable proven via VEX 1.6.</text>
+    <line x1="16" y1="194" x2="240" y2="194" stroke="#1E293B" stroke-width="1"/>
+    <circle cx="24" cy="214" r="4" fill="#38BDF8"/>
+    <text x="36" y="218" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">NIGHTPROOF TELEMETRY PANEL 1/4</text>
+  </g>
+
+  <g transform="translate(292, 54)">
+    <rect width="256" height="236" rx="10" fill="#111827" stroke="#273244" stroke-width="1.5"/>
+    <rect x="0" y="0" width="256" height="6" rx="3" fill="#F59E0B"/>
+    <text x="16" y="28" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">02:10 UTC</text>
+    <text x="16" y="52" fill="#F8FAFC" font-family="Geist, Inter, sans-serif" font-weight="700" font-size="13">2. RED EXPLOIT + SURGERY</text>
+    <rect x="16" y="68" width="224" height="44" rx="6" fill="#0B1220" stroke="#1E293B"/>
+    <text x="26" y="95" fill="#F59E0B" font-family="JetBrains Mono, monospace" font-weight="700" font-size="13">21 REACHABLE</text>
+    <text x="16" y="140" fill="#CBD5E1" font-family="Geist, Inter, sans-serif" font-size="12">Locked Red PoR assertions (SHA-256).</text>
+    <text x="16" y="164" fill="#CBD5E1" font-family="Geist, Inter, sans-serif" font-size="12">Vortex flagged 4 risks; solved clean.</text>
+    <line x1="16" y1="194" x2="240" y2="194" stroke="#1E293B" stroke-width="1"/>
+    <circle cx="24" cy="214" r="4" fill="#F59E0B"/>
+    <text x="36" y="218" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">NIGHTPROOF TELEMETRY PANEL 2/4</text>
+  </g>
+
+  <g transform="translate(564, 54)">
+    <rect width="256" height="236" rx="10" fill="#111827" stroke="#273244" stroke-width="1.5"/>
+    <rect x="0" y="0" width="256" height="6" rx="3" fill="#F43F5E"/>
+    <text x="16" y="28" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">03:30 UTC</text>
+    <text x="16" y="52" fill="#F8FAFC" font-family="Geist, Inter, sans-serif" font-weight="700" font-size="13">3. SIGKILL PULL-THE-PLUG</text>
+    <rect x="16" y="68" width="224" height="44" rx="6" fill="#0B1220" stroke="#1E293B"/>
+    <text x="26" y="95" fill="#F43F5E" font-family="JetBrains Mono, monospace" font-weight="700" font-size="13">1 KILL / 1 RESUMED</text>
+    <text x="16" y="140" fill="#CBD5E1" font-family="Geist, Inter, sans-serif" font-size="12">kill -9 survived via SQLite WAL.</text>
+    <text x="16" y="164" fill="#CBD5E1" font-family="Geist, Inter, sans-serif" font-size="12">Omega Mailbox + tirion --resume: 0 repeats.</text>
+    <line x1="16" y1="194" x2="240" y2="194" stroke="#1E293B" stroke-width="1"/>
+    <circle cx="24" cy="214" r="4" fill="#F43F5E"/>
+    <text x="36" y="218" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">NIGHTPROOF TELEMETRY PANEL 3/4</text>
+  </g>
+
+  <g transform="translate(836, 54)">
+    <rect width="256" height="236" rx="10" fill="#111827" stroke="#273244" stroke-width="1.5"/>
+    <rect x="0" y="0" width="256" height="6" rx="3" fill="#10B981"/>
+    <text x="16" y="28" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">07:00 UTC</text>
+    <text x="16" y="52" fill="#F8FAFC" font-family="Geist, Inter, sans-serif" font-weight="700" font-size="13">4. NIGHT WATCH HANDOVER</text>
+    <rect x="16" y="68" width="224" height="44" rx="6" fill="#0B1220" stroke="#1E293B"/>
+    <text x="26" y="95" fill="#10B981" font-family="JetBrains Mono, monospace" font-weight="700" font-size="13">4 PRs | 0 HONEST</text>
+    <text x="16" y="140" fill="#CBD5E1" font-family="Geist, Inter, sans-serif" font-size="12">8 opr-* receipts | $0.003 (29.9% saved)</text>
+    <text x="16" y="164" fill="#CBD5E1" font-family="Geist, Inter, sans-serif" font-size="12">Wait Nodes parked for 1-click approval.</text>
+    <line x1="16" y1="194" x2="240" y2="194" stroke="#1E293B" stroke-width="1"/>
+    <circle cx="24" cy="214" r="4" fill="#10B981"/>
+    <text x="36" y="218" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">NIGHTPROOF TELEMETRY PANEL 4/4</text>
+  </g>
+</svg>

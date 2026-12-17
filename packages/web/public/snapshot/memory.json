@@ -1,0 +1,190 @@
+{
+  "backendKind": "snapshot-memory",
+  "records": [
+    {
+      "scope": "global",
+      "kind": "procedural",
+      "content": "Verified upgrade next@13.2.4->16.3.3 with receipts opr-c1e8027500e2e96d, opr-30aba08b63dec3b9",
+      "importance": 0.9,
+      "tags": [
+        "nightproof",
+        "devprashant19/leetcode-clone-youtube",
+        "GHSA-2xp9-vwfh-vxw4"
+      ],
+      "metadata": {
+        "repo": "devprashant19/leetcode-clone-youtube",
+        "cveId": "GHSA-2xp9-vwfh-vxw4",
+        "expiresAt": "2027-01-16T09:51:28.343Z",
+        "source": {
+          "timestamp": "2026-12-17T09:51:28.343Z"
+        }
+      },
+      "id": "mem_7f75421b-045b-4cc6-8350-a8d401bd195a",
+      "createdAt": "2026-12-17T10:01:57.400Z",
+      "updatedAt": "2026-12-17T10:01:57.400Z"
+    },
+    {
+      "scope": "global",
+      "kind": "procedural",
+      "content": "Verified upgrade class-validator@0.13.1->0.14.0 with receipts opr-5cb5c28801fd5538, opr-ce5c8ff5766db70e",
+      "importance": 0.9,
+      "tags": [
+        "nightproof",
+        "devprashant19/express-typescript-starter",
+        "CVE-2019-18413"
+      ],
+      "metadata": {
+        "repo": "devprashant19/express-typescript-starter",
+        "cveId": "CVE-2019-18413",
+        "expiresAt": "2027-01-16T09:51:48.415Z",
+        "source": {
+          "timestamp": "2026-12-17T09:51:48.415Z"
+        }
+      },
+      "id": "mem_be4a3008-f755-4bbf-8fd1-1bf3b2b66ccb",
+      "createdAt": "2026-12-17T10:01:57.523Z",
+      "updatedAt": "2026-12-17T10:01:57.523Z"
+    },
+    {
+      "scope": "global",
+      "kind": "procedural",
+      "content": "Verified upgrade axios@1.6.8->1.15.2 with receipts opr-fd3e88decd7c4b46, opr-46c10f7df8be3c5e",
+      "importance": 0.9,
+      "tags": [
+        "nightproof",
+        "devprashant19/lyricstify",
+        "CVE-2026-42264"
+      ],
+      "metadata": {
+        "repo": "devprashant19/lyricstify",
+        "cveId": "CVE-2026-42264",
+        "expiresAt": "2027-01-16T09:52:01.871Z",
+        "source": {
+          "timestamp": "2026-12-17T09:52:01.871Z"
+        }
+      },
+      "id": "mem_67ee1c7e-6189-4790-9dce-78328d5a2952",
+      "createdAt": "2026-12-17T10:01:57.628Z",
+      "updatedAt": "2026-12-17T10:01:57.628Z"
+    },
+    {
+      "scope": "global",
+      "kind": "procedural",
+      "content": "Verified upgrade fastify@4.28.1->5.12.5 with receipts opr-b1f074793632d030, opr-9a16efc7eeba4453",
+      "importance": 0.9,
+      "tags": [
+        "nightproof",
+        "devprashant19/fastify-typescript",
+        "CVE-2026-92081"
+      ],
+      "metadata": {
+        "repo": "devprashant19/fastify-typescript",
+        "cveId": "CVE-2026-92081",
+        "expiresAt": "2027-01-16T09:52:17.133Z",
+        "source": {
+          "timestamp": "2026-12-17T09:52:17.133Z"
+        }
+      },
+      "id": "mem_feb038d2-6519-48e7-86d9-9bd4a5db8977",
+      "createdAt": "2026-12-17T10:01:57.629Z",
+      "updatedAt": "2026-12-17T10:01:57.629Z"
+    }
+  ],
+  "dreams": [
+    {
+      "protocol": "omega-memory-dreaming/v1",
+      "dreamId": "dream_1137de57-134c-413f-a1ff-5c72e510b577",
+      "status": "applied",
+      "dryRun": false,
+      "applied": true,
+      "reversible": true,
+      "trigger": "manual",
+      "actorId": "nightproof-dream-daemon",
+      "startedAt": "2026-12-17T09:52:17.139Z",
+      "finishedAt": "2026-12-17T09:52:17.148Z",
+      "durationMs": 9,
+      "budget": {
+        "maxCostUsd": 0.25,
+        "maxTokens": 64000,
+        "exhausted": false
+      },
+      "metrics": {
+        "beforeRecordCount": 4,
+        "afterRecordCount": 4,
+        "beforeTokenEstimate": 160,
+        "afterTokenEstimate": 160,
+        "episodesMerged": 0,
+        "abstractionsCreated": 0,
+        "conflictsDetected": 0,
+        "conflictsResolved": 0,
+        "conflictsFlagged": 0,
+        "echoesDemoted": 0,
+        "reweightedRecords": 0,
+        "lessonsSynthesized": 0,
+        "recordsPruned": 0,
+        "decayedEvicted": 0,
+        "expiredPurged": 0,
+        "duplicatesPruned": 0,
+        "eventLogCompacted": 0,
+        "tokensReclaimed": 0,
+        "tokensUsed": 0,
+        "costUsd": 0,
+        "estimatedTokens": 0,
+        "estimatedCostUsd": 0
+      },
+      "phases": [
+        {
+          "phase": 1,
+          "name": "Slow-Wave Replay & Abstraction",
+          "status": "completed",
+          "durationMs": 0,
+          "tokensUsed": 0,
+          "costUsd": 0,
+          "estimatedTokens": 0,
+          "estimatedCostUsd": 0,
+          "detail": "Merged 0 episodic record(s) into 0 semantic summary record(s)."
+        },
+        {
+          "phase": 2,
+          "name": "REM Contradiction & Echo Reconciliation",
+          "status": "completed",
+          "durationMs": 4,
+          "tokensUsed": 0,
+          "costUsd": 0,
+          "estimatedTokens": 0,
+          "estimatedCostUsd": 0,
+          "detail": "Resolved 0 conflict(s), flagged 0, demoted 0 echo(es), reweighted 0 record(s)."
+        },
+        {
+          "phase": 3,
+          "name": "Cross-Session Pattern & Lesson Synthesis",
+          "status": "completed",
+          "durationMs": 1,
+          "tokensUsed": 0,
+          "costUsd": 0,
+          "estimatedTokens": 0,
+          "estimatedCostUsd": 0,
+          "detail": "Synthesized 0 cross-session lesson(s) across recurring patterns."
+        },
+        {
+          "phase": 4,
+          "name": "Synaptic Pruning, Compaction & Reversible Receipt",
+          "status": "completed",
+          "durationMs": 1,
+          "tokensUsed": 0,
+          "costUsd": 0,
+          "estimatedTokens": 0,
+          "estimatedCostUsd": 0,
+          "detail": "Pruned 0 record(s) (decay=0, expired=0, duplicates=0, compacted=0)."
+        }
+      ],
+      "abstractions": [],
+      "resolvedConflicts": [],
+      "flaggedConflicts": [],
+      "demotedEchoes": [],
+      "lessons": [],
+      "diff": []
+    }
+  ],
+  "blockedAttempts": []
+}

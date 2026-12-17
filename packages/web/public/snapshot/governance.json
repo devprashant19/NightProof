@@ -1,0 +1,121 @@
+{
+  "hooks": {
+    "hooks": {
+      "PreToolUse": [
+        {
+          "matcher": "Bash|Shell|Edit|Write|MultiEdit",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "bash .tirion/hooks/guard-sandbox.sh"
+            }
+          ]
+        }
+      ],
+      "PostToolUse": [
+        {
+          "matcher": "Bash|Shell",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "bash .tirion/hooks/trim-noise.sh"
+            }
+          ]
+        }
+      ],
+      "Stop": [
+        {
+          "matcher": "",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "bash .tirion/hooks/verify-tests-stop.sh"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "skills": [
+    {
+      "name": "breaking-upgrade-surgeon",
+      "content": "---\nname: breaking-upgrade-surgeon\ndescription: Execute breaking major-version dependency upgrades inside an isolated git worktree under Sonar Vortex Guide, Verify, and Solve enforcement.\n---\n\n# Breaking Upgrade Surgeon Playbook\n\n1. Read the locked Proof-of-Reachability (PoR) test in `.worktrees/cve-*` first; NEVER weaken, skip, or delete PoR assertions.\n2. Check candidate replacement versions against OSV.dev and Sonar guidelines (Vortex Guide phase) before running `npm install`.\n3. Update package version and refactor breaking API calls surgically across affected modules.\n4. Run full test suite + PoR test, then let Sonar Vortex Verify + Solve scan every touched file until `vortex.analysis.findings == 0`.\n5. Run `/review` and `/simplify` before staging changes.\n"
+    },
+    {
+      "name": "cve-reachability-trace",
+      "content": "---\nname: cve-reachability-trace\ndescription: Trace npm dependency call paths from application entrypoints using Tirion Code Index trace-symbol and git-history without loading full unrelated files.\n---\n\n# CVE Reachability Trace Playbook\n\n1. Run `/skill trace-symbol` on the target vulnerable package and exported symbol before opening source files.\n2. Inspect `/skill git-history` on `package.json` and lockfiles to identify why the vulnerable version was pinned or constrained.\n3. Report exact file paths, line numbers, and entrypoint chains, or explicitly classify dynamic `require()`/`eval()` paths as `INDETERMINATE_ESCALATE`.\n4. Never claim reachability or non-reachability without symbol-level evidence.\n"
+    },
+    {
+      "name": "sonar-hotspot-remediator",
+      "content": "---\nname: sonar-hotspot-remediator\ndescription: Remediate SonarQube Cloud bugs, vulnerabilities, security hotspots, and cognitive complexity issues using exact Sonar rule keys.\n---\n\n# Sonar Hotspot Remediator Playbook\n\n1. Query SonarQube MCP (`vortex`, `rules`, `issues`) for exact rule keys (e.g. `typescript:S*`).\n2. Read the official Sonar rule remediation guidance before modifying code.\n3. Prefer extracting small helpers with early returns over nested conditionals.\n4. Re-verify modified files until zero new findings remain and all existing tests pass.\n"
+    },
+    {
+      "name": "vex-evidence-author",
+      "content": "---\nname: vex-evidence-author\ndescription: Generate CycloneDX VEX 1.6 vulnerability justification records backed by AST call-graph and SonarQube dependency-risk evidence.\n---\n\n# VEX Evidence Author Playbook\n\n1. Only emit `state: \"not_affected\"` with `justification: \"code_not_reachable\"` when zero static or dynamic import/call paths exist from any entrypoint.\n2. Include scanned file count, entrypoint count, and deterministic AST digest SHA-256 in `analysis.detail`.\n3. Never suppress an ambiguous dynamic call path as `not_affected`; escalate it to `INDETERMINATE_ESCALATE`.\n"
+    }
+  ],
+  "costSavings": {
+    "shiftId": "shift-2026-12-17",
+    "savings": {
+      "totalUsd": 0.002694,
+      "maxRunUsd": 8,
+      "promptTokens": 3949,
+      "completionTokens": 2956,
+      "savedTokens": 1680,
+      "savingsPct": 29.85
+    },
+    "strategiesActiveCount": 41,
+    "coreStrategies": [
+      "ast-symbol-slice",
+      "lockfile-delta-trim",
+      "ansi-noise-strip",
+      "vortex-guide-preflight",
+      "git-history-pin-check",
+      "role-model-tiering",
+      "prompt-prefix-cache",
+      "bounded-context-organ",
+      "single-file-verify-scope",
+      "deterministic-por-gate"
+    ]
+  },
+  "capabilities": {
+    "ShiftCommander": [
+      "git:worktree",
+      "memory:write",
+      "sonar:read"
+    ],
+    "ReachabilityScout": [
+      "osv:query",
+      "ghsa:query",
+      "sonar:read",
+      "ast:trace",
+      "tirion:ask",
+      "memory:write"
+    ],
+    "ReproArchitect": [
+      "git:worktree",
+      "ast:trace",
+      "tirion:ask",
+      "test:execute"
+    ],
+    "TirionSurgeon": [
+      "tirion:build_sandboxed",
+      "test:execute",
+      "sonar:read"
+    ],
+    "GatekeeperVerifier": [
+      "sonar:read",
+      "sonar:gate",
+      "tirion:review",
+      "test:execute",
+      "proof:emit",
+      "git:push_draft_pr",
+      "memory:write"
+    ],
+    "SocietyDebate": [
+      "ast:trace",
+      "osv:query",
+      "memory:write"
+    ]
+  }
+}
