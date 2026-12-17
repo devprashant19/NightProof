@@ -19,7 +19,7 @@ if printf '%s' "$PAYLOAD" | grep -qiE '(\.env($|\.|")|\.pem|\.key|SONAR_TOKEN|FI
   exit 2
 fi
 
-if [ "${NIGHTPROOF_SURGERY_WORKTREE:-}" != "" ]; then
+if [[ "${NIGHTPROOF_SURGERY_WORKTREE:-}" != "" ]]; then
   # During headless surgery, block writes to .git/config, .git/hooks, or outside worktree
   if printf '%s' "$PAYLOAD" | grep -qiE '\.git/(config|hooks)'; then
     echo "BLOCKED: .git/config and .git/hooks are immutable in surgery mode" >&2
