@@ -2,7 +2,7 @@ FROM node:22-bookworm-slim AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
 COPY packages/web/package.json ./packages/web/
-RUN npm ci --workspace=@nightproof/web --include-workspace-root
+RUN npm ci --ignore-scripts --workspace=@nightproof/web --include-workspace-root
 
 FROM node:22-bookworm-slim AS builder
 WORKDIR /app
