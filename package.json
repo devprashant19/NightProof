@@ -12,7 +12,7 @@
     "packages/*"
   ],
   "scripts": {
-    "build": "npm run build --workspaces --if-present",
+    "build": "npm run build --workspace=@nightproof/core --workspace=@nightproof/reachability --workspace=@nightproof/agents --workspace=@nightproof/proof-kernel --workspace=@nightproof/handover --workspace=@nightproof/api --workspace=@nightproof/web",
     "typecheck": "tsc -b tsconfig.base.json",
     "test": "vitest run",
     "judge:verify": "node scripts/judge-verify.mjs",
@@ -20,11 +20,14 @@
     "test:pull-the-plug": "node scripts/pull-the-plug-drill.mjs",
     "scan:targets": "tsx scripts/scan-real-targets.ts",
     "shift:run": "tsx scripts/run-shift.ts",
+    "shift:daemon": "tsx scripts/continuous-shift.ts",
+    "web:export-snapshot": "tsx scripts/export-static-snapshot.ts",
     "dev:api": "tsx packages/api/src/index.ts",
     "dev:web": "npm --workspace=@nightproof/web run dev"
   },
   "devDependencies": {
     "@types/node": "^22.15.0",
+    "@vitest/coverage-v8": "^3.1.1",
     "tsx": "^4.19.4",
     "typescript": "^5.8.3",
     "vitest": "^3.1.1"
