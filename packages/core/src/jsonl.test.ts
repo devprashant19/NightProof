@@ -33,6 +33,9 @@ describe('ShiftLogger', () => {
     const parsed = JSON.parse(readFileSync(jsonl, 'utf8').trim());
     expect(parsed.actor).toBe('ReachabilityScout');
     expect(parsed.jobId).toBe('job-1');
-    expect(readFileSync(text, 'utf8')).toContain('[ReachabilityScout] [job-1] (STAGE_1_MAPPED)');
+    expect(parsed.sessionId).toBe('sess-shift-1');
+    expect(parsed.workerId).toBe('ReachabilityScout');
+    expect(parsed.eventSeq).toBe(1);
+    expect(readFileSync(text, 'utf8')).toContain('[ReachabilityScout|sess-shift-1] [job-1] (STAGE_1_MAPPED)');
   });
 });

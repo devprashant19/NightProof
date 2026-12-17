@@ -21,6 +21,8 @@ out/
 coverage/
 .turbo/
 *.tsbuildinfo
+ml/.venv/
+ml/data/
 
 # Runtime state, worktrees, and local SQLite sidecars
 .worktrees/
