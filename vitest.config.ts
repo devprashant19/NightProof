@@ -18,7 +18,11 @@ export default defineConfig({
       provider: 'v8',
       reporter: ['text', 'lcov'],
       reportsDirectory: './coverage',
-      include: ['packages/*/src/**/*.{ts,tsx}', 'scripts/export-static-snapshot.ts'],
+      include: [
+        'packages/*/src/**/*.{ts,tsx}',
+        'scripts/export-static-snapshot.ts',
+        'scripts/continuous-shift.ts',
+      ],
       exclude: ['**/*.test.{ts,tsx}', '**/dist/**', '**/.next/**'],
     },
   },
