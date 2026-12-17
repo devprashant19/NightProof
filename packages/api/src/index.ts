@@ -3,6 +3,7 @@ import { createNightProofApiServer } from './server.js';
 
 export * from './server.js';
 export * from './benchmark.js';
+export * from './telemetry.js';
 
 const isDirectRun =
   process.argv[1] &&
