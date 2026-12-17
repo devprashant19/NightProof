@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   assertCapability,
+  resolveSafeExecutable,
   type CveJobRow,
   type DurableFsmCheckpointer,
   type NightProofDb,
@@ -136,9 +137,12 @@ export async function runIndependentGatekeeper(params: {
   const sonar = await fetchSonarQualityGateStatus(sonarKey);
 
   // Independent-lineage LLM code review (uses Groq/OpenRouter chain vs Surgeon Gemini)
-  const diffRes = spawnSync('git', ['-C', params.worktreePath, 'diff', '--', 'package.json', 'package-lock.json'], {
-    encoding: 'utf8',
-  });
+  const gitExec = resolveSafeExecutable('git');
+  const diffRes = spawnSync(
+    gitExec.command,
+    ['-C', params.worktreePath, 'diff', '--', 'package.json', 'package-lock.json'],
+    { encoding: 'utf8', env: gitExec.env },
+  );
   const review = await params.router.complete({
     role: 'GatekeeperVerifier',
     jobId: params.job.job_id,
