@@ -13,7 +13,7 @@
   ],
   "scripts": {
     "build": "npm run build --workspace=@nightproof/core --workspace=@nightproof/reachability --workspace=@nightproof/agents --workspace=@nightproof/proof-kernel --workspace=@nightproof/handover --workspace=@nightproof/api --workspace=@nightproof/web",
-    "typecheck": "tsc -b tsconfig.base.json",
+    "typecheck": "tsc -p packages/core/tsconfig.json --noEmit && tsc -p packages/reachability/tsconfig.json --noEmit && tsc -p packages/agents/tsconfig.json --noEmit && tsc -p packages/proof-kernel/tsconfig.json --noEmit && tsc -p packages/handover/tsconfig.json --noEmit && tsc -p packages/api/tsconfig.json --noEmit && tsc -p packages/web/tsconfig.json --noEmit",
     "test": "vitest run",
     "judge:verify": "node scripts/judge-verify.mjs",
     "verify:ledger": "node scripts/verify-ledger.mjs",
@@ -22,6 +22,7 @@
     "shift:run": "tsx scripts/run-shift.ts",
     "shift:daemon": "tsx scripts/continuous-shift.ts",
     "web:export-snapshot": "tsx scripts/export-static-snapshot.ts",
+    "verify:all": "node scripts/verify-all.mjs",
     "dev:api": "tsx packages/api/src/index.ts",
     "dev:web": "npm --workspace=@nightproof/web run dev"
   },
