@@ -32,7 +32,7 @@ function useLiveStreamStatus(): boolean {
     if (typeof window === 'undefined' || !API_BASE) return;
     let alive = true;
     const poll = () =>
-      fetch(`${API_BASE}/health`)
+      fetch(`${API_BASE}/api/benchmark`)
         .then((r) => {
           if (alive) setLive(r.ok);
         })

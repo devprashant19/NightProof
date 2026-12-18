@@ -52,8 +52,10 @@ export function StoryEngine({
       target?.scrollIntoView({ behavior: 'smooth' });
       return;
     }
-    const offsetUnits = scenes.slice(0, sceneIndex).reduce((acc, s) => acc + s.length, 0);
-    const frac = offsetUnits / Math.max(1, totalUnits);
+    const targetScene = scenes[sceneIndex];
+    const restOffset = targetScene ? targetScene.length * (targetScene.rests?.[0] ?? 0.25) : 0;
+    const offsetUnits = scenes.slice(0, sceneIndex).reduce((acc, s) => acc + s.length, 0) + restOffset;
+    const frac = Math.min(0.99, offsetUnits / Math.max(1, totalUnits));
     const maxScroll = root.scrollHeight - window.innerHeight;
     window.scrollTo({ top: frac * maxScroll, behavior: 'smooth' });
   };

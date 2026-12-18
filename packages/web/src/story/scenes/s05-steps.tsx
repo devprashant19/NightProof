@@ -104,7 +104,7 @@ export const stepsScene: StoryScene = {
         t,
       );
       if (i > 0) {
-        tl.to(cards[i - 1]!, { y: -24, scale: 0.95, autoAlpha: 0.2, duration: 0.28 }, t);
+        tl.to(cards[i - 1]!, { y: -32, scale: 0.92, autoAlpha: 0, duration: 0.24 }, t);
       }
       nums.forEach((n, j) => {
         tl.to(n, { autoAlpha: j === i ? 1 : 0, duration: 0.16 }, t);
