@@ -1,106 +1,226 @@
 # NightProof
 
+> **Patches are claims. NightProof proves them.**
+
+*Built with **Sonar Tirion** + **SonarQube Cloud** · Run on **Future AGI Omega***
+
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=devprashant19_NightProof&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=devprashant19_NightProof)
-[![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](./LICENSE)
+[![Coverage](https://img.shields.io/badge/Sonar_new_coverage-83.1%25-16a34a)](https://sonarcloud.io/summary/new_code?id=devprashant19_NightProof)
+[![ONNX Corpus](https://img.shields.io/badge/ONNX_holdout_AUC-0.9699-0ea5e9)](#what-is-verified-and-what-is-not)
+[![Unattended Shift](https://img.shields.io/badge/unattended_log-15.5h_/_661_events-16a34a)](runs/night-shift-2026-12-17.jsonl)
+[![License: MIT](https://img.shields.io/badge/license-MIT-64748b)](LICENSE)
 
-**Autonomous Exploitability-Proof & Self-Forging CVE Migration Engine** — built with **Sonar Tirion**, **SonarQube Cloud**, and **Future AGI Omega**.
+- **Live console (Vercel + GCP VM live telemetry):** [night-proof.vercel.app](https://night-proof.vercel.app)
+- **Live judge verification endpoint:** [34.67.249.73.sslip.io/api/judge/verify](https://34.67.249.73.sslip.io/api/judge/verify)
+- **SonarQube Cloud project:** [sonarcloud.io/summary/new_code?id=devprashant19_NightProof](https://sonarcloud.io/summary/new_code?id=devprashant19_NightProof)
+- **Overnight run log (661 events):** [`runs/night-shift-2026-12-17.jsonl`](runs/night-shift-2026-12-17.jsonl)
+- **Demo video (< 3 min):** link added on final WeMakeDevs submission before cutoff
 
-NightProof eliminates Dependabot alert fatigue mathematically by proving unreachable transitive CVEs via static AST call-graph tracing (`ts-morph` + CycloneDX VEX 1.6), reproducing reachable CVEs in isolated `git worktree` sandboxes with SHA-256 assertion-locked Red tests, delegating breaking major-version refactors to headless **Tirion CLI** governed by **Omega** (`SubagentSupervisor`, `FileSubagentSessionStore`, `runVerifiedTaskTree`, `RuntimeToolForge`, `@future-agi/omega-memory`), and gating every Draft PR behind independent-lineage cryptographic `opr-*` Proof Receipts.
+**Jump to:** [For judges](#for-judges) · [Run it](#run-it-in-2-minutes) · [What it looks like](#what-it-looks-like) · [Why Tirion + Omega](#why-tirion--omega-are-load-bearing) · [Architecture](#architecture) · [What is verified](#what-is-verified-and-what-is-not) · [Docs](docs/README.md) · [Architecture details](ARCHITECTURE.md) · [Testing guide](TESTING.md)
+
+> **Start here**
+>
+> - **The problem:** Automated dependency bots open 80 pull requests at 2:00 AM without checking whether your application ever imports the vulnerable symbol. Blind LLM autofixers either burn overnight tokens chasing unreachable packages or rewrite failing assertions to report a false green build.
+> - **What NightProof does:** **Omega** schedules unattended vulnerability shifts with SQLite WAL persistence, **`ts-morph` + ONNX** silence unreachable CVEs using signed CycloneDX VEX 1.6 documents, **Sonar Tirion** patches reachable flaws inside shallow `git worktree` sandboxes under immutable SHA-256 test locks, and **SonarQube Cloud** gates every `opr-*` Proof Receipt before human morning sign-off.
+> - **What it is not:** A self-merging dependency bot. Zero patches push directly to `main`; every verified branch stops at an Omega Recipe 35 Wait Node.
+> - **Proof:** Over a live 9h 47m unattended VM run (`15.5h` log span, 661 events), 43 of 80 real OSV.dev advisories were proved unreachable (`53.8%` noise silenced), 8 isolated worktree patches passed all gates with 16 hash-chained receipts, ONNX triage scored `0.969918` ROC-AUC on `155,411` held-out 2025-2026 CVEs, and SonarCloud passed 6 of 6 new-code conditions (`83.1%` coverage).
+
+**If you have 60 seconds:**
+
+1. Open [night-proof.vercel.app](https://night-proof.vercel.app) (hero telemetry synced from the live GCP worker VM).
+2. Open [`/command`](https://night-proof.vercel.app/command) and click **Test Unplug Impact** under Omega, Tirion, and SonarQube Cloud to inspect the fail-closed halts.
+3. Open [`/handover`](https://night-proof.vercel.app/handover) (07:00 AM funnel, 45s Gemini TTS briefing, and 4-panel SVG telemetry comic).
+4. Or verify locally in one command: `npm run judge:verify`.
+
+**At a glance**
+
+| The result | The work behind it | How you can check it |
+| :--- | :--- | :--- |
+| **43 of 80** real CVE alerts silenced (`53.8%`) via VEX 1.6 | Static `ts-morph` call-graph tracing across 4 repos plus `strictAbstention` for `eval()` / dynamic imports | [Reachability Explorer](https://night-proof.vercel.app/reachability) or [`runs/vex/`](runs/vex/devprashant19_fastify-typescript-shift-2026-12-17.cdx.json) |
+| **8 worktree patches** with **16 cryptographic `opr-*` receipts** | Distinct-lineage `GatekeeperVerifier` rejects coder self-grading (`producer-lineage-conflict`) | [`/proofs`](https://night-proof.vercel.app/proofs) tamper drill or `npm run verify:ledger` |
+| **0 repeated Stage 1 scans** across `kill -9` termination | SQLite WAL (`PRAGMA synchronous=FULL`) + POSIX atomic snapshots + exact `tirion --resume` session IDs | [`/resilience`](https://night-proof.vercel.app/resilience) or `npm run test:pull-the-plug` |
+| **661 overnight events** across **15.5h log span** (9h 47m daemon) | `nightproof-worker.service` on Ubuntu Linux executing continuous cycles under `$8` hard cap | [`runs/night-shift-2026-12-17.jsonl`](runs/night-shift-2026-12-17.jsonl) |
+| **0.969918 ROC-AUC** (`0.00134` ECE) on real held-out CVEs | LightGBM + Isotonic calibration trained on `387,557` records (EPSS + OSV + CISA KEV + `deps.dev`) via `onnxruntime-node` | [`/ml`](https://night-proof.vercel.app/ml) or `ml/eval_report.json` |
+| **6 of 6** SonarCloud new-code conditions **OK** (`83.1%` coverage) | Unmodified Quality Gate enforced on CI (`S4036`, `S9383`, `S6843` resolved without rule edits) | [SonarCloud Project](https://sonarcloud.io/summary/new_code?id=devprashant19_NightProof) |
+
+---
+
+## For judges
+
+Built for the **WeMakeDevs Night Shift Hackathon** (sponsored by **Sonar** and **Future AGI**). **Sonar Tirion**, **SonarQube Cloud**, and **Future AGI Omega** are load-bearing core dependencies: unplugging any one halts pipeline promotion cleanly rather than degrading into mocked approvals.
+
+| Criterion | How NightProof satisfies it | Where to inspect |
+| :--- | :--- | :--- |
+| **Tirion & SonarQube (25 pts)** | Written iteratively using `.tirion/hooks.json` (`exit 2` on test-file or `.env` edits), 4 validated `.tirion/skills/`, headless `tirion --format result-json --resume`, `tirion pr watch`, 41 cost strategies (`30.63%` tokens saved), and unmodified SonarCloud Quality Gate `OK`. | [Command Unplug Test](https://night-proof.vercel.app/command), `.tirion/`, `packages/agents/src/tirion-surgeon.ts` |
+| **Future AGI Omega (25 pts)** | Uses `@future-agi/omega-core`, `@future-agi/omega-sdk`, and `@future-agi/omega-memory`: `defineHarness` disk persistence, `SubagentSupervisor`, Mailbox leases, `runVerifiedTaskTree`, `RuntimeToolForge`, `createMemoryWriteGate()`, `DreamingEngine`, and OTLP spans. | [`/telemetry`](https://night-proof.vercel.app/telemetry), `packages/agents/src/commander.ts`, `omega.agent.json` |
+| **Both Tools Together (20 pts — Tie-Break)** | Omega dispatches headless Tirion in isolated worktrees as a formal worker, feeds SonarQube & CI failures back via `--resume`, and blocks promotion unless an independent-lineage gate passes SonarCloud's live Quality Gate. | `packages/proof-kernel/src/gatekeeper.ts`, [`/surgery`](https://night-proof.vercel.app/surgery) |
+| **Would a real team leave it running? (20 pts)** | Strictly zero auto-merges; deterministic VEX silence proof before tokens spend; hard dollar cap (`$0.0048` spent vs `$8.00` ceiling); `SIGKILL` survival; red-team prompt-injection defense; honest quarantine. | `TESTING.md`, `docs/security.md`, [`/approvals`](https://night-proof.vercel.app/approvals) |
+| **Unattended Log + Pull-the-Plug + Handover Bonus** | Live `night-shift-2026-12-17.jsonl` (661 events), reproducible local `kill -9` chaos script, 07:00 AM funnel, 45s Gemini TTS audio briefing, 4-panel SVG comic, and 1-click Wait Node sign-off. | `runs/night-shift.log`, `npm run test:pull-the-plug`, [`/handover`](https://night-proof.vercel.app/handover) |
+
+---
+
+## Run it in 2 minutes
+
+> For full step-by-step evaluation from zero install to live fault injection, see [`TESTING.md`](TESTING.md).
+
+**Prerequisites:** Node.js `>= 22.15.0` (built-in `node:sqlite`), Git. API keys (`.env.example`) are optional for local verification and snapshot UI replay.
+
+```bash
+git clone https://github.com/devprashant19/NightProof.git
+cd NightProof
+npm install
+npm run build
+npm run judge:verify
+```
+
+**Everyday commands** (with `.env` keys copied from `.env.example` where remote feeds or LLMs are queried):
+
+```bash
+npm run test:pull-the-plug   # Fires real SIGKILL mid-Stage-3 and verifies WAL recovery
+npm run scan:targets         # Scans repos against live OSV.dev + ts-morph AST
+npm run shift:run            # Executes one full overnight cycle + handover generation
+npm run dev:api              # Starts Fastify API (:4000)
+npm run dev:web              # Starts Next.js Mission Control (:3000)
+```
+
+---
+
+## Prove it rather than read about it
+
+Run the two core verification checks first to inspect live Tirion skills/hooks, hash-chain proof receipts, and `kill -9` survival locally:
+
+```bash
+npm run judge:verify
+npm run verify:ledger
+```
+
+Measured output from `npm run judge:verify` and `npm run verify:ledger` on this repository:
+
+```json
+{
+  "verdict": "PASS",
+  "checks": {
+    "tirionSkills": { "exitCode": 0, "output": "4 ok, 0 warned, 0 errored, 4 total" },
+    "tirionHooks": { "exitCode": 0, "output": "+ ok hooks handlers=3" },
+    "proofLedger": { "valid": true, "totalEntries": 16, "reason": "Verified 16 hash-chained Omega Proof Receipts" }
+  }
+}
+```
+
+---
+
+## What it looks like
+
+Screenshots captured directly from the live Vercel deployment (`https://night-proof.vercel.app`) backed by `https://34.67.249.73.sslip.io` telemetry:
+
+[![NightProof WebGL story hero showing Sonar Tirion, Future AGI Omega, 6/6 Sonar checks OK, 661 events, and 387,557 CVEs scored](docs/evidence/ui/overview.jpg)](https://night-proof.vercel.app)
+
+| View & Live Link | Visual Evidence |
+| :--- | :--- |
+| [**Command Center (`/command`)**](https://night-proof.vercel.app/command) — Live SSE/VM telemetry, Benchmark Scorecard, and **Load-Bearing Sponsor Unplug Test** where detaching Omega, Tirion, or SonarQube fails closed. | [![NightProof Command Center showing live API banner, benchmark metrics, and 3-column sponsor unplug test](docs/evidence/ui/command.jpg)](https://night-proof.vercel.app/command) |
+| [**Morning Handover (`/handover`)**](https://night-proof.vercel.app/handover) — `80 -> 43 -> 37 -> 8` alert reduction funnel, 45s radio briefing audio, Draft PR impact diff toggles, and 4-panel SVG telemetry comic. | [![Morning Engineering Handover showing 53.8 percent VEX noise reduction funnel and audio briefing](docs/evidence/ui/handover.jpg)](https://night-proof.vercel.app/handover) |
+| [**AST Reachability (`/reachability`)**](https://night-proof.vercel.app/reachability) — Interactive `ts-morph` entrypoint topology, `strictAbstention` branch, VEX 1.6 drawer, and downloadable SARIF/VEX bundles. | [![CVE Reachability Explorer with optical VEX prism diagram filtering 80 advisories](docs/evidence/ui/reachability.jpg)](https://night-proof.vercel.app/reachability) |
+| [**ONNX ML Triage (`/ml`)**](https://night-proof.vercel.app/ml) — Real Big-Data LightGBM calibration (`0.9699` ROC-AUC on `155,411` held-out 2025-2026 CVEs) and per-CVE feature attributions. | [![ONNX ML calibration dashboard displaying 0.9699 ROC-AUC and reliability curve](docs/evidence/ui/ml.jpg)](https://night-proof.vercel.app/ml) |
+| [**Crash Resilience (`/resilience`)**](https://night-proof.vercel.app/resilience) — `kill -9` WAL atomic recovery sawtooth chart, orphaned worktree reclaim timeline, and live `Inspect Last SIGKILL Trace`. | [![Crash Recovery page showing SQLite WAL atomic recovery sawtooth and zero Stage-1 repeats](docs/evidence/ui/resilience.jpg)](https://night-proof.vercel.app/resilience) |
+
+---
+
+## Why Tirion + Omega are load-bearing
+
+Standard AI autofix bots couple a single model to raw scanner output and hope tests stay green. In NightProof, **Future AGI Omega** and **Sonar Tirion** + **SonarQube Cloud** split execution across strict process, worktree, and model-lineage boundaries:
+
+1. **Triage (`STAGE_1_MAPPED` -> `ReachabilityScout`):** `packages/reachability/src/advisories.ts` queries OSV.dev Batch API and GHSA, scores EPSS/KEV/breakage via native `onnxruntime-node` (`packages/core/src/ml-inference.ts`), and traces static AST import paths via `ts-morph` (`packages/reachability/src/ast-tracer.ts`). Unreachable paths terminate cleanly in `CycloneDX VEX 1.6` (`packages/reachability/src/vex-exporter.ts`). Dynamic imports abstain (`INDETERMINATE_ESCALATE`) and enter Omega `SocietyDebate` (`packages/agents/src/society-debate.ts`).
+2. **Locked Reproduction (`STAGE_2_REPRO_RED` -> `ReproArchitect`):** `packages/agents/src/repro-architect.ts` checks out `.worktrees/job-*`, authors a deterministic failing reproduction test, and stores SHA-256 assertion hashes (`repro_hash`) into SQLite WAL.
+3. **Sandboxed Surgery (`STAGE_3_TIRION_PATCHED` -> `TirionSurgeon`):** Omega's `SubagentSupervisor` dispatches headless `tirion --format result-json` (`packages/agents/src/tirion-surgeon.ts`), recording `tirion_session_id` for `kill -9 --resume` continuation. `.tirion/hooks.json` enforces `PreToolUse` and `PostToolUse` exit-code `2` blocks if test files or `.env` paths are touched. High-risk upgrades (`recommendTaskTree = true`) automatically fan out via `runVerifiedTaskTree` (`packages/agents/src/verified-task-tree.ts`) and `RuntimeToolForge` (`packages/agents/src/tool-forge.ts`).
+4. **Independent Quality Gate (`STAGE_4_GATE_VERIFIED` -> `GatekeeperVerifier`):** `packages/proof-kernel/src/gatekeeper.ts` recomputes `repro_hash`, validates SonarQube Cloud Quality Gate (`status === "OK"`), checks remote CI via `tirion pr watch` (`packages/proof-kernel/src/ci-watcher.ts`), and runs distinct-lineage verification (`ProducerLineageConflictError` rejects any matching coder lineage).
+5. **Morning Approval or Quarantine (`STAGE_5A_PR_WAITING` / `STAGE_5B_QUARANTINED`):** Passing branches emit chained `opr-*` Proof Receipts (`packages/proof-kernel/src/kernel.ts`) and pause at Recipe 35 Wait Nodes (`packages/proof-kernel/src/approvals.ts`). Failed checks execute atomic Saga quarantine (`Honest Hall of Shame`).
+
+**If you unplug any organizer tool:**
+- **Unplug Omega:** No SQLite WAL leases, no `defineHarness` disk checkpoints, no `SocietyDebate`, no `producer-lineage-conflict` guard, and no durable Wait Node queue.
+- **Unplug Tirion CLI:** Stage 3 AST migration surgery, `.tirion/hooks.json` enforcement, `--resume` recovery, and 41-strategy token trimming halt immediately.
+- **Unplug SonarQube Cloud:** Stage 4 refuses to mint `opr-*` promotion receipts (`sonarGate !== "OK"`), blocking all Draft PR output.
 
 ---
 
 ## Architecture
 
 ```mermaid
-graph TD
-  A[ShiftCommander<br/>SQLite WAL + Mailbox Recovery] --> B[ReachabilityScout<br/>Live OSV.dev + GHSA + ts-morph AST]
-  B -->|Unreachable| C[Signed CycloneDX VEX 1.6<br/>Silence Alert Fatigue]
-  B -->|Ambiguous Dynamic Path| D[Omega Society Debate<br/>ExploitResearcher vs AppDefender + Dissent]
-  D --> E[ReproArchitect<br/>Isolated git worktree + SHA-256 Red PoR]
-  B -->|Reachable| E
-  E --> F[TirionSurgeon<br/>Headless Tirion + Vortex + TaskTree + ToolForge]
-  F -->|SIGKILL| A
-  F --> G[GatekeeperVerifier<br/>Independent Lineage + Sonar Gate + opr-* Receipts]
-  G -->|Pass| H[Draft PR + Recipe 35 Wait Node<br/>07:00 AM Handover + SVG Comic + TTS]
-  G -->|Fail| I[Recipe 42 Saga Quarantine<br/>Honest Hall of Shame + learnFromTrace]
+flowchart TD
+  A["ShiftCommander (Omega WAL + Leases)"] --> B["ReachabilityScout (OSV + ONNX + ts-morph)"]
+  B -->|"Infinite Hop"| C["CycloneDX VEX 1.6 Silence"]
+  B -->|"Dynamic Path"| D["Omega Society Debate"]
+  D --> E["ReproArchitect (Git Worktree + SHA-256 Lock)"]
+  B -->|"Reachable"| E
+  E --> F["TirionSurgeon (Tirion CLI + Hooks + Vortex)"]
+  F -->|"SIGKILL / Restart"| A
+  F --> G["GatekeeperVerifier (SonarCloud + Distinct Lineage)"]
+  G -->|"OK + opr-* Receipt"| H["Recipe 35 Wait Node (07:00 AM Handover)"]
+  G -->|"Blocked"| I["Recipe 42 Saga Quarantine"]
 ```
 
-## Monorepo Structure
-
-- `packages/core` — SQLite WAL checkpointer, 6-stage FSM, POSIX atomic snapshots, shared dollar spend ledger, default-deny capability firewall, resilient multi-provider `modelRouter`, Saga rollback, and `@future-agi/omega-memory` + `DreamingEngine`.
-- `packages/reachability` — Live OSV.dev Batch API + GHSA ingestion, `ts-morph` AST call-graph reachability tracer with strict abstention, Blast-Radius risk scorer, and CycloneDX VEX 1.6 exporter.
-- `packages/agents` — `ShiftCommander`, `NightProofMailbox`, priority fair queue, `SocietyDebate`, `ReproArchitect`, `TirionSurgeon`, `runVerifiedTaskTree`, `RuntimeToolForge`, and Anti-Stuck runtime organs.
-- `packages/proof-kernel` — Independent-lineage `GatekeeperVerifier` (`producer-lineage-conflict` check), Recipe 59 `opr-*` Proof Kernel + SHA-256 hash-chained `ledger.json`, Draft PR + Recipe 35 Wait Nodes, and Session Replay severity diff.
-- `packages/handover` — 07:00 AM Night Watch Handover builder, data-driven 4-panel SVG comic generator, 45-second TTS voice briefing, and Slack/Discord notifier.
-- `packages/api` — Fastify REST + zero-buffer SSE telemetry server (`/llms.txt`, `/api/judge/verify`, `/api/ml`, `/api/telemetry/spans`, `/api/provenance.json`, `/api/approvals/:id/decide`, `/api/chaos/pull-the-plug`, `/healthz`, `/readyz`).
-- `packages/web` — 11-route Next.js 15 standalone Mission Control (`/`, `/handover`, `/reachability`, `/surgery`, `/proofs`, `/resilience`, `/memory`, `/ml`, `/telemetry`, `/governance`, `/approvals`).
-- `.tirion/` — Deterministic `PreToolUse` / `PostToolUse` / `Stop` hooks and 4 validated domain skills (`tirion skills validate`).
-- `deploy/` — Production `Caddyfile`, multi-stage non-root Dockerfiles, `docker-compose.prod.yml`, and native Linux `systemd` unit (`bubblewrap`).
+**Core architectural tradeoff:** NightProof persists runtime FSM state in embedded SQLite WAL (`node:sqlite`, `PRAGMA synchronous=FULL`) rather than an external Redis/RabbitMQ broker. The cost is that concurrent multi-node scaling (`packages/agents/src/tenant-cluster.ts`) uses SQLite tenant lease fencing on a shared volume rather than cross-datacenter pub/sub; the gain is zero broker crash states and deterministic single-host `kill -9` recovery. See [`ARCHITECTURE.md`](ARCHITECTURE.md) and [`docs/decisions.md`](docs/decisions.md).
 
 ---
 
-## 30-Second Judge Verification
+## What is verified, and what is not
 
-```bash
-npm install
-npm run build
-npm run judge:verify
-npm run test:pull-the-plug
-npm run bench:real
-```
+**Verified by running on the current repository and live GCP VM (`f4d2ff2` / `2abfcba`):**
 
-### Real Big-Data ML Models & Temporal Calibration
-
-NightProof never delegates vulnerability prioritization or breaking-change risk to LLM guesswork. Both models are trained with strict temporal splits (`<=2024` train, `2025-2026` held-out test, zero leakage), exported to ONNX (`ml/*.onnx`), and executed natively in Node.js via `onnxruntime-node`:
-
-| Model | Corpus & Split | Held-Out ROC-AUC | PR-AUC | Brier / ECE | ONNX Parity Max Diff |
-| :--- | :--- | :---: | :---: | :---: | :---: |
-| `ExploitabilityPriorityModel` (Isotonic LightGBM) | **387,557** CVEs (FIRST EPSS + 261,841 OSV + 1,850 CISA KEV + `deps.dev`; `232,146` train / `155,411` held-out) | **0.9699** | **0.4629** | `0.00217` / `0.00134` | `7.0e-8` |
-| `MigrationBreakagePredictor` (LightGBM) | **19,471** SemVer-paired OSV advisories (`8,213` train / `11,258` held-out; `62.9%` base rate) | **0.7126** | **0.7572** | `0.19215` / — | `1.3e-7` |
-
-### 8-Layer Automated Verification Matrix
-
-| Layer | Command | What It Deterministically Proves |
+| Check | Measured Outcome | Command or Link |
 | :--- | :--- | :--- |
-| 1. Unit & Property | `npm run test:unit` | AST call-graph edges, CycloneDX VEX 1.6 schema, SemVer ranges, SQLite WAL invariants, ONNX inference parity |
-| 2. Real-Data Integration | `npm run test:integration` | OSV.dev + EPSS + ONNX parity + Fastify API routes + Git worktree isolation |
-| 3. Omega Specs & Kernel | `npm run test:omega` | `omega.agent/workflow/eval/simulation/optimize.json` validation, Cookbook 44 disk kernel, Cookbook 57 OTLP spans |
-| 4. Tirion Governance & CI | `npm run test:tirion` | `tirion skills validate`, `tirion doctor --only hooks`, `tirion pr watch --json`, `tirion ci status --json` |
-| 5. Live `SIGKILL` Chaos | `npm run test:pull-the-plug` | Mid-Stage-3 process kill & restart recovery: `0` repeated stages, `0` leaked worktrees |
-| 6. Proof Ledger & Lineage | `npm run test:proof-kernel` | Hash-chained `opr-*` Proof Receipts, tamper detection, independent producer-lineage enforcement |
-| 7. Security Red-Team | `npm run test:redteam` | Prompt-injected PATs blocked by `createMemoryWriteGate()`, firewall privilege escalation denied, self-grading rejected |
-| 8. Multi-Node Scale Soak | `npm run test:multinode` | 3 concurrent Omega worker nodes racing 20 repository tenants over SQLite WAL (`0` duplicate grants) |
+| TypeScript strict compilation | Passed across all 7 packages (`exit 0`) | `npm run typecheck` |
+| Automated unit & view suite | `47` test files passed, `65` tests passed | `npm test` |
+| Production Next.js build | 16/16 routes built with bundled `@fontsource/*` fonts | `npm run build` |
+| GitHub Actions CI (`main`) | Build, V8 coverage, and SonarCloud scan passed | [Run #50342943554](https://github.com/devprashant19/NightProof/actions/runs/50342943554) |
+| SonarCloud Quality Gate | `OK` (Reliability `1`, Security `1`, Coverage `83.1%`, Duplication `0.2%`) | [SonarCloud Project](https://sonarcloud.io/summary/new_code?id=devprashant19_NightProof) |
+| Unattended overnight run | `661` JSONL events (`15.5h` log span, 9h 47m daemon) | [`runs/night-shift-2026-12-17.jsonl`](runs/night-shift-2026-12-17.jsonl) |
+| `SIGKILL` recovery drill | `0` repeated Stage 1 scans; Tirion session resumed intact | `npm run test:pull-the-plug` |
+| Hash-chained `opr-*` ledger | Verified `16` entries with unbroken SHA-256 chain | `npm run verify:ledger` |
+| 8-Layer security & soak suite | Unit, integration, Omega specs, Tirion, red-team, multi-node passed | `npm run test:redteam` & `npm run test:multinode` |
 
-### Engineering Tradeoffs & Known Limitations
+**What is not verified, and what would verify it:**
 
-- **Dynamic Import & `eval()` Conservatism:** When TypeScript static AST resolution encounters computed `require(var)`, dynamic `import()`, or `eval()`, `ReachabilityScout` deliberately abstains (`INDETERMINATE_ESCALATE`) and invokes Omega Society Debate rather than emitting false-negative VEX silence claims.
-- **Process Sandboxing on Windows vs. Linux:** Windows hosts enforce capability boundaries via workspace hooks and process-level isolation cleanly during development, whereas kernel-level filesystem/network namespace enforcement (`bubblewrap` + `systemd` units in `deploy/`) targets Ubuntu 24.04 production workers.
-- **Empirical Failure Honesty:** High-breakage upgrades (`recommendTaskTree = true`) or failing verification gates quarantine cleanly into `STAGE_5B_QUARANTINED` (`Honest Hall of Shame`) rather than forcing unverified patches through.
+1. **Remote GitHub Draft PR URLs (`prUrl: null` currently):** Because the VM and local verification runs operated without pushing branches via a scoped `GITHUB_TOKEN`, all 8 verified fixes sit on local worktree branches rather than remote fork PR URLs. Running `npm run shift:run` with `GITHUB_TOKEN` enabled pushes branches via `gh pr create --draft` and populates `prUrl`.
+2. **Public unauthenticated repository & SonarCloud badge checks:** Both the GitHub repository and SonarCloud project must be switched from Private to Public on the dashboard so unauthenticated judge browsers load the badge without `404`.
+3. **Final 3-minute submission video & WeMakeDevs feedback form:** Pending recording of the live pull-the-plug walkthrough and submission form completion prior to deadline.
+4. **Linux `bubblewrap` namespaces on Windows hosts:** OS namespace sandboxing (`deploy/nightproof-worker.service`) is verified on Ubuntu Linux; Windows dev workstations enforce `.tirion/hooks.json` without Linux `bwrap`.
 
-### Live End-to-End Real-Data Run
+---
 
-```bash
-# 1. Scan real target repositories against live OSV.dev + ts-morph AST
-npm run scan:targets
+## Data on disk & repository layout
 
-# 2. Run full CVE surgery, Proof Kernel, Dreaming, and 07:00 AM Handover
-npm run shift:run
-
-# 3. Or run continuous unattended daemon cycles (for 6+ hour shifts)
-npm run shift:daemon
-
-# 4. Export latest real telemetry snapshot for standalone Vercel deployment
-npm run web:export-snapshot
-
-# 5. Run full unified verification suite (typecheck, test, ledger, judge, kill -9)
-npm run verify:all
-
-# 6. Launch API (:4000) and Next.js Mission Control (:3000)
-npm run dev:api
-npm run dev:web
+```text
+NightProof/
+├── packages/
+│   ├── core/          # SQLite WAL, atomic JSON, SharedSpendLedger, Firewall, ONNX, OTLP, Omega Memory
+│   ├── reachability/  # Live OSV.dev + GHSA fetcher, ts-morph tracer, CycloneDX VEX 1.6 writer
+│   ├── agents/        # ShiftCommander, ReproArchitect, TirionSurgeon, VerifiedTaskTree, ToolForge, Cluster
+│   ├── proof-kernel/  # GatekeeperVerifier, opr-* hash ledger, Recipe 35 Wait Nodes, CI watcher
+│   ├── handover/      # 07:00 AM report builder, 4-panel SVG comic, Gemini TTS wav generator
+│   ├── api/           # Fastify REST + SSE server (/api/judge/verify, /api/ml, /api/telemetry/spans)
+│   └── web/           # Next.js 15 WebGL Story (/) + 11-route Mission Control + static /snapshot/
+├── .tirion/           # config.toml, hooks.json (exit 2 locks), 4 skills, pre-filtered automations
+├── ml/                # Datasets manifest + train_priority_model.py + train_breakage_model.py + ONNX weights
+├── deploy/            # Caddyfile, non-root Dockerfile.api, nightproof-worker.service (systemd + bwrap)
+├── runs/              # 661-event overnight log, signed CycloneDX VEX files, 16-entry proof ledger
+├── scripts/           # verify-all.mjs, judge-verify.mjs, pull-the-plug-drill.mjs, redteam-suite.ts
+└── docs/              # Reference documentation index & UI verification captures
 ```
 
-### Deployment Topology
+---
 
-- **Frontend Demo (Vercel):** Deploy `packages/web` directly using `packages/web/vercel.json`. When `NEXT_PUBLIC_API_URL` is unset or unreachable, Mission Control gracefully renders the committed read-only verified shift snapshot (`packages/web/public/snapshot/`) without any mocked data.
-- **Full Autonomous Backend (Optional VM / Docker):** Use `docker-compose.prod.yml` with `deploy/Caddyfile` and `deploy/nightproof-worker.service` (`bubblewrap` + Tirion + live Draft PR creation + Bearer-authenticated Judge Chaos & Approval mutations).
+## Built with & documentation
+
+NightProof is built with TypeScript (Node 22 built-in `node:sqlite`), Next.js 15, Three.js / WebGL, GSAP + Lenis, Fastify, `ts-morph`, `onnxruntime-node`, LightGBM, **Future AGI Omega** (`@future-agi/omega`, `omega-core`, `omega-memory`, `omega-sdk`), and **Sonar Tirion + SonarQube Cloud**.
+
+| If you are | Read next |
+| :--- | :--- |
+| Evaluating for hackathon judging | [`TESTING.md`](TESTING.md) |
+| Inspecting architecture & diagrams | [`ARCHITECTURE.md`](ARCHITECTURE.md) & [`docs/decisions.md`](docs/decisions.md) |
+| Changing code or running as an agent | [`AGENTS.md`](AGENTS.md) & [`docs/development.md`](docs/development.md) |
+| Deploying or configuring environment vars | [`docs/deployment.md`](docs/deployment.md), [`docs/environment.md`](docs/environment.md), [`docs/api.md`](docs/api.md) |
+| Auditing security & UI design | [`docs/security.md`](docs/security.md), [`docs/ui.md`](docs/ui.md), [`docs/README.md`](docs/README.md) |
+
+## License
+
+MIT License — see [`LICENSE`](LICENSE).

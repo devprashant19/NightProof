@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { homedir } from 'node:os';
+import { join } from 'node:path';
 import {
   CommandSubagentRunner,
   FileSubagentSessionStore,
@@ -50,10 +51,11 @@ export const TIRION_41_STRATEGIES = [
 ] as const;
 
 export function resolveTirionBinary(): string | null {
+  const localAppData = process.env.LOCALAPPDATA ?? join(homedir(), 'AppData', 'Local');
   const candidates = [
     process.env.TIRION_BIN,
-    'C:\\Users\\u\\AppData\\Local\\Programs\\tirion\\bin\\tirion.exe',
-    'C:\\Users\\u\\AppData\\Local\\Programs\\tirion\\tirion.exe',
+    join(localAppData, 'Programs', 'tirion', 'bin', 'tirion.exe'),
+    join(localAppData, 'Programs', 'tirion', 'tirion.exe'),
     '/usr/local/bin/tirion',
   ].filter(Boolean) as string[];
 

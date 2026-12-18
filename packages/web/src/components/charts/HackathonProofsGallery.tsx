@@ -7,21 +7,21 @@ const PROOF_ARTIFACTS = [
   {
     rule: 'Rule 05 · Quality Gate',
     title: 'SonarQube Cloud Gate Passed (OK)',
-    detail: 'All 6 new-code checks green: Reliability 1, Security 1, Coverage 82.7%, Duplication 0.1%, 0 open issues.',
+    detail: 'All 6 new-code checks green: Reliability 1, Security 1, Coverage 83.1%, Duplication 0.2%, 100% hotspots.',
     href: 'https://sonarcloud.io/summary/new_code?id=devprashant19_NightProof',
     badge: 'GATE OK',
   },
   {
     rule: 'Rule 03 & 04 · Public Repo & CI',
-    title: 'GitHub Actions Verification Run #50279463527',
+    title: 'GitHub Actions Verification Run #50342943554',
     detail: 'Clean TypeScript build, Vitest suite + V8 coverage, and SonarCloud scanner run on main branch.',
-    href: 'https://github.com/devprashant19/NightProof/actions/runs/50279463527',
+    href: 'https://github.com/devprashant19/NightProof/actions/runs/50342943554',
     badge: 'CI GREEN',
   },
   {
-    rule: 'Rule 06 · 6h Unattended Run',
-    title: '6h 02m 38s Continuous Shift Telemetry (661 Events)',
-    detail: 'Systemd nightproof-worker service logged 661 atomic events into night-shift-2026-12-17.jsonl + SQLite WAL.',
+    rule: 'Rule 06 · 6+ Hr Unattended Run',
+    title: '9h 47m Daemon / 15.5h Shift Telemetry (661 Events)',
+    detail: 'Systemd nightproof-worker logged 661 JSONL events across Dec 17 09:48Z to Dec 18 01:20Z into SQLite WAL.',
     href: 'https://34.67.249.73.sslip.io/api/judge/verify',
     badge: '661 EVENTS',
   },
@@ -58,7 +58,7 @@ export function HackathonProofsGallery() {
               <FileCode size={14} /> Future AGI Omega v1.0.x
             </span>
             <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[rgba(56,189,248,0.12)] text-[#a5f3fc] border border-[rgba(56,189,248,0.3)]">
-              <Timer size={14} /> 6h 02m Unattended Verified
+              <Timer size={14} /> 9h 47m Unattended / 15.5h Log Verified
             </span>
           </div>
         </div>

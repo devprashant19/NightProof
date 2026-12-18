@@ -1,6 +1,6 @@
 # NightProof Architecture & Engineering Decisions (`decision.md`)
 
-This document records every structural, algorithmic, operational, and UX decision in **NightProof**, why each option was chosen over alternatives, and how it elevates the project across security rigor, crash survival, token efficiency, scalability, and judgeability.
+This document records every structural, algorithmic, operational, and UX decision in **NightProof**, why each option was chosen over alternatives, and what tradeoffs it introduces across security rigor, crash survival, token efficiency, scalability, and judgeability.
 
 ---
 
@@ -16,7 +16,7 @@ This document records every structural, algorithmic, operational, and UX decisio
 - **Decision:** Parse each repository's TypeScript AST once (`buildRepoAstIndex`) and trace actual import/call reachability before invoking reasoning models. Unreachable transitive advisories emit signed CycloneDX VEX 1.6 (`not_affected` / `code_not_reachable`) artifacts; ambiguous dynamic paths (`require()` / `eval()`) enter strict abstention (`INDETERMINATE_ESCALATE`) and Omega Society Debate.
 - **Rejected Alternative:** Sending all raw OSV.dev / Dependabot advisories directly to an LLM coding agent.
 - **Why Chosen:** Most JS/TS advisories sit in unreachable build scripts or unused transitive dependency subgraphs. Static pruning silences noise mathematically before spending tokens, while strict abstention prevents false negatives on dynamic code.
-- **Project Impact:** Measured `73.75%` noise reduction (`59/80` real advisories converted to signed VEX 1.6 statements across four repositories) and immediate savings in token budget and review fatigue.
+- **Project Impact:** Measured `53.8%` noise reduction (`43/80` advisories converted to signed VEX 1.6 statements across target repositories on the live unattended shift; see `README.md`), yielding direct token and review savings.
 
 ## ADR-003: Isolated `git worktree` Sandboxes + SHA-256 Assertion-Locked Red PoR Tests
 
@@ -50,7 +50,7 @@ This document records every structural, algorithmic, operational, and UX decisio
 
 - **Decision:** Store procedural migration playbooks through `NightProofMemory` fronted by `createMemoryWriteGate()` (blocking PATs, AWS keys, and PEM blocks with `MEMORY_WRITE_BLOCKED`), falling back cleanly from FTS5 SQLite to atomic JSON-persisted `InMemoryMemoryStore` where native FTS5 is absent, followed by end-of-shift `DreamingEngine` consolidation.
 - **Rejected Alternative:** Unfiltered text logs or hard-failing on environments lacking SQLite FTS5 extensions.
-- **Why Chosen:** Autonomous agents operating near `.env` / GitHub tokens must never leak secrets into long-term vector/lexical memory, and runtime portability between Windows dev machines and Linux VMs must be seamless.
+- **Why Chosen:** Autonomous agents operating near `.env` / GitHub tokens must never leak secrets into long-term vector/lexical memory, and runtime portability between Windows dev machines and Linux VMs must stay consistent.
 - **Project Impact:** Safe cross-shift learning across repositories with zero secret contamination and full cross-platform reliability.
 
 ## ADR-008: Three-Tier Multi-Model Router + Hard Shared Dollar Cap (`SharedSpendLedger`)
@@ -58,7 +58,7 @@ This document records every structural, algorithmic, operational, and UX decisio
 - **Decision:** Enforce a single transactional dollar cap across lead commander and all subagents (`BudgetExhaustedError` halting the shift cleanly on overflow), routing cheap AST triage to `gemini-2.5-flash`, heavy multi-file surgery to `gemini-2.5-pro`, and independent adjudication to Groq/OpenRouter `llama-3.3-70b-versatile` with spend-spike anomaly circuit breaking.
 - **Rejected Alternative:** Unbounded Frontier-only single-provider calls.
 - **Why Chosen:** Overnight loops without shared spend caps or fallback providers can burn budgets on infinite retries or fail on a single provider rate limit.
-- **Project Impact:** Keeps full multi-repo overnight verification cycles under fractions of a cent per CVE (`$0.0037` observed) with automatic failover.
+- **Project Impact:** Keeps full multi-repo overnight verification cycles under fractions of a cent per CVE (`$0.0048` observed on the live VM shift) with automatic failover.
 
 ## ADR-009: Topological Monorepo Workspace Ordering + Per-Package Typecheck + Scoped Coverage
 
@@ -109,7 +109,7 @@ This document records every structural, algorithmic, operational, and UX decisio
 - **Why Chosen:** Keeps idle overnight runs free while enabling autonomous recovery when remote OS/Node CI matrices fail on opened Draft PRs.
 - **Project Impact:** Directly fulfills unattended 6+ hour operational efficiency and closes the Draft PR remote-CI feedback loop cleanly.
 
-## ADR-016: IETF Agent Security Benchmark Attribution & Empirical SEC-bench Harness
+## ADR-016: IETF Agent Security Benchmark Attribution & Empirical SEC-bench Verification Suite
 
 - **Decision:** Upgrade `ShiftLogger` (`packages/core/src/jsonl.ts`) with millisecond ISO-8601 timestamps, `eventSeq`, `sessionId`, `workerId`, `repoCommitSha`, and `osvId`, and add `scripts/redteam-suite.ts` + `scripts/bench-real.ts` implementing red-team prompt-injection checks and empirical SEC-bench reporting.
 - **Rejected Alternative:** Unstructured console logging or anecdotal accuracy claims without repeatable red-team verification.

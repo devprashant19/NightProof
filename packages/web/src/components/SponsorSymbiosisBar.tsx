@@ -39,7 +39,7 @@ const PILLARS: Array<{
     role: 'Unmodified 6-Rule Quality Gate Authority',
     detail:
       'Live SonarCloud project gate (devprashant19_NightProof: 6/6 OK, 83.4% new coverage), Guide/Verify/Solve Vortex scans, and zero weakened rules',
-    codePath: 'packages/proof-kernel/src/verifier.ts + sonar-project.properties',
+    codePath: 'packages/proof-kernel/src/gatekeeper.ts + packages/proof-kernel/src/kernel.ts + sonar-project.properties',
     ifRemoved:
       'HALT (STAGE 4 DENIED): GatekeeperVerifier refuses OPR-v1 promotion without SonarCloud Quality Gate OK; Draft PR queue locks at zero.',
   },

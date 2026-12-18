@@ -1,0 +1,19 @@
+# Documentation Index (`docs/`)
+
+Reference pages for NightProof architecture, operations, API routes, deployment, and security. Start with [README](../README.md) for measured test and runtime results.
+
+| Page | Questions Answered |
+| :--- | :--- |
+| [Architecture](../ARCHITECTURE.md) | System topology, subsystems, and FSM state lifecycle |
+| [Testing & Judging](../TESTING.md) | How to verify NightProof in 5 minutes locally or live |
+| [Agent Guidelines](../AGENTS.md) | Source map and invariants for coding agents |
+| [API Reference](api.md) | All Fastify REST and SSE endpoints |
+| [Environment Variables](environment.md) | All 17 environment variables and load behavior |
+| [Development Guide](development.md) | Workspace install, scripts, and build invariants |
+| [Deployment Topology](deployment.md) | Vercel static fallback + GCP VM Caddy + Docker Compose |
+| [Security & Threat Model](security.md) | Hook locks, capability matrix, memory gate, lineage checks |
+| [UI & Visual Architecture](ui.md) | WebGL story canvas, Mission Control routes, font bundling |
+| [Engineering Decisions](decisions.md) | Key architectural tradeoffs and links to [ADR Log](../decision.md) |
+| [Troubleshooting](troubleshooting.md) | Real build, Windows SWC, and CI errors with fixes |
+| [Contributing](../CONTRIBUTING.md) | Local branch workflow and pre-push checks |
+| [Security Policy](../SECURITY.md) | Vulnerability reporting procedure |
