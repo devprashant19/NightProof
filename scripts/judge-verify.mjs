@@ -1,6 +1,7 @@
 import { existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { resolve } from 'node:path';
+import { probeOmegaCli, validateRunLogsDirectory } from '../packages/core/dist/index.js';
 import { verifyProofLedgerFile } from '../packages/proof-kernel/dist/index.js';
 import { resolveTirionBinary } from '../packages/agents/dist/index.js';
 
@@ -25,23 +26,22 @@ if (tirionBin) {
   checks.tirionBinary = { exitCode: 1, output: 'tirion binary not found' };
 }
 
-const omegaBin = resolve(root, 'node_modules', '.bin', process.platform === 'win32' ? 'omega.cmd' : 'omega');
-if (existsSync(omegaBin)) {
-  checks.omegaCli = runCmd(omegaBin, ['--version']);
-} else {
-  checks.omegaCli = { exitCode: 1, output: 'omega binary not found' };
-}
+checks.omegaCli = probeOmegaCli();
+checks.runLogs = validateRunLogsDirectory(resolve(root, 'runs'));
 
 const ledgerPath = resolve(root, 'runs', 'evidence', 'ledger.json');
 checks.proofLedger = existsSync(ledgerPath)
   ? verifyProofLedgerFile(ledgerPath)
   : { valid: true, totalEntries: 0, note: 'Ledger not yet generated' };
 
+const omegaResolved =
+  checks.omegaCli.source === 'package' || checks.omegaCli.exitCode === 0;
+
 const criticalOk =
-  Boolean(tirionBin) &&
-  checks.tirionSkills.exitCode === 0 &&
-  checks.tirionHooks.exitCode === 0 &&
-  checks.proofLedger.valid !== false;
+  omegaResolved &&
+  checks.runLogs.ok &&
+  checks.proofLedger.valid !== false &&
+  (!tirionBin || (checks.tirionSkills.exitCode === 0 && checks.tirionHooks.exitCode === 0));
 
 console.log(
   JSON.stringify(

@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { DurableFsmCheckpointer, NightProofDb, resolveSafeExecutable } from '@nightproof/core';
-import { decideApprovalGate, publishDraftPrAndWaitNode } from './approvals.js';
+import { decideApprovalGate, findExistingRemoteDraftPr, publishDraftPrAndWaitNode, publishDraftPrIdempotent } from './approvals.js';
 
 const tempDirs: string[] = [];
 
@@ -16,7 +16,7 @@ afterEach(() => {
 });
 
 describe('Approval Wait Nodes', () => {
-  it('commits verified patch in local worktree, parks Recipe 35 Wait Node, and records decision audit', () => {
+  it('commits verified patch in local worktree, parks Recipe 35 Wait Node, and records decision audit', async () => {
     const dir = mkdtempSync(join(tmpdir(), 'nightproof-apr-test-'));
     tempDirs.push(dir);
     const worktreeDir = join(dir, 'wt');
@@ -91,6 +91,20 @@ describe('Approval Wait Nodes', () => {
 
       const events = db.listAuditEvents(10);
       expect(events.some((e) => e.kind === 'WAIT_NODE_DECISION')).toBe(true);
+
+      const idempotentLocal = await publishDraftPrIdempotent({
+        db,
+        fsm,
+        effectDbPath: join(dir, 'effects.db'),
+        job,
+        worktreePath: worktreeDir,
+        branchName: 'nightproof/cve-2025-2222',
+        executionReceiptId: 'opr-exec-1',
+        strongReceiptId: 'opr-strong-1',
+        pushRemote: false,
+      });
+      expect(idempotentLocal.effectSource).toBe('local-only');
+      expect(findExistingRemoteDraftPr('devprashant19/nonexistent-repo-nightproof', 'missing-branch')).toBeNull();
     } finally {
       db.close();
     }

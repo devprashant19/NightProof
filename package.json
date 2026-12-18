@@ -20,6 +20,7 @@
     "test:omega": "vitest run packages/agents/src/omega-specs.test.ts packages/agents/src/harness-os.test.ts packages/core/src/otel.test.ts packages/core/src/core.test.ts",
     "test:tirion": "vitest run packages/proof-kernel/src/ci-watcher.test.ts && node scripts/judge-verify.mjs",
     "judge:verify": "node scripts/judge-verify.mjs",
+    "check:run-logs": "node scripts/check-run-logs.mjs",
     "verify:ledger": "node scripts/verify-ledger.mjs",
     "test:pull-the-plug": "node scripts/pull-the-plug-drill.mjs",
     "test:proof-kernel": "vitest run packages/proof-kernel/src/",

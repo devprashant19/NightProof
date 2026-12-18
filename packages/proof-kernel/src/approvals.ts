@@ -1,7 +1,9 @@
 import { execFileSync, spawnSync } from 'node:child_process';
 import {
   assertCapability,
+  computeEffectKey,
   resolveSafeExecutable,
+  SideEffectGateway,
   type ApprovalGateRow,
   type CveJobRow,
   type DurableFsmCheckpointer,
@@ -60,7 +62,7 @@ export function publishDraftPrAndWaitNode(params: {
     // Branch may already hold commit on crash recovery
   }
 
-  let prUrl: string | null = params.job.pr_url;
+  let prUrl: string | null = params.job.pr_url?.startsWith('https://') ? params.job.pr_url : null;
   let pushedBranch = false;
 
   if (params.pushRemote) {
@@ -98,9 +100,13 @@ export function publishDraftPrAndWaitNode(params: {
         );
         if (prRes.status === 0 && prRes.stdout.trim()) {
           prUrl = prRes.stdout.trim().split(/\r?\n/).pop() ?? null;
+        } else {
+          prUrl = findExistingRemoteDraftPr(params.job.repo, params.branchName);
         }
       }
     }
+  } else if (!prUrl && params.job.pr_url) {
+    prUrl = params.job.pr_url;
   }
 
   const workflowRunId = `wfr-${params.job.job_id}`;
@@ -124,8 +130,96 @@ export function publishDraftPrAndWaitNode(params: {
     { pr_url: prUrl },
     'ProofKernel',
   );
+  const currentJob = params.db.getJob(params.job.job_id);
+  if (currentJob && prUrl && currentJob.pr_url !== prUrl) {
+    params.db.upsertJob({
+      ...currentJob,
+      pr_url: prUrl,
+      updated_at: new Date().toISOString(),
+    });
+  }
 
   return { workflowRunId, prUrl, pushedBranch, gate };
+}
+
+/**
+ * Reconcile whether a remote GitHub Draft PR already exists for a branch before opening one.
+ */
+export function findExistingRemoteDraftPr(repo: string, branchName: string): string | null {
+  const ghExec = resolveSafeExecutable('gh');
+  const res = spawnSync(
+    ghExec.command,
+    ['pr', 'list', '--repo', repo, '--head', branchName, '--state', 'all', '--json', 'url'],
+    { encoding: 'utf8', timeout: 20_000, env: ghExec.env },
+  );
+  if (res.status !== 0 || !res.stdout.trim()) return null;
+  try {
+    const parsed = JSON.parse(res.stdout) as Array<{ url?: string }>;
+    return parsed[0]?.url ?? null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Crash-safe idempotent Draft PR publication backed by NightProof's SideEffectGateway
+ * (Omega SqliteSideEffectLedger + remote reconciliation before gh pr create).
+ */
+export async function publishDraftPrIdempotent(params: {
+  db: NightProofDb;
+  fsm: DurableFsmCheckpointer;
+  effectDbPath: string;
+  job: CveJobRow;
+  worktreePath: string;
+  branchName: string;
+  executionReceiptId: string;
+  strongReceiptId: string;
+  pushRemote?: boolean;
+}): Promise<DraftPrWaitResult & { effectSource: 'ledger' | 'reconciled' | 'performed' | 'local-only' }> {
+  if (!params.pushRemote) {
+    const localRes = publishDraftPrAndWaitNode({ ...params, pushRemote: false });
+    return { ...localRes, effectSource: 'local-only' };
+  }
+
+  const gateway = new SideEffectGateway(params.effectDbPath);
+  try {
+    const key = computeEffectKey({
+      repo: params.job.repo,
+      jobId: params.job.job_id,
+      branch: params.branchName,
+      action: 'publish_draft_pr',
+    });
+
+    const outcome = await gateway.run<{ prUrl: string; pushedBranch: boolean }>({
+      key,
+      action: 'publish_draft_pr',
+      reconcile: async () => {
+        const existingUrl = findExistingRemoteDraftPr(params.job.repo, params.branchName);
+        return existingUrl ? { prUrl: existingUrl, pushedBranch: true } : undefined;
+      },
+      act: async () => {
+        const res = publishDraftPrAndWaitNode(params);
+        if (!res.prUrl) {
+          throw new Error(`Remote Draft PR creation returned null for ${params.job.repo}:${params.branchName}`);
+        }
+        return { prUrl: res.prUrl, pushedBranch: res.pushedBranch };
+      },
+    });
+
+    const synced = publishDraftPrAndWaitNode({
+      ...params,
+      job: { ...params.job, pr_url: outcome.result.prUrl },
+      pushRemote: false,
+    });
+    return {
+      ...synced,
+      prUrl: outcome.result.prUrl,
+      pushedBranch: outcome.result.pushedBranch,
+      effectSource: outcome.source,
+    };
+  } finally {
+    gateway.close();
+  }
 }
 
 /**

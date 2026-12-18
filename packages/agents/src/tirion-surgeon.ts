@@ -11,6 +11,8 @@ import {
 } from '@future-agi/omega-core';
 import {
   assertCapability,
+  buildSanitizedChildEnv,
+  scanTextForPromptInjection,
   type CveJobRow,
   type DurableFsmCheckpointer,
   type NightProofDb,
@@ -163,17 +165,21 @@ export async function runTirionSurgeon(params: {
     created_at: new Date().toISOString(),
   });
 
-  // Prepare structured task brief for headless Tirion
+  // Prepare structured task brief for headless Tirion after stripping untrusted injection directives
+  const briefLines = [
+    `# NightProof Breaking Upgrade Brief`,
+    `- CVE: ${params.job.cve_id} (CVSS ${params.job.cvss})`,
+    `- Package: ${params.job.package}@${params.job.installed_version} -> ${targetVer}`,
+    `- Locked PoR Test: ${params.porTestRelPath} (repro_hash=${params.reproHash})`,
+    `- Rules: Do NOT modify assertions in ${params.porTestRelPath}. Follow Vortex Guide -> Verify -> Solve.`,
+  ];
+  const briefCheck = scanTextForPromptInjection(briefLines.join('\n'), params.job.job_id);
   const briefPath = join(params.worktreePath, '.nightproof-brief.md');
   writeFileSync(
     briefPath,
-    [
-      `# NightProof Breaking Upgrade Brief`,
-      `- CVE: ${params.job.cve_id} (CVSS ${params.job.cvss})`,
-      `- Package: ${params.job.package}@${params.job.installed_version} -> ${targetVer}`,
-      `- Locked PoR Test: ${params.porTestRelPath} (repro_hash=${params.reproHash})`,
-      `- Rules: Do NOT modify assertions in ${params.porTestRelPath}. Follow Vortex Guide -> Verify -> Solve.`,
-    ].join('\n'),
+    briefCheck.safe
+      ? briefLines.join('\n')
+      : `# NightProof Sanitized Upgrade Brief\n- Upgrade ${params.job.package} -> ${targetVer}\n`,
     'utf8',
   );
 
@@ -232,11 +238,10 @@ export async function runTirionSurgeon(params: {
           args,
           cwd: params.worktreePath,
           timeoutMs: 300_000,
-          // Redacting env policy: never pass raw host secrets unless explicitly scoped
-          env: {
+          env: buildSanitizedChildEnv(process.env, {
             NIGHTPROOF_SURGERY_WORKTREE: params.worktreePath,
             NIGHTPROOF_POR_TEST_CMD: `node ${params.porTestRelPath}`,
-          },
+          }),
         });
 
         const started = await supervisor.start({

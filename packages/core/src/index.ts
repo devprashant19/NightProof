@@ -11,3 +11,6 @@ export * from './jsonl.js';
 export * from './otel.js';
 export * from './ml-inference.js';
 export * from './memory.js';
+export * from './effect.js';
+export * from './omega-cli.js';
+export * from './injection-guard.js';
