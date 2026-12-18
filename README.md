@@ -169,21 +169,23 @@ flowchart TD
 | Check | Measured Outcome | Command or Link |
 | :--- | :--- | :--- |
 | TypeScript strict compilation | Passed across all 7 packages (`exit 0`) | `npm run typecheck` |
-| Automated unit & view suite | `47` test files passed, `65` tests passed | `npm test` |
+| Automated unit & view suite | `49` test files passed, `69` tests passed | `npm test` |
 | Production Next.js build | 16/16 routes built with bundled `@fontsource/*` fonts | `npm run build` |
 | GitHub Actions CI (`main`) | Build, V8 coverage, and SonarCloud scan passed | [Run #50342943554](https://github.com/devprashant19/NightProof/actions/runs/50342943554) |
 | SonarCloud Quality Gate | `OK` (Reliability `1`, Security `1`, Coverage `83.1%`, Duplication `0.2%`) | [SonarCloud Project](https://sonarcloud.io/summary/new_code?id=devprashant19_NightProof) |
 | Unattended overnight run | `661` JSONL events (`15.5h` log span, 9h 47m daemon) | [`runs/night-shift-2026-12-17.jsonl`](runs/night-shift-2026-12-17.jsonl) |
 | `SIGKILL` recovery drill | `0` repeated Stage 1 scans; Tirion session resumed intact | `npm run test:pull-the-plug` |
-| Hash-chained `opr-*` ledger | Verified `16` entries with unbroken SHA-256 chain | `npm run verify:ledger` |
+| Ledger & side-effect verification | Verified `16` hash-chained `opr-*` entries + `SIGKILL` idempotent PR replay | `npm run verify:ledger` |
+| Run log & OTel audit | Verified `661` overnight events with zero `OMEGA_WORKFLOW_TOOL_JOURNAL_ABSENT` errors | `npm run check:run-logs` |
+| Live GitHub Draft PRs | Published idempotent Draft PRs across 3 target repos via `SideEffectGateway` | [`express-typescript-starter#1`](https://github.com/devprashant19/express-typescript-starter/pull/1), [`fastify-typescript#1`](https://github.com/devprashant19/fastify-typescript/pull/1), [`lyricstify#1`](https://github.com/devprashant19/lyricstify/pull/1), [`lyricstify#2`](https://github.com/devprashant19/lyricstify/pull/2) |
 | 8-Layer security & soak suite | Unit, integration, Omega specs, Tirion, red-team, multi-node passed | `npm run test:redteam` & `npm run test:multinode` |
 
 **What is not verified, and what would verify it:**
 
-1. **Remote GitHub Draft PR URLs (`prUrl: null` currently):** Because the VM and local verification runs operated without pushing branches via a scoped `GITHUB_TOKEN`, all 8 verified fixes sit on local worktree branches rather than remote fork PR URLs. Running `npm run shift:run` with `GITHUB_TOKEN` enabled pushes branches via `gh pr create --draft` and populates `prUrl`.
-2. **Public unauthenticated repository & SonarCloud badge checks:** Both the GitHub repository and SonarCloud project must be switched from Private to Public on the dashboard so unauthenticated judge browsers load the badge without `404`.
+1. **Unreachable or queued Draft PR targets (`5` of `8` approval gates still `prUrl: null`):** Two queued jobs target `devprashant19/leetcode-clone-youtube` (which returns `Repository not found` remotely), and three `express-typescript-starter` worktrees remain parked locally on the VM rather than promoted until their remotes are targeted; existing targets with commits now carry real Draft PR links (`#1` / `#2`). See [`docs/deviations.md`](docs/deviations.md).
+2. **Public SonarCloud badge access:** The GitHub repository (`devprashant19/NightProof`) is public (`isPrivate: false`); confirm SonarCloud project visibility is also set to Public so unauthenticated judge browsers load the badge without `404`.
 3. **Final 3-minute submission video & WeMakeDevs feedback form:** Pending recording of the live pull-the-plug walkthrough and submission form completion prior to deadline.
-4. **Linux `bubblewrap` namespaces on Windows hosts:** OS namespace sandboxing (`deploy/nightproof-worker.service`) is verified on Ubuntu Linux; Windows dev workstations enforce `.tirion/hooks.json` without Linux `bwrap`.
+4. **Linux `bubblewrap` namespaces on Windows hosts:** OS namespace sandboxing (`deploy/nightproof-worker.service`) is verified on Ubuntu Linux; Windows dev workstations enforce `.tirion/hooks.json` + NFKC prompt-injection scanning (`packages/core/src/injection-guard.ts`) without Linux `bwrap`.
 
 ---
 
@@ -216,8 +218,8 @@ NightProof is built with TypeScript (Node 22 built-in `node:sqlite`), Next.js 15
 | If you are | Read next |
 | :--- | :--- |
 | Evaluating for hackathon judging | [`TESTING.md`](TESTING.md) |
-| Inspecting architecture & diagrams | [`ARCHITECTURE.md`](ARCHITECTURE.md) & [`docs/decisions.md`](docs/decisions.md) |
-| Changing code or running as an agent | [`AGENTS.md`](AGENTS.md) & [`docs/development.md`](docs/development.md) |
+| Inspecting architecture & diagrams | [`ARCHITECTURE.md`](ARCHITECTURE.md), [`docs/decisions.md`](docs/decisions.md), & [`docs/build-journal.md`](docs/build-journal.md) |
+| Changing code or running as an agent | [`AGENTS.md`](AGENTS.md), [`docs/development.md`](docs/development.md), & [`docs/deviations.md`](docs/deviations.md) |
 | Deploying or configuring environment vars | [`docs/deployment.md`](docs/deployment.md), [`docs/environment.md`](docs/environment.md), [`docs/api.md`](docs/api.md) |
 | Auditing security & UI design | [`docs/security.md`](docs/security.md), [`docs/ui.md`](docs/ui.md), [`docs/README.md`](docs/README.md) |
 

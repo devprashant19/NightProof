@@ -14,6 +14,8 @@ Reference pages for NightProof architecture, operations, API routes, deployment,
 | [Security & Threat Model](security.md) | Hook locks, capability matrix, memory gate, lineage checks |
 | [UI & Visual Architecture](ui.md) | WebGL story canvas, Mission Control routes, font bundling |
 | [Engineering Decisions](decisions.md) | Key architectural tradeoffs and links to [ADR Log](../decision.md) |
+| [Engineering Build Journal](build-journal.md) | Milestones, SonarQube catches, and verified runtime fixes |
+| [Runtime Deviations](deviations.md) | Local SDK, Node version, sandbox, and target repo deviations |
 | [Troubleshooting](troubleshooting.md) | Real build, Windows SWC, and CI errors with fixes |
 | [Contributing](../CONTRIBUTING.md) | Local branch workflow and pre-push checks |
 | [Security Policy](../SECURITY.md) | Vulnerability reporting procedure |

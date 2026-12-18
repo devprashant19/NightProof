@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "checkedAt": "2026-12-18T16:39:55.186Z",
+  "checkedAt": "2026-12-18T17:54:26.869Z",
   "ledger": {
     "valid": true,
     "totalEntries": 16,
@@ -8,8 +8,8 @@
     "reason": "Verified 16 hash-chained Omega Proof Receipts"
   },
   "sonarGate": {
-    "status": "NONE",
-    "details": "The operation was aborted due to timeout"
+    "status": "OK",
+    "details": "SonarCloud gate=OK conditions=6"
   },
   "shift": {
     "shift_id": "shift-2026-12-17",

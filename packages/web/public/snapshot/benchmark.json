@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-18T16:39:48.798Z",
+  "generatedAt": "2026-12-18T17:54:23.498Z",
   "shiftId": "shift-2026-12-17",
   "noiseReductionPct": 53.8,
   "zeroRepeatRecoveryPct": 100,
   "costPerVerifiedPrUsd": 0.000602,
-  "avgPrReadinessScore": 80,
+  "avgPrReadinessScore": 87.5,
   "gateVerifiedRatePct": 21.6,
   "totalAlerts": 80,
   "silencedVexCount": 43,

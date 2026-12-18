@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T16:39:48.786Z",
+  "generatedAt": "2026-12-18T17:54:23.485Z",
   "shift": {
     "shift_id": "shift-2026-12-17",
     "started_at": "2026-12-17T15:32:47.397Z",
@@ -19,6 +19,20 @@
     "quarantinedCount": 0
   },
   "greenPrs": [
+    {
+      "jobId": "job-cve-2019-18413-ee002eea1d857345",
+      "repo": "devprashant19/express-typescript-starter",
+      "cveId": "CVE-2019-18413",
+      "packageName": "class-validator",
+      "cvss": 9.8,
+      "prUrl": "https://github.com/devprashant19/express-typescript-starter/pull/1",
+      "branchName": "nightproof/job-cve-2019-18413-ee002eea1d857345",
+      "receiptIds": [
+        "opr-de03d379220e75ae",
+        "opr-38ccb2a5bc89c54b"
+      ],
+      "approvalStatus": "waiting"
+    },
     {
       "jobId": "job-ghsa-2464-fhr4-w9xw-60aa36f42935815b",
       "repo": "devprashant19/leetcode-clone-youtube",
@@ -48,16 +62,16 @@
       "approvalStatus": "waiting"
     },
     {
-      "jobId": "job-cve-2019-18413-ee002eea1d857345",
-      "repo": "devprashant19/express-typescript-starter",
-      "cveId": "CVE-2019-18413",
-      "packageName": "class-validator",
-      "cvss": 9.8,
-      "prUrl": null,
-      "branchName": "nightproof/job-cve-2019-18413-ee002eea1d857345",
+      "jobId": "job-cve-2026-42264-016e144604153a14",
+      "repo": "devprashant19/lyricstify",
+      "cveId": "CVE-2026-42264",
+      "packageName": "axios",
+      "cvss": 9,
+      "prUrl": "https://github.com/devprashant19/lyricstify/pull/2",
+      "branchName": "nightproof/job-cve-2026-42264-016e144604153a14",
       "receiptIds": [
-        "opr-de03d379220e75ae",
-        "opr-38ccb2a5bc89c54b"
+        "opr-30981ed766ec6646",
+        "opr-686f8d9584dcc642"
       ],
       "approvalStatus": "waiting"
     },
@@ -67,25 +81,11 @@
       "cveId": "CVE-2026-92081",
       "packageName": "fastify",
       "cvss": 9,
-      "prUrl": null,
+      "prUrl": "https://github.com/devprashant19/fastify-typescript/pull/1",
       "branchName": "nightproof/job-cve-2026-92081-aced341901a1b718",
       "receiptIds": [
         "opr-ca4dd445e5c4341d",
         "opr-94ff8336e0b6b3e8"
-      ],
-      "approvalStatus": "waiting"
-    },
-    {
-      "jobId": "job-cve-2026-42264-016e144604153a14",
-      "repo": "devprashant19/lyricstify",
-      "cveId": "CVE-2026-42264",
-      "packageName": "axios",
-      "cvss": 9,
-      "prUrl": null,
-      "branchName": "nightproof/job-cve-2026-42264-016e144604153a14",
-      "receiptIds": [
-        "opr-30981ed766ec6646",
-        "opr-686f8d9584dcc642"
       ],
       "approvalStatus": "waiting"
     },

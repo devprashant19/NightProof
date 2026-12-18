@@ -1,7 +1,7 @@
 {
   "otel": {
     "protocol": "nightproof-otel/v1",
-    "generatedAt": "2026-12-18T16:39:50.428Z",
+    "generatedAt": "2026-12-18T17:54:25.617Z",
     "spanCount": 120,
     "spans": [
       {
@@ -2512,9 +2512,9 @@
       {
         "workerId": "node-1",
         "acquiredRepos": [
-          "devprashant19/express-typescript-starter",
-          "devprashant19/fastify-typescript",
           "devprashant19/lyricstify",
+          "devprashant19/fastify-typescript",
+          "devprashant19/express-typescript-starter",
           "devprashant19/leetcode-clone-youtube"
         ],
         "deniedRepos": [],
@@ -2526,9 +2526,9 @@
         "acquiredRepos": [],
         "deniedRepos": [
           "devprashant19/fastify-typescript",
-          "devprashant19/lyricstify",
+          "devprashant19/express-typescript-starter",
           "devprashant19/leetcode-clone-youtube",
-          "devprashant19/express-typescript-starter"
+          "devprashant19/lyricstify"
         ],
         "processedJobs": 0,
         "released": true
@@ -2537,9 +2537,9 @@
         "workerId": "node-3",
         "acquiredRepos": [],
         "deniedRepos": [
-          "devprashant19/lyricstify",
-          "devprashant19/leetcode-clone-youtube",
           "devprashant19/express-typescript-starter",
+          "devprashant19/leetcode-clone-youtube",
+          "devprashant19/lyricstify",
           "devprashant19/fastify-typescript"
         ],
         "processedJobs": 0,
@@ -2547,7 +2547,38 @@
       }
     ]
   },
-  "ciWatch": [],
+  "ciWatch": [
+    {
+      "jobId": "job-cve-2026-42264-016e144604153a14",
+      "cveId": "CVE-2026-42264",
+      "repo": "devprashant19/lyricstify",
+      "prUrl": "https://github.com/devprashant19/lyricstify/pull/2",
+      "tirionSessionId": "tirion-job-cve-2026-42264-016e144604153a14-1797534950544",
+      "stage": "STAGE_5A_PR_WAITING",
+      "gateStatus": "waiting",
+      "watchCommand": "tirion pr watch https://github.com/devprashant19/lyricstify/pull/2 --once --json"
+    },
+    {
+      "jobId": "job-cve-2026-92081-aced341901a1b718",
+      "cveId": "CVE-2026-92081",
+      "repo": "devprashant19/fastify-typescript",
+      "prUrl": "https://github.com/devprashant19/fastify-typescript/pull/1",
+      "tirionSessionId": "tirion-job-cve-2026-92081-aced341901a1b718-1797534976461",
+      "stage": "STAGE_5A_PR_WAITING",
+      "gateStatus": "waiting",
+      "watchCommand": "tirion pr watch https://github.com/devprashant19/fastify-typescript/pull/1 --once --json"
+    },
+    {
+      "jobId": "job-cve-2019-18413-ee002eea1d857345",
+      "cveId": "CVE-2019-18413",
+      "repo": "devprashant19/express-typescript-starter",
+      "prUrl": "https://github.com/devprashant19/express-typescript-starter/pull/1",
+      "tirionSessionId": "tirion-job-cve-2019-18413-ee002eea1d857345-1797521769137",
+      "stage": "STAGE_5A_PR_WAITING",
+      "gateStatus": "waiting",
+      "watchCommand": "tirion pr watch https://github.com/devprashant19/express-typescript-starter/pull/1 --once --json"
+    }
+  ],
   "automations": [
     "nightly-cve-triage.toml",
     "sonar-gate-watch.toml"
