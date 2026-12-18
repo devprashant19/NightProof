@@ -1,16 +1,29 @@
 @import "tailwindcss";
+@import "../styles/nightproof-theme.css";
+@import "../story/story.css";
 
 :root {
   color-scheme: dark;
 }
 
 body {
-  background-color: #090d16;
-  color: #e2e8f0;
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
 }
 
 ::selection {
-  background-color: rgba(16, 185, 129, 0.28);
-  color: #f8fafc;
+  background: rgba(56, 189, 248, 0.32);
+}
+
+code,
+kbd,
+pre,
+.font-mono {
+  font-family: var(--font-mono);
+  font-variant-ligatures: none;
+}
+
+.font-display {
+  font-family: var(--font-display);
 }

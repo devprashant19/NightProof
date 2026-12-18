@@ -1,22 +1,43 @@
 import type { Metadata } from 'next';
-import { Geist, JetBrains_Mono } from 'next/font/google';
+import { Caveat, IBM_Plex_Mono, IBM_Plex_Sans, Outfit } from 'next/font/google';
 import './globals.css';
 import { Shell } from '@/components/Shell';
 
-const geistSans = Geist({
+const outfit = Outfit({
   subsets: ['latin'],
-  variable: '--font-sans',
+  weight: ['300', '400', '500', '600'],
+  variable: '--font-outfit',
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const plexSans = IBM_Plex_Sans({
   subsets: ['latin'],
-  variable: '--font-mono',
+  weight: ['400', '500', '600'],
+  variable: '--font-ibm-plex-sans',
+});
+
+const plexMono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  variable: '--font-ibm-plex-mono',
+});
+
+const caveat = Caveat({
+  subsets: ['latin'],
+  weight: ['600'],
+  variable: '--font-caveat',
 });
 
 export const metadata: Metadata = {
-  title: 'NightProof | Autonomous CVE Reachability & Proof Mission Control',
+  title: 'NightProof | Autonomous Overnight Remediation & Cryptographic Proof Engine',
   description:
-    'Crash-safe multi-agent security engineering crew built on Sonar Tirion, SonarQube Cloud, and Future AGI Omega.',
+    'Built with Sonar Tirion + Vortex and orchestrated on Future AGI Omega: wake up to AST-proven VEX silences, worktree surgery patches, and hash-chained Quality Gate receipts.',
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/icon.svg', type: 'image/svg+xml' },
+    ],
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180' }],
+  },
 };
 
 export default function RootLayout({
@@ -25,8 +46,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${jetbrainsMono.variable} dark`}>
-      <body className="min-h-[100dvh] bg-[#090d16] text-slate-200 font-sans antialiased">
+    <html
+      lang="en"
+      className={`${outfit.variable} ${plexSans.variable} ${plexMono.variable} ${caveat.variable} dark`}
+    >
+      <body className="min-h-[100dvh] bg-[#04070f] text-[#eef6ff] antialiased">
         <Shell>{children}</Shell>
       </body>
     </html>

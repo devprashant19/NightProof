@@ -1,5 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <rect width="32" height="32" rx="7" fill="#090d16" />
-  <path d="M16 4L25 8V15C25 21 21 25.5 16 28C11 25.5 7 21 7 15V8L16 4Z" fill="#0c1322" stroke="#10b981" stroke-width="2" />
-  <path d="M12 16L15 19L21 13" stroke="#34d399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <radialGradient id="np-bg" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#0c1c3d" />
+      <stop offset="100%" stop-color="#04070f" />
+    </radialGradient>
+    <linearGradient id="np-ring" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7dd3fc" />
+      <stop offset="35%" stop-color="#1d6fa5" />
+      <stop offset="70%" stop-color="#1e40af" />
+      <stop offset="100%" stop-color="#00e5ff" />
+    </linearGradient>
+    <radialGradient id="np-core" cx="44%" cy="40%" r="58%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32" />
+      <stop offset="65%" stop-color="#1d4ed8" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#04070f" stop-opacity="0.72" />
+    </radialGradient>
+    <linearGradient id="np-laser" x1="6" y1="22" x2="58" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00e5ff" />
+      <stop offset="48%" stop-color="#a7f3d0" />
+      <stop offset="100%" stop-color="#34f5a5" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#np-bg)" />
+  <circle cx="32" cy="32" r="22" fill="url(#np-core)" />
+  <circle cx="32" cy="32" r="19" stroke="url(#np-ring)" stroke-width="5.5" />
+  <path d="M18 19 A19 19 0 0 1 39 14" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" opacity="0.9" />
+  <path d="M46 44 A19 19 0 0 1 25 50" stroke="#00e5ff" stroke-width="2" stroke-linecap="round" opacity="0.85" />
+  <path d="M6 21 L23 28.5" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" opacity="0.92" />
+  <path d="M41 35.5 L58 43" stroke="#34f5a5" stroke-width="2.6" stroke-linecap="round" />
+  <path d="M22 28 L42 36" stroke="url(#np-laser)" stroke-width="2.1" stroke-linecap="round" opacity="0.95" />
+  <circle cx="42.5" cy="36.2" r="2.2" fill="#34f5a5" />
 </svg>
