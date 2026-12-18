@@ -26,8 +26,8 @@ const TERMS = [
   },
 ] as const;
 
-export function GlossaryBar() {
-  const [open, setOpen] = useState(false);
+export function GlossaryBar({ initialOpen = false }: { initialOpen?: boolean } = {}) {
+  const [open, setOpen] = useState(initialOpen);
 
   return (
     <div className="border border-slate-800/80 rounded-lg bg-[#0b111e]">

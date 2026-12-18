@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { fetchApi, formatUsd } from '@/lib/api';
 import { CountUp, Spotlight } from '@/components/fx';
 
-interface BenchmarkPayload {
+export interface BenchmarkPayload {
   noiseReductionPct: number;
   zeroRepeatRecoveryPct: number;
   costPerVerifiedPrUsd: number;
@@ -14,14 +14,19 @@ interface BenchmarkPayload {
   ledgerValid: boolean;
 }
 
-export function BenchmarkScorecard() {
-  const [card, setCard] = useState<BenchmarkPayload | null>(null);
+export function BenchmarkScorecard({
+  initialCard = null,
+}: {
+  initialCard?: BenchmarkPayload | null;
+}) {
+  const [card, setCard] = useState<BenchmarkPayload | null>(initialCard);
 
   useEffect(() => {
+    if (initialCard) return;
     fetchApi<BenchmarkPayload>('/api/benchmark')
       .then(setCard)
       .catch(() => null);
-  }, []);
+  }, [initialCard]);
 
   if (!card) return null;
 

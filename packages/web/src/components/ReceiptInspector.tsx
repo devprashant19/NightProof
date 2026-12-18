@@ -5,6 +5,7 @@ import { CaretDown, CaretUp } from '@phosphor-icons/react';
 
 export function ReceiptInspector({
   receipt,
+  initialOpen = false,
 }: {
   receipt: {
     protocol?: string;
@@ -13,8 +14,9 @@ export function ReceiptInspector({
     checks?: Array<{ id: string; status: string; assertions: string[] }>;
     integrity?: { algorithm?: string; sha256?: string };
   } | null | undefined;
+  initialOpen?: boolean;
 }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(initialOpen);
   if (!receipt) return null;
 
   return (
