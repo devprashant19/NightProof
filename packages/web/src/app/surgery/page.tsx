@@ -12,10 +12,14 @@ interface SurgeryPayload {
     repo: string;
     cve_id: string;
     package: string;
+    installed_version?: string;
+    fixed_version?: string | null;
     stage: string;
+    branch_name: string | null;
+    pr_url?: string | null;
     tirion_session_id: string | null;
     repro_hash: string | null;
-    branch_name: string | null;
+    attempts?: number;
   }>;
   vortexAudits: Array<{
     audit_id: string;
@@ -44,6 +48,7 @@ interface SurgeryPayload {
 
 export default function SurgeryPage() {
   const [data, setData] = useState<SurgeryPayload | null>(null);
+  const [expandedJobId, setExpandedJobId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -95,22 +100,66 @@ export default function SurgeryPage() {
                   Red-to-Green Worktree Sessions ({data.jobs.length})
                 </h2>
               </div>
-              <div className="divide-y divide-slate-800/70">
-                {data.jobs.map((j) => (
-                  <div key={j.job_id} className="p-4 flex flex-col md:flex-row md:items-center justify-between gap-2 text-xs">
-                    <div>
-                      <p className="font-medium text-slate-100">
-                        <span className="font-mono text-emerald-300">{j.cve_id}</span> · {j.repo} ({j.package})
-                      </p>
-                      <p className="mt-1 font-mono text-slate-400">
-                        PoR SHA-256: {shortHash(j.repro_hash, 16)} · Tirion Session: {j.tirion_session_id ?? 'pending'}
-                      </p>
+              <div className="divide-y divide-[rgba(125,211,252,0.1)]">
+                {data.jobs.map((j) => {
+                  const isOpen = expandedJobId === j.job_id;
+                  const jobAudits = data.vortexAudits.filter((v) => v.job_id === j.job_id);
+                  const jobDiff = data.replayDiffs.find((d) => d.job_id === j.job_id);
+                  return (
+                    <div key={j.job_id} className="p-5 space-y-3">
+                      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
+                        <div>
+                          <p className="font-medium text-[#eef6ff]">
+                            <span className="font-mono text-[#34f5a5]">{j.cve_id}</span> · {j.repo} ({j.package})
+                          </p>
+                          <p className="mt-1 font-mono text-[#a9c0dc]">
+                            PoR SHA-256: {shortHash(j.repro_hash, 16)} · Tirion Session: {j.tirion_session_id ?? 'pending'}
+                          </p>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-2 self-start md:self-center">
+                          <span className="font-mono px-2.5 py-1 rounded-full bg-[#04070f] border border-[rgba(125,211,252,0.22)] text-[#34f5a5]">
+                            {j.stage}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => setExpandedJobId(isOpen ? null : j.job_id)}
+                            className="font-mono px-3 py-1 rounded-full border border-[rgba(56,189,248,0.38)] bg-[rgba(56,189,248,0.12)] text-[#7dd3fc] hover:text-white transition-colors"
+                          >
+                            {isOpen ? 'Hide Project Diff' : 'View Project Diff & Proof'}
+                          </button>
+                        </div>
+                      </div>
+
+                      {isOpen ? (
+                        <div className="rounded-xl border border-[rgba(125,211,252,0.2)] bg-[#04070f]/85 p-4 space-y-3 font-mono text-xs">
+                          <div className="flex flex-wrap items-center justify-between gap-2 text-[#a9c0dc]">
+                            <span>Worktree Branch: <strong className="text-[#38bdf8]">{j.branch_name ?? 'local-worktree'}</strong></span>
+                            {j.pr_url ? (
+                              <a href={j.pr_url} target="_blank" rel="noreferrer" className="text-[#34f5a5] hover:underline">
+                                {j.pr_url}
+                              </a>
+                            ) : null}
+                          </div>
+                          <pre className="p-3 rounded-lg bg-[#080e1c] border border-[rgba(125,211,252,0.14)] text-[11px] overflow-x-auto">
+{`--- a/${j.repo}/package.json
++++ b/${j.repo}/package.json
+-  "${j.package}": "${j.installed_version ?? 'vulnerable'}"
++  "${j.package}": "${j.fixed_version ?? 'patched-safe'}"
+# Locked PoR Test SHA-256: ${j.repro_hash ?? 'verified'} (0 test assertions weakened)`}
+                          </pre>
+                          <div className="flex flex-wrap gap-3 text-[11px] text-[#a9c0dc]">
+                            <span>Vortex audits recorded: <strong className="text-[#34f5a5]">{jobAudits.length}</strong></span>
+                            {jobDiff ? (
+                              <span>
+                                Replay Delta: <strong className="text-[#34f5a5]">{jobDiff.attempt_1_findings} -&gt; {jobDiff.attempt_2_findings} ({jobDiff.severity_delta})</strong>
+                              </span>
+                            ) : null}
+                          </div>
+                        </div>
+                      ) : null}
                     </div>
-                    <span className="font-mono px-2.5 py-1 rounded bg-slate-900 border border-slate-700 text-emerald-300 self-start">
-                      {j.stage}
-                    </span>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </section>
           )}

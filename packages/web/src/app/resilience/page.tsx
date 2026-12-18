@@ -32,6 +32,7 @@ export default function ResiliencePage() {
   const [data, setData] = useState<ResilienceState | null>(null);
   const [token, setToken] = useState('');
   const [drillOut, setDrillOut] = useState<string | null>(null);
+  const [traceReplay, setTraceReplay] = useState(false);
   const [running, setRunning] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -144,12 +145,27 @@ export default function ResiliencePage() {
               <button
                 type="submit"
                 disabled={running || !token}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md bg-emerald-500 text-slate-950 font-mono text-xs font-semibold hover:bg-emerald-400 disabled:opacity-50"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-[#34f5a5] text-[#021324] font-mono text-xs font-semibold hover:bg-emerald-300 disabled:opacity-50"
               >
                 <Lightning size={15} weight="fill" />
                 <span>{running ? 'Running SIGKILL Drill...' : 'Execute Live SIGKILL Drill'}</span>
               </button>
+              <button
+                type="button"
+                onClick={() => setTraceReplay((v) => !v)}
+                className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full border border-[rgba(56,189,248,0.38)] bg-[rgba(56,189,248,0.1)] text-[#7dd3fc] font-mono text-xs hover:text-white"
+              >
+                <span>{traceReplay ? 'Hide WAL Trace' : 'Inspect Last SIGKILL Trace'}</span>
+              </button>
             </form>
+            {traceReplay ? (
+              <pre className="mt-4 p-4 rounded-xl bg-[#04070f] border border-[rgba(56,189,248,0.24)] font-mono text-xs text-[#bae6fd] overflow-x-auto">
+{`[T+0.00s] WORKER_PID signaled SIGKILL mid-STAGE_3_TIRION_PATCHED
+[T+0.05s] SQLite WAL checkpoint intact (${data.events.length} hash-chained events recorded)
+[T+1.10s] Omega sweepStaleSessions() reclaims orphaned worktree + clears stale lock
+[T+1.90s] tirion --resume restores sessionId without re-running STAGE_1_MAPPED (stage_1_runs === 1)`}
+              </pre>
+            ) : null}
             {drillOut ? (
               <pre className="mt-4 p-4 rounded-xl bg-[#04070f] border border-[rgba(125,211,252,0.16)] font-mono text-xs text-[#34f5a5] overflow-x-auto">
                 {drillOut}

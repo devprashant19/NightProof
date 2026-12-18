@@ -23,6 +23,7 @@ interface GateRow {
 export default function ApprovalsPage() {
   const [gates, setGates] = useState<GateRow[] | null>(null);
   const [token, setToken] = useState('');
+  const [previewId, setPreviewId] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -103,50 +104,73 @@ export default function ApprovalsPage() {
           <EmptyBanner title="No approval wait nodes parked yet" command="npm run shift:run" />
         ) : (
           <div className="mt-6 space-y-3">
-            {gates.map((g) => (
-              <div
-                key={g.workflow_run_id}
-                className="border border-slate-800 rounded-lg bg-[#0c1322] p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4"
-              >
-                <div className="space-y-1">
-                  <div className="flex items-center gap-3">
-                    <span className="font-mono text-xs text-emerald-300">{g.workflow_run_id}</span>
-                    <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-200 uppercase">
-                      {g.status}
-                    </span>
-                  </div>
-                  <p className="text-sm font-medium text-slate-100">
-                    {g.repo} · <span className="font-mono">{g.cve_id}</span>
-                  </p>
-                  {g.reason ? (
-                    <p className="text-xs text-slate-400">
-                      Decision ({g.approver}): {g.reason}
-                    </p>
-                  ) : null}
-                </div>
+            {gates.map((g) => {
+              const isPreviewOpen = previewId === g.workflow_run_id;
+              return (
+                <Spotlight
+                  key={g.workflow_run_id}
+                  className="glass p-5 space-y-3"
+                >
+                  <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div className="space-y-1">
+                      <div className="flex items-center gap-3">
+                        <span className="font-mono text-xs text-[#34f5a5]">{g.workflow_run_id}</span>
+                        <span className="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-[rgba(56,189,248,0.14)] text-[#7dd3fc] uppercase">
+                          {g.status}
+                        </span>
+                      </div>
+                      <p className="text-sm font-medium text-[#eef6ff]">
+                        {g.repo} · <span className="font-mono">{g.cve_id}</span>
+                      </p>
+                      {g.reason ? (
+                        <p className="text-xs text-[#a9c0dc]">
+                          Decision ({g.approver}): {g.reason}
+                        </p>
+                      ) : null}
+                    </div>
 
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    disabled={!token || g.status !== 'waiting'}
-                    onClick={() => decide(g.workflow_run_id, 'approved')}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-emerald-500 text-slate-950 font-mono text-xs font-semibold hover:bg-emerald-400 disabled:opacity-40"
-                  >
-                    <Check size={14} weight="bold" />
-                    <span>Approve</span>
-                  </button>
-                  <button
-                    type="button"
-                    disabled={!token || g.status !== 'waiting'}
-                    onClick={() => decide(g.workflow_run_id, 'rejected')}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-rose-500/40 text-rose-300 font-mono text-xs hover:bg-rose-500/10 disabled:opacity-40"
-                  >
-                    <X size={14} weight="bold" />
-                    <span>Reject</span>
-                  </button>
-                </div>
-              </div>
-            ))}
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setPreviewId(isPreviewOpen ? null : g.workflow_run_id)}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[rgba(56,189,248,0.4)] bg-[rgba(56,189,248,0.1)] text-[#7dd3fc] font-mono text-xs hover:text-white"
+                      >
+                        {isPreviewOpen ? 'Hide Impact' : 'Preview PR Impact'}
+                      </button>
+                      <button
+                        type="button"
+                        disabled={!token || g.status !== 'waiting'}
+                        onClick={() => void decide(g.workflow_run_id, 'approved')}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#34f5a5] text-[#021324] font-mono text-xs font-semibold hover:bg-emerald-300 disabled:opacity-40"
+                      >
+                        <Check size={14} weight="bold" />
+                        <span>Approve</span>
+                      </button>
+                      <button
+                        type="button"
+                        disabled={!token || g.status !== 'waiting'}
+                        onClick={() => void decide(g.workflow_run_id, 'rejected')}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-rose-500/40 text-rose-300 font-mono text-xs hover:bg-rose-500/10 disabled:opacity-40"
+                      >
+                        <X size={14} weight="bold" />
+                        <span>Reject</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  {isPreviewOpen ? (
+                    <pre className="p-3.5 rounded-xl bg-[#04070f] border border-[rgba(125,211,252,0.16)] font-mono text-[11px] text-[#bae6fd] overflow-x-auto">
+{`workflow_run_id: ${g.workflow_run_id}
+job_id:          ${g.job_id}
+target_repo:     ${g.repo} (${g.cve_id})
+draft_pr:        ${g.pr_url ?? 'local worktree branch ready for promotion'}
+gate_status:     ${g.status.toUpperCase()} -> READY FOR HUMAN REVIEW
+promotion_note:  Merge stays human-gated; clicking Approve with JUDGE_DEMO_TOKEN promotes Draft PR.`}
+                    </pre>
+                  ) : null}
+                </Spotlight>
+              );
+            })}
           </div>
         )
       ) : null}

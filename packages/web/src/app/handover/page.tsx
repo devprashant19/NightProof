@@ -45,6 +45,7 @@ export default function HandoverPage() {
   const [data, setData] = useState<HandoverPayload | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [playing, setPlaying] = useState(false);
+  const [expandedPr, setExpandedPr] = useState<string | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
@@ -127,36 +128,57 @@ export default function HandoverPage() {
                 </div>
               ) : (
                 <div className="divide-y divide-[rgba(125,211,252,0.1)]">
-                  {data.greenPrs.map((pr) => (
-                    <div key={pr.jobId} className="p-4 space-y-1.5">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-xs text-[#34f5a5]">{pr.cveId}</span>
-                        <span className="font-mono text-[11px] px-2 py-0.5 rounded-full bg-[rgba(52,245,165,0.14)] text-[#6ee7b7] border border-[rgba(52,245,165,0.32)]">
-                          {pr.approvalStatus.toUpperCase()}
-                        </span>
-                      </div>
-                      <p className="text-sm font-medium text-[#eef6ff]">
-                        {pr.repo} · <span className="font-mono">{pr.packageName}</span> (CVSS {pr.cvss})
-                      </p>
-                      <p className="font-mono text-xs text-[#a9c0dc]">
-                        Receipts: {pr.receiptIds.join(', ') || 'pending'}
-                      </p>
-                      {pr.prUrl ? (
-                        <a
-                          href={pr.prUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-block text-xs font-mono text-[#38bdf8] hover:underline"
-                        >
-                          {pr.prUrl}
-                        </a>
-                      ) : (
-                        <p className="font-mono text-xs text-[#6f88a8]">
-                          Local worktree branch: {pr.branchName ?? 'ready'}
+                  {data.greenPrs.map((pr) => {
+                    const isOpen = expandedPr === pr.jobId;
+                    return (
+                      <div key={pr.jobId} className="p-4 space-y-2">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-mono text-xs text-[#34f5a5]">{pr.cveId}</span>
+                          <div className="flex items-center gap-2">
+                            <span className="font-mono text-[11px] px-2 py-0.5 rounded-full bg-[rgba(52,245,165,0.14)] text-[#6ee7b7] border border-[rgba(52,245,165,0.32)]">
+                              {pr.approvalStatus.toUpperCase()}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => setExpandedPr(isOpen ? null : pr.jobId)}
+                              className="font-mono text-[11px] px-2.5 py-0.5 rounded-full border border-[rgba(56,189,248,0.35)] text-[#7dd3fc] hover:text-white"
+                            >
+                              {isOpen ? 'Hide Impact' : 'Show Changes'}
+                            </button>
+                          </div>
+                        </div>
+                        <p className="text-sm font-medium text-[#eef6ff]">
+                          {pr.repo} · <span className="font-mono">{pr.packageName}</span> (CVSS {pr.cvss})
                         </p>
-                      )}
-                    </div>
-                  ))}
+                        <p className="font-mono text-xs text-[#a9c0dc]">
+                          Receipts: {pr.receiptIds.join(', ') || 'pending'}
+                        </p>
+                        {pr.prUrl ? (
+                          <a
+                            href={pr.prUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-block text-xs font-mono text-[#38bdf8] hover:underline"
+                          >
+                            {pr.prUrl}
+                          </a>
+                        ) : (
+                          <p className="font-mono text-xs text-[#6f88a8]">
+                            Local worktree branch: {pr.branchName ?? 'ready'}
+                          </p>
+                        )}
+                        {isOpen ? (
+                          <pre className="p-3 rounded-lg bg-[#04070f] border border-[rgba(125,211,252,0.16)] font-mono text-[11px] text-[#bae6fd] overflow-x-auto">
+{`job: ${pr.jobId}
+branch: ${pr.branchName ?? 'nightproof/patch'}
+package upgraded: ${pr.packageName} (CVSS ${pr.cvss} mitigated)
+verified receipts: ${pr.receiptIds.join(' + ')}
+human gate: ${pr.approvalStatus}`}
+                          </pre>
+                        ) : null}
+                      </div>
+                    );
+                  })}
                 </div>
               )}
             </Spotlight>

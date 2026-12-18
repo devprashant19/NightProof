@@ -157,6 +157,10 @@ export default function ReachabilityPage() {
             <EmptyBanner title="No CVE reachability records match this filter" command="npm run scan:targets" />
           ) : (
             <Spotlight className="glass overflow-x-auto">
+              <div className="px-4 py-2.5 border-b border-[rgba(125,211,252,0.12)] flex items-center justify-between font-mono text-[11px] text-[#7dd3fc]">
+                <span>SHOWING {jobs.length} OF {data.jobs.length} ADVISORIES</span>
+                <span>ACTIVE FILTER: {filter}</span>
+              </div>
               <table className="w-full text-left text-xs">
                 <thead className="border-b border-[rgba(125,211,252,0.16)] font-mono text-[#7dd3fc] bg-[#04070f]/75">
                   <tr>

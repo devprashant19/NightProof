@@ -8,11 +8,18 @@ import type { StoryScene } from '../engine/types';
 function CopyPill({ command }: { command: string }) {
   const [done, setDone] = useState(false);
 
-  const onCopy = () => {
-    if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      void navigator.clipboard.writeText(command);
+  const onCopy = async () => {
+    try {
+      if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(command);
+      }
+    } catch {
+      // Clipboard write may be restricted in headless contexts; still provide visual feedback cleanly
+    } finally {
       setDone(true);
-      window.setTimeout(() => setDone(false), 1600);
+      if (typeof window !== 'undefined') {
+        window.setTimeout(() => setDone(false), 1600);
+      }
     }
   };
 
@@ -20,7 +27,7 @@ function CopyPill({ command }: { command: string }) {
     <div className="st-cmd">
       <span className="text-[#6f88a8] font-mono select-none">$</span>
       <code>{command}</code>
-      <button type="button" className={`st-copy ${done ? 'is-done' : ''}`} onClick={onCopy}>
+      <button type="button" className={`st-copy ${done ? 'is-done' : ''}`} onClick={() => void onCopy()}>
         {done ? 'Copied' : 'Copy'}
       </button>
     </div>
