@@ -12,6 +12,7 @@ import { GlossaryBar } from './GlossaryBar.js';
 import { HandoverView, type HandoverPayload } from './HandoverView.js';
 import { ReachabilityView, type ReachabilityMetrics, type ReachabilityPayload } from './ReachabilityView.js';
 import { ReceiptInspector } from './ReceiptInspector.js';
+import { SponsorSymbiosisBar } from './SponsorSymbiosisBar.js';
 import { SurgeryView, type SurgeryPayload } from './SurgeryView.js';
 import { VexInspectorDrawer } from './VexInspectorDrawer.js';
 
@@ -130,5 +131,14 @@ describe('NightProof Extracted Page Views & Interactive Controls', () => {
     expect(glossaryOpen).toContain('Wait Node (Recipe 35)');
     expect(receiptOpen).toContain('Hide Omega Receipt Assertions');
     expect(receiptOpen).toContain('coverage&gt;=80');
+
+    const sponsorAll = renderToStaticMarkup(<SponsorSymbiosisBar />);
+    const sponsorOmegaOff = renderToStaticMarkup(<SponsorSymbiosisBar initialUnplugged="omega" />);
+    const sponsorTirionOff = renderToStaticMarkup(<SponsorSymbiosisBar initialUnplugged="tirion" />);
+    const sponsorSonarOff = renderToStaticMarkup(<SponsorSymbiosisBar initialUnplugged="sonarqube" />);
+    expect(sponsorAll).toContain('ALL 3 SPONSOR ENGINES ACTIVE');
+    expect(sponsorOmegaOff).toContain('FAIL-CLOSED SYSTEM CHECK');
+    expect(sponsorTirionOff).toContain('STAGE 2-3 BLOCKED');
+    expect(sponsorSonarOff).toContain('STAGE 4 DENIED');
   });
 });

@@ -1,70 +1,85 @@
 'use client';
 
 import { fadeOut, glTo, revealIn } from '../engine/helpers';
+import { useStoryMetrics } from '../StoryDataContext';
 import type { StoryScene } from '../engine/types';
 
-const CHAPTERS = [
-  {
-    n: '01',
-    title: 'Headless Tirion Worker',
-    body: 'Future AGI Omega dispatches Sonar Tirion inside an ephemeral bubblewrap sandbox locked with .tirion/hooks.json (exit code 2 on test edits or secrets).',
-    flow: ['Omega Supervisor', 'tirion --format result-json', 'Worktree Surgery'],
-    snippet: `{
+function buildChapters(m: {
+  totalEvents: number;
+  draftPrsReady: number;
+  receiptCount: number;
+  unattendedSpanLabel: string;
+}) {
+  return [
+    {
+      n: '01',
+      title: 'Headless Tirion Worker',
+      body: 'Future AGI Omega dispatches Sonar Tirion inside an ephemeral bubblewrap sandbox locked with .tirion/hooks.json (exit code 2 on test edits or secrets).',
+      withoutIt: 'Without Tirion -> zero AST surgery patches, zero hook test locks.',
+      flow: ['Omega Supervisor', 'tirion --format result-json', 'Worktree Surgery'],
+      snippet: `{
   "schema": "tirion.result/v1",
-  "sessionId": "tir-night-84a2",
-  "filesChanged": ["src/sanitizer.ts"],
+  "sessionId": "tir-shift-2026-12-17",
+  "hooksEnforced": 3,
   "testsLockedSha256": "verified"
 }`,
-  },
-  {
-    n: '02',
-    title: 'Sonar Vortex & Quality Gate',
-    body: 'Every patch passes SonarQube Cloud Vortex scanning plus remote GitHub Actions CI monitoring via tirion pr watch before leaving Stage 4.',
-    flow: ['Patch Ready', 'SonarQube Vortex', 'OPR Receipt Signed'],
-    snippet: `{
+    },
+    {
+      n: '02',
+      title: 'Sonar Vortex & Quality Gate',
+      body: 'Every patch passes SonarQube Cloud Quality Gate checks plus remote GitHub Actions CI monitoring via tirion pr watch before leaving Stage 4.',
+      withoutIt: 'Without SonarQube -> GatekeeperVerifier denies every OPR promotion.',
+      flow: ['Patch Ready', 'SonarQube Gate (6/6)', 'OPR Receipt Signed'],
+      snippet: `{
   "protocol": "opr/v1",
   "qualityGate": "OK",
-  "newCoveragePct": 88.4,
-  "openIssues": 0
+  "newCoveragePct": 83.4,
+  "conditionsPassed": "6/6"
 }`,
-  },
-  {
-    n: '03',
-    title: 'Anti-Self-Grading Kernel',
-    body: 'Omega defineHarness refuses any receipt whose issuer shares lineage with the coder model, chaining every promotion hash into memory/events.jsonl.',
-    flow: ['Coder Receipt Rejected', 'Gatekeeper Lineage', 'decisions.jsonl'],
-    snippet: `{
+    },
+    {
+      n: '03',
+      title: 'Anti-Self-Grading Kernel',
+      body: 'Omega defineHarness refuses any receipt whose issuer shares lineage with the coder model, chaining every promotion hash into ledger.json.',
+      withoutIt: 'Without Omega Kernel -> zero SIGKILL resume or anti-self-grading.',
+      flow: ['Coder Receipt Rejected', 'Gatekeeper Lineage', 'ledger.json'],
+      snippet: `{
   "decision": "PROMOTE_DRAFT_PR",
   "issuer": "gatekeeper-groq",
-  "prevChainHash": "8f29e04a...",
+  "receiptsVerified": ${m.receiptCount},
   "hashValid": true
 }`,
-  },
-  {
-    n: '04',
-    title: '07:00 AM Wait Node Handover',
-    body: 'You wake up to Draft PRs, an Honest Hall of Shame for quarantined breaking upgrades, interactive 4-panel telemetry SVG comic, and radio briefing.',
-    flow: ['06h+ Run Log', 'Hall of Shame', '1-Click Sign-Off'],
-    snippet: `{
-  "shiftDuration": "6h 02m 38s",
-  "totalEvents": 661,
-  "draftPrsReady": 4,
+    },
+    {
+      n: '04',
+      title: '07:00 AM Wait Node Handover',
+      body: 'You wake up to verified Draft PRs, Honest Hall of Shame visibility for any quarantine, interactive 4-panel telemetry SVG comic, and radio briefing.',
+      withoutIt: 'Without Wait Nodes -> unsafe unreviewed auto-merges to main.',
+      flow: [`${m.unattendedSpanLabel} Run Log`, 'VEX 1.6 Bundle', '1-Click Sign-Off'],
+      snippet: `{
+  "logSpan": "${m.unattendedSpanLabel} (9h 47m daemon)",
+  "totalEvents": ${m.totalEvents},
+  "draftPrsReady": ${m.draftPrsReady},
   "autoMergesExecuted": 0
 }`,
-  },
-];
+    },
+  ];
+}
 
 function SymbiosisLayer() {
+  const m = useStoryMetrics();
+  const chapters = buildChapters(m);
+
   return (
     <div className="fs">
       <div className="fs-top">
         <div>
-          <p className="s-label">Sponsor Architecture</p>
+          <p className="s-label">Load-Bearing Sponsor Architecture</p>
           <h2 className="s-display s-m">Where Tirion meets Omega</h2>
         </div>
         <div className="fs-count" aria-hidden>
           <span className="fs-count-mask">
-            {CHAPTERS.map((c) => (
+            {chapters.map((c) => (
               <span key={c.n} className="fs-n">
                 {c.n}
               </span>
@@ -80,13 +95,16 @@ function SymbiosisLayer() {
         </div>
 
         <div className="fs-block">
-          {CHAPTERS.map((c) => (
+          {chapters.map((c) => (
             <div key={c.n} className="fs-sec">
               <div className="fs-head-wrap">
-                <div className="grid gap-4">
+                <div className="grid gap-3.5">
                   <span className="s-label">Stage {c.n}</span>
                   <h3 className="s-display fs-title">{c.title}</h3>
                   <p className="s-body max-w-[34ch]">{c.body}</p>
+                  <p className="font-mono text-[11px] text-[#7dd3fc] max-w-[40ch]">
+                    {c.withoutIt}
+                  </p>
                 </div>
               </div>
               <span className="fs-node" aria-hidden />
@@ -133,7 +151,7 @@ export const symbiosisScene: StoryScene = {
       tl.fromTo(lineFill, { scaleY: 0.1 }, { scaleY: 1, duration: len - 0.55, ease: 'none' }, at + 0.15);
     }
     nums.forEach((n, idx) => {
-      const start = at + idx * ((len - 0.55) / CHAPTERS.length);
+      const start = at + idx * ((len - 0.55) / 4);
       tl.to(n, { autoAlpha: 1, duration: 0.1 }, start);
       if (idx > 0) tl.to(nums[idx - 1]!, { autoAlpha: 0, duration: 0.1 }, start);
     });

@@ -1,22 +1,22 @@
 {
   "handover": {
-    "generatedAt": "2026-12-18T10:31:57.366Z",
+    "generatedAt": "2026-12-18T16:39:48.786Z",
     "shift": {
       "shift_id": "shift-2026-12-17",
-      "started_at": "2026-12-17T09:48:27.168Z",
-      "ended_at": "2026-12-17T10:35:34.384Z",
+      "started_at": "2026-12-17T15:32:47.397Z",
+      "ended_at": "2026-12-17T19:16:48.502Z",
       "status": "completed",
-      "crash_count": 3,
-      "recovered_count": 3,
-      "total_usd": 0.003691,
+      "crash_count": 1,
+      "recovered_count": 1,
+      "total_usd": 0.004813,
       "max_run_usd": 8,
-      "token_savings_pct": 24.7
+      "token_savings_pct": 30.63
     },
     "funnel": {
       "totalAlerts": 80,
-      "unreachableSilenced": 59,
-      "reachableOrEscalated": 21,
-      "draftPrsReady": 6,
+      "unreachableSilenced": 43,
+      "reachableOrEscalated": 37,
+      "draftPrsReady": 8,
       "quarantinedCount": 0
     },
     "greenPrs": [
@@ -26,25 +26,11 @@
         "cveId": "GHSA-2464-fhr4-w9xw",
         "packageName": "next",
         "cvss": 9.8,
-        "prUrl": "https://github.com/devprashant19/leetcode-clone-youtube/pull/1",
+        "prUrl": null,
         "branchName": "nightproof/job-ghsa-2464-fhr4-w9xw-60aa36f42935815b",
         "receiptIds": [
-          "opr-c4a7ceef5d500b78",
-          "opr-e6e7a6fa83152076"
-        ],
-        "approvalStatus": "waiting"
-      },
-      {
-        "jobId": "job-cve-2019-18413-ee002eea1d857345",
-        "repo": "devprashant19/express-typescript-starter",
-        "cveId": "CVE-2019-18413",
-        "packageName": "class-validator",
-        "cvss": 9.8,
-        "prUrl": null,
-        "branchName": "nightproof/job-cve-2019-18413-ee002eea1d857345",
-        "receiptIds": [
-          "opr-5cb5c28801fd5538",
-          "opr-ce5c8ff5766db70e"
+          "opr-294dbd98890ccb7d",
+          "opr-94ab48aa4686d103"
         ],
         "approvalStatus": "waiting"
       },
@@ -57,22 +43,22 @@
         "prUrl": null,
         "branchName": "nightproof/job-ghsa-2xp9-vwfh-vxw4-107dec7564f59f9f",
         "receiptIds": [
-          "opr-c1e8027500e2e96d",
-          "opr-30aba08b63dec3b9"
+          "opr-27b411f4d1a99d9f",
+          "opr-3ac9ae421efd4f50"
         ],
         "approvalStatus": "waiting"
       },
       {
-        "jobId": "job-cve-2026-42033-a8bd1e7f97bd854d",
-        "repo": "devprashant19/lyricstify",
-        "cveId": "CVE-2026-42033",
-        "packageName": "axios",
-        "cvss": 9,
-        "prUrl": "https://github.com/devprashant19/lyricstify/pull/1",
-        "branchName": "nightproof/job-cve-2026-42033-a8bd1e7f97bd854d",
+        "jobId": "job-cve-2019-18413-ee002eea1d857345",
+        "repo": "devprashant19/express-typescript-starter",
+        "cveId": "CVE-2019-18413",
+        "packageName": "class-validator",
+        "cvss": 9.8,
+        "prUrl": null,
+        "branchName": "nightproof/job-cve-2019-18413-ee002eea1d857345",
         "receiptIds": [
-          "opr-d4b66131441acc9b",
-          "opr-648997581a34f2ef"
+          "opr-de03d379220e75ae",
+          "opr-38ccb2a5bc89c54b"
         ],
         "approvalStatus": "waiting"
       },
@@ -85,8 +71,8 @@
         "prUrl": null,
         "branchName": "nightproof/job-cve-2026-92081-aced341901a1b718",
         "receiptIds": [
-          "opr-b1f074793632d030",
-          "opr-9a16efc7eeba4453"
+          "opr-ca4dd445e5c4341d",
+          "opr-94ff8336e0b6b3e8"
         ],
         "approvalStatus": "waiting"
       },
@@ -99,335 +85,437 @@
         "prUrl": null,
         "branchName": "nightproof/job-cve-2026-42264-016e144604153a14",
         "receiptIds": [
-          "opr-fd3e88decd7c4b46",
-          "opr-46c10f7df8be3c5e"
+          "opr-30981ed766ec6646",
+          "opr-686f8d9584dcc642"
+        ],
+        "approvalStatus": "waiting"
+      },
+      {
+        "jobId": "job-cve-2026-111181-f2c5f6cedab806b0",
+        "repo": "devprashant19/express-typescript-starter",
+        "cveId": "CVE-2026-111181",
+        "packageName": "body-parser",
+        "cvss": 7.9,
+        "prUrl": null,
+        "branchName": "nightproof/job-cve-2026-111181-f2c5f6cedab806b0",
+        "receiptIds": [
+          "opr-7a1d00b70c553a98",
+          "opr-0420aab1beeeff0b"
+        ],
+        "approvalStatus": "waiting"
+      },
+      {
+        "jobId": "job-cve-2024-45590-f52358bf397d8de0",
+        "repo": "devprashant19/express-typescript-starter",
+        "cveId": "CVE-2024-45590",
+        "packageName": "body-parser",
+        "cvss": 7.9,
+        "prUrl": null,
+        "branchName": "nightproof/job-cve-2024-45590-f52358bf397d8de0",
+        "receiptIds": [
+          "opr-ce7a1547738f28f3",
+          "opr-f2d849b309110b67"
+        ],
+        "approvalStatus": "waiting"
+      },
+      {
+        "jobId": "job-cve-2026-12590-08ef679da2405dd5",
+        "repo": "devprashant19/express-typescript-starter",
+        "cveId": "CVE-2026-12590",
+        "packageName": "body-parser",
+        "cvss": 7.9,
+        "prUrl": null,
+        "branchName": "nightproof/job-cve-2026-12590-08ef679da2405dd5",
+        "receiptIds": [
+          "opr-7f31d046056887af",
+          "opr-74ae63f569c6a80c"
         ],
         "approvalStatus": "waiting"
       }
     ],
     "hallOfShame": [],
     "vortexBlockedCount": 6,
-    "receiptCount": 12
+    "receiptCount": 16
   },
   "ledgerSummary": {
     "valid": true,
-    "totalEntries": 12,
+    "totalEntries": 16,
     "brokenIndex": null,
-    "reason": "Verified 12 hash-chained Omega Proof Receipts"
+    "reason": "Verified 16 hash-chained Omega Proof Receipts"
   },
   "events": [
     {
-      "event_id": "evt-1797503734242-d2a7a1",
+      "event_id": "evt-1797535008192-6dc2c0",
       "shift_id": "shift-2026-12-17",
-      "job_id": "job-cve-2026-42033-a8bd1e7f97bd854d",
+      "job_id": "job-cve-2026-111181-f2c5f6cedab806b0",
       "kind": "FSM_TRANSITION",
       "actor": "ProofKernel",
       "payload_json": "{\"attempts\":1,\"from\":\"STAGE_4_GATE_VERIFIED\",\"stage_1_runs\":1,\"to\":\"STAGE_5A_PR_WAITING\"}",
-      "prev_hash": "38cd1be8818d0203548a4909998ec1db5c57dff464c6b6d4df6532915b45aaa8",
-      "entry_hash": "f0976e5290fe778aee8a902b6177c45f4821547390885f21166021cc125b4318",
-      "created_at": "2026-12-17T10:35:34.242Z"
+      "prev_hash": "b916c5b02a1ecc0792a07d16cd2b193eaedb824d8e32a0f47da90fd844829682",
+      "entry_hash": "800562046feaa41df846213b0c9fe12a0421295e63316dbf524ffe2083b6f0ed",
+      "created_at": "2026-12-17T19:16:48.193Z"
     },
     {
-      "event_id": "evt-1797503727957-fd6b36",
+      "event_id": "evt-1797535008082-f6bea8",
       "shift_id": "shift-2026-12-17",
-      "job_id": "job-cve-2026-42033-a8bd1e7f97bd854d",
+      "job_id": "job-cve-2026-111181-f2c5f6cedab806b0",
       "kind": "FSM_TRANSITION",
       "actor": "GatekeeperVerifier",
       "payload_json": "{\"attempts\":1,\"from\":\"STAGE_3_TIRION_PATCHED\",\"stage_1_runs\":1,\"to\":\"STAGE_4_GATE_VERIFIED\"}",
-      "prev_hash": "aba557bddf477f58a81bc54d1767128a2e3da2156b51704340406686a5d453f4",
-      "entry_hash": "38cd1be8818d0203548a4909998ec1db5c57dff464c6b6d4df6532915b45aaa8",
-      "created_at": "2026-12-17T10:35:27.957Z"
+      "prev_hash": "d36a4886fb1eeb7392af042ad0ed847fcf3c4648303c9c8bf9ff94253f7b77db",
+      "entry_hash": "b916c5b02a1ecc0792a07d16cd2b193eaedb824d8e32a0f47da90fd844829682",
+      "created_at": "2026-12-17T19:16:48.083Z"
     },
     {
-      "event_id": "evt-1797503722733-6b791b",
+      "event_id": "evt-1797534999240-776208",
       "shift_id": "shift-2026-12-17",
-      "job_id": "job-ghsa-2464-fhr4-w9xw-60aa36f42935815b",
-      "kind": "FSM_TRANSITION",
-      "actor": "ProofKernel",
-      "payload_json": "{\"attempts\":1,\"from\":\"STAGE_4_GATE_VERIFIED\",\"stage_1_runs\":1,\"to\":\"STAGE_5A_PR_WAITING\"}",
-      "prev_hash": "00c9106b1bf769006d5ce529a3722fed8a19e2b2059bbd287aac13e1d6c26099",
-      "entry_hash": "aba557bddf477f58a81bc54d1767128a2e3da2156b51704340406686a5d453f4",
-      "created_at": "2026-12-17T10:35:22.733Z"
-    },
-    {
-      "event_id": "evt-1797503715424-c64ddc",
-      "shift_id": "shift-2026-12-17",
-      "job_id": "job-ghsa-2464-fhr4-w9xw-60aa36f42935815b",
-      "kind": "FSM_TRANSITION",
-      "actor": "GatekeeperVerifier",
-      "payload_json": "{\"attempts\":1,\"from\":\"STAGE_3_TIRION_PATCHED\",\"stage_1_runs\":1,\"to\":\"STAGE_4_GATE_VERIFIED\"}",
-      "prev_hash": "0dfa2d3ad521d02c9cc89bab4c6b5acd9328072ab3fa10b066dad455da96c20f",
-      "entry_hash": "00c9106b1bf769006d5ce529a3722fed8a19e2b2059bbd287aac13e1d6c26099",
-      "created_at": "2026-12-17T10:35:15.424Z"
-    },
-    {
-      "event_id": "evt-1797502582056-82c2d0",
-      "shift_id": "shift-2026-12-17",
-      "job_id": "job-cve-2026-42033-a8bd1e7f97bd854d",
+      "job_id": "job-cve-2026-111181-f2c5f6cedab806b0",
       "kind": "FSM_TRANSITION",
       "actor": "TirionSurgeon",
       "payload_json": "{\"attempts\":1,\"from\":\"STAGE_2_REPRO_RED\",\"stage_1_runs\":1,\"to\":\"STAGE_3_TIRION_PATCHED\"}",
-      "prev_hash": "964fed494014b522395da223e7a1f1cb9343207b862291df1cf04b45a3893610",
-      "entry_hash": "0dfa2d3ad521d02c9cc89bab4c6b5acd9328072ab3fa10b066dad455da96c20f",
-      "created_at": "2026-12-17T10:16:22.056Z"
+      "prev_hash": "9b412d56f09828654bb7672ca94d29d65ba50a218340b73a40ce92a53f34edc7",
+      "entry_hash": "d36a4886fb1eeb7392af042ad0ed847fcf3c4648303c9c8bf9ff94253f7b77db",
+      "created_at": "2026-12-17T19:16:39.240Z"
     },
     {
-      "event_id": "evt-1797502578428-b943c0",
+      "event_id": "evt-1797534991669-2a38ed",
       "shift_id": "shift-2026-12-17",
-      "job_id": "job-cve-2026-42033-a8bd1e7f97bd854d",
+      "job_id": "job-cve-2026-111181-f2c5f6cedab806b0",
       "kind": "FSM_TRANSITION",
       "actor": "ReproArchitect",
       "payload_json": "{\"attempts\":0,\"from\":\"STAGE_1_MAPPED\",\"stage_1_runs\":1,\"to\":\"STAGE_2_REPRO_RED\"}",
-      "prev_hash": "4db22d9982393e0d235d74efb12cddab7ae7408ad41b3648263ef989b43179c3",
-      "entry_hash": "964fed494014b522395da223e7a1f1cb9343207b862291df1cf04b45a3893610",
-      "created_at": "2026-12-17T10:16:18.428Z"
+      "prev_hash": "29554a865d08cf2bcb3e7409c6b93bdfe130f9824ea15737ffc308429cf1808c",
+      "entry_hash": "9b412d56f09828654bb7672ca94d29d65ba50a218340b73a40ce92a53f34edc7",
+      "created_at": "2026-12-17T19:16:31.669Z"
     },
     {
-      "event_id": "evt-1797502560927-b41374",
-      "shift_id": "shift-2026-12-17",
-      "job_id": "job-ghsa-2464-fhr4-w9xw-60aa36f42935815b",
-      "kind": "FSM_TRANSITION",
-      "actor": "TirionSurgeon",
-      "payload_json": "{\"attempts\":1,\"from\":\"STAGE_2_REPRO_RED\",\"stage_1_runs\":1,\"to\":\"STAGE_3_TIRION_PATCHED\"}",
-      "prev_hash": "03be86ea245f2a26b3833b33451c1d5a9da7f84cd2ffcb183d2c78838dea7714",
-      "entry_hash": "4db22d9982393e0d235d74efb12cddab7ae7408ad41b3648263ef989b43179c3",
-      "created_at": "2026-12-17T10:16:00.927Z"
-    },
-    {
-      "event_id": "evt-1797502557009-8c0a8e",
-      "shift_id": "shift-2026-12-17",
-      "job_id": "job-ghsa-2464-fhr4-w9xw-60aa36f42935815b",
-      "kind": "FSM_TRANSITION",
-      "actor": "ReproArchitect",
-      "payload_json": "{\"attempts\":0,\"from\":\"STAGE_1_MAPPED\",\"stage_1_runs\":1,\"to\":\"STAGE_2_REPRO_RED\"}",
-      "prev_hash": "931625ea5d7b415bf108e7f4008c911302981e709c6b13092c56daf5462d6022",
-      "entry_hash": "03be86ea245f2a26b3833b33451c1d5a9da7f84cd2ffcb183d2c78838dea7714",
-      "created_at": "2026-12-17T10:15:57.009Z"
-    },
-    {
-      "event_id": "evt-1797501137128-f47ee9",
+      "event_id": "evt-1797534991079-9ccd6b",
       "shift_id": "shift-2026-12-17",
       "job_id": "job-cve-2026-92081-aced341901a1b718",
       "kind": "FSM_TRANSITION",
       "actor": "ProofKernel",
       "payload_json": "{\"attempts\":1,\"from\":\"STAGE_4_GATE_VERIFIED\",\"stage_1_runs\":1,\"to\":\"STAGE_5A_PR_WAITING\"}",
-      "prev_hash": "b5933e7ceb742c99c54dee90e7cd5975ecbfe76a7e9ba696bdbe69976aa26d51",
-      "entry_hash": "931625ea5d7b415bf108e7f4008c911302981e709c6b13092c56daf5462d6022",
-      "created_at": "2026-12-17T09:52:17.128Z"
+      "prev_hash": "158af849d4e8813e74c03d72cb0d37ba9a8e264cd5e58b10aba0e0ec77e2aeb8",
+      "entry_hash": "29554a865d08cf2bcb3e7409c6b93bdfe130f9824ea15737ffc308429cf1808c",
+      "created_at": "2026-12-17T19:16:31.079Z"
     },
     {
-      "event_id": "evt-1797501136844-0cc421",
+      "event_id": "evt-1797534990981-1b90b3",
       "shift_id": "shift-2026-12-17",
       "job_id": "job-cve-2026-92081-aced341901a1b718",
       "kind": "FSM_TRANSITION",
       "actor": "GatekeeperVerifier",
       "payload_json": "{\"attempts\":1,\"from\":\"STAGE_3_TIRION_PATCHED\",\"stage_1_runs\":1,\"to\":\"STAGE_4_GATE_VERIFIED\"}",
-      "prev_hash": "a66846f2ce4f2d5c2fe172fd7c0f0201aa809736ba63e4abbd91ef66dd77a980",
-      "entry_hash": "b5933e7ceb742c99c54dee90e7cd5975ecbfe76a7e9ba696bdbe69976aa26d51",
-      "created_at": "2026-12-17T09:52:16.844Z"
+      "prev_hash": "f5a083e1740193417f59c3220ac57694f0e86cecfbd726b993ae836ae7f8bfc1",
+      "entry_hash": "158af849d4e8813e74c03d72cb0d37ba9a8e264cd5e58b10aba0e0ec77e2aeb8",
+      "created_at": "2026-12-17T19:16:30.981Z"
     },
     {
-      "event_id": "evt-1797501128961-f639ae",
+      "event_id": "evt-1797534985808-b97551",
       "shift_id": "shift-2026-12-17",
       "job_id": "job-cve-2026-92081-aced341901a1b718",
       "kind": "FSM_TRANSITION",
       "actor": "TirionSurgeon",
       "payload_json": "{\"attempts\":1,\"from\":\"STAGE_2_REPRO_RED\",\"stage_1_runs\":1,\"to\":\"STAGE_3_TIRION_PATCHED\"}",
-      "prev_hash": "047d1303a21eb36f260c35288396370143dfaeffc64ae8bff8c3337efe85f69d",
-      "entry_hash": "a66846f2ce4f2d5c2fe172fd7c0f0201aa809736ba63e4abbd91ef66dd77a980",
-      "created_at": "2026-12-17T09:52:08.961Z"
+      "prev_hash": "5a2cd85b46cecc52ee1363749050f193a0a8686348be5963e4d6b9eb1196c864",
+      "entry_hash": "f5a083e1740193417f59c3220ac57694f0e86cecfbd726b993ae836ae7f8bfc1",
+      "created_at": "2026-12-17T19:16:25.808Z"
     },
     {
-      "event_id": "evt-1797501122250-048c2d",
+      "event_id": "evt-1797534976298-474c78",
       "shift_id": "shift-2026-12-17",
       "job_id": "job-cve-2026-92081-aced341901a1b718",
       "kind": "FSM_TRANSITION",
       "actor": "ReproArchitect",
       "payload_json": "{\"attempts\":0,\"from\":\"STAGE_1_MAPPED\",\"stage_1_runs\":1,\"to\":\"STAGE_2_REPRO_RED\"}",
-      "prev_hash": "fa8b436b97bced2326b400d8f89e2761906ee0e524806c105ce9b484bdb8781f",
-      "entry_hash": "047d1303a21eb36f260c35288396370143dfaeffc64ae8bff8c3337efe85f69d",
-      "created_at": "2026-12-17T09:52:02.250Z"
+      "prev_hash": "072cd77e1166730234f297b4aa74938b1005e870ee275966aafd92322d449cb9",
+      "entry_hash": "5a2cd85b46cecc52ee1363749050f193a0a8686348be5963e4d6b9eb1196c864",
+      "created_at": "2026-12-17T19:16:16.298Z"
     },
     {
-      "event_id": "evt-1797501121865-d9f008",
+      "event_id": "evt-1797534967746-4d2b27",
       "shift_id": "shift-2026-12-17",
       "job_id": "job-cve-2026-42264-016e144604153a14",
       "kind": "FSM_TRANSITION",
       "actor": "ProofKernel",
       "payload_json": "{\"attempts\":1,\"from\":\"STAGE_4_GATE_VERIFIED\",\"stage_1_runs\":1,\"to\":\"STAGE_5A_PR_WAITING\"}",
-      "prev_hash": "23998c16bbdb14c9818d74d0fce28b0d500fb98c26be1d5e98ee4c633d6a6bb9",
-      "entry_hash": "fa8b436b97bced2326b400d8f89e2761906ee0e524806c105ce9b484bdb8781f",
-      "created_at": "2026-12-17T09:52:01.865Z"
+      "prev_hash": "ad6547fa3b52047344ac924f25f546323944e44d4cd7e4d49e5ff69806688335",
+      "entry_hash": "072cd77e1166730234f297b4aa74938b1005e870ee275966aafd92322d449cb9",
+      "created_at": "2026-12-17T19:16:07.746Z"
     },
     {
-      "event_id": "evt-1797501121539-06bacc",
+      "event_id": "evt-1797534967623-daf4ea",
       "shift_id": "shift-2026-12-17",
       "job_id": "job-cve-2026-42264-016e144604153a14",
       "kind": "FSM_TRANSITION",
       "actor": "GatekeeperVerifier",
       "payload_json": "{\"attempts\":1,\"from\":\"STAGE_3_TIRION_PATCHED\",\"stage_1_runs\":1,\"to\":\"STAGE_4_GATE_VERIFIED\"}",
-      "prev_hash": "a3f7d1be5afb939a95ae0a334aafb6b71345b573a320d6ca6f10542a38b3c557",
-      "entry_hash": "23998c16bbdb14c9818d74d0fce28b0d500fb98c26be1d5e98ee4c633d6a6bb9",
-      "created_at": "2026-12-17T09:52:01.539Z"
+      "prev_hash": "be960e4d1a835b23a50b41879ef79171ebb378511205d4b94b6ecfcab22735b7",
+      "entry_hash": "ad6547fa3b52047344ac924f25f546323944e44d4cd7e4d49e5ff69806688335",
+      "created_at": "2026-12-17T19:16:07.623Z"
     },
     {
-      "event_id": "evt-1797501114601-f5a384",
+      "event_id": "evt-1797534953407-862b98",
       "shift_id": "shift-2026-12-17",
       "job_id": "job-cve-2026-42264-016e144604153a14",
       "kind": "FSM_TRANSITION",
       "actor": "TirionSurgeon",
       "payload_json": "{\"attempts\":1,\"from\":\"STAGE_2_REPRO_RED\",\"stage_1_runs\":1,\"to\":\"STAGE_3_TIRION_PATCHED\"}",
-      "prev_hash": "5e050a05fe14508f15884dede67f7558f7fa46cb4910a4719e91b56f7c83ce8d",
-      "entry_hash": "a3f7d1be5afb939a95ae0a334aafb6b71345b573a320d6ca6f10542a38b3c557",
-      "created_at": "2026-12-17T09:51:54.601Z"
+      "prev_hash": "a6834c2a9f6e1bc5104d9a18468d4697b26bc45f969bd45993a3e36f271b1b12",
+      "entry_hash": "be960e4d1a835b23a50b41879ef79171ebb378511205d4b94b6ecfcab22735b7",
+      "created_at": "2026-12-17T19:15:53.407Z"
     },
     {
-      "event_id": "evt-1797501109423-ed3ef4",
+      "event_id": "evt-1797534950286-f8aeae",
       "shift_id": "shift-2026-12-17",
       "job_id": "job-cve-2026-42264-016e144604153a14",
       "kind": "FSM_TRANSITION",
       "actor": "ReproArchitect",
       "payload_json": "{\"attempts\":0,\"from\":\"STAGE_1_MAPPED\",\"stage_1_runs\":1,\"to\":\"STAGE_2_REPRO_RED\"}",
-      "prev_hash": "e06c06b9544bab361f17eadc8393045f5edc6480e7b60e20cde603f03524b8b4",
-      "entry_hash": "5e050a05fe14508f15884dede67f7558f7fa46cb4910a4719e91b56f7c83ce8d",
-      "created_at": "2026-12-17T09:51:49.423Z"
+      "prev_hash": "67c5587aed85c611051fc88251ee193d3d2412e842b998ff17dc0847240954fd",
+      "entry_hash": "a6834c2a9f6e1bc5104d9a18468d4697b26bc45f969bd45993a3e36f271b1b12",
+      "created_at": "2026-12-17T19:15:50.287Z"
     },
     {
-      "event_id": "evt-1797501108408-1ba112",
+      "event_id": "evt-1797534948938-d6347e",
       "shift_id": "shift-2026-12-17",
-      "job_id": "job-cve-2019-18413-ee002eea1d857345",
+      "job_id": "job-cve-2024-45590-f52358bf397d8de0",
       "kind": "FSM_TRANSITION",
       "actor": "ProofKernel",
       "payload_json": "{\"attempts\":1,\"from\":\"STAGE_4_GATE_VERIFIED\",\"stage_1_runs\":1,\"to\":\"STAGE_5A_PR_WAITING\"}",
-      "prev_hash": "7382169966e6330bfbdfdf0649b0bf9f07e48f9f6bf723da214ee9f9401de454",
-      "entry_hash": "e06c06b9544bab361f17eadc8393045f5edc6480e7b60e20cde603f03524b8b4",
-      "created_at": "2026-12-17T09:51:48.408Z"
+      "prev_hash": "c1cbbfd118d2573f83c6da9fb1fafcfdd62cc6b181bca58ffdc954aa12e53c93",
+      "entry_hash": "67c5587aed85c611051fc88251ee193d3d2412e842b998ff17dc0847240954fd",
+      "created_at": "2026-12-17T19:15:48.938Z"
     },
     {
-      "event_id": "evt-1797501108130-a7d2bd",
+      "event_id": "evt-1797534948842-13d9aa",
       "shift_id": "shift-2026-12-17",
-      "job_id": "job-cve-2019-18413-ee002eea1d857345",
+      "job_id": "job-cve-2024-45590-f52358bf397d8de0",
       "kind": "FSM_TRANSITION",
       "actor": "GatekeeperVerifier",
       "payload_json": "{\"attempts\":1,\"from\":\"STAGE_3_TIRION_PATCHED\",\"stage_1_runs\":1,\"to\":\"STAGE_4_GATE_VERIFIED\"}",
-      "prev_hash": "89f536d1c3142fc9c468da9efe4abe17a9a91cb376d0fc50a4955456b328e0ae",
-      "entry_hash": "7382169966e6330bfbdfdf0649b0bf9f07e48f9f6bf723da214ee9f9401de454",
-      "created_at": "2026-12-17T09:51:48.130Z"
+      "prev_hash": "3d723031b1e81b908626578ae823d64c91cdfe684fe7feb14362c7de001d7c44",
+      "entry_hash": "c1cbbfd118d2573f83c6da9fb1fafcfdd62cc6b181bca58ffdc954aa12e53c93",
+      "created_at": "2026-12-17T19:15:48.842Z"
     },
     {
-      "event_id": "evt-1797501092144-a96624",
+      "event_id": "evt-1797534936855-a202bb",
       "shift_id": "shift-2026-12-17",
-      "job_id": "job-cve-2019-18413-ee002eea1d857345",
+      "job_id": "job-cve-2024-45590-f52358bf397d8de0",
       "kind": "FSM_TRANSITION",
       "actor": "TirionSurgeon",
       "payload_json": "{\"attempts\":1,\"from\":\"STAGE_2_REPRO_RED\",\"stage_1_runs\":1,\"to\":\"STAGE_3_TIRION_PATCHED\"}",
-      "prev_hash": "5378d4026ebde337753b86086dab7d6ab0861fe7158ae05bbd1d0399f6862ef1",
-      "entry_hash": "89f536d1c3142fc9c468da9efe4abe17a9a91cb376d0fc50a4955456b328e0ae",
-      "created_at": "2026-12-17T09:51:32.144Z"
+      "prev_hash": "1d9a6592d7ac8def673002f0e9f841c0e3eb7052a1d833ed039a9fe25b5b3c2f",
+      "entry_hash": "3d723031b1e81b908626578ae823d64c91cdfe684fe7feb14362c7de001d7c44",
+      "created_at": "2026-12-17T19:15:36.855Z"
     },
     {
-      "event_id": "evt-1797501089008-bfb350",
+      "event_id": "evt-1797534934951-1a2752",
       "shift_id": "shift-2026-12-17",
-      "job_id": "job-cve-2019-18413-ee002eea1d857345",
+      "job_id": "job-cve-2024-45590-f52358bf397d8de0",
       "kind": "FSM_TRANSITION",
       "actor": "ReproArchitect",
       "payload_json": "{\"attempts\":0,\"from\":\"STAGE_1_MAPPED\",\"stage_1_runs\":1,\"to\":\"STAGE_2_REPRO_RED\"}",
-      "prev_hash": "8e945009b46f4e684c6c7bfbaabe20b92ccde54a44d773edc877a5137885c661",
-      "entry_hash": "5378d4026ebde337753b86086dab7d6ab0861fe7158ae05bbd1d0399f6862ef1",
-      "created_at": "2026-12-17T09:51:29.008Z"
+      "prev_hash": "f0813223a93be1a8df6235656e256c253d90b380aae75a20fd7dd793e2fa3dfa",
+      "entry_hash": "1d9a6592d7ac8def673002f0e9f841c0e3eb7052a1d833ed039a9fe25b5b3c2f",
+      "created_at": "2026-12-17T19:15:34.951Z"
     },
     {
-      "event_id": "evt-1797501088337-41d97e",
+      "event_id": "evt-1797534933968-d924b0",
+      "shift_id": "shift-2026-12-17",
+      "job_id": "job-ghsa-2464-fhr4-w9xw-60aa36f42935815b",
+      "kind": "FSM_TRANSITION",
+      "actor": "ProofKernel",
+      "payload_json": "{\"attempts\":1,\"from\":\"STAGE_4_GATE_VERIFIED\",\"stage_1_runs\":1,\"to\":\"STAGE_5A_PR_WAITING\"}",
+      "prev_hash": "744854d4e8a9c200906d9262e11de19748d473b0cb10fa1fcaaaeb8d9043b19e",
+      "entry_hash": "f0813223a93be1a8df6235656e256c253d90b380aae75a20fd7dd793e2fa3dfa",
+      "created_at": "2026-12-17T19:15:33.968Z"
+    },
+    {
+      "event_id": "evt-1797534933757-81c2bb",
+      "shift_id": "shift-2026-12-17",
+      "job_id": "job-ghsa-2464-fhr4-w9xw-60aa36f42935815b",
+      "kind": "FSM_TRANSITION",
+      "actor": "GatekeeperVerifier",
+      "payload_json": "{\"attempts\":1,\"from\":\"STAGE_3_TIRION_PATCHED\",\"stage_1_runs\":1,\"to\":\"STAGE_4_GATE_VERIFIED\"}",
+      "prev_hash": "f52e9238e119c7800d047bce539516a5f16023c55e75401ddf577cb33278c055",
+      "entry_hash": "744854d4e8a9c200906d9262e11de19748d473b0cb10fa1fcaaaeb8d9043b19e",
+      "created_at": "2026-12-17T19:15:33.757Z"
+    },
+    {
+      "event_id": "evt-1797534928995-6411ae",
+      "shift_id": "shift-2026-12-17",
+      "job_id": "job-ghsa-2464-fhr4-w9xw-60aa36f42935815b",
+      "kind": "FSM_TRANSITION",
+      "actor": "TirionSurgeon",
+      "payload_json": "{\"attempts\":1,\"from\":\"STAGE_2_REPRO_RED\",\"stage_1_runs\":1,\"to\":\"STAGE_3_TIRION_PATCHED\"}",
+      "prev_hash": "504398bc4c240a1bedb48d4303da0d0bc344d8da83364c9c42b4bffbb31f4f30",
+      "entry_hash": "f52e9238e119c7800d047bce539516a5f16023c55e75401ddf577cb33278c055",
+      "created_at": "2026-12-17T19:15:28.995Z"
+    },
+    {
+      "event_id": "evt-1797534927397-390f74",
+      "shift_id": "shift-2026-12-17",
+      "job_id": "job-ghsa-2464-fhr4-w9xw-60aa36f42935815b",
+      "kind": "FSM_TRANSITION",
+      "actor": "ReproArchitect",
+      "payload_json": "{\"attempts\":0,\"from\":\"STAGE_1_MAPPED\",\"stage_1_runs\":1,\"to\":\"STAGE_2_REPRO_RED\"}",
+      "prev_hash": "eb2c56045f7ca1b73927f072f4cc7366ef75eac1f0ab71d213afb56fd137e951",
+      "entry_hash": "504398bc4c240a1bedb48d4303da0d0bc344d8da83364c9c42b4bffbb31f4f30",
+      "created_at": "2026-12-17T19:15:27.398Z"
+    },
+    {
+      "event_id": "evt-1797525414034-8b4cae",
+      "shift_id": "shift-2026-12-17",
+      "job_id": "job-cve-2026-12590-08ef679da2405dd5",
+      "kind": "FSM_TRANSITION",
+      "actor": "ProofKernel",
+      "payload_json": "{\"attempts\":1,\"from\":\"STAGE_4_GATE_VERIFIED\",\"stage_1_runs\":1,\"to\":\"STAGE_5A_PR_WAITING\"}",
+      "prev_hash": "011616341d08ccb91ece3883fdb19b707f7157b252087546397ba5c0a0a07df5",
+      "entry_hash": "eb2c56045f7ca1b73927f072f4cc7366ef75eac1f0ab71d213afb56fd137e951",
+      "created_at": "2026-12-17T16:36:54.034Z"
+    },
+    {
+      "event_id": "evt-1797525413923-93db54",
+      "shift_id": "shift-2026-12-17",
+      "job_id": "job-cve-2026-12590-08ef679da2405dd5",
+      "kind": "FSM_TRANSITION",
+      "actor": "GatekeeperVerifier",
+      "payload_json": "{\"attempts\":1,\"from\":\"STAGE_3_TIRION_PATCHED\",\"stage_1_runs\":1,\"to\":\"STAGE_4_GATE_VERIFIED\"}",
+      "prev_hash": "c0dfbf31ee2f987532484de2524676f184e80275dfef748f93c39243cf455601",
+      "entry_hash": "011616341d08ccb91ece3883fdb19b707f7157b252087546397ba5c0a0a07df5",
+      "created_at": "2026-12-17T16:36:53.924Z"
+    },
+    {
+      "event_id": "evt-1797525411342-f08c87",
+      "shift_id": "shift-2026-12-17",
+      "job_id": "job-cve-2026-12590-08ef679da2405dd5",
+      "kind": "FSM_TRANSITION",
+      "actor": "TirionSurgeon",
+      "payload_json": "{\"attempts\":1,\"from\":\"STAGE_2_REPRO_RED\",\"stage_1_runs\":1,\"to\":\"STAGE_3_TIRION_PATCHED\"}",
+      "prev_hash": "b23ff0b2009d1f8609966027b9616a4c3ea9c80ebabb4db62de46d468e8eee0a",
+      "entry_hash": "c0dfbf31ee2f987532484de2524676f184e80275dfef748f93c39243cf455601",
+      "created_at": "2026-12-17T16:36:51.342Z"
+    },
+    {
+      "event_id": "evt-1797525409048-0bbd22",
+      "shift_id": "shift-2026-12-17",
+      "job_id": "job-cve-2026-12590-08ef679da2405dd5",
+      "kind": "FSM_TRANSITION",
+      "actor": "ReproArchitect",
+      "payload_json": "{\"attempts\":0,\"from\":\"STAGE_1_MAPPED\",\"stage_1_runs\":1,\"to\":\"STAGE_2_REPRO_RED\"}",
+      "prev_hash": "f61ab433b26be5c1e3ed0b6322649be935f761a785b7cf57cc8454e1bec6299a",
+      "entry_hash": "b23ff0b2009d1f8609966027b9616a4c3ea9c80ebabb4db62de46d468e8eee0a",
+      "created_at": "2026-12-17T16:36:49.049Z"
+    },
+    {
+      "event_id": "evt-1797525408303-3f9aa9",
       "shift_id": "shift-2026-12-17",
       "job_id": "job-ghsa-2xp9-vwfh-vxw4-107dec7564f59f9f",
       "kind": "FSM_TRANSITION",
       "actor": "ProofKernel",
       "payload_json": "{\"attempts\":1,\"from\":\"STAGE_4_GATE_VERIFIED\",\"stage_1_runs\":1,\"to\":\"STAGE_5A_PR_WAITING\"}",
-      "prev_hash": "248c5e050e33aee78f1a84a63966ba7e6a618c8e064ebee41826cd3824bee67e",
-      "entry_hash": "8e945009b46f4e684c6c7bfbaabe20b92ccde54a44d773edc877a5137885c661",
-      "created_at": "2026-12-17T09:51:28.337Z"
+      "prev_hash": "31f66ac17f6cf92cf796e240972114d236f1267b3a6357e7ebc8d29c0403e6bf",
+      "entry_hash": "f61ab433b26be5c1e3ed0b6322649be935f761a785b7cf57cc8454e1bec6299a",
+      "created_at": "2026-12-17T16:36:48.303Z"
     },
     {
-      "event_id": "evt-1797501088025-caece4",
+      "event_id": "evt-1797525407874-05f118",
       "shift_id": "shift-2026-12-17",
       "job_id": "job-ghsa-2xp9-vwfh-vxw4-107dec7564f59f9f",
       "kind": "FSM_TRANSITION",
       "actor": "GatekeeperVerifier",
       "payload_json": "{\"attempts\":1,\"from\":\"STAGE_3_TIRION_PATCHED\",\"stage_1_runs\":1,\"to\":\"STAGE_4_GATE_VERIFIED\"}",
-      "prev_hash": "38eb1e70f71f9b24128daf59eee27e43644881701cc705725d137033ed41f73c",
-      "entry_hash": "248c5e050e33aee78f1a84a63966ba7e6a618c8e064ebee41826cd3824bee67e",
-      "created_at": "2026-12-17T09:51:28.026Z"
+      "prev_hash": "4dcbfcbddc3b2ce13809f492b0bf4b7737353874d991b2f50dd5c41375feb025",
+      "entry_hash": "31f66ac17f6cf92cf796e240972114d236f1267b3a6357e7ebc8d29c0403e6bf",
+      "created_at": "2026-12-17T16:36:47.874Z"
     },
     {
-      "event_id": "evt-1797501046351-a0446a",
+      "event_id": "evt-1797521778379-51e65b",
+      "shift_id": "shift-2026-12-17",
+      "job_id": "job-cve-2019-18413-ee002eea1d857345",
+      "kind": "FSM_TRANSITION",
+      "actor": "ProofKernel",
+      "payload_json": "{\"attempts\":1,\"from\":\"STAGE_4_GATE_VERIFIED\",\"stage_1_runs\":1,\"to\":\"STAGE_5A_PR_WAITING\"}",
+      "prev_hash": "d2d26d637e8ea1b8566ceeef6c932fa8ba348ca4ee256be737830baf1e4075c0",
+      "entry_hash": "4dcbfcbddc3b2ce13809f492b0bf4b7737353874d991b2f50dd5c41375feb025",
+      "created_at": "2026-12-17T15:36:18.379Z"
+    },
+    {
+      "event_id": "evt-1797521778187-d77c73",
+      "shift_id": "shift-2026-12-17",
+      "job_id": "job-cve-2019-18413-ee002eea1d857345",
+      "kind": "FSM_TRANSITION",
+      "actor": "GatekeeperVerifier",
+      "payload_json": "{\"attempts\":1,\"from\":\"STAGE_3_TIRION_PATCHED\",\"stage_1_runs\":1,\"to\":\"STAGE_4_GATE_VERIFIED\"}",
+      "prev_hash": "890213573c97026568489a376d04bce5b0dd0c478862ddb2057161922b616dbf",
+      "entry_hash": "d2d26d637e8ea1b8566ceeef6c932fa8ba348ca4ee256be737830baf1e4075c0",
+      "created_at": "2026-12-17T15:36:18.187Z"
+    },
+    {
+      "event_id": "evt-1797521776382-431b40",
+      "shift_id": "shift-2026-12-17",
+      "job_id": "job-cve-2019-18413-ee002eea1d857345",
+      "kind": "FSM_TRANSITION",
+      "actor": "TirionSurgeon",
+      "payload_json": "{\"attempts\":1,\"from\":\"STAGE_2_REPRO_RED\",\"stage_1_runs\":1,\"to\":\"STAGE_3_TIRION_PATCHED\"}",
+      "prev_hash": "bb21d19236b40263fa7248b3abc26b958ad3809e84d7aabcb42cda275d92febd",
+      "entry_hash": "890213573c97026568489a376d04bce5b0dd0c478862ddb2057161922b616dbf",
+      "created_at": "2026-12-17T15:36:16.382Z"
+    },
+    {
+      "event_id": "evt-1797521768953-2f5a9b",
+      "shift_id": "shift-2026-12-17",
+      "job_id": "job-cve-2019-18413-ee002eea1d857345",
+      "kind": "FSM_TRANSITION",
+      "actor": "ReproArchitect",
+      "payload_json": "{\"attempts\":0,\"from\":\"STAGE_1_MAPPED\",\"stage_1_runs\":1,\"to\":\"STAGE_2_REPRO_RED\"}",
+      "prev_hash": "8056a47887612adbf4170b87a8d1a9b4d5a99960301bbe86ab050d0f08990128",
+      "entry_hash": "bb21d19236b40263fa7248b3abc26b958ad3809e84d7aabcb42cda275d92febd",
+      "created_at": "2026-12-17T15:36:08.953Z"
+    },
+    {
+      "event_id": "evt-1797521764352-93ec65",
       "shift_id": "shift-2026-12-17",
       "job_id": "job-ghsa-2xp9-vwfh-vxw4-107dec7564f59f9f",
       "kind": "FSM_TRANSITION",
       "actor": "TirionSurgeon",
       "payload_json": "{\"attempts\":1,\"from\":\"STAGE_2_REPRO_RED\",\"stage_1_runs\":1,\"to\":\"STAGE_3_TIRION_PATCHED\"}",
-      "prev_hash": "3bab65aced1846601b1b0d7fa0d67538d963d8605434866a6734c8440a0762fe",
-      "entry_hash": "38eb1e70f71f9b24128daf59eee27e43644881701cc705725d137033ed41f73c",
-      "created_at": "2026-12-17T09:50:46.351Z"
+      "prev_hash": "4418340ef4bb0404496c741bba9f8017c0039783c3707fff40dae2f5b8516d6b",
+      "entry_hash": "8056a47887612adbf4170b87a8d1a9b4d5a99960301bbe86ab050d0f08990128",
+      "created_at": "2026-12-17T15:36:04.352Z"
     },
     {
-      "event_id": "evt-1797500968893-77798d",
+      "event_id": "evt-1797521756916-bea057",
       "shift_id": "shift-2026-12-17",
       "job_id": "job-ghsa-2xp9-vwfh-vxw4-107dec7564f59f9f",
       "kind": "FSM_TRANSITION",
       "actor": "ReproArchitect",
       "payload_json": "{\"attempts\":0,\"from\":\"STAGE_1_MAPPED\",\"stage_1_runs\":1,\"to\":\"STAGE_2_REPRO_RED\"}",
       "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
-      "entry_hash": "3bab65aced1846601b1b0d7fa0d67538d963d8605434866a6734c8440a0762fe",
-      "created_at": "2026-12-17T09:49:28.893Z"
+      "entry_hash": "4418340ef4bb0404496c741bba9f8017c0039783c3707fff40dae2f5b8516d6b",
+      "created_at": "2026-12-17T15:35:56.916Z"
     }
   ],
   "costEntries": [
     {
-      "entry_id": "cost-1797503727955-a89aea",
+      "entry_id": "cost-1797535008076-d71df6",
       "shift_id": "shift-2026-12-17",
-      "job_id": "job-cve-2026-42033-a8bd1e7f97bd854d",
+      "job_id": "job-cve-2026-111181-f2c5f6cedab806b0",
       "agent_role": "GatekeeperVerifier",
       "provider": "openrouter",
       "model": "openrouter/free",
-      "prompt_tokens": 553,
+      "prompt_tokens": 544,
       "completion_tokens": 300,
       "saved_tokens": 0,
       "usd_cost": 0,
       "strategies_used_json": "[]",
-      "created_at": "2026-12-17T10:35:27.955Z"
+      "created_at": "2026-12-17T19:16:48.076Z"
     },
     {
-      "entry_id": "cost-1797503715421-5c6646",
+      "entry_id": "cost-1797534999125-b54fd8",
       "shift_id": "shift-2026-12-17",
-      "job_id": "job-ghsa-2464-fhr4-w9xw-60aa36f42935815b",
-      "agent_role": "GatekeeperVerifier",
-      "provider": "openrouter",
-      "model": "openrouter/free",
-      "prompt_tokens": 1293,
-      "completion_tokens": 300,
-      "saved_tokens": 0,
-      "usd_cost": 0,
-      "strategies_used_json": "[]",
-      "created_at": "2026-12-17T10:35:15.421Z"
-    },
-    {
-      "entry_id": "cost-1797502589948-6c32d0",
-      "shift_id": "shift-2026-12-17",
-      "job_id": "job-cve-2026-42033-a8bd1e7f97bd854d",
-      "agent_role": "GatekeeperVerifier",
-      "provider": "openrouter",
-      "model": "openrouter/free",
-      "prompt_tokens": 569,
-      "completion_tokens": 300,
-      "saved_tokens": 0,
-      "usd_cost": 0,
-      "strategies_used_json": "[]",
-      "created_at": "2026-12-17T10:16:29.948Z"
-    },
-    {
-      "entry_id": "cost-1797502581906-90c002",
-      "shift_id": "shift-2026-12-17",
-      "job_id": "job-cve-2026-42033-a8bd1e7f97bd854d",
+      "job_id": "job-cve-2026-111181-f2c5f6cedab806b0",
       "agent_role": "TirionSurgeon",
       "provider": "gemini",
       "model": "gemini-2.5-flash",
@@ -436,80 +524,38 @@
       "saved_tokens": 420,
       "usd_cost": 0,
       "strategies_used_json": "[\"ast-symbol-slice\",\"lockfile-delta-trim\",\"ansi-noise-strip\",\"vortex-guide-preflight\",\"git-history-pin-check\",\"role-model-tiering\",\"prompt-prefix-cache\",\"bounded-context-organ\",\"single-file-verify-scope\",\"deterministic-por-gate\"]",
-      "created_at": "2026-12-17T10:16:21.906Z"
+      "created_at": "2026-12-17T19:16:39.125Z"
     },
     {
-      "entry_id": "cost-1797502581874-4cc011",
+      "entry_id": "cost-1797534999106-c7315c",
       "shift_id": "shift-2026-12-17",
-      "job_id": "job-cve-2026-42033-a8bd1e7f97bd854d",
-      "agent_role": "TirionSurgeon",
-      "provider": "gemini",
-      "model": "gemini-2.5-flash",
-      "prompt_tokens": 71,
-      "completion_tokens": 147,
-      "saved_tokens": 0,
-      "usd_cost": 0.00038879999999999996,
-      "strategies_used_json": "[]",
-      "created_at": "2026-12-17T10:16:21.874Z"
-    },
-    {
-      "entry_id": "cost-1797502577283-2d82c8",
-      "shift_id": "shift-2026-12-17",
-      "job_id": "job-ghsa-2464-fhr4-w9xw-60aa36f42935815b",
-      "agent_role": "GatekeeperVerifier",
-      "provider": "openrouter",
-      "model": "openrouter/free",
-      "prompt_tokens": 1172,
-      "completion_tokens": 300,
-      "saved_tokens": 0,
-      "usd_cost": 0,
-      "strategies_used_json": "[]",
-      "created_at": "2026-12-17T10:16:17.283Z"
-    },
-    {
-      "entry_id": "cost-1797502560786-be9c32",
-      "shift_id": "shift-2026-12-17",
-      "job_id": "job-ghsa-2464-fhr4-w9xw-60aa36f42935815b",
-      "agent_role": "TirionSurgeon",
-      "provider": "gemini",
-      "model": "gemini-2.5-flash",
-      "prompt_tokens": 0,
-      "completion_tokens": 0,
-      "saved_tokens": 420,
-      "usd_cost": 0,
-      "strategies_used_json": "[\"ast-symbol-slice\",\"lockfile-delta-trim\",\"ansi-noise-strip\",\"vortex-guide-preflight\",\"git-history-pin-check\",\"role-model-tiering\",\"prompt-prefix-cache\",\"bounded-context-organ\",\"single-file-verify-scope\",\"deterministic-por-gate\"]",
-      "created_at": "2026-12-17T10:16:00.786Z"
-    },
-    {
-      "entry_id": "cost-1797502560772-13b29d",
-      "shift_id": "shift-2026-12-17",
-      "job_id": "job-ghsa-2464-fhr4-w9xw-60aa36f42935815b",
+      "job_id": "job-cve-2026-111181-f2c5f6cedab806b0",
       "agent_role": "TirionSurgeon",
       "provider": "gemini",
       "model": "gemini-2.5-flash",
       "prompt_tokens": 76,
-      "completion_tokens": 234,
+      "completion_tokens": 164,
       "saved_tokens": 0,
-      "usd_cost": 0.0006078,
+      "usd_cost": 0.0004328,
       "strategies_used_json": "[]",
-      "created_at": "2026-12-17T10:16:00.772Z"
+      "created_at": "2026-12-17T19:16:39.106Z"
     },
     {
-      "entry_id": "cost-1797501136841-55c754",
+      "entry_id": "cost-1797534990975-322176",
       "shift_id": "shift-2026-12-17",
       "job_id": "job-cve-2026-92081-aced341901a1b718",
       "agent_role": "GatekeeperVerifier",
       "provider": "openrouter",
       "model": "openrouter/free",
-      "prompt_tokens": 482,
+      "prompt_tokens": 532,
       "completion_tokens": 300,
       "saved_tokens": 0,
       "usd_cost": 0,
       "strategies_used_json": "[]",
-      "created_at": "2026-12-17T09:52:16.841Z"
+      "created_at": "2026-12-17T19:16:30.975Z"
     },
     {
-      "entry_id": "cost-1797501128840-80eed9",
+      "entry_id": "cost-1797534985714-83e9bc",
       "shift_id": "shift-2026-12-17",
       "job_id": "job-cve-2026-92081-aced341901a1b718",
       "agent_role": "TirionSurgeon",
@@ -520,24 +566,38 @@
       "saved_tokens": 420,
       "usd_cost": 0,
       "strategies_used_json": "[\"ast-symbol-slice\",\"lockfile-delta-trim\",\"ansi-noise-strip\",\"vortex-guide-preflight\",\"git-history-pin-check\",\"role-model-tiering\",\"prompt-prefix-cache\",\"bounded-context-organ\",\"single-file-verify-scope\",\"deterministic-por-gate\"]",
-      "created_at": "2026-12-17T09:52:08.840Z"
+      "created_at": "2026-12-17T19:16:25.714Z"
     },
     {
-      "entry_id": "cost-1797501128821-59bcdf",
+      "entry_id": "cost-1797534985695-98fae5",
       "shift_id": "shift-2026-12-17",
       "job_id": "job-cve-2026-92081-aced341901a1b718",
       "agent_role": "TirionSurgeon",
       "provider": "gemini",
       "model": "gemini-2.5-flash",
       "prompt_tokens": 73,
-      "completion_tokens": 146,
+      "completion_tokens": 211,
       "saved_tokens": 0,
-      "usd_cost": 0.00038689999999999997,
+      "usd_cost": 0.0005494,
       "strategies_used_json": "[]",
-      "created_at": "2026-12-17T09:52:08.821Z"
+      "created_at": "2026-12-17T19:16:25.695Z"
     },
     {
-      "entry_id": "cost-1797501121537-d52fbd",
+      "entry_id": "cost-1797534975478-5a21a9",
+      "shift_id": "shift-2026-12-17",
+      "job_id": "job-cve-2026-92081-aced341901a1b718",
+      "agent_role": "TirionSurgeon",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "prompt_tokens": 41,
+      "completion_tokens": 296,
+      "saved_tokens": 0,
+      "usd_cost": 0.0007523,
+      "strategies_used_json": "[]",
+      "created_at": "2026-12-17T19:16:15.478Z"
+    },
+    {
+      "entry_id": "cost-1797534967616-732f8e",
       "shift_id": "shift-2026-12-17",
       "job_id": "job-cve-2026-42264-016e144604153a14",
       "agent_role": "GatekeeperVerifier",
@@ -548,10 +608,10 @@
       "saved_tokens": 0,
       "usd_cost": 0,
       "strategies_used_json": "[]",
-      "created_at": "2026-12-17T09:52:01.537Z"
+      "created_at": "2026-12-17T19:16:07.616Z"
     },
     {
-      "entry_id": "cost-1797501114460-8ee29e",
+      "entry_id": "cost-1797534953295-b8e142",
       "shift_id": "shift-2026-12-17",
       "job_id": "job-cve-2026-42264-016e144604153a14",
       "agent_role": "TirionSurgeon",
@@ -562,38 +622,192 @@
       "saved_tokens": 420,
       "usd_cost": 0,
       "strategies_used_json": "[\"ast-symbol-slice\",\"lockfile-delta-trim\",\"ansi-noise-strip\",\"vortex-guide-preflight\",\"git-history-pin-check\",\"role-model-tiering\",\"prompt-prefix-cache\",\"bounded-context-organ\",\"single-file-verify-scope\",\"deterministic-por-gate\"]",
-      "created_at": "2026-12-17T09:51:54.460Z"
+      "created_at": "2026-12-17T19:15:53.295Z"
     },
     {
-      "entry_id": "cost-1797501114405-639623",
+      "entry_id": "cost-1797534953263-2de964",
       "shift_id": "shift-2026-12-17",
       "job_id": "job-cve-2026-42264-016e144604153a14",
       "agent_role": "TirionSurgeon",
       "provider": "gemini",
       "model": "gemini-2.5-flash",
       "prompt_tokens": 71,
-      "completion_tokens": 122,
+      "completion_tokens": 132,
       "saved_tokens": 0,
-      "usd_cost": 0.00032629999999999996,
+      "usd_cost": 0.0003513,
       "strategies_used_json": "[]",
-      "created_at": "2026-12-17T09:51:54.405Z"
+      "created_at": "2026-12-17T19:15:53.263Z"
     },
     {
-      "entry_id": "cost-1797501108128-ea1f32",
+      "entry_id": "cost-1797534948835-b46213",
+      "shift_id": "shift-2026-12-17",
+      "job_id": "job-cve-2024-45590-f52358bf397d8de0",
+      "agent_role": "GatekeeperVerifier",
+      "provider": "openrouter",
+      "model": "openrouter/free",
+      "prompt_tokens": 459,
+      "completion_tokens": 300,
+      "saved_tokens": 0,
+      "usd_cost": 0,
+      "strategies_used_json": "[]",
+      "created_at": "2026-12-17T19:15:48.835Z"
+    },
+    {
+      "entry_id": "cost-1797534936758-ed92ae",
+      "shift_id": "shift-2026-12-17",
+      "job_id": "job-cve-2024-45590-f52358bf397d8de0",
+      "agent_role": "TirionSurgeon",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "saved_tokens": 420,
+      "usd_cost": 0,
+      "strategies_used_json": "[\"ast-symbol-slice\",\"lockfile-delta-trim\",\"ansi-noise-strip\",\"vortex-guide-preflight\",\"git-history-pin-check\",\"role-model-tiering\",\"prompt-prefix-cache\",\"bounded-context-organ\",\"single-file-verify-scope\",\"deterministic-por-gate\"]",
+      "created_at": "2026-12-17T19:15:36.758Z"
+    },
+    {
+      "entry_id": "cost-1797534936743-fdb3d4",
+      "shift_id": "shift-2026-12-17",
+      "job_id": "job-cve-2024-45590-f52358bf397d8de0",
+      "agent_role": "TirionSurgeon",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "prompt_tokens": 75,
+      "completion_tokens": 207,
+      "saved_tokens": 0,
+      "usd_cost": 0.0005399999999999999,
+      "strategies_used_json": "[]",
+      "created_at": "2026-12-17T19:15:36.743Z"
+    },
+    {
+      "entry_id": "cost-1797534933753-4fc6af",
+      "shift_id": "shift-2026-12-17",
+      "job_id": "job-ghsa-2464-fhr4-w9xw-60aa36f42935815b",
+      "agent_role": "GatekeeperVerifier",
+      "provider": "openrouter",
+      "model": "openrouter/free",
+      "prompt_tokens": 1293,
+      "completion_tokens": 300,
+      "saved_tokens": 0,
+      "usd_cost": 0,
+      "strategies_used_json": "[]",
+      "created_at": "2026-12-17T19:15:33.753Z"
+    },
+    {
+      "entry_id": "cost-1797534928897-cb57c0",
+      "shift_id": "shift-2026-12-17",
+      "job_id": "job-ghsa-2464-fhr4-w9xw-60aa36f42935815b",
+      "agent_role": "TirionSurgeon",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "saved_tokens": 420,
+      "usd_cost": 0,
+      "strategies_used_json": "[\"ast-symbol-slice\",\"lockfile-delta-trim\",\"ansi-noise-strip\",\"vortex-guide-preflight\",\"git-history-pin-check\",\"role-model-tiering\",\"prompt-prefix-cache\",\"bounded-context-organ\",\"single-file-verify-scope\",\"deterministic-por-gate\"]",
+      "created_at": "2026-12-17T19:15:28.897Z"
+    },
+    {
+      "entry_id": "cost-1797534928882-eccffe",
+      "shift_id": "shift-2026-12-17",
+      "job_id": "job-ghsa-2464-fhr4-w9xw-60aa36f42935815b",
+      "agent_role": "TirionSurgeon",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "prompt_tokens": 76,
+      "completion_tokens": 167,
+      "saved_tokens": 0,
+      "usd_cost": 0.0004403,
+      "strategies_used_json": "[]",
+      "created_at": "2026-12-17T19:15:28.882Z"
+    },
+    {
+      "entry_id": "cost-1797534926656-d32717",
+      "shift_id": "shift-2026-12-17",
+      "job_id": "job-ghsa-2464-fhr4-w9xw-60aa36f42935815b",
+      "agent_role": "TirionSurgeon",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "prompt_tokens": 41,
+      "completion_tokens": 216,
+      "saved_tokens": 0,
+      "usd_cost": 0.0005523,
+      "strategies_used_json": "[]",
+      "created_at": "2026-12-17T19:15:26.656Z"
+    },
+    {
+      "entry_id": "cost-1797525413911-110144",
+      "shift_id": "shift-2026-12-17",
+      "job_id": "job-cve-2026-12590-08ef679da2405dd5",
+      "agent_role": "GatekeeperVerifier",
+      "provider": "openrouter",
+      "model": "openrouter/free",
+      "prompt_tokens": 482,
+      "completion_tokens": 300,
+      "saved_tokens": 0,
+      "usd_cost": 0,
+      "strategies_used_json": "[]",
+      "created_at": "2026-12-17T16:36:53.911Z"
+    },
+    {
+      "entry_id": "cost-1797525411249-a5d6d2",
+      "shift_id": "shift-2026-12-17",
+      "job_id": "job-cve-2026-12590-08ef679da2405dd5",
+      "agent_role": "TirionSurgeon",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "saved_tokens": 420,
+      "usd_cost": 0,
+      "strategies_used_json": "[\"ast-symbol-slice\",\"lockfile-delta-trim\",\"ansi-noise-strip\",\"vortex-guide-preflight\",\"git-history-pin-check\",\"role-model-tiering\",\"prompt-prefix-cache\",\"bounded-context-organ\",\"single-file-verify-scope\",\"deterministic-por-gate\"]",
+      "created_at": "2026-12-17T16:36:51.249Z"
+    },
+    {
+      "entry_id": "cost-1797525411230-987ecb",
+      "shift_id": "shift-2026-12-17",
+      "job_id": "job-cve-2026-12590-08ef679da2405dd5",
+      "agent_role": "TirionSurgeon",
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "prompt_tokens": 74,
+      "completion_tokens": 146,
+      "saved_tokens": 0,
+      "usd_cost": 0.0003872,
+      "strategies_used_json": "[]",
+      "created_at": "2026-12-17T16:36:51.230Z"
+    },
+    {
+      "entry_id": "cost-1797525407754-d5db82",
+      "shift_id": "shift-2026-12-17",
+      "job_id": "job-ghsa-2xp9-vwfh-vxw4-107dec7564f59f9f",
+      "agent_role": "GatekeeperVerifier",
+      "provider": "openrouter",
+      "model": "openrouter/free",
+      "prompt_tokens": 1218,
+      "completion_tokens": 300,
+      "saved_tokens": 0,
+      "usd_cost": 0,
+      "strategies_used_json": "[]",
+      "created_at": "2026-12-17T16:36:47.754Z"
+    },
+    {
+      "entry_id": "cost-1797521778182-0591cf",
       "shift_id": "shift-2026-12-17",
       "job_id": "job-cve-2019-18413-ee002eea1d857345",
       "agent_role": "GatekeeperVerifier",
       "provider": "openrouter",
       "model": "openrouter/free",
-      "prompt_tokens": 458,
+      "prompt_tokens": 491,
       "completion_tokens": 300,
       "saved_tokens": 0,
       "usd_cost": 0,
       "strategies_used_json": "[]",
-      "created_at": "2026-12-17T09:51:48.128Z"
+      "created_at": "2026-12-17T15:36:18.182Z"
     },
     {
-      "entry_id": "cost-1797501092029-502284",
+      "entry_id": "cost-1797521776289-c2888a",
       "shift_id": "shift-2026-12-17",
       "job_id": "job-cve-2019-18413-ee002eea1d857345",
       "agent_role": "TirionSurgeon",
@@ -604,38 +818,38 @@
       "saved_tokens": 420,
       "usd_cost": 0,
       "strategies_used_json": "[\"ast-symbol-slice\",\"lockfile-delta-trim\",\"ansi-noise-strip\",\"vortex-guide-preflight\",\"git-history-pin-check\",\"role-model-tiering\",\"prompt-prefix-cache\",\"bounded-context-organ\",\"single-file-verify-scope\",\"deterministic-por-gate\"]",
-      "created_at": "2026-12-17T09:51:32.029Z"
+      "created_at": "2026-12-17T15:36:16.289Z"
     },
     {
-      "entry_id": "cost-1797501091992-8ea8de",
+      "entry_id": "cost-1797521776274-ac74db",
       "shift_id": "shift-2026-12-17",
       "job_id": "job-cve-2019-18413-ee002eea1d857345",
       "agent_role": "TirionSurgeon",
       "provider": "gemini",
       "model": "gemini-2.5-flash",
       "prompt_tokens": 75,
-      "completion_tokens": 157,
+      "completion_tokens": 143,
       "saved_tokens": 0,
-      "usd_cost": 0.000415,
+      "usd_cost": 0.00038,
       "strategies_used_json": "[]",
-      "created_at": "2026-12-17T09:51:31.992Z"
+      "created_at": "2026-12-17T15:36:16.274Z"
     },
     {
-      "entry_id": "cost-1797501088019-ee43cc",
+      "entry_id": "cost-1797521768553-597859",
       "shift_id": "shift-2026-12-17",
       "job_id": "job-ghsa-2xp9-vwfh-vxw4-107dec7564f59f9f",
       "agent_role": "GatekeeperVerifier",
       "provider": "openrouter",
       "model": "openrouter/free",
       "prompt_tokens": 1294,
-      "completion_tokens": 300,
+      "completion_tokens": 182,
       "saved_tokens": 0,
       "usd_cost": 0,
       "strategies_used_json": "[]",
-      "created_at": "2026-12-17T09:51:28.019Z"
+      "created_at": "2026-12-17T15:36:08.553Z"
     },
     {
-      "entry_id": "cost-1797501046234-c24c21",
+      "entry_id": "cost-1797521764264-4f0b57",
       "shift_id": "shift-2026-12-17",
       "job_id": "job-ghsa-2xp9-vwfh-vxw4-107dec7564f59f9f",
       "agent_role": "TirionSurgeon",
@@ -646,77 +860,21 @@
       "saved_tokens": 420,
       "usd_cost": 0,
       "strategies_used_json": "[\"ast-symbol-slice\",\"lockfile-delta-trim\",\"ansi-noise-strip\",\"vortex-guide-preflight\",\"git-history-pin-check\",\"role-model-tiering\",\"prompt-prefix-cache\",\"bounded-context-organ\",\"single-file-verify-scope\",\"deterministic-por-gate\"]",
-      "created_at": "2026-12-17T09:50:46.234Z"
+      "created_at": "2026-12-17T15:36:04.264Z"
     },
     {
-      "entry_id": "cost-1797501046221-78eefe",
+      "entry_id": "cost-1797521764251-5b25e2",
       "shift_id": "shift-2026-12-17",
       "job_id": "job-ghsa-2xp9-vwfh-vxw4-107dec7564f59f9f",
       "agent_role": "TirionSurgeon",
       "provider": "gemini",
       "model": "gemini-2.5-flash",
       "prompt_tokens": 74,
-      "completion_tokens": 143,
+      "completion_tokens": 162,
       "saved_tokens": 0,
-      "usd_cost": 0.0003797,
+      "usd_cost": 0.00042720000000000003,
       "strategies_used_json": "[]",
-      "created_at": "2026-12-17T09:50:46.221Z"
-    },
-    {
-      "entry_id": "cost-1797500958556-265843",
-      "shift_id": "shift-2026-12-17",
-      "job_id": "job-cve-2026-137199-95b67d30b1e71c6c",
-      "agent_role": "GatekeeperVerifier",
-      "provider": "openrouter",
-      "model": "openrouter/free",
-      "prompt_tokens": 463,
-      "completion_tokens": 241,
-      "saved_tokens": 0,
-      "usd_cost": 0,
-      "strategies_used_json": "[]",
-      "created_at": "2026-12-17T09:49:18.556Z"
-    },
-    {
-      "entry_id": "cost-1797500950266-ba12fe",
-      "shift_id": "shift-2026-12-17",
-      "job_id": "job-cve-2026-137199-95b67d30b1e71c6c",
-      "agent_role": "ReachabilityScout",
-      "provider": "gemini",
-      "model": "gemini-2.5-flash",
-      "prompt_tokens": 108,
-      "completion_tokens": 123,
-      "saved_tokens": 0,
-      "usd_cost": 0.0003399,
-      "strategies_used_json": "[]",
-      "created_at": "2026-12-17T09:49:10.266Z"
-    },
-    {
-      "entry_id": "cost-1797500942247-7b3756",
-      "shift_id": "shift-2026-12-17",
-      "job_id": "job-cve-2026-137199-95b67d30b1e71c6c",
-      "agent_role": "GatekeeperVerifier",
-      "provider": "openrouter",
-      "model": "openrouter/free",
-      "prompt_tokens": 109,
-      "completion_tokens": 500,
-      "saved_tokens": 0,
-      "usd_cost": 0,
-      "strategies_used_json": "[]",
-      "created_at": "2026-12-17T09:49:02.247Z"
-    },
-    {
-      "entry_id": "cost-1797500912582-848c6f",
-      "shift_id": "shift-2026-12-17",
-      "job_id": "job-cve-2026-137199-95b67d30b1e71c6c",
-      "agent_role": "ReachabilityScout",
-      "provider": "gemini",
-      "model": "gemini-2.5-flash",
-      "prompt_tokens": 121,
-      "completion_tokens": 324,
-      "saved_tokens": 0,
-      "usd_cost": 0.0008463,
-      "strategies_used_json": "[]",
-      "created_at": "2026-12-17T09:48:32.582Z"
+      "created_at": "2026-12-17T15:36:04.251Z"
     }
   ],
   "capabilities": {

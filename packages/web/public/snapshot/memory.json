@@ -19,9 +19,9 @@
           "timestamp": "2026-12-17T09:51:28.343Z"
         }
       },
-      "id": "mem_4bb88a9c-1f11-42d1-a3fd-90c77c49fd72",
-      "createdAt": "2026-12-18T10:31:57.119Z",
-      "updatedAt": "2026-12-18T10:31:57.119Z"
+      "id": "mem_c91d8e38-7db8-4a8f-9fd3-53e2bc79e86a",
+      "createdAt": "2026-12-18T16:39:48.568Z",
+      "updatedAt": "2026-12-18T16:39:48.568Z"
     },
     {
       "scope": "global",
@@ -41,9 +41,9 @@
           "timestamp": "2026-12-17T09:51:48.415Z"
         }
       },
-      "id": "mem_70b5b146-00fa-44a7-a347-b7d46eb5375e",
-      "createdAt": "2026-12-18T10:31:57.244Z",
-      "updatedAt": "2026-12-18T10:31:57.244Z"
+      "id": "mem_a542c969-a966-4f2a-bcea-6b4ebf093483",
+      "createdAt": "2026-12-18T16:39:48.675Z",
+      "updatedAt": "2026-12-18T16:39:48.675Z"
     },
     {
       "scope": "global",
@@ -63,9 +63,9 @@
           "timestamp": "2026-12-17T09:52:01.871Z"
         }
       },
-      "id": "mem_38f35725-732f-44fb-b444-a86219a86ca1",
-      "createdAt": "2026-12-18T10:31:57.356Z",
-      "updatedAt": "2026-12-18T10:31:57.356Z"
+      "id": "mem_9111ce39-1512-4d1e-8c6c-c3540e609c52",
+      "createdAt": "2026-12-18T16:39:48.776Z",
+      "updatedAt": "2026-12-18T16:39:48.776Z"
     },
     {
       "scope": "global",
@@ -85,9 +85,9 @@
           "timestamp": "2026-12-17T09:52:17.133Z"
         }
       },
-      "id": "mem_02e11e22-4756-4d9b-957f-7d41fc216275",
-      "createdAt": "2026-12-18T10:31:57.356Z",
-      "updatedAt": "2026-12-18T10:31:57.356Z"
+      "id": "mem_6c508d63-5e57-49b8-83d5-f26c1780cb74",
+      "createdAt": "2026-12-18T16:39:48.777Z",
+      "updatedAt": "2026-12-18T16:39:48.777Z"
     },
     {
       "scope": "global",
@@ -107,9 +107,9 @@
           "timestamp": "2026-12-17T10:35:22.740Z"
         }
       },
-      "id": "mem_39e0f1a7-868d-4fc4-bade-e1110753f56a",
-      "createdAt": "2026-12-18T10:31:57.357Z",
-      "updatedAt": "2026-12-18T10:31:57.357Z"
+      "id": "mem_80f93e42-049e-4a52-bcd4-684a5a5bccbd",
+      "createdAt": "2026-12-18T16:39:48.778Z",
+      "updatedAt": "2026-12-18T16:39:48.778Z"
     },
     {
       "scope": "global",
@@ -129,34 +129,222 @@
           "timestamp": "2026-12-17T10:35:34.249Z"
         }
       },
-      "id": "mem_4cb171bb-cf00-485b-9ec0-81de40fb1e9a",
-      "createdAt": "2026-12-18T10:31:57.358Z",
-      "updatedAt": "2026-12-18T10:31:57.358Z"
+      "id": "mem_0d5282b1-9c21-460a-8670-a508863fc367",
+      "createdAt": "2026-12-18T16:39:48.778Z",
+      "updatedAt": "2026-12-18T16:39:48.778Z"
     }
   ],
   "dreams": [
     {
       "protocol": "omega-memory-dreaming/v1",
-      "dreamId": "dream_11198912-9016-4804-9b29-8c10be1e38d1",
+      "dreamId": "dream_198a7aa3-d42f-453b-aa64-354cd7a7252b",
       "status": "applied",
       "dryRun": false,
       "applied": true,
       "reversible": true,
       "trigger": "manual",
       "actorId": "nightproof-dream-daemon",
-      "startedAt": "2026-12-17T10:35:34.362Z",
-      "finishedAt": "2026-12-17T10:35:34.373Z",
-      "durationMs": 11,
+      "startedAt": "2026-12-17T19:16:48.383Z",
+      "finishedAt": "2026-12-17T19:16:48.442Z",
+      "durationMs": 59,
       "budget": {
         "maxCostUsd": 0.25,
         "maxTokens": 64000,
         "exhausted": false
       },
       "metrics": {
-        "beforeRecordCount": 6,
-        "afterRecordCount": 6,
-        "beforeTokenEstimate": 238,
-        "afterTokenEstimate": 238,
+        "beforeRecordCount": 8,
+        "afterRecordCount": 8,
+        "beforeTokenEstimate": 327,
+        "afterTokenEstimate": 327,
+        "episodesMerged": 0,
+        "abstractionsCreated": 0,
+        "conflictsDetected": 0,
+        "conflictsResolved": 0,
+        "conflictsFlagged": 0,
+        "echoesDemoted": 0,
+        "reweightedRecords": 0,
+        "lessonsSynthesized": 0,
+        "recordsPruned": 0,
+        "decayedEvicted": 0,
+        "expiredPurged": 0,
+        "duplicatesPruned": 0,
+        "eventLogCompacted": 0,
+        "tokensReclaimed": 0,
+        "tokensUsed": 0,
+        "costUsd": 0,
+        "estimatedTokens": 0,
+        "estimatedCostUsd": 0
+      },
+      "phases": [
+        {
+          "phase": 1,
+          "name": "Slow-Wave Replay & Abstraction",
+          "status": "completed",
+          "durationMs": 1,
+          "tokensUsed": 0,
+          "costUsd": 0,
+          "estimatedTokens": 0,
+          "estimatedCostUsd": 0,
+          "detail": "Merged 0 episodic record(s) into 0 semantic summary record(s)."
+        },
+        {
+          "phase": 2,
+          "name": "REM Contradiction & Echo Reconciliation",
+          "status": "completed",
+          "durationMs": 9,
+          "tokensUsed": 0,
+          "costUsd": 0,
+          "estimatedTokens": 0,
+          "estimatedCostUsd": 0,
+          "detail": "Resolved 0 conflict(s), flagged 0, demoted 0 echo(es), reweighted 0 record(s)."
+        },
+        {
+          "phase": 3,
+          "name": "Cross-Session Pattern & Lesson Synthesis",
+          "status": "completed",
+          "durationMs": 0,
+          "tokensUsed": 0,
+          "costUsd": 0,
+          "estimatedTokens": 0,
+          "estimatedCostUsd": 0,
+          "detail": "Synthesized 0 cross-session lesson(s) across recurring patterns."
+        },
+        {
+          "phase": 4,
+          "name": "Synaptic Pruning, Compaction & Reversible Receipt",
+          "status": "completed",
+          "durationMs": 2,
+          "tokensUsed": 0,
+          "costUsd": 0,
+          "estimatedTokens": 0,
+          "estimatedCostUsd": 0,
+          "detail": "Pruned 0 record(s) (decay=0, expired=0, duplicates=0, compacted=0)."
+        }
+      ],
+      "abstractions": [],
+      "resolvedConflicts": [],
+      "flaggedConflicts": [],
+      "demotedEchoes": [],
+      "lessons": [],
+      "diff": []
+    },
+    {
+      "protocol": "omega-memory-dreaming/v1",
+      "dreamId": "dream_20051bc3-9038-4d9b-8b07-fdb38ba0d00e",
+      "status": "applied",
+      "dryRun": false,
+      "applied": true,
+      "reversible": true,
+      "trigger": "manual",
+      "actorId": "nightproof-dream-daemon",
+      "startedAt": "2026-12-17T16:36:54.262Z",
+      "finishedAt": "2026-12-17T16:36:54.299Z",
+      "durationMs": 37,
+      "budget": {
+        "maxCostUsd": 0.25,
+        "maxTokens": 64000,
+        "exhausted": false
+      },
+      "metrics": {
+        "beforeRecordCount": 3,
+        "afterRecordCount": 3,
+        "beforeTokenEstimate": 126,
+        "afterTokenEstimate": 126,
+        "episodesMerged": 0,
+        "abstractionsCreated": 0,
+        "conflictsDetected": 0,
+        "conflictsResolved": 0,
+        "conflictsFlagged": 0,
+        "echoesDemoted": 0,
+        "reweightedRecords": 0,
+        "lessonsSynthesized": 0,
+        "recordsPruned": 0,
+        "decayedEvicted": 0,
+        "expiredPurged": 0,
+        "duplicatesPruned": 0,
+        "eventLogCompacted": 0,
+        "tokensReclaimed": 0,
+        "tokensUsed": 0,
+        "costUsd": 0,
+        "estimatedTokens": 0,
+        "estimatedCostUsd": 0
+      },
+      "phases": [
+        {
+          "phase": 1,
+          "name": "Slow-Wave Replay & Abstraction",
+          "status": "completed",
+          "durationMs": 0,
+          "tokensUsed": 0,
+          "costUsd": 0,
+          "estimatedTokens": 0,
+          "estimatedCostUsd": 0,
+          "detail": "Merged 0 episodic record(s) into 0 semantic summary record(s)."
+        },
+        {
+          "phase": 2,
+          "name": "REM Contradiction & Echo Reconciliation",
+          "status": "completed",
+          "durationMs": 13,
+          "tokensUsed": 0,
+          "costUsd": 0,
+          "estimatedTokens": 0,
+          "estimatedCostUsd": 0,
+          "detail": "Resolved 0 conflict(s), flagged 0, demoted 0 echo(es), reweighted 0 record(s)."
+        },
+        {
+          "phase": 3,
+          "name": "Cross-Session Pattern & Lesson Synthesis",
+          "status": "completed",
+          "durationMs": 1,
+          "tokensUsed": 0,
+          "costUsd": 0,
+          "estimatedTokens": 0,
+          "estimatedCostUsd": 0,
+          "detail": "Synthesized 0 cross-session lesson(s) across recurring patterns."
+        },
+        {
+          "phase": 4,
+          "name": "Synaptic Pruning, Compaction & Reversible Receipt",
+          "status": "completed",
+          "durationMs": 1,
+          "tokensUsed": 0,
+          "costUsd": 0,
+          "estimatedTokens": 0,
+          "estimatedCostUsd": 0,
+          "detail": "Pruned 0 record(s) (decay=0, expired=0, duplicates=0, compacted=0)."
+        }
+      ],
+      "abstractions": [],
+      "resolvedConflicts": [],
+      "flaggedConflicts": [],
+      "demotedEchoes": [],
+      "lessons": [],
+      "diff": []
+    },
+    {
+      "protocol": "omega-memory-dreaming/v1",
+      "dreamId": "dream_9ee98be9-ee11-45cc-ba3c-c2c0f02bff0a",
+      "status": "applied",
+      "dryRun": false,
+      "applied": true,
+      "reversible": true,
+      "trigger": "manual",
+      "actorId": "nightproof-dream-daemon",
+      "startedAt": "2026-12-17T15:36:18.802Z",
+      "finishedAt": "2026-12-17T15:36:18.837Z",
+      "durationMs": 35,
+      "budget": {
+        "maxCostUsd": 0.25,
+        "maxTokens": 64000,
+        "exhausted": false
+      },
+      "metrics": {
+        "beforeRecordCount": 1,
+        "afterRecordCount": 1,
+        "beforeTokenEstimate": 43,
+        "afterTokenEstimate": 43,
         "episodesMerged": 0,
         "abstractionsCreated": 0,
         "conflictsDetected": 0,
@@ -203,7 +391,7 @@
           "phase": 3,
           "name": "Cross-Session Pattern & Lesson Synthesis",
           "status": "completed",
-          "durationMs": 0,
+          "durationMs": 1,
           "tokensUsed": 0,
           "costUsd": 0,
           "estimatedTokens": 0,
@@ -214,7 +402,7 @@
           "phase": 4,
           "name": "Synaptic Pruning, Compaction & Reversible Receipt",
           "status": "completed",
-          "durationMs": 1,
+          "durationMs": 3,
           "tokensUsed": 0,
           "costUsd": 0,
           "estimatedTokens": 0,
@@ -231,26 +419,26 @@
     },
     {
       "protocol": "omega-memory-dreaming/v1",
-      "dreamId": "dream_de8cc894-42f6-4538-abf4-2b22cf08e6a4",
+      "dreamId": "dream_c2a5eea6-f8cf-4e05-884d-3aa4a9c81436",
       "status": "applied",
       "dryRun": false,
       "applied": true,
       "reversible": true,
       "trigger": "manual",
       "actorId": "nightproof-dream-daemon",
-      "startedAt": "2026-12-17T10:16:29.956Z",
-      "finishedAt": "2026-12-17T10:16:29.969Z",
-      "durationMs": 13,
+      "startedAt": "2026-12-17T15:32:57.547Z",
+      "finishedAt": "2026-12-17T15:32:57.559Z",
+      "durationMs": 12,
       "budget": {
         "maxCostUsd": 0.25,
         "maxTokens": 64000,
         "exhausted": false
       },
       "metrics": {
-        "beforeRecordCount": 4,
-        "afterRecordCount": 4,
-        "beforeTokenEstimate": 160,
-        "afterTokenEstimate": 160,
+        "beforeRecordCount": 0,
+        "afterRecordCount": 0,
+        "beforeTokenEstimate": 0,
+        "afterTokenEstimate": 0,
         "episodesMerged": 0,
         "abstractionsCreated": 0,
         "conflictsDetected": 0,
@@ -286,7 +474,7 @@
           "phase": 2,
           "name": "REM Contradiction & Echo Reconciliation",
           "status": "completed",
-          "durationMs": 6,
+          "durationMs": 0,
           "tokensUsed": 0,
           "costUsd": 0,
           "estimatedTokens": 0,
@@ -308,101 +496,7 @@
           "phase": 4,
           "name": "Synaptic Pruning, Compaction & Reversible Receipt",
           "status": "completed",
-          "durationMs": 1,
-          "tokensUsed": 0,
-          "costUsd": 0,
-          "estimatedTokens": 0,
-          "estimatedCostUsd": 0,
-          "detail": "Pruned 0 record(s) (decay=0, expired=0, duplicates=0, compacted=0)."
-        }
-      ],
-      "abstractions": [],
-      "resolvedConflicts": [],
-      "flaggedConflicts": [],
-      "demotedEchoes": [],
-      "lessons": [],
-      "diff": []
-    },
-    {
-      "protocol": "omega-memory-dreaming/v1",
-      "dreamId": "dream_1137de57-134c-413f-a1ff-5c72e510b577",
-      "status": "applied",
-      "dryRun": false,
-      "applied": true,
-      "reversible": true,
-      "trigger": "manual",
-      "actorId": "nightproof-dream-daemon",
-      "startedAt": "2026-12-17T09:52:17.139Z",
-      "finishedAt": "2026-12-17T09:52:17.148Z",
-      "durationMs": 9,
-      "budget": {
-        "maxCostUsd": 0.25,
-        "maxTokens": 64000,
-        "exhausted": false
-      },
-      "metrics": {
-        "beforeRecordCount": 4,
-        "afterRecordCount": 4,
-        "beforeTokenEstimate": 160,
-        "afterTokenEstimate": 160,
-        "episodesMerged": 0,
-        "abstractionsCreated": 0,
-        "conflictsDetected": 0,
-        "conflictsResolved": 0,
-        "conflictsFlagged": 0,
-        "echoesDemoted": 0,
-        "reweightedRecords": 0,
-        "lessonsSynthesized": 0,
-        "recordsPruned": 0,
-        "decayedEvicted": 0,
-        "expiredPurged": 0,
-        "duplicatesPruned": 0,
-        "eventLogCompacted": 0,
-        "tokensReclaimed": 0,
-        "tokensUsed": 0,
-        "costUsd": 0,
-        "estimatedTokens": 0,
-        "estimatedCostUsd": 0
-      },
-      "phases": [
-        {
-          "phase": 1,
-          "name": "Slow-Wave Replay & Abstraction",
-          "status": "completed",
           "durationMs": 0,
-          "tokensUsed": 0,
-          "costUsd": 0,
-          "estimatedTokens": 0,
-          "estimatedCostUsd": 0,
-          "detail": "Merged 0 episodic record(s) into 0 semantic summary record(s)."
-        },
-        {
-          "phase": 2,
-          "name": "REM Contradiction & Echo Reconciliation",
-          "status": "completed",
-          "durationMs": 4,
-          "tokensUsed": 0,
-          "costUsd": 0,
-          "estimatedTokens": 0,
-          "estimatedCostUsd": 0,
-          "detail": "Resolved 0 conflict(s), flagged 0, demoted 0 echo(es), reweighted 0 record(s)."
-        },
-        {
-          "phase": 3,
-          "name": "Cross-Session Pattern & Lesson Synthesis",
-          "status": "completed",
-          "durationMs": 1,
-          "tokensUsed": 0,
-          "costUsd": 0,
-          "estimatedTokens": 0,
-          "estimatedCostUsd": 0,
-          "detail": "Synthesized 0 cross-session lesson(s) across recurring patterns."
-        },
-        {
-          "phase": 4,
-          "name": "Synaptic Pruning, Compaction & Reversible Receipt",
-          "status": "completed",
-          "durationMs": 1,
           "tokensUsed": 0,
           "costUsd": 0,
           "estimatedTokens": 0,

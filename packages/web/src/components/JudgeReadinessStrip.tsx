@@ -7,16 +7,17 @@ export interface JudgeVerifyStripPayload {
   ok: boolean;
   sonarGate: { status: string; details: string };
   ledger: { valid: boolean; totalEntries: number };
-  shift: { started_at: string; status: string } | null;
+  shift: { started_at: string; ended_at?: string | null; status: string } | null;
   omegaSpecs?: { valid: boolean; filesChecked: string[]; simulationScenarios: number; evalCases: number };
   mlMetrics?: { priorityRocAuc: number; breakageRocAuc: number } | null;
   telemetry?: { spanCount: number; totalShiftEvents: number };
   verificationLayers?: string[];
 }
 
-function formatShiftElapsed(startedAt: string | undefined): string {
+function formatShiftDuration(startedAt: string | undefined, endedAt?: string | null): string {
   if (!startedAt) return '0m';
-  const elapsedMs = Math.max(0, Date.now() - Date.parse(startedAt));
+  const endMs = endedAt ? Date.parse(endedAt) : Date.now();
+  const elapsedMs = Math.max(0, endMs - Date.parse(startedAt));
   const totalMin = Math.floor(elapsedMs / 60_000);
   const hours = Math.floor(totalMin / 60);
   const mins = totalMin % 60;
@@ -47,7 +48,7 @@ export function JudgeReadinessView({ payload }: { payload: JudgeVerifyStripPaylo
     {
       label: '8-LAYER SUITE & SHIFT',
       value: `${payload.verificationLayers?.length ?? 8}/8 ACTIVE`,
-      detail: `Shift elapsed: ${formatShiftElapsed(payload.shift?.started_at)}`,
+      detail: `${payload.telemetry?.totalShiftEvents ?? 0} log events (${formatShiftDuration(payload.shift?.started_at, payload.shift?.ended_at)} core)`,
     },
   ] as const;
 

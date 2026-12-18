@@ -1,12 +1,12 @@
 {
   "totalJobs": 80,
-  "unreachableCount": 59,
-  "reachableCount": 21,
-  "noiseReductionPct": 73.8,
-  "draftPrCount": 6,
+  "unreachableCount": 43,
+  "reachableCount": 37,
+  "noiseReductionPct": 53.8,
+  "draftPrCount": 8,
   "quarantinedCount": 0,
   "avgCvssReachable": 8.49,
-  "avgCvssUnreachable": 8.6,
+  "avgCvssUnreachable": 8.64,
   "bySeverity": {
     "critical": 34,
     "high": 46,
@@ -17,9 +17,9 @@
     {
       "repo": "devprashant19/express-typescript-starter",
       "total": 20,
-      "silenced": 16,
-      "reachable": 4,
-      "patched": 1
+      "silenced": 0,
+      "reachable": 20,
+      "patched": 4
     },
     {
       "repo": "devprashant19/fastify-typescript",
@@ -40,9 +40,9 @@
       "total": 20,
       "silenced": 7,
       "reachable": 13,
-      "patched": 2
+      "patched": 1
     }
   ],
-  "vortexAuditCount": 13,
-  "receiptCount": 12
+  "vortexAuditCount": 16,
+  "receiptCount": 16
 }

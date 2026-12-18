@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { NightProofMark } from '@/components/NightProofMark';
+import { useStoryMetrics } from '../StoryDataContext';
 import { fadeOut, glTo } from '../engine/helpers';
 import type { StoryScene } from '../engine/types';
 
@@ -18,6 +19,8 @@ function HeroTile({ children, tone }: { children: string; tone: 'cyan' | 'emeral
 }
 
 function HeroLayer() {
+  const m = useStoryMetrics();
+
   return (
     <div className="hero-root">
       <div className="hero-head hero-out">
@@ -36,9 +39,10 @@ function HeroLayer() {
 
       <div className="hero-side hero-out">
         <p className="hero-lede hero-fade">
-          NightProof dispatches Sonar&apos;s Tirion into isolated git worktrees inside Future AGI
-          Omega&apos;s fail-closed kernel—silencing unreachable CVEs via{' '}
-          <span className="s-code">VEX 1.6</span> and verifying every patch before dawn.
+          Impossible without <b>Sonar Tirion</b> &amp; <b>Future AGI Omega</b>: Omega orchestrates
+          crash-proof shifts while Tirion patches isolated git worktrees under{' '}
+          <span className="s-code">SonarQube</span> Quality Gate locks and{' '}
+          <span className="s-code">VEX 1.6</span>.
         </p>
         <div className="flex flex-wrap gap-2.5 hero-fade">
           <Link href="/command" className="s-btn">
@@ -55,20 +59,20 @@ function HeroLayer() {
         <span className="hero-badge-mark">
           <NightProofMark size={30} />
           <span>
-            Built with <b>Sonar Tirion</b>
+            Built with <b>Sonar Tirion + Vortex</b>
             <br />
             Run on <b>Future AGI Omega</b>
           </span>
         </span>
         <p>
-          NightProof pairs <b>AST + ONNX triage</b> with <b>cryptographic OPR proofs</b> —
-          and parks green Draft PRs <b>before 07:00 AM</b>.
+          Remove <b>Tirion</b>, <b>SonarQube</b>, or <b>Omega</b> and every Draft PR fails closed —
+          zero self-grading, <b>{m.draftPrsReady} PRs verified</b> by dawn.
         </p>
       </div>
 
       <div className="hero-cards hero-out">
         <Link className="s-glass hero-card hero-fade" href="/proofs">
-          <span className="hero-card-k">Proof Ledger</span>
+          <span className="hero-card-k">SonarQube + Tirion Gate</span>
           <ArrowIcon />
           <span className="hero-tiles">
             <HeroTile tone="cyan">OPR</HeroTile>
@@ -76,21 +80,21 @@ function HeroLayer() {
             <HeroTile tone="emerald">GATE</HeroTile>
           </span>
           <span className="hero-card-big">
-            6 of 6 Sonar checks passed, zero mocks
+            {m.sonarConditionsOk} of 6 Sonar checks OK, {m.receiptCount} OPR proofs
           </span>
         </Link>
 
         <Link className="s-glass hero-card hero-fade" href="/resilience">
-          <span className="hero-card-k">Night Shift Log</span>
+          <span className="hero-card-k">Future AGI Omega Shift</span>
           <ArrowIcon />
           <span className="hero-tiles">
-            <HeroTile tone="ink">6h+</HeroTile>
+            <HeroTile tone="ink">{m.unattendedSpanLabel}</HeroTile>
             <HeroTile tone="cyan">WAL</HeroTile>
             <HeroTile tone="emerald">ML</HeroTile>
             <HeroTile tone="rose">-9</HeroTile>
           </span>
           <span className="hero-card-big">
-            661 live events, 387K CVEs scored
+            {m.totalEvents} live events, {m.mlRecordsCount.toLocaleString()} CVEs scored
           </span>
         </Link>
       </div>

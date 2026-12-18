@@ -21,26 +21,44 @@ interface PartialStatePayload {
   };
 }
 
+interface PartialJudgeVerifyPayload {
+  sonarGate?: { status?: string; details?: string };
+  receiptCount?: number;
+  mlMetrics?: { totalPriorityRecords?: number } | null;
+  telemetry?: { totalShiftEvents?: number };
+}
+
 export function StoryHome() {
   const [metrics, setMetrics] = useState<StoryLiveMetrics>(DEFAULT_STORY_METRICS);
 
   useEffect(() => {
     let active = true;
-    fetchApi<PartialStatePayload>('/api/state')
-      .then((res) => {
-        if (!active || !res.handover?.funnel) return;
-        setMetrics({
-          totalAlerts: res.handover.funnel.totalAlerts ?? DEFAULT_STORY_METRICS.totalAlerts,
-          unreachableSilenced:
-            res.handover.funnel.unreachableSilenced ?? DEFAULT_STORY_METRICS.unreachableSilenced,
-          draftPrsReady: res.handover.funnel.draftPrsReady ?? DEFAULT_STORY_METRICS.draftPrsReady,
-          receiptCount: res.handover.receiptCount ?? DEFAULT_STORY_METRICS.receiptCount,
-          savingsPct: res.handover.shift?.token_savings_pct ?? DEFAULT_STORY_METRICS.savingsPct,
-        });
-      })
-      .catch(() => {
-        // Retain static snapshot metrics cleanly on transient network error
+    Promise.allSettled([
+      fetchApi<PartialStatePayload>('/api/state'),
+      fetchApi<PartialJudgeVerifyPayload>('/api/judge/verify'),
+    ]).then(([stateRes, verifyRes]) => {
+      if (!active) return;
+      const st = stateRes.status === 'fulfilled' ? stateRes.value : null;
+      const jv = verifyRes.status === 'fulfilled' ? verifyRes.value : null;
+      const sonarMatch = jv?.sonarGate?.details?.match(/conditions=(\d+)/);
+      const parsedSonarConditions = sonarMatch ? Number(sonarMatch[1]) : DEFAULT_STORY_METRICS.sonarConditionsOk;
+
+      setMetrics({
+        totalAlerts: st?.handover?.funnel?.totalAlerts ?? DEFAULT_STORY_METRICS.totalAlerts,
+        unreachableSilenced:
+          st?.handover?.funnel?.unreachableSilenced ?? DEFAULT_STORY_METRICS.unreachableSilenced,
+        draftPrsReady: st?.handover?.funnel?.draftPrsReady ?? DEFAULT_STORY_METRICS.draftPrsReady,
+        receiptCount:
+          jv?.receiptCount ?? st?.handover?.receiptCount ?? DEFAULT_STORY_METRICS.receiptCount,
+        savingsPct: st?.handover?.shift?.token_savings_pct ?? DEFAULT_STORY_METRICS.savingsPct,
+        totalEvents: jv?.telemetry?.totalShiftEvents ?? DEFAULT_STORY_METRICS.totalEvents,
+        sonarConditionsOk: parsedSonarConditions,
+        mlRecordsCount:
+          jv?.mlMetrics?.totalPriorityRecords ?? DEFAULT_STORY_METRICS.mlRecordsCount,
+        unattendedSpanLabel: DEFAULT_STORY_METRICS.unattendedSpanLabel,
       });
+    });
+
     return () => {
       active = false;
     };

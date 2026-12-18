@@ -1,32 +1,32 @@
 {
   "verification": {
     "valid": true,
-    "totalEntries": 12,
+    "totalEntries": 16,
     "brokenIndex": null,
-    "reason": "Verified 12 hash-chained Omega Proof Receipts"
+    "reason": "Verified 16 hash-chained Omega Proof Receipts"
   },
   "ledger": {
     "protocol": "nightproof-proof-ledger/v1",
     "genesisHash": "0000000000000000000000000000000000000000000000000000000000000000",
-    "updatedAt": "2026-12-17T10:35:27.968Z",
+    "updatedAt": "2026-12-17T19:16:48.109Z",
     "entries": [
       {
-        "receiptId": "opr-c1e8027500e2e96d",
-        "jobId": "job-ghsa-2xp9-vwfh-vxw4-107dec7564f59f9f",
+        "receiptId": "opr-de03d379220e75ae",
+        "jobId": "job-cve-2019-18413-ee002eea1d857345",
         "trustTier": "execution",
         "oracleKind": "por-and-test-suite",
         "passed": true,
         "receipt": {
           "protocol": "omega-evidence-proof/v0",
           "status": "passed",
-          "generatedAt": "2026-12-17T09:51:28.032Z",
+          "generatedAt": "2026-12-17T15:36:18.194Z",
           "surface": "nightproof-execution-gate",
           "subject": {
             "kind": "cve-job",
-            "id": "job-ghsa-2xp9-vwfh-vxw4-107dec7564f59f9f",
-            "ref": "GHSA-2xp9-vwfh-vxw4",
+            "id": "job-cve-2019-18413-ee002eea1d857345",
+            "ref": "CVE-2019-18413",
             "metadata": {
-              "repo": "devprashant19/leetcode-clone-youtube",
+              "repo": "devprashant19/express-typescript-starter",
               "issuer": "gatekeeper-verifier-groq"
             }
           },
@@ -54,15 +54,111 @@
           },
           "integrity": {
             "algorithm": "sha256",
-            "digest": "aad26f25738f15f33f1569fe7baaecd70370b0640828db934baeddceb17d7a94"
+            "digest": "4e6e0c05befb69a8cf1e77394108782d794adafa38aff1a52e8b3d01bd3d0c61"
           }
         },
         "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
-        "entryHash": "cde06948f752dc0983283073c493c6b6ea8f6b76eb9b65fce105ced485db350d",
-        "createdAt": "2026-12-17T09:51:28.034Z"
+        "entryHash": "067163da8bde08bb1ef1b00935b59cab033376b310114a80db0e41e05fc6773c",
+        "createdAt": "2026-12-17T15:36:18.196Z"
       },
       {
-        "receiptId": "opr-30aba08b63dec3b9",
+        "receiptId": "opr-38ccb2a5bc89c54b",
+        "jobId": "job-cve-2019-18413-ee002eea1d857345",
+        "trustTier": "strong",
+        "oracleKind": "sonarqube-and-independent-review",
+        "passed": true,
+        "receipt": {
+          "protocol": "omega-evidence-proof/v0",
+          "status": "passed",
+          "generatedAt": "2026-12-17T15:36:18.195Z",
+          "surface": "nightproof-strong-sonar-gate",
+          "subject": {
+            "kind": "cve-job",
+            "id": "job-cve-2019-18413-ee002eea1d857345",
+            "ref": "CVE-2019-18413",
+            "metadata": {
+              "repo": "devprashant19/express-typescript-starter",
+              "issuer": "gatekeeper-verifier-groq"
+            }
+          },
+          "checks": [
+            {
+              "id": "sonarqube-quality-gate",
+              "status": "passed",
+              "assertions": [
+                "SonarQube Cloud quality gate status=OK"
+              ]
+            },
+            {
+              "id": "independent-lineage-review",
+              "status": "passed",
+              "assertions": [
+                "Independent-lineage review=APPROVE"
+              ]
+            }
+          ],
+          "integrity": {
+            "algorithm": "sha256",
+            "digest": "a926c64c320253ec0145470d92cb8cde4d21768143db53685bfd596df32c9210"
+          }
+        },
+        "prevHash": "067163da8bde08bb1ef1b00935b59cab033376b310114a80db0e41e05fc6773c",
+        "entryHash": "89c71b36aa32a749716c47e410704dfaeb220c95454aa23b93e19dd59fec8aea",
+        "createdAt": "2026-12-17T15:36:18.199Z"
+      },
+      {
+        "receiptId": "opr-27b411f4d1a99d9f",
+        "jobId": "job-ghsa-2xp9-vwfh-vxw4-107dec7564f59f9f",
+        "trustTier": "execution",
+        "oracleKind": "por-and-test-suite",
+        "passed": true,
+        "receipt": {
+          "protocol": "omega-evidence-proof/v0",
+          "status": "passed",
+          "generatedAt": "2026-12-17T16:36:47.920Z",
+          "surface": "nightproof-execution-gate",
+          "subject": {
+            "kind": "cve-job",
+            "id": "job-ghsa-2xp9-vwfh-vxw4-107dec7564f59f9f",
+            "ref": "GHSA-2xp9-vwfh-vxw4",
+            "metadata": {
+              "repo": "devprashant19/leetcode-clone-youtube",
+              "issuer": "gatekeeper-verifier-groq"
+            }
+          },
+          "checks": [
+            {
+              "id": "por-green-assertion-lock",
+              "status": "passed",
+              "assertions": [
+                "PoR repro test exited 0 with locked SHA-256 assertions"
+              ]
+            },
+            {
+              "id": "repo-test-suite",
+              "status": "passed",
+              "assertions": [
+                "Target repository tests exited 0"
+              ]
+            }
+          ],
+          "evidenceRefs": {
+            "changedFiles": [
+              "package-lock.json",
+              "package.json"
+            ]
+          },
+          "integrity": {
+            "algorithm": "sha256",
+            "digest": "df2ded07fe4d0a7ce784ca5ed0c20b15af4a9714eb1e1a39ec0baa587267e7f8"
+          }
+        },
+        "prevHash": "89c71b36aa32a749716c47e410704dfaeb220c95454aa23b93e19dd59fec8aea",
+        "entryHash": "69747da67ef5bf5f006a5ba5b7cbfecf87a9b720de4fa11938c32300119b0981",
+        "createdAt": "2026-12-17T16:36:47.924Z"
+      },
+      {
+        "receiptId": "opr-3ac9ae421efd4f50",
         "jobId": "job-ghsa-2xp9-vwfh-vxw4-107dec7564f59f9f",
         "trustTier": "strong",
         "oracleKind": "sonarqube-and-independent-review",
@@ -70,7 +166,7 @@
         "receipt": {
           "protocol": "omega-evidence-proof/v0",
           "status": "passed",
-          "generatedAt": "2026-12-17T09:51:28.033Z",
+          "generatedAt": "2026-12-17T16:36:47.922Z",
           "surface": "nightproof-strong-sonar-gate",
           "subject": {
             "kind": "cve-job",
@@ -86,7 +182,7 @@
               "id": "sonarqube-quality-gate",
               "status": "passed",
               "assertions": [
-                "SonarQube Cloud quality gate status=NONE"
+                "SonarQube Cloud quality gate status=OK"
               ]
             },
             {
@@ -99,28 +195,28 @@
           ],
           "integrity": {
             "algorithm": "sha256",
-            "digest": "4702ca9a325236765b663006f1dd59a2bdcb6133b6c556cf81a34e808df4945b"
+            "digest": "fc57f6db6804b52e9faf335e65302f93377407ae6931f867039ed5b89df903a6"
           }
         },
-        "prevHash": "cde06948f752dc0983283073c493c6b6ea8f6b76eb9b65fce105ced485db350d",
-        "entryHash": "3924094fe1a6096b0ec9ae7a2fec252380bde5ddbabaeda33353132328b9aaab",
-        "createdAt": "2026-12-17T09:51:28.036Z"
+        "prevHash": "69747da67ef5bf5f006a5ba5b7cbfecf87a9b720de4fa11938c32300119b0981",
+        "entryHash": "f14e8bb924ee18e451012cfed892b56aafdef51a6e7e27297bd439c07a1bc7a1",
+        "createdAt": "2026-12-17T16:36:47.930Z"
       },
       {
-        "receiptId": "opr-5cb5c28801fd5538",
-        "jobId": "job-cve-2019-18413-ee002eea1d857345",
+        "receiptId": "opr-7f31d046056887af",
+        "jobId": "job-cve-2026-12590-08ef679da2405dd5",
         "trustTier": "execution",
         "oracleKind": "por-and-test-suite",
         "passed": true,
         "receipt": {
           "protocol": "omega-evidence-proof/v0",
           "status": "passed",
-          "generatedAt": "2026-12-17T09:51:48.137Z",
+          "generatedAt": "2026-12-17T16:36:53.935Z",
           "surface": "nightproof-execution-gate",
           "subject": {
             "kind": "cve-job",
-            "id": "job-cve-2019-18413-ee002eea1d857345",
-            "ref": "CVE-2019-18413",
+            "id": "job-cve-2026-12590-08ef679da2405dd5",
+            "ref": "CVE-2026-12590",
             "metadata": {
               "repo": "devprashant19/express-typescript-starter",
               "issuer": "gatekeeper-verifier-groq"
@@ -150,28 +246,28 @@
           },
           "integrity": {
             "algorithm": "sha256",
-            "digest": "331103af948ab4a460e65eb3bb0404e4947ddb490b82a0320be2c01fcd5fe57d"
+            "digest": "15a4489f55023d4ec94d718f45a6c5e23a97f54d4d4f9db33296c119275e5857"
           }
         },
-        "prevHash": "3924094fe1a6096b0ec9ae7a2fec252380bde5ddbabaeda33353132328b9aaab",
-        "entryHash": "ba8b6eebf36b669c9f0659e813a08fa08314d9ab7624a9f6a7bf96502e4616e2",
-        "createdAt": "2026-12-17T09:51:48.138Z"
+        "prevHash": "f14e8bb924ee18e451012cfed892b56aafdef51a6e7e27297bd439c07a1bc7a1",
+        "entryHash": "c49af7a6433f0a23b52ced38586359494dde04981d6f59067c026a269950bc50",
+        "createdAt": "2026-12-17T16:36:53.937Z"
       },
       {
-        "receiptId": "opr-ce5c8ff5766db70e",
-        "jobId": "job-cve-2019-18413-ee002eea1d857345",
+        "receiptId": "opr-74ae63f569c6a80c",
+        "jobId": "job-cve-2026-12590-08ef679da2405dd5",
         "trustTier": "strong",
         "oracleKind": "sonarqube-and-independent-review",
         "passed": true,
         "receipt": {
           "protocol": "omega-evidence-proof/v0",
           "status": "passed",
-          "generatedAt": "2026-12-17T09:51:48.137Z",
+          "generatedAt": "2026-12-17T16:36:53.936Z",
           "surface": "nightproof-strong-sonar-gate",
           "subject": {
             "kind": "cve-job",
-            "id": "job-cve-2019-18413-ee002eea1d857345",
-            "ref": "CVE-2019-18413",
+            "id": "job-cve-2026-12590-08ef679da2405dd5",
+            "ref": "CVE-2026-12590",
             "metadata": {
               "repo": "devprashant19/express-typescript-starter",
               "issuer": "gatekeeper-verifier-groq"
@@ -182,7 +278,7 @@
               "id": "sonarqube-quality-gate",
               "status": "passed",
               "assertions": [
-                "SonarQube Cloud quality gate status=NONE"
+                "SonarQube Cloud quality gate status=OK"
               ]
             },
             {
@@ -195,207 +291,15 @@
           ],
           "integrity": {
             "algorithm": "sha256",
-            "digest": "a1299071c286e842fdc855715d71a7305b4e7b47a59deecb08abdc496575c257"
+            "digest": "c7e1f25274e48f3ad496ebefcc85d4341e0e7a2a44ec080c262dae01fadd1a03"
           }
         },
-        "prevHash": "ba8b6eebf36b669c9f0659e813a08fa08314d9ab7624a9f6a7bf96502e4616e2",
-        "entryHash": "3c2916c1da8fee7891e4a33644ac03ac75501bda895c498e05b14198a3b1a5de",
-        "createdAt": "2026-12-17T09:51:48.141Z"
+        "prevHash": "c49af7a6433f0a23b52ced38586359494dde04981d6f59067c026a269950bc50",
+        "entryHash": "a51300532afe70122bd431b19991fc0745c64a730f85e60382b7ace686cb085f",
+        "createdAt": "2026-12-17T16:36:53.942Z"
       },
       {
-        "receiptId": "opr-fd3e88decd7c4b46",
-        "jobId": "job-cve-2026-42264-016e144604153a14",
-        "trustTier": "execution",
-        "oracleKind": "por-and-test-suite",
-        "passed": true,
-        "receipt": {
-          "protocol": "omega-evidence-proof/v0",
-          "status": "passed",
-          "generatedAt": "2026-12-17T09:52:01.544Z",
-          "surface": "nightproof-execution-gate",
-          "subject": {
-            "kind": "cve-job",
-            "id": "job-cve-2026-42264-016e144604153a14",
-            "ref": "CVE-2026-42264",
-            "metadata": {
-              "repo": "devprashant19/lyricstify",
-              "issuer": "gatekeeper-verifier-groq"
-            }
-          },
-          "checks": [
-            {
-              "id": "por-green-assertion-lock",
-              "status": "passed",
-              "assertions": [
-                "PoR repro test exited 0 with locked SHA-256 assertions"
-              ]
-            },
-            {
-              "id": "repo-test-suite",
-              "status": "passed",
-              "assertions": [
-                "Target repository tests exited 0"
-              ]
-            }
-          ],
-          "evidenceRefs": {
-            "changedFiles": [
-              "package-lock.json",
-              "package.json"
-            ]
-          },
-          "integrity": {
-            "algorithm": "sha256",
-            "digest": "8132057fccb7cabe24a697120765a2f087e23f240c6be0e81b137f68bfb6e7a8"
-          }
-        },
-        "prevHash": "3c2916c1da8fee7891e4a33644ac03ac75501bda895c498e05b14198a3b1a5de",
-        "entryHash": "913d35327816270db850c6a3d119891b0ba517a89dc40058d0b17f6ad0bb69cf",
-        "createdAt": "2026-12-17T09:52:01.546Z"
-      },
-      {
-        "receiptId": "opr-46c10f7df8be3c5e",
-        "jobId": "job-cve-2026-42264-016e144604153a14",
-        "trustTier": "strong",
-        "oracleKind": "sonarqube-and-independent-review",
-        "passed": true,
-        "receipt": {
-          "protocol": "omega-evidence-proof/v0",
-          "status": "passed",
-          "generatedAt": "2026-12-17T09:52:01.545Z",
-          "surface": "nightproof-strong-sonar-gate",
-          "subject": {
-            "kind": "cve-job",
-            "id": "job-cve-2026-42264-016e144604153a14",
-            "ref": "CVE-2026-42264",
-            "metadata": {
-              "repo": "devprashant19/lyricstify",
-              "issuer": "gatekeeper-verifier-groq"
-            }
-          },
-          "checks": [
-            {
-              "id": "sonarqube-quality-gate",
-              "status": "passed",
-              "assertions": [
-                "SonarQube Cloud quality gate status=NONE"
-              ]
-            },
-            {
-              "id": "independent-lineage-review",
-              "status": "passed",
-              "assertions": [
-                "Independent-lineage review=APPROVE"
-              ]
-            }
-          ],
-          "integrity": {
-            "algorithm": "sha256",
-            "digest": "b7f2d65c9fc3886aea3f7fc3870b681f197b6dfcc985655885e4ffd8c532d2cb"
-          }
-        },
-        "prevHash": "913d35327816270db850c6a3d119891b0ba517a89dc40058d0b17f6ad0bb69cf",
-        "entryHash": "89e04bfbec32fdd5b59d02af6ef28d5b3fd384e5b9365babe7a3851d6f169dbd",
-        "createdAt": "2026-12-17T09:52:01.548Z"
-      },
-      {
-        "receiptId": "opr-b1f074793632d030",
-        "jobId": "job-cve-2026-92081-aced341901a1b718",
-        "trustTier": "execution",
-        "oracleKind": "por-and-test-suite",
-        "passed": true,
-        "receipt": {
-          "protocol": "omega-evidence-proof/v0",
-          "status": "passed",
-          "generatedAt": "2026-12-17T09:52:16.851Z",
-          "surface": "nightproof-execution-gate",
-          "subject": {
-            "kind": "cve-job",
-            "id": "job-cve-2026-92081-aced341901a1b718",
-            "ref": "CVE-2026-92081",
-            "metadata": {
-              "repo": "devprashant19/fastify-typescript",
-              "issuer": "gatekeeper-verifier-groq"
-            }
-          },
-          "checks": [
-            {
-              "id": "por-green-assertion-lock",
-              "status": "passed",
-              "assertions": [
-                "PoR repro test exited 0 with locked SHA-256 assertions"
-              ]
-            },
-            {
-              "id": "repo-test-suite",
-              "status": "passed",
-              "assertions": [
-                "Target repository tests exited 0"
-              ]
-            }
-          ],
-          "evidenceRefs": {
-            "changedFiles": [
-              "package-lock.json",
-              "package.json"
-            ]
-          },
-          "integrity": {
-            "algorithm": "sha256",
-            "digest": "ae4e96d8428b67b404378aef3079a358aee2f242a47a10b9ac928147d5fcf582"
-          }
-        },
-        "prevHash": "89e04bfbec32fdd5b59d02af6ef28d5b3fd384e5b9365babe7a3851d6f169dbd",
-        "entryHash": "406968c6aa332d5a4293386bdd1a4fa0e5ac9cc8993716cc5e31a608b3c8cbb7",
-        "createdAt": "2026-12-17T09:52:16.853Z"
-      },
-      {
-        "receiptId": "opr-9a16efc7eeba4453",
-        "jobId": "job-cve-2026-92081-aced341901a1b718",
-        "trustTier": "strong",
-        "oracleKind": "sonarqube-and-independent-review",
-        "passed": true,
-        "receipt": {
-          "protocol": "omega-evidence-proof/v0",
-          "status": "passed",
-          "generatedAt": "2026-12-17T09:52:16.851Z",
-          "surface": "nightproof-strong-sonar-gate",
-          "subject": {
-            "kind": "cve-job",
-            "id": "job-cve-2026-92081-aced341901a1b718",
-            "ref": "CVE-2026-92081",
-            "metadata": {
-              "repo": "devprashant19/fastify-typescript",
-              "issuer": "gatekeeper-verifier-groq"
-            }
-          },
-          "checks": [
-            {
-              "id": "sonarqube-quality-gate",
-              "status": "passed",
-              "assertions": [
-                "SonarQube Cloud quality gate status=NONE"
-              ]
-            },
-            {
-              "id": "independent-lineage-review",
-              "status": "passed",
-              "assertions": [
-                "Independent-lineage review=APPROVE"
-              ]
-            }
-          ],
-          "integrity": {
-            "algorithm": "sha256",
-            "digest": "0be2aeff6e550b0bf996bae9f8fa3836c694fd4c17da7de5f4f9d3828931f450"
-          }
-        },
-        "prevHash": "406968c6aa332d5a4293386bdd1a4fa0e5ac9cc8993716cc5e31a608b3c8cbb7",
-        "entryHash": "34ac288c41a4c6d6210350f6438bc46d9df3a9d09d92b18f645beedaf6e3bff4",
-        "createdAt": "2026-12-17T09:52:16.866Z"
-      },
-      {
-        "receiptId": "opr-c4a7ceef5d500b78",
+        "receiptId": "opr-294dbd98890ccb7d",
         "jobId": "job-ghsa-2464-fhr4-w9xw-60aa36f42935815b",
         "trustTier": "execution",
         "oracleKind": "por-and-test-suite",
@@ -403,7 +307,7 @@
         "receipt": {
           "protocol": "omega-evidence-proof/v0",
           "status": "passed",
-          "generatedAt": "2026-12-17T10:35:15.429Z",
+          "generatedAt": "2026-12-17T19:15:33.765Z",
           "surface": "nightproof-execution-gate",
           "subject": {
             "kind": "cve-job",
@@ -438,15 +342,15 @@
           },
           "integrity": {
             "algorithm": "sha256",
-            "digest": "4ee7a8728b8c6940702057293f5bb0cc9aed49a2c59ed9d100ce2c5d5e5fc743"
+            "digest": "928684ecfbe9a71eaf4047bad71ae27cfa081e63d4b35c3e9a0609fc5f913d3f"
           }
         },
-        "prevHash": "34ac288c41a4c6d6210350f6438bc46d9df3a9d09d92b18f645beedaf6e3bff4",
-        "entryHash": "eda260dbdca3d267509bf1888a1ef26e5fca8484cb8ba07b1f2ffa32a39fb4da",
-        "createdAt": "2026-12-17T10:35:15.433Z"
+        "prevHash": "a51300532afe70122bd431b19991fc0745c64a730f85e60382b7ace686cb085f",
+        "entryHash": "99acc45cfa740c43f80a08deadedbb3ce554ec62fe897b00cbc5b02779dd6f55",
+        "createdAt": "2026-12-17T19:15:33.870Z"
       },
       {
-        "receiptId": "opr-e6e7a6fa83152076",
+        "receiptId": "opr-94ab48aa4686d103",
         "jobId": "job-ghsa-2464-fhr4-w9xw-60aa36f42935815b",
         "trustTier": "strong",
         "oracleKind": "sonarqube-and-independent-review",
@@ -454,7 +358,7 @@
         "receipt": {
           "protocol": "omega-evidence-proof/v0",
           "status": "passed",
-          "generatedAt": "2026-12-17T10:35:15.430Z",
+          "generatedAt": "2026-12-17T19:15:33.766Z",
           "surface": "nightproof-strong-sonar-gate",
           "subject": {
             "kind": "cve-job",
@@ -483,28 +387,124 @@
           ],
           "integrity": {
             "algorithm": "sha256",
-            "digest": "bc37706e5e8880f7d8cec080bf82345f88322d8512d8e23d4d7c051959a90469"
+            "digest": "f342e53900d9cb3abc8b71c0201b387deb5d537c5d62e3751d782b011bfc48a8"
           }
         },
-        "prevHash": "eda260dbdca3d267509bf1888a1ef26e5fca8484cb8ba07b1f2ffa32a39fb4da",
-        "entryHash": "e89e29b527b141ee30004cdb9eee2ccfaa0624da94bc1e2dd0e2c8ed499c18c3",
-        "createdAt": "2026-12-17T10:35:15.435Z"
+        "prevHash": "99acc45cfa740c43f80a08deadedbb3ce554ec62fe897b00cbc5b02779dd6f55",
+        "entryHash": "16bc934265c7265546e1c4b60c4b9bb0bdb54aaa953a1d2be809f91587bbc47d",
+        "createdAt": "2026-12-17T19:15:33.874Z"
       },
       {
-        "receiptId": "opr-d4b66131441acc9b",
-        "jobId": "job-cve-2026-42033-a8bd1e7f97bd854d",
+        "receiptId": "opr-ce7a1547738f28f3",
+        "jobId": "job-cve-2024-45590-f52358bf397d8de0",
         "trustTier": "execution",
         "oracleKind": "por-and-test-suite",
         "passed": true,
         "receipt": {
           "protocol": "omega-evidence-proof/v0",
           "status": "passed",
-          "generatedAt": "2026-12-17T10:35:27.963Z",
+          "generatedAt": "2026-12-17T19:15:48.853Z",
           "surface": "nightproof-execution-gate",
           "subject": {
             "kind": "cve-job",
-            "id": "job-cve-2026-42033-a8bd1e7f97bd854d",
-            "ref": "CVE-2026-42033",
+            "id": "job-cve-2024-45590-f52358bf397d8de0",
+            "ref": "CVE-2024-45590",
+            "metadata": {
+              "repo": "devprashant19/express-typescript-starter",
+              "issuer": "gatekeeper-verifier-groq"
+            }
+          },
+          "checks": [
+            {
+              "id": "por-green-assertion-lock",
+              "status": "passed",
+              "assertions": [
+                "PoR repro test exited 0 with locked SHA-256 assertions"
+              ]
+            },
+            {
+              "id": "repo-test-suite",
+              "status": "passed",
+              "assertions": [
+                "Target repository tests exited 0"
+              ]
+            }
+          ],
+          "evidenceRefs": {
+            "changedFiles": [
+              "package-lock.json",
+              "package.json"
+            ]
+          },
+          "integrity": {
+            "algorithm": "sha256",
+            "digest": "aa4e4bac275cf8d6a243e1e0772f3b7299bfe5793ac1ce101195bee9214173c3"
+          }
+        },
+        "prevHash": "16bc934265c7265546e1c4b60c4b9bb0bdb54aaa953a1d2be809f91587bbc47d",
+        "entryHash": "4088b55a7b34499f6b85cebab9cc8964517894af6d83acb77863cb3120493bc3",
+        "createdAt": "2026-12-17T19:15:48.854Z"
+      },
+      {
+        "receiptId": "opr-f2d849b309110b67",
+        "jobId": "job-cve-2024-45590-f52358bf397d8de0",
+        "trustTier": "strong",
+        "oracleKind": "sonarqube-and-independent-review",
+        "passed": true,
+        "receipt": {
+          "protocol": "omega-evidence-proof/v0",
+          "status": "passed",
+          "generatedAt": "2026-12-17T19:15:48.853Z",
+          "surface": "nightproof-strong-sonar-gate",
+          "subject": {
+            "kind": "cve-job",
+            "id": "job-cve-2024-45590-f52358bf397d8de0",
+            "ref": "CVE-2024-45590",
+            "metadata": {
+              "repo": "devprashant19/express-typescript-starter",
+              "issuer": "gatekeeper-verifier-groq"
+            }
+          },
+          "checks": [
+            {
+              "id": "sonarqube-quality-gate",
+              "status": "passed",
+              "assertions": [
+                "SonarQube Cloud quality gate status=OK"
+              ]
+            },
+            {
+              "id": "independent-lineage-review",
+              "status": "passed",
+              "assertions": [
+                "Independent-lineage review=APPROVE"
+              ]
+            }
+          ],
+          "integrity": {
+            "algorithm": "sha256",
+            "digest": "32c3290ad83d8bcc64085993e3c4e912bec40bfb3e276d6e1a80a0a4a6686f7c"
+          }
+        },
+        "prevHash": "4088b55a7b34499f6b85cebab9cc8964517894af6d83acb77863cb3120493bc3",
+        "entryHash": "3e287cfdcae158d9445ce67aeb35332478112626febbad54f2d8e0282cc9aa11",
+        "createdAt": "2026-12-17T19:15:48.858Z"
+      },
+      {
+        "receiptId": "opr-30981ed766ec6646",
+        "jobId": "job-cve-2026-42264-016e144604153a14",
+        "trustTier": "execution",
+        "oracleKind": "por-and-test-suite",
+        "passed": true,
+        "receipt": {
+          "protocol": "omega-evidence-proof/v0",
+          "status": "passed",
+          "generatedAt": "2026-12-17T19:16:07.632Z",
+          "surface": "nightproof-execution-gate",
+          "subject": {
+            "kind": "cve-job",
+            "id": "job-cve-2026-42264-016e144604153a14",
+            "ref": "CVE-2026-42264",
             "metadata": {
               "repo": "devprashant19/lyricstify",
               "issuer": "gatekeeper-verifier-groq"
@@ -534,28 +534,28 @@
           },
           "integrity": {
             "algorithm": "sha256",
-            "digest": "e8af27bac97f468fa29e3342d85312e93dd1626776badf4e3151d3f0c8e1df94"
+            "digest": "acdb64159198af787080c997cd65a117e44aca2a99fe83ac07074ff262407561"
           }
         },
-        "prevHash": "e89e29b527b141ee30004cdb9eee2ccfaa0624da94bc1e2dd0e2c8ed499c18c3",
-        "entryHash": "8e483624c55275b8f2ca9a8ffec2428ac846d95fae3913391d5eca6c4171510a",
-        "createdAt": "2026-12-17T10:35:27.965Z"
+        "prevHash": "3e287cfdcae158d9445ce67aeb35332478112626febbad54f2d8e0282cc9aa11",
+        "entryHash": "6f01eec0216cbf64c9e67f58ba31843b43cc787f96c725a1fed001b9e674ebb3",
+        "createdAt": "2026-12-17T19:16:07.634Z"
       },
       {
-        "receiptId": "opr-648997581a34f2ef",
-        "jobId": "job-cve-2026-42033-a8bd1e7f97bd854d",
+        "receiptId": "opr-686f8d9584dcc642",
+        "jobId": "job-cve-2026-42264-016e144604153a14",
         "trustTier": "strong",
         "oracleKind": "sonarqube-and-independent-review",
         "passed": true,
         "receipt": {
           "protocol": "omega-evidence-proof/v0",
           "status": "passed",
-          "generatedAt": "2026-12-17T10:35:27.964Z",
+          "generatedAt": "2026-12-17T19:16:07.633Z",
           "surface": "nightproof-strong-sonar-gate",
           "subject": {
             "kind": "cve-job",
-            "id": "job-cve-2026-42033-a8bd1e7f97bd854d",
-            "ref": "CVE-2026-42033",
+            "id": "job-cve-2026-42264-016e144604153a14",
+            "ref": "CVE-2026-42264",
             "metadata": {
               "repo": "devprashant19/lyricstify",
               "issuer": "gatekeeper-verifier-groq"
@@ -579,12 +579,204 @@
           ],
           "integrity": {
             "algorithm": "sha256",
-            "digest": "0b8c58b4458083e23e61b5b8908ad49e090630863ae244d846fde2732ce74b73"
+            "digest": "ba6904c2cb5ba5c46623e7eb0f08081b9b1f69ebead4db7e1ae070ae1dec9649"
           }
         },
-        "prevHash": "8e483624c55275b8f2ca9a8ffec2428ac846d95fae3913391d5eca6c4171510a",
-        "entryHash": "66941541dcfd99de9202a7222606d50f4a6a2e51086e14d52cbcad334d9ade17",
-        "createdAt": "2026-12-17T10:35:27.967Z"
+        "prevHash": "6f01eec0216cbf64c9e67f58ba31843b43cc787f96c725a1fed001b9e674ebb3",
+        "entryHash": "4daf644f614f8adc88b679adb35f20daa9a2f83116c5c0af49467cd3b32d792b",
+        "createdAt": "2026-12-17T19:16:07.638Z"
+      },
+      {
+        "receiptId": "opr-ca4dd445e5c4341d",
+        "jobId": "job-cve-2026-92081-aced341901a1b718",
+        "trustTier": "execution",
+        "oracleKind": "por-and-test-suite",
+        "passed": true,
+        "receipt": {
+          "protocol": "omega-evidence-proof/v0",
+          "status": "passed",
+          "generatedAt": "2026-12-17T19:16:30.990Z",
+          "surface": "nightproof-execution-gate",
+          "subject": {
+            "kind": "cve-job",
+            "id": "job-cve-2026-92081-aced341901a1b718",
+            "ref": "CVE-2026-92081",
+            "metadata": {
+              "repo": "devprashant19/fastify-typescript",
+              "issuer": "gatekeeper-verifier-groq"
+            }
+          },
+          "checks": [
+            {
+              "id": "por-green-assertion-lock",
+              "status": "passed",
+              "assertions": [
+                "PoR repro test exited 0 with locked SHA-256 assertions"
+              ]
+            },
+            {
+              "id": "repo-test-suite",
+              "status": "passed",
+              "assertions": [
+                "Target repository tests exited 0"
+              ]
+            }
+          ],
+          "evidenceRefs": {
+            "changedFiles": [
+              "package-lock.json",
+              "package.json"
+            ]
+          },
+          "integrity": {
+            "algorithm": "sha256",
+            "digest": "a4208c3ddeaf17c7d939fb07ff2e7018285408b22b9242e9b68af2b54ec2e6bc"
+          }
+        },
+        "prevHash": "4daf644f614f8adc88b679adb35f20daa9a2f83116c5c0af49467cd3b32d792b",
+        "entryHash": "0237888fc32cb687c76c26661b12acbd5e8bde23f67e7b77d6cf6feab2a55d1b",
+        "createdAt": "2026-12-17T19:16:30.992Z"
+      },
+      {
+        "receiptId": "opr-94ff8336e0b6b3e8",
+        "jobId": "job-cve-2026-92081-aced341901a1b718",
+        "trustTier": "strong",
+        "oracleKind": "sonarqube-and-independent-review",
+        "passed": true,
+        "receipt": {
+          "protocol": "omega-evidence-proof/v0",
+          "status": "passed",
+          "generatedAt": "2026-12-17T19:16:30.990Z",
+          "surface": "nightproof-strong-sonar-gate",
+          "subject": {
+            "kind": "cve-job",
+            "id": "job-cve-2026-92081-aced341901a1b718",
+            "ref": "CVE-2026-92081",
+            "metadata": {
+              "repo": "devprashant19/fastify-typescript",
+              "issuer": "gatekeeper-verifier-groq"
+            }
+          },
+          "checks": [
+            {
+              "id": "sonarqube-quality-gate",
+              "status": "passed",
+              "assertions": [
+                "SonarQube Cloud quality gate status=OK"
+              ]
+            },
+            {
+              "id": "independent-lineage-review",
+              "status": "passed",
+              "assertions": [
+                "Independent-lineage review=APPROVE"
+              ]
+            }
+          ],
+          "integrity": {
+            "algorithm": "sha256",
+            "digest": "c19692d411d0aa9bc7a508bc1751c79ce3ed06149c2e5329a277fbc524889b30"
+          }
+        },
+        "prevHash": "0237888fc32cb687c76c26661b12acbd5e8bde23f67e7b77d6cf6feab2a55d1b",
+        "entryHash": "781f21798a69990dc3d5bd3760b64f0d0526188813bcba23fc5bc1eb3c74ecb8",
+        "createdAt": "2026-12-17T19:16:30.996Z"
+      },
+      {
+        "receiptId": "opr-7a1d00b70c553a98",
+        "jobId": "job-cve-2026-111181-f2c5f6cedab806b0",
+        "trustTier": "execution",
+        "oracleKind": "por-and-test-suite",
+        "passed": true,
+        "receipt": {
+          "protocol": "omega-evidence-proof/v0",
+          "status": "passed",
+          "generatedAt": "2026-12-17T19:16:48.095Z",
+          "surface": "nightproof-execution-gate",
+          "subject": {
+            "kind": "cve-job",
+            "id": "job-cve-2026-111181-f2c5f6cedab806b0",
+            "ref": "CVE-2026-111181",
+            "metadata": {
+              "repo": "devprashant19/express-typescript-starter",
+              "issuer": "gatekeeper-verifier-groq"
+            }
+          },
+          "checks": [
+            {
+              "id": "por-green-assertion-lock",
+              "status": "passed",
+              "assertions": [
+                "PoR repro test exited 0 with locked SHA-256 assertions"
+              ]
+            },
+            {
+              "id": "repo-test-suite",
+              "status": "passed",
+              "assertions": [
+                "Target repository tests exited 0"
+              ]
+            }
+          ],
+          "evidenceRefs": {
+            "changedFiles": [
+              "package-lock.json",
+              "package.json"
+            ]
+          },
+          "integrity": {
+            "algorithm": "sha256",
+            "digest": "03f3498ab1b9590e709b499467d737ec4ee0ffbbad150ff64969ba74c5da3a19"
+          }
+        },
+        "prevHash": "781f21798a69990dc3d5bd3760b64f0d0526188813bcba23fc5bc1eb3c74ecb8",
+        "entryHash": "02ed16b78de492c1a94f84f68c5982176c1bf9b3ce4faacd1f25a9f22c806427",
+        "createdAt": "2026-12-17T19:16:48.097Z"
+      },
+      {
+        "receiptId": "opr-0420aab1beeeff0b",
+        "jobId": "job-cve-2026-111181-f2c5f6cedab806b0",
+        "trustTier": "strong",
+        "oracleKind": "sonarqube-and-independent-review",
+        "passed": true,
+        "receipt": {
+          "protocol": "omega-evidence-proof/v0",
+          "status": "passed",
+          "generatedAt": "2026-12-17T19:16:48.096Z",
+          "surface": "nightproof-strong-sonar-gate",
+          "subject": {
+            "kind": "cve-job",
+            "id": "job-cve-2026-111181-f2c5f6cedab806b0",
+            "ref": "CVE-2026-111181",
+            "metadata": {
+              "repo": "devprashant19/express-typescript-starter",
+              "issuer": "gatekeeper-verifier-groq"
+            }
+          },
+          "checks": [
+            {
+              "id": "sonarqube-quality-gate",
+              "status": "passed",
+              "assertions": [
+                "SonarQube Cloud quality gate status=OK"
+              ]
+            },
+            {
+              "id": "independent-lineage-review",
+              "status": "passed",
+              "assertions": [
+                "Independent-lineage review=APPROVE"
+              ]
+            }
+          ],
+          "integrity": {
+            "algorithm": "sha256",
+            "digest": "d8d86ba25eb5e64cc480d9ec1a977864b53896c3dd7d325aebe297ccd1921b0d"
+          }
+        },
+        "prevHash": "02ed16b78de492c1a94f84f68c5982176c1bf9b3ce4faacd1f25a9f22c806427",
+        "entryHash": "da2963655e3c451a606754e70ccb7f4bb07c75779fed3f5fb70e33958b90fccc",
+        "createdAt": "2026-12-17T19:16:48.103Z"
       }
     ]
   }

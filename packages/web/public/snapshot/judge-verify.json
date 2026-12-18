@@ -1,35 +1,35 @@
 {
   "ok": true,
-  "checkedAt": "2026-12-18T10:31:59.768Z",
+  "checkedAt": "2026-12-18T16:39:55.186Z",
   "ledger": {
     "valid": true,
-    "totalEntries": 12,
+    "totalEntries": 16,
     "brokenIndex": null,
-    "reason": "Verified 12 hash-chained Omega Proof Receipts"
+    "reason": "Verified 16 hash-chained Omega Proof Receipts"
   },
   "sonarGate": {
     "status": "NONE",
-    "details": "SONAR_TOKEN not set"
+    "details": "The operation was aborted due to timeout"
   },
   "shift": {
     "shift_id": "shift-2026-12-17",
-    "started_at": "2026-12-17T09:48:27.168Z",
-    "ended_at": "2026-12-17T10:35:34.384Z",
+    "started_at": "2026-12-17T15:32:47.397Z",
+    "ended_at": "2026-12-17T19:16:48.502Z",
     "status": "completed",
-    "crash_count": 3,
-    "recovered_count": 3,
-    "total_usd": 0.003691,
+    "crash_count": 1,
+    "recovered_count": 1,
+    "total_usd": 0.004813,
     "max_run_usd": 8,
-    "token_savings_pct": 24.7
+    "token_savings_pct": 30.63
   },
   "funnel": {
     "totalAlerts": 80,
-    "unreachableSilenced": 59,
-    "reachableOrEscalated": 21,
-    "draftPrsReady": 6,
+    "unreachableSilenced": 43,
+    "reachableOrEscalated": 37,
+    "draftPrsReady": 8,
     "quarantinedCount": 0
   },
-  "receiptCount": 12,
+  "receiptCount": 16,
   "omegaSpecs": {
     "valid": true,
     "filesChecked": [
@@ -55,45 +55,24 @@
     "totalBreakageRecords": 19471
   },
   "telemetry": {
-    "spanCount": 64,
+    "spanCount": 120,
     "stageLatencies": [
       {
-        "stage": "ShiftCommander",
-        "count": 3,
-        "p50Ms": 3,
-        "p95Ms": 6,
-        "maxMs": 6
+        "stage": "ShiftScheduler",
+        "count": 48,
+        "p50Ms": 60194,
+        "p95Ms": 60410,
+        "maxMs": 162714
       },
       {
         "stage": "STAGE_1_MAPPED",
-        "count": 54,
-        "p50Ms": 2097,
-        "p95Ms": 26808,
-        "maxMs": 300000
-      },
-      {
-        "stage": "STAGE_2_REPRO_RED",
-        "count": 2,
-        "p50Ms": 20622,
-        "p95Ms": 21864,
-        "maxMs": 21864
-      },
-      {
-        "stage": "STAGE_3_TIRION_PATCHED",
-        "count": 3,
-        "p50Ms": 6967,
-        "p95Ms": 14750,
-        "maxMs": 14750
-      },
-      {
-        "stage": "STAGE_5B_QUARANTINED",
-        "count": 2,
-        "p50Ms": 1,
+        "count": 72,
+        "p50Ms": 1068,
         "p95Ms": 300000,
         "maxMs": 300000
       }
     ],
-    "totalShiftEvents": 64
+    "totalShiftEvents": 661
   },
   "verificationLayers": [
     "npm run test:unit",

@@ -1,40 +1,40 @@
 {
   "project": "NightProof",
   "shiftId": "shift-2026-12-17",
-  "completedAt": "2026-12-17T10:36:08.240Z",
+  "completedAt": "2026-12-17T19:17:08.456Z",
   "targets": [
     {
       "repo": "devprashant19/express-typescript-starter",
       "totalAdvisories": 57,
-      "unreachableCount": 16,
-      "reachableCount": 4,
-      "vexPath": "G:\\NightProof\\runs\\vex\\devprashant19_express-typescript-starter-shift-2026-12-17.cdx.json"
+      "unreachableCount": 0,
+      "reachableCount": 20,
+      "vexPath": null
     },
     {
       "repo": "devprashant19/fastify-typescript",
       "totalAdvisories": 94,
       "unreachableCount": 18,
       "reachableCount": 2,
-      "vexPath": "G:\\NightProof\\runs\\vex\\devprashant19_fastify-typescript-shift-2026-12-17.cdx.json"
+      "vexPath": "/var/lib/nightproof/runs/vex/devprashant19_fastify-typescript-shift-2026-12-17.cdx.json"
     },
     {
       "repo": "devprashant19/leetcode-clone-youtube",
       "totalAdvisories": 127,
       "unreachableCount": 18,
       "reachableCount": 2,
-      "vexPath": "G:\\NightProof\\runs\\vex\\devprashant19_leetcode-clone-youtube-shift-2026-12-17.cdx.json"
+      "vexPath": "/var/lib/nightproof/runs/vex/devprashant19_leetcode-clone-youtube-shift-2026-12-17.cdx.json"
     },
     {
       "repo": "devprashant19/lyricstify",
       "totalAdvisories": 90,
       "unreachableCount": 7,
       "reachableCount": 13,
-      "vexPath": "G:\\NightProof\\runs\\vex\\devprashant19_lyricstify-shift-2026-12-17.cdx.json"
+      "vexPath": "/var/lib/nightproof/runs/vex/devprashant19_lyricstify-shift-2026-12-17.cdx.json"
     }
   ],
-  "patchedCount": 2,
+  "patchedCount": 5,
   "quarantinedCount": 0,
-  "dreamId": "dream_11198912-9016-4804-9b29-8c10be1e38d1",
+  "dreamId": "dream_198a7aa3-d42f-453b-aa64-354cd7a7252b",
   "ttsProvider": "gemini-tts",
   "webhook": {
     "channel": "none",

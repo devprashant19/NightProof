@@ -8,14 +8,22 @@ export interface StoryLiveMetrics {
   draftPrsReady: number;
   receiptCount: number;
   savingsPct: number;
+  totalEvents: number;
+  sonarConditionsOk: number;
+  mlRecordsCount: number;
+  unattendedSpanLabel: string;
 }
 
 export const DEFAULT_STORY_METRICS: StoryLiveMetrics = {
   totalAlerts: 80,
-  unreachableSilenced: 59,
-  draftPrsReady: 4,
-  receiptCount: 8,
-  savingsPct: 31.2,
+  unreachableSilenced: 43,
+  draftPrsReady: 8,
+  receiptCount: 16,
+  savingsPct: 30.63,
+  totalEvents: 661,
+  sonarConditionsOk: 6,
+  mlRecordsCount: 387557,
+  unattendedSpanLabel: '15.5h',
 };
 
 const StoryMetricsCtx = createContext<StoryLiveMetrics>(DEFAULT_STORY_METRICS);

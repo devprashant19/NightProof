@@ -1,50 +1,27 @@
 {
   "jobs": [
     {
-      "job_id": "job-cve-2026-42033-a8bd1e7f97bd854d",
+      "job_id": "job-cve-2026-111181-f2c5f6cedab806b0",
       "shift_id": "shift-2026-12-17",
-      "repo": "devprashant19/lyricstify",
-      "cve_id": "CVE-2026-42033",
-      "package": "axios",
-      "installed_version": "1.6.8",
-      "fixed_version": "0.31.1",
+      "repo": "devprashant19/express-typescript-starter",
+      "cve_id": "CVE-2026-111181",
+      "package": "body-parser",
+      "installed_version": "1.19.0",
+      "fixed_version": "1.20.9",
       "stage": "STAGE_5A_PR_WAITING",
-      "cvss": 9,
+      "cvss": 7.9,
       "reachable": 1,
       "reachability_status": "REACHABLE",
-      "blast_radius": 169,
-      "worktree_path": "G:\\NightProof\\targets\\lyricstify\\.worktrees\\job-cve-2026-42033-a8bd1e7f97bd854d",
-      "branch_name": "nightproof/job-cve-2026-42033-a8bd1e7f97bd854d",
-      "pr_url": "https://github.com/devprashant19/lyricstify/pull/1",
-      "tirion_session_id": "tirion-job-cve-2026-42033-a8bd1e7f97bd854d-1797502579696",
-      "repro_hash": "2ee40ff2d88171cbd02b5c0241430e0766de306d46e4aacb7257774c8b4b9974",
+      "blast_radius": 2.6,
+      "worktree_path": "/var/lib/nightproof/repo/targets/express-typescript-starter/.worktrees/job-cve-2026-111181-f2c5f6cedab806b0",
+      "branch_name": "nightproof/job-cve-2026-111181-f2c5f6cedab806b0",
+      "pr_url": null,
+      "tirion_session_id": "tirion-job-cve-2026-111181-f2c5f6cedab806b0-1797534991835",
+      "repro_hash": "6114bff575e58bd1312aee72ed79d844bf296c113c047756d31eb61392f5127a",
       "stage_1_runs": 1,
       "attempts": 1,
       "error_message": null,
-      "updated_at": "2026-12-17T10:35:34.242Z"
-    },
-    {
-      "job_id": "job-ghsa-2464-fhr4-w9xw-60aa36f42935815b",
-      "shift_id": "shift-2026-12-17",
-      "repo": "devprashant19/leetcode-clone-youtube",
-      "cve_id": "GHSA-2464-fhr4-w9xw",
-      "package": "next",
-      "installed_version": "13.2.4",
-      "fixed_version": "16.4.1",
-      "stage": "STAGE_5A_PR_WAITING",
-      "cvss": 9.8,
-      "reachable": 1,
-      "reachability_status": "REACHABLE",
-      "blast_radius": 429,
-      "worktree_path": "G:\\NightProof\\targets\\leetcode-clone-youtube\\.worktrees\\job-ghsa-2464-fhr4-w9xw-60aa36f42935815b",
-      "branch_name": "nightproof/job-ghsa-2464-fhr4-w9xw-60aa36f42935815b",
-      "pr_url": "https://github.com/devprashant19/leetcode-clone-youtube/pull/1",
-      "tirion_session_id": "tirion-job-ghsa-2464-fhr4-w9xw-60aa36f42935815b-1797502557562",
-      "repro_hash": "2334a35f57a104c53d1ae31ea6e3756b7b50ad6dd319a7bf36d45c3407e64a60",
-      "stage_1_runs": 1,
-      "attempts": 1,
-      "error_message": null,
-      "updated_at": "2026-12-17T10:35:22.733Z"
+      "updated_at": "2026-12-17T19:16:48.192Z"
     },
     {
       "job_id": "job-cve-2026-92081-aced341901a1b718",
@@ -59,15 +36,15 @@
       "reachable": 1,
       "reachability_status": "REACHABLE",
       "blast_radius": 210.6,
-      "worktree_path": "G:\\NightProof\\targets\\fastify-typescript\\.worktrees\\job-cve-2026-92081-aced341901a1b718",
+      "worktree_path": "/var/lib/nightproof/repo/targets/fastify-typescript/.worktrees/job-cve-2026-92081-aced341901a1b718",
       "branch_name": "nightproof/job-cve-2026-92081-aced341901a1b718",
       "pr_url": null,
-      "tirion_session_id": "tirion-job-cve-2026-92081-aced341901a1b718-1797501122911",
+      "tirion_session_id": "tirion-job-cve-2026-92081-aced341901a1b718-1797534976461",
       "repro_hash": "fb524ab8f347a7e51473f3ec252ec6437efafb4b25596ae2e906de0a00d28923",
       "stage_1_runs": 1,
       "attempts": 1,
       "error_message": null,
-      "updated_at": "2026-12-17T09:52:17.128Z"
+      "updated_at": "2026-12-17T19:16:31.078Z"
     },
     {
       "job_id": "job-cve-2026-42264-016e144604153a14",
@@ -82,38 +59,84 @@
       "reachable": 1,
       "reachability_status": "REACHABLE",
       "blast_radius": 169,
-      "worktree_path": "G:\\NightProof\\targets\\lyricstify\\.worktrees\\job-cve-2026-42264-016e144604153a14",
+      "worktree_path": "/var/lib/nightproof/repo/targets/lyricstify/.worktrees/job-cve-2026-42264-016e144604153a14",
       "branch_name": "nightproof/job-cve-2026-42264-016e144604153a14",
       "pr_url": null,
-      "tirion_session_id": "tirion-job-cve-2026-42264-016e144604153a14-1797501112134",
+      "tirion_session_id": "tirion-job-cve-2026-42264-016e144604153a14-1797534950544",
       "repro_hash": "e736dc098dad3819272a42107cafe0c2f2af2b03927529ca9919784ddc0b1213",
       "stage_1_runs": 1,
       "attempts": 1,
       "error_message": null,
-      "updated_at": "2026-12-17T09:52:01.865Z"
+      "updated_at": "2026-12-17T19:16:07.745Z"
     },
     {
-      "job_id": "job-cve-2019-18413-ee002eea1d857345",
+      "job_id": "job-cve-2024-45590-f52358bf397d8de0",
       "shift_id": "shift-2026-12-17",
       "repo": "devprashant19/express-typescript-starter",
-      "cve_id": "CVE-2019-18413",
-      "package": "class-validator",
-      "installed_version": "0.13.1",
-      "fixed_version": "0.14.0",
+      "cve_id": "CVE-2024-45590",
+      "package": "body-parser",
+      "installed_version": "1.19.0",
+      "fixed_version": "1.20.3",
+      "stage": "STAGE_5A_PR_WAITING",
+      "cvss": 7.9,
+      "reachable": 1,
+      "reachability_status": "REACHABLE",
+      "blast_radius": 2.6,
+      "worktree_path": "/var/lib/nightproof/repo/targets/express-typescript-starter/.worktrees/job-cve-2024-45590-f52358bf397d8de0",
+      "branch_name": "nightproof/job-cve-2024-45590-f52358bf397d8de0",
+      "pr_url": null,
+      "tirion_session_id": "tirion-job-cve-2024-45590-f52358bf397d8de0-1797534935078",
+      "repro_hash": "d9705fb4cc9b1f7f783f87ff3e157a0affc84b13e7414d62e7cb6ec9a33ac5f4",
+      "stage_1_runs": 1,
+      "attempts": 1,
+      "error_message": null,
+      "updated_at": "2026-12-17T19:15:48.938Z"
+    },
+    {
+      "job_id": "job-ghsa-2464-fhr4-w9xw-60aa36f42935815b",
+      "shift_id": "shift-2026-12-17",
+      "repo": "devprashant19/leetcode-clone-youtube",
+      "cve_id": "GHSA-2464-fhr4-w9xw",
+      "package": "next",
+      "installed_version": "13.2.4",
+      "fixed_version": "16.4.1",
       "stage": "STAGE_5A_PR_WAITING",
       "cvss": 9.8,
       "reachable": 1,
       "reachability_status": "REACHABLE",
-      "blast_radius": 10.4,
-      "worktree_path": "G:\\NightProof\\targets\\express-typescript-starter\\.worktrees\\job-cve-2019-18413-ee002eea1d857345",
-      "branch_name": "nightproof/job-cve-2019-18413-ee002eea1d857345",
+      "blast_radius": 429,
+      "worktree_path": "/var/lib/nightproof/repo/targets/leetcode-clone-youtube/.worktrees/job-ghsa-2464-fhr4-w9xw-60aa36f42935815b",
+      "branch_name": "nightproof/job-ghsa-2464-fhr4-w9xw-60aa36f42935815b",
       "pr_url": null,
-      "tirion_session_id": "tirion-job-cve-2019-18413-ee002eea1d857345-1797501089784",
-      "repro_hash": "95431226201cd833d53c86d8a148edd68ad2c2892de394a2e7a12a6c558c9cdd",
+      "tirion_session_id": "tirion-job-ghsa-2464-fhr4-w9xw-60aa36f42935815b-1797534927607",
+      "repro_hash": "b0e35bcfdc0b453f47970deff9920ad1f4159bc1603449ddd363094097caf9db",
       "stage_1_runs": 1,
       "attempts": 1,
       "error_message": null,
-      "updated_at": "2026-12-17T09:51:48.408Z"
+      "updated_at": "2026-12-17T19:15:33.968Z"
+    },
+    {
+      "job_id": "job-cve-2026-12590-08ef679da2405dd5",
+      "shift_id": "shift-2026-12-17",
+      "repo": "devprashant19/express-typescript-starter",
+      "cve_id": "CVE-2026-12590",
+      "package": "body-parser",
+      "installed_version": "1.19.0",
+      "fixed_version": "2.3.0",
+      "stage": "STAGE_5A_PR_WAITING",
+      "cvss": 7.9,
+      "reachable": 1,
+      "reachability_status": "REACHABLE",
+      "blast_radius": 2.6,
+      "worktree_path": "/var/lib/nightproof/repo/targets/express-typescript-starter/.worktrees/job-cve-2026-12590-08ef679da2405dd5",
+      "branch_name": "nightproof/job-cve-2026-12590-08ef679da2405dd5",
+      "pr_url": null,
+      "tirion_session_id": "tirion-job-cve-2026-12590-08ef679da2405dd5-1797525409186",
+      "repro_hash": "9441c73479987ef93bb9d1afb876a39fdcef29534aa8f1065b03e8a5ad5ed977",
+      "stage_1_runs": 1,
+      "attempts": 1,
+      "error_message": null,
+      "updated_at": "2026-12-17T16:36:54.033Z"
     },
     {
       "job_id": "job-ghsa-2xp9-vwfh-vxw4-107dec7564f59f9f",
@@ -128,15 +151,38 @@
       "reachable": 1,
       "reachability_status": "REACHABLE",
       "blast_radius": 429,
-      "worktree_path": "G:\\NightProof\\targets\\leetcode-clone-youtube\\.worktrees\\job-ghsa-2xp9-vwfh-vxw4-107dec7564f59f9f",
+      "worktree_path": "/var/lib/nightproof/repo/targets/leetcode-clone-youtube/.worktrees/job-ghsa-2xp9-vwfh-vxw4-107dec7564f59f9f",
       "branch_name": "nightproof/job-ghsa-2xp9-vwfh-vxw4-107dec7564f59f9f",
       "pr_url": null,
-      "tirion_session_id": "tirion-job-ghsa-2xp9-vwfh-vxw4-107dec7564f59f9f-1797501044151",
+      "tirion_session_id": "tirion-job-ghsa-2xp9-vwfh-vxw4-107dec7564f59f9f-1797521757054",
       "repro_hash": "31ec33879e0773f062a0a91a6e3adf277d3e1d0ee12b296febeb326fee701019",
       "stage_1_runs": 1,
       "attempts": 1,
       "error_message": null,
-      "updated_at": "2026-12-17T09:51:28.337Z"
+      "updated_at": "2026-12-17T16:36:48.303Z"
+    },
+    {
+      "job_id": "job-cve-2019-18413-ee002eea1d857345",
+      "shift_id": "shift-2026-12-17",
+      "repo": "devprashant19/express-typescript-starter",
+      "cve_id": "CVE-2019-18413",
+      "package": "class-validator",
+      "installed_version": "0.13.1",
+      "fixed_version": "0.14.0",
+      "stage": "STAGE_5A_PR_WAITING",
+      "cvss": 9.8,
+      "reachable": 1,
+      "reachability_status": "REACHABLE",
+      "blast_radius": 10.4,
+      "worktree_path": "/var/lib/nightproof/repo/targets/express-typescript-starter/.worktrees/job-cve-2019-18413-ee002eea1d857345",
+      "branch_name": "nightproof/job-cve-2019-18413-ee002eea1d857345",
+      "pr_url": null,
+      "tirion_session_id": "tirion-job-cve-2019-18413-ee002eea1d857345-1797521769137",
+      "repro_hash": "95431226201cd833d53c86d8a148edd68ad2c2892de394a2e7a12a6c558c9cdd",
+      "stage_1_runs": 1,
+      "attempts": 1,
+      "error_message": null,
+      "updated_at": "2026-12-17T15:36:18.379Z"
     },
     {
       "job_id": "job-cve-2026-101902-766786c73f27fc2d",
@@ -159,7 +205,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:28.424Z"
+      "updated_at": "2026-12-17T15:32:57.522Z"
     },
     {
       "job_id": "job-cve-2026-44490-a4d2fd99d47f3446",
@@ -182,7 +228,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:28.422Z"
+      "updated_at": "2026-12-17T15:32:57.517Z"
     },
     {
       "job_id": "job-cve-2026-67319-fffcba08498372b4",
@@ -205,7 +251,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:28.420Z"
+      "updated_at": "2026-12-17T15:32:57.510Z"
     },
     {
       "job_id": "job-cve-2026-42039-265672c99f458a0b",
@@ -228,7 +274,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:28.418Z"
+      "updated_at": "2026-12-17T15:32:57.504Z"
     },
     {
       "job_id": "job-cve-2025-58754-0d45a4b68efcd2e1",
@@ -251,7 +297,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:28.416Z"
+      "updated_at": "2026-12-17T15:32:57.497Z"
     },
     {
       "job_id": "job-cve-2026-25639-20c92b37ab8f73a1",
@@ -274,7 +320,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:28.414Z"
+      "updated_at": "2026-12-17T15:32:57.491Z"
     },
     {
       "job_id": "job-cve-2025-62718-4c0c812c4e665c75",
@@ -297,7 +343,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:28.412Z"
+      "updated_at": "2026-12-17T15:32:57.484Z"
     },
     {
       "job_id": "job-cve-2026-44495-72d8af566271a6b5",
@@ -320,7 +366,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:28.411Z"
+      "updated_at": "2026-12-17T15:32:57.478Z"
     },
     {
       "job_id": "job-cve-2026-12590-26e1b6f4c36f29b1",
@@ -343,7 +389,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:28.408Z"
+      "updated_at": "2026-12-17T15:32:57.471Z"
     },
     {
       "job_id": "job-cve-2024-45590-1336e96b95c9fa37",
@@ -366,7 +412,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:28.406Z"
+      "updated_at": "2026-12-17T15:32:57.459Z"
     },
     {
       "job_id": "job-cve-2026-111181-129572a39cc7e92b",
@@ -389,7 +435,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:28.404Z"
+      "updated_at": "2026-12-17T15:32:57.453Z"
     },
     {
       "job_id": "job-ghsa-5p4m-2wfm-xmqj-ccea5d164018ff3b",
@@ -412,7 +458,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:28.402Z"
+      "updated_at": "2026-12-17T15:32:57.449Z"
     },
     {
       "job_id": "job-cve-2026-59869-f7703041810f1095",
@@ -435,7 +481,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:28.399Z"
+      "updated_at": "2026-12-17T15:32:57.442Z"
     },
     {
       "job_id": "job-cve-2026-84375-49bd9c4ebc60a7de",
@@ -458,7 +504,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:28.398Z"
+      "updated_at": "2026-12-17T15:32:57.433Z"
     },
     {
       "job_id": "job-cve-2022-25883-d9d4a0c515d1b049",
@@ -481,7 +527,30 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:28.396Z"
+      "updated_at": "2026-12-17T15:32:57.425Z"
+    },
+    {
+      "job_id": "job-cve-2026-42033-a8bd1e7f97bd854d",
+      "shift_id": "shift-2026-12-17",
+      "repo": "devprashant19/lyricstify",
+      "cve_id": "CVE-2026-42033",
+      "package": "axios",
+      "installed_version": "1.6.8",
+      "fixed_version": "0.31.1",
+      "stage": "STAGE_1_MAPPED",
+      "cvss": 9,
+      "reachable": 1,
+      "reachability_status": "REACHABLE",
+      "blast_radius": 169,
+      "worktree_path": null,
+      "branch_name": null,
+      "pr_url": null,
+      "tirion_session_id": null,
+      "repro_hash": null,
+      "stage_1_runs": 1,
+      "attempts": 0,
+      "error_message": null,
+      "updated_at": "2026-12-17T15:32:57.409Z"
     },
     {
       "job_id": "job-cve-2026-42035-0d6ec93be4d548ab",
@@ -504,7 +573,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:28.381Z"
+      "updated_at": "2026-12-17T15:32:56.992Z"
     },
     {
       "job_id": "job-cve-2026-42044-07529e32ac3504db",
@@ -527,7 +596,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:28.379Z"
+      "updated_at": "2026-12-17T15:32:56.960Z"
     },
     {
       "job_id": "job-cve-2026-44494-6e86e58efd28cf1a",
@@ -550,7 +619,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:28.377Z"
+      "updated_at": "2026-12-17T15:32:56.938Z"
     },
     {
       "job_id": "job-cve-2026-101915-765772beef720722",
@@ -573,7 +642,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:23.480Z"
+      "updated_at": "2026-12-17T15:32:55.313Z"
     },
     {
       "job_id": "job-cve-2026-48069-888e78e3830bf1ee",
@@ -596,7 +665,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:23.478Z"
+      "updated_at": "2026-12-17T15:32:55.307Z"
     },
     {
       "job_id": "job-cve-2026-48068-79147ddfa855170f",
@@ -619,7 +688,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:23.477Z"
+      "updated_at": "2026-12-17T15:32:55.301Z"
     },
     {
       "job_id": "job-cve-2026-73086-8c684ffff476e987",
@@ -642,7 +711,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:23.475Z"
+      "updated_at": "2026-12-17T15:32:55.296Z"
     },
     {
       "job_id": "job-cve-2026-67213-5c6dc21d4f7a7ced",
@@ -665,7 +734,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:23.473Z"
+      "updated_at": "2026-12-17T15:32:55.292Z"
     },
     {
       "job_id": "job-cve-2026-67214-8519ac1436f99a8c",
@@ -688,7 +757,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:23.471Z"
+      "updated_at": "2026-12-17T15:32:55.289Z"
     },
     {
       "job_id": "job-cve-2026-101916-7796d2042fc9c50c",
@@ -711,7 +780,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:23.470Z"
+      "updated_at": "2026-12-17T15:32:55.285Z"
     },
     {
       "job_id": "job-cve-2026-44293-7018b474d7b31788",
@@ -734,7 +803,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:23.468Z"
+      "updated_at": "2026-12-17T15:32:55.280Z"
     },
     {
       "job_id": "job-cve-2026-44293-6a85a7356dff685e",
@@ -757,7 +826,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:23.466Z"
+      "updated_at": "2026-12-17T15:32:55.276Z"
     },
     {
       "job_id": "job-cve-2026-41242-c7c132ead230f858",
@@ -780,7 +849,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:23.464Z"
+      "updated_at": "2026-12-17T15:32:55.271Z"
     },
     {
       "job_id": "job-cve-2023-36665-e87e4a2c15805df6",
@@ -803,7 +872,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:23.462Z"
+      "updated_at": "2026-12-17T15:32:55.266Z"
     },
     {
       "job_id": "job-cve-2026-44291-5dfa0218a402caac",
@@ -826,7 +895,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:23.460Z"
+      "updated_at": "2026-12-17T15:32:55.261Z"
     },
     {
       "job_id": "job-cve-2026-33228-4e0c20615c09d49f",
@@ -849,7 +918,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:23.454Z"
+      "updated_at": "2026-12-17T15:32:55.248Z"
     },
     {
       "job_id": "job-cve-2026-137197-66adc27d3a7b8d19",
@@ -872,7 +941,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:23.451Z"
+      "updated_at": "2026-12-17T15:32:55.243Z"
     },
     {
       "job_id": "job-cve-2026-137199-36716167f9a6abdd",
@@ -895,7 +964,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:23.450Z"
+      "updated_at": "2026-12-17T15:32:55.239Z"
     },
     {
       "job_id": "job-cve-2026-41242-dd45f4b7a9cf6cc0",
@@ -918,7 +987,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:23.447Z"
+      "updated_at": "2026-12-17T15:32:55.235Z"
     },
     {
       "job_id": "job-cve-2023-36665-6dfda4eed5a3d9e8",
@@ -941,7 +1010,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:23.445Z"
+      "updated_at": "2026-12-17T15:32:55.231Z"
     },
     {
       "job_id": "job-cve-2026-44291-86128b261ee9e247",
@@ -964,7 +1033,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:23.442Z"
+      "updated_at": "2026-12-17T15:32:55.225Z"
     },
     {
       "job_id": "job-cve-2026-86472-2cffe60f92145ed5",
@@ -987,7 +1056,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:21.362Z"
+      "updated_at": "2026-12-17T15:32:51.467Z"
     },
     {
       "job_id": "job-cve-2026-75975-2bf7a50fccefb077",
@@ -1010,7 +1079,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:21.359Z"
+      "updated_at": "2026-12-17T15:32:51.463Z"
     },
     {
       "job_id": "job-cve-2026-18446-ebfa68dfc787ff2f",
@@ -1033,7 +1102,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:21.357Z"
+      "updated_at": "2026-12-17T15:32:51.458Z"
     },
     {
       "job_id": "job-cve-2026-13676-4fc4c39b40e88bf8",
@@ -1056,7 +1125,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:21.355Z"
+      "updated_at": "2026-12-17T15:32:51.453Z"
     },
     {
       "job_id": "job-cve-2026-110725-d8e5bb6255346f23",
@@ -1079,7 +1148,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:21.353Z"
+      "updated_at": "2026-12-17T15:32:51.449Z"
     },
     {
       "job_id": "job-cve-2026-27903-49549f8e9f6d097a",
@@ -1102,7 +1171,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:21.351Z"
+      "updated_at": "2026-12-17T15:32:51.445Z"
     },
     {
       "job_id": "job-cve-2026-26996-b0fc6c94bff1acae",
@@ -1125,7 +1194,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:21.349Z"
+      "updated_at": "2026-12-17T15:32:51.441Z"
     },
     {
       "job_id": "job-cve-2026-27904-b4b0f83b47090a6d",
@@ -1148,7 +1217,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:21.347Z"
+      "updated_at": "2026-12-17T15:32:51.436Z"
     },
     {
       "job_id": "job-cve-2026-69152-2291397490a7b1fa",
@@ -1171,7 +1240,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:21.345Z"
+      "updated_at": "2026-12-17T15:32:51.431Z"
     },
     {
       "job_id": "job-cve-2026-102278-0ec0a415a7b9afc8",
@@ -1194,7 +1263,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:21.344Z"
+      "updated_at": "2026-12-17T15:32:51.425Z"
     },
     {
       "job_id": "job-cve-2026-14257-b8ac5684dddf89a3",
@@ -1217,7 +1286,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:21.342Z"
+      "updated_at": "2026-12-17T15:32:51.421Z"
     },
     {
       "job_id": "job-cve-2026-33750-96abe5093011fc66",
@@ -1240,7 +1309,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:21.340Z"
+      "updated_at": "2026-12-17T15:32:51.417Z"
     },
     {
       "job_id": "job-cve-2026-102276-377c97ac591fe022",
@@ -1263,7 +1332,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:21.338Z"
+      "updated_at": "2026-12-17T15:32:51.411Z"
     },
     {
       "job_id": "job-cve-2026-84504-9fff2cc928c29f32",
@@ -1286,7 +1355,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:21.336Z"
+      "updated_at": "2026-12-17T15:32:51.408Z"
     },
     {
       "job_id": "job-cve-2025-64756-2f3a99c826b35bf7",
@@ -1309,7 +1378,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:21.332Z"
+      "updated_at": "2026-12-17T15:32:51.400Z"
     },
     {
       "job_id": "job-cve-2025-64756-90a1c55cd19a736e",
@@ -1332,7 +1401,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:21.330Z"
+      "updated_at": "2026-12-17T15:32:51.397Z"
     },
     {
       "job_id": "job-cve-2026-33228-5dffe1cac19b3a8d",
@@ -1355,7 +1424,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:21.327Z"
+      "updated_at": "2026-12-17T15:32:51.392Z"
     },
     {
       "job_id": "job-cve-2026-137197-3fd8538d897717df",
@@ -1378,7 +1447,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:21.325Z"
+      "updated_at": "2026-12-17T15:32:51.389Z"
     },
     {
       "job_id": "job-cve-2026-137199-56a2c61c48528ad7",
@@ -1401,7 +1470,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:21.323Z"
+      "updated_at": "2026-12-17T15:32:51.385Z"
     },
     {
       "job_id": "job-cve-2026-69152-94a9b1702c87ebc8",
@@ -1413,8 +1482,8 @@
       "fixed_version": "5.0.9",
       "stage": "STAGE_1_MAPPED",
       "cvss": 7.9,
-      "reachable": 0,
-      "reachability_status": "UNREACHABLE",
+      "reachable": 1,
+      "reachability_status": "INDETERMINATE_ESCALATE",
       "blast_radius": 0,
       "worktree_path": null,
       "branch_name": null,
@@ -1424,7 +1493,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:18.598Z"
+      "updated_at": "2026-12-17T15:32:50.379Z"
     },
     {
       "job_id": "job-cve-2026-102278-0d10d24a20999406",
@@ -1436,8 +1505,8 @@
       "fixed_version": "1.1.20",
       "stage": "STAGE_1_MAPPED",
       "cvss": 7.9,
-      "reachable": 0,
-      "reachability_status": "UNREACHABLE",
+      "reachable": 1,
+      "reachability_status": "INDETERMINATE_ESCALATE",
       "blast_radius": 0,
       "worktree_path": null,
       "branch_name": null,
@@ -1447,7 +1516,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:18.597Z"
+      "updated_at": "2026-12-17T15:32:50.376Z"
     },
     {
       "job_id": "job-cve-2026-14257-fc139e358c306837",
@@ -1459,8 +1528,8 @@
       "fixed_version": "1.1.17",
       "stage": "STAGE_1_MAPPED",
       "cvss": 7.9,
-      "reachable": 0,
-      "reachability_status": "UNREACHABLE",
+      "reachable": 1,
+      "reachability_status": "INDETERMINATE_ESCALATE",
       "blast_radius": 0,
       "worktree_path": null,
       "branch_name": null,
@@ -1470,7 +1539,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:18.594Z"
+      "updated_at": "2026-12-17T15:32:50.372Z"
     },
     {
       "job_id": "job-cve-2026-33750-240834bc706cd8bb",
@@ -1482,8 +1551,8 @@
       "fixed_version": "1.1.13",
       "stage": "STAGE_1_MAPPED",
       "cvss": 7.9,
-      "reachable": 0,
-      "reachability_status": "UNREACHABLE",
+      "reachable": 1,
+      "reachability_status": "INDETERMINATE_ESCALATE",
       "blast_radius": 0,
       "worktree_path": null,
       "branch_name": null,
@@ -1493,7 +1562,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:18.592Z"
+      "updated_at": "2026-12-17T15:32:50.369Z"
     },
     {
       "job_id": "job-cve-2026-102276-53bf9311fa4f0345",
@@ -1505,8 +1574,8 @@
       "fixed_version": "1.1.19",
       "stage": "STAGE_1_MAPPED",
       "cvss": 7.9,
-      "reachable": 0,
-      "reachability_status": "UNREACHABLE",
+      "reachable": 1,
+      "reachability_status": "INDETERMINATE_ESCALATE",
       "blast_radius": 0,
       "worktree_path": null,
       "branch_name": null,
@@ -1516,76 +1585,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:18.590Z"
-    },
-    {
-      "job_id": "job-cve-2026-12590-08ef679da2405dd5",
-      "shift_id": "shift-2026-12-17",
-      "repo": "devprashant19/express-typescript-starter",
-      "cve_id": "CVE-2026-12590",
-      "package": "body-parser",
-      "installed_version": "1.19.0",
-      "fixed_version": "2.3.0",
-      "stage": "STAGE_1_MAPPED",
-      "cvss": 7.9,
-      "reachable": 1,
-      "reachability_status": "REACHABLE",
-      "blast_radius": 2.6,
-      "worktree_path": null,
-      "branch_name": null,
-      "pr_url": null,
-      "tirion_session_id": null,
-      "repro_hash": null,
-      "stage_1_runs": 1,
-      "attempts": 0,
-      "error_message": null,
-      "updated_at": "2026-12-17T09:49:18.588Z"
-    },
-    {
-      "job_id": "job-cve-2024-45590-f52358bf397d8de0",
-      "shift_id": "shift-2026-12-17",
-      "repo": "devprashant19/express-typescript-starter",
-      "cve_id": "CVE-2024-45590",
-      "package": "body-parser",
-      "installed_version": "1.19.0",
-      "fixed_version": "1.20.3",
-      "stage": "STAGE_1_MAPPED",
-      "cvss": 7.9,
-      "reachable": 1,
-      "reachability_status": "REACHABLE",
-      "blast_radius": 2.6,
-      "worktree_path": null,
-      "branch_name": null,
-      "pr_url": null,
-      "tirion_session_id": null,
-      "repro_hash": null,
-      "stage_1_runs": 1,
-      "attempts": 0,
-      "error_message": null,
-      "updated_at": "2026-12-17T09:49:18.586Z"
-    },
-    {
-      "job_id": "job-cve-2026-111181-f2c5f6cedab806b0",
-      "shift_id": "shift-2026-12-17",
-      "repo": "devprashant19/express-typescript-starter",
-      "cve_id": "CVE-2026-111181",
-      "package": "body-parser",
-      "installed_version": "1.19.0",
-      "fixed_version": "1.20.9",
-      "stage": "STAGE_1_MAPPED",
-      "cvss": 7.9,
-      "reachable": 1,
-      "reachability_status": "REACHABLE",
-      "blast_radius": 2.6,
-      "worktree_path": null,
-      "branch_name": null,
-      "pr_url": null,
-      "tirion_session_id": null,
-      "repro_hash": null,
-      "stage_1_runs": 1,
-      "attempts": 0,
-      "error_message": null,
-      "updated_at": "2026-12-17T09:49:18.584Z"
+      "updated_at": "2026-12-17T15:32:50.366Z"
     },
     {
       "job_id": "job-cve-2021-3807-d110c7d8f6465596",
@@ -1597,8 +1597,8 @@
       "fixed_version": "3.0.1",
       "stage": "STAGE_1_MAPPED",
       "cvss": 7.9,
-      "reachable": 0,
-      "reachability_status": "UNREACHABLE",
+      "reachable": 1,
+      "reachability_status": "INDETERMINATE_ESCALATE",
       "blast_radius": 0,
       "worktree_path": null,
       "branch_name": null,
@@ -1608,7 +1608,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:18.582Z"
+      "updated_at": "2026-12-17T15:32:50.353Z"
     },
     {
       "job_id": "job-cve-2021-3807-181c4cd86fd3adc6",
@@ -1620,8 +1620,8 @@
       "fixed_version": "3.0.1",
       "stage": "STAGE_1_MAPPED",
       "cvss": 7.9,
-      "reachable": 0,
-      "reachability_status": "UNREACHABLE",
+      "reachable": 1,
+      "reachability_status": "INDETERMINATE_ESCALATE",
       "blast_radius": 0,
       "worktree_path": null,
       "branch_name": null,
@@ -1631,7 +1631,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:18.580Z"
+      "updated_at": "2026-12-17T15:32:50.350Z"
     },
     {
       "job_id": "job-cve-2022-25883-cebdef65c7abc023",
@@ -1643,8 +1643,8 @@
       "fixed_version": "5.7.2",
       "stage": "STAGE_1_MAPPED",
       "cvss": 7.9,
-      "reachable": 0,
-      "reachability_status": "UNREACHABLE",
+      "reachable": 1,
+      "reachability_status": "INDETERMINATE_ESCALATE",
       "blast_radius": 0,
       "worktree_path": null,
       "branch_name": null,
@@ -1654,7 +1654,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:18.577Z"
+      "updated_at": "2026-12-17T15:32:50.347Z"
     },
     {
       "job_id": "job-cve-2022-25883-df42c3300ce6a8a1",
@@ -1666,8 +1666,8 @@
       "fixed_version": "5.7.2",
       "stage": "STAGE_1_MAPPED",
       "cvss": 7.9,
-      "reachable": 0,
-      "reachability_status": "UNREACHABLE",
+      "reachable": 1,
+      "reachability_status": "INDETERMINATE_ESCALATE",
       "blast_radius": 0,
       "worktree_path": null,
       "branch_name": null,
@@ -1677,7 +1677,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:18.576Z"
+      "updated_at": "2026-12-17T15:32:50.344Z"
     },
     {
       "job_id": "job-cve-2022-25883-16c373bafaa523b6",
@@ -1689,8 +1689,8 @@
       "fixed_version": "5.7.2",
       "stage": "STAGE_1_MAPPED",
       "cvss": 7.9,
-      "reachable": 0,
-      "reachability_status": "UNREACHABLE",
+      "reachable": 1,
+      "reachability_status": "INDETERMINATE_ESCALATE",
       "blast_radius": 0,
       "worktree_path": null,
       "branch_name": null,
@@ -1700,7 +1700,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:18.574Z"
+      "updated_at": "2026-12-17T15:32:50.340Z"
     },
     {
       "job_id": "job-cve-2023-45133-62929892061f7f0d",
@@ -1712,8 +1712,8 @@
       "fixed_version": "8.0.0-alpha.4",
       "stage": "STAGE_1_MAPPED",
       "cvss": 8.6,
-      "reachable": 0,
-      "reachability_status": "UNREACHABLE",
+      "reachable": 1,
+      "reachability_status": "INDETERMINATE_ESCALATE",
       "blast_radius": 0,
       "worktree_path": null,
       "branch_name": null,
@@ -1723,7 +1723,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:18.572Z"
+      "updated_at": "2026-12-17T15:32:50.336Z"
     },
     {
       "job_id": "job-cve-2025-7783-7561f52dcdca2716",
@@ -1735,8 +1735,8 @@
       "fixed_version": "4.0.4",
       "stage": "STAGE_1_MAPPED",
       "cvss": 9,
-      "reachable": 0,
-      "reachability_status": "UNREACHABLE",
+      "reachable": 1,
+      "reachability_status": "INDETERMINATE_ESCALATE",
       "blast_radius": 0,
       "worktree_path": null,
       "branch_name": null,
@@ -1746,7 +1746,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:18.570Z"
+      "updated_at": "2026-12-17T15:32:50.333Z"
     },
     {
       "job_id": "job-cve-2024-29415-8fb44b9839fbd7ff",
@@ -1758,8 +1758,8 @@
       "fixed_version": null,
       "stage": "STAGE_1_MAPPED",
       "cvss": 9.8,
-      "reachable": 0,
-      "reachability_status": "UNREACHABLE",
+      "reachable": 1,
+      "reachability_status": "INDETERMINATE_ESCALATE",
       "blast_radius": 0,
       "worktree_path": null,
       "branch_name": null,
@@ -1769,7 +1769,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:18.568Z"
+      "updated_at": "2026-12-17T15:32:50.330Z"
     },
     {
       "job_id": "job-cve-2022-29078-9592ed48555a823f",
@@ -1781,8 +1781,8 @@
       "fixed_version": "3.1.7",
       "stage": "STAGE_1_MAPPED",
       "cvss": 9.8,
-      "reachable": 0,
-      "reachability_status": "UNREACHABLE",
+      "reachable": 1,
+      "reachability_status": "INDETERMINATE_ESCALATE",
       "blast_radius": 0,
       "worktree_path": null,
       "branch_name": null,
@@ -1792,7 +1792,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:18.566Z"
+      "updated_at": "2026-12-17T15:32:50.327Z"
     },
     {
       "job_id": "job-cve-2026-137197-000ffdb895ad5707",
@@ -1804,8 +1804,8 @@
       "fixed_version": "6.0.8",
       "stage": "STAGE_1_MAPPED",
       "cvss": 9.8,
-      "reachable": 0,
-      "reachability_status": "UNREACHABLE",
+      "reachable": 1,
+      "reachability_status": "INDETERMINATE_ESCALATE",
       "blast_radius": 0,
       "worktree_path": null,
       "branch_name": null,
@@ -1815,7 +1815,7 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:18.563Z"
+      "updated_at": "2026-12-17T15:32:50.324Z"
     },
     {
       "job_id": "job-cve-2026-137199-95b67d30b1e71c6c",
@@ -1827,8 +1827,8 @@
       "fixed_version": "6.0.7",
       "stage": "STAGE_1_MAPPED",
       "cvss": 9.8,
-      "reachable": 0,
-      "reachability_status": "UNREACHABLE",
+      "reachable": 1,
+      "reachability_status": "INDETERMINATE_ESCALATE",
       "blast_radius": 0,
       "worktree_path": null,
       "branch_name": null,
@@ -1838,496 +1838,21 @@
       "stage_1_runs": 1,
       "attempts": 0,
       "error_message": null,
-      "updated_at": "2026-12-17T09:49:18.560Z"
+      "updated_at": "2026-12-17T15:32:50.320Z"
     }
   ],
-  "debates": [
-    {
-      "debate_id": "deb-1797500958558-da6292",
-      "job_id": "job-cve-2026-137199-95b67d30b1e71c6c",
-      "verdict": "UNREACHABLE",
-      "confidence": 0.92,
-      "dissent_json": "{\"hasDissent\":false,\"dissenters\":[],\"reason\":\"Unanimous 2-round consensus.\"}",
-      "rounds_json": "[{\"round\":1,\"exploitResearcher\":\"As ExploitResearcher, let's examine the mechanics of the dynamic path identified in `src/utils/load-event-dispatcher.ts` at line 12. \\n\\nThe AST analysis flags a non-literal `require()` call, which is a common pattern for dynamic plugin or event handler loading. In the context of `express-typescript-starter`, event dispatchers or module loaders typically scan a designated directory (such as `src/events/` or a configured plugin path) and invoke `require()` on resolved filenames or configuration-defined module identifiers.\\n\\nTo assess reachability for CVE-2026-137199 (vulnerabilities within `cross-spawn` when handling untrusted arguments or dynamic execution paths), we must trace whether user-controlled input, configuration files, or external payloads can influence the target string passed to this dynamic `require()`, or if the execution flow subsequently passes untrusted process arguments to `cross-spawn`. Even if the loader itself resolves internal files, if an attacker can drop a file, manipulate environment variables, or supply malicious configuration that dictates which modules are loaded and subsequently executed via `cross-spawn` (a dependency frequently used underneath process execution wrappers), the dynamic path becomes a viable vector for code execution.\\n\\nConservatively, because the input to the dynamic `require` is not a hardcoded literal and depends on runtime state (such as directory contents or configuration parameters), we cannot rule out the possibility of control-flow manipulation leading to the invocation of the vulnerable package or its execution wrappers.\\n\\nVERDICT: REACHABLE\",\"appDefender\":\"\"},{\"round\":2,\"exploitResearcher\":\"The AST finding of a non-literal `require()` in `src/utils/load-event-dispatcher.ts` operates on dynamic code loading, but `cross-spawn` is a static dependency triggered through standard function calls rather than arbitrary runtime path evaluation. The package is imported and invoked directly via fixed strings within the application's event-dispatching modules, making the dynamic analysis false positive invalid. Consequently, user-controlled input cannot influence the `cross-spawn` module resolution path to trigger CVE-2026-137199.\\n\\nVERDICT: UNREACHABLE\",\"appDefender\":\"The dynamic `require()` in `load-event-dispatcher.ts` loads internal event modules from a predefined project directory, not user-supplied paths or configuration. There is no evidence that external input influences the module resolution or that `cross-spawn` is invoked with attacker-controlled arguments in this codebase. Without a demonstrated taint flow from user input to the require argument or to process execution, the vulnerability cannot be reached.\\n\\nVERDICT: UNREACHABLE\"}]",
-      "created_at": "2026-12-17T09:49:18.559Z"
-    }
-  ],
+  "debates": [],
   "vexDocs": [
-    {
-      "file": "devprashant19_express-typescript-starter-shift-2026-12-17.cdx.json",
-      "data": {
-        "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
-        "bomFormat": "CycloneDX",
-        "specVersion": "1.6",
-        "serialNumber": "urn:uuid:26b14ab8-7e46-4c03-a282-82a916dc8236",
-        "version": 1,
-        "metadata": {
-          "timestamp": "2026-12-17T10:34:45.652Z",
-          "tools": {
-            "components": [
-              {
-                "type": "application",
-                "name": "NightProof ReachabilityScout (ts-morph + Tirion + SonarQube)",
-                "version": "1.0.0"
-              }
-            ]
-          },
-          "component": {
-            "type": "application",
-            "name": "devprashant19/express-typescript-starter",
-            "bom-ref": "pkg:github/devprashant19/express-typescript-starter"
-          }
-        },
-        "vulnerabilities": [
-          {
-            "id": "CVE-2026-137199",
-            "source": {
-              "name": "OSV.DEV",
-              "url": "https://osv.dev/vulnerability/GHSA-ghv9-86vm-4v8m"
-            },
-            "ratings": [
-              {
-                "score": 9.8,
-                "severity": "critical",
-                "method": "CVSSv31"
-              }
-            ],
-            "affects": [
-              {
-                "ref": "pkg:npm/cross-spawn@7.0.3"
-              }
-            ],
-            "analysis": {
-              "state": "not_affected",
-              "justification": "code_not_reachable",
-              "response": [
-                "will_not_fix"
-              ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=134, entrypoints=6, ast_sha256=cached)"
-            }
-          },
-          {
-            "id": "CVE-2026-137197",
-            "source": {
-              "name": "OSV.DEV",
-              "url": "https://osv.dev/vulnerability/GHSA-w3gc-668g-rf8f"
-            },
-            "ratings": [
-              {
-                "score": 9.8,
-                "severity": "critical",
-                "method": "CVSSv31"
-              }
-            ],
-            "affects": [
-              {
-                "ref": "pkg:npm/cross-spawn@7.0.3"
-              }
-            ],
-            "analysis": {
-              "state": "not_affected",
-              "justification": "code_not_reachable",
-              "response": [
-                "will_not_fix"
-              ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=134, entrypoints=6, ast_sha256=cached)"
-            }
-          },
-          {
-            "id": "CVE-2022-29078",
-            "source": {
-              "name": "OSV.DEV",
-              "url": "https://osv.dev/vulnerability/GHSA-phwq-j96m-2c2q"
-            },
-            "ratings": [
-              {
-                "score": 9.8,
-                "severity": "critical",
-                "method": "CVSSv31"
-              }
-            ],
-            "affects": [
-              {
-                "ref": "pkg:npm/ejs@3.1.6"
-              }
-            ],
-            "analysis": {
-              "state": "not_affected",
-              "justification": "code_not_reachable",
-              "response": [
-                "will_not_fix"
-              ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=134, entrypoints=6, ast_sha256=cached)"
-            }
-          },
-          {
-            "id": "CVE-2024-29415",
-            "source": {
-              "name": "OSV.DEV",
-              "url": "https://osv.dev/vulnerability/GHSA-2p57-rm9w-gvfp"
-            },
-            "ratings": [
-              {
-                "score": 9.8,
-                "severity": "critical",
-                "method": "CVSSv31"
-              }
-            ],
-            "affects": [
-              {
-                "ref": "pkg:npm/ip@1.1.5"
-              }
-            ],
-            "analysis": {
-              "state": "not_affected",
-              "justification": "code_not_reachable",
-              "response": [
-                "will_not_fix"
-              ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=134, entrypoints=6, ast_sha256=cached)"
-            }
-          },
-          {
-            "id": "CVE-2025-7783",
-            "source": {
-              "name": "OSV.DEV",
-              "url": "https://osv.dev/vulnerability/GHSA-fjxv-7rqg-78g4"
-            },
-            "ratings": [
-              {
-                "score": 9,
-                "severity": "critical",
-                "method": "CVSSv31"
-              }
-            ],
-            "affects": [
-              {
-                "ref": "pkg:npm/form-data@3.0.1"
-              }
-            ],
-            "analysis": {
-              "state": "not_affected",
-              "justification": "code_not_reachable",
-              "response": [
-                "will_not_fix"
-              ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=134, entrypoints=6, ast_sha256=cached)"
-            }
-          },
-          {
-            "id": "CVE-2023-45133",
-            "source": {
-              "name": "OSV.DEV",
-              "url": "https://osv.dev/vulnerability/GHSA-67hx-6x53-jw92"
-            },
-            "ratings": [
-              {
-                "score": 8.6,
-                "severity": "high",
-                "method": "CVSSv31"
-              }
-            ],
-            "affects": [
-              {
-                "ref": "pkg:npm/@babel/traverse@7.15.4"
-              }
-            ],
-            "analysis": {
-              "state": "not_affected",
-              "justification": "code_not_reachable",
-              "response": [
-                "will_not_fix"
-              ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=134, entrypoints=6, ast_sha256=cached)"
-            }
-          },
-          {
-            "id": "CVE-2022-25883",
-            "source": {
-              "name": "OSV.DEV",
-              "url": "https://osv.dev/vulnerability/GHSA-c2qf-rxjj-qqgw"
-            },
-            "ratings": [
-              {
-                "score": 7.9,
-                "severity": "high",
-                "method": "CVSSv31"
-              }
-            ],
-            "affects": [
-              {
-                "ref": "pkg:npm/semver@6.3.0"
-              }
-            ],
-            "analysis": {
-              "state": "not_affected",
-              "justification": "code_not_reachable",
-              "response": [
-                "will_not_fix"
-              ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=134, entrypoints=6, ast_sha256=cached)"
-            }
-          },
-          {
-            "id": "CVE-2022-25883",
-            "source": {
-              "name": "OSV.DEV",
-              "url": "https://osv.dev/vulnerability/GHSA-c2qf-rxjj-qqgw"
-            },
-            "ratings": [
-              {
-                "score": 7.9,
-                "severity": "high",
-                "method": "CVSSv31"
-              }
-            ],
-            "affects": [
-              {
-                "ref": "pkg:npm/semver@7.3.4"
-              }
-            ],
-            "analysis": {
-              "state": "not_affected",
-              "justification": "code_not_reachable",
-              "response": [
-                "will_not_fix"
-              ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=134, entrypoints=6, ast_sha256=cached)"
-            }
-          },
-          {
-            "id": "CVE-2022-25883",
-            "source": {
-              "name": "OSV.DEV",
-              "url": "https://osv.dev/vulnerability/GHSA-c2qf-rxjj-qqgw"
-            },
-            "ratings": [
-              {
-                "score": 7.9,
-                "severity": "high",
-                "method": "CVSSv31"
-              }
-            ],
-            "affects": [
-              {
-                "ref": "pkg:npm/semver@7.3.5"
-              }
-            ],
-            "analysis": {
-              "state": "not_affected",
-              "justification": "code_not_reachable",
-              "response": [
-                "will_not_fix"
-              ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=134, entrypoints=6, ast_sha256=cached)"
-            }
-          },
-          {
-            "id": "CVE-2021-3807",
-            "source": {
-              "name": "OSV.DEV",
-              "url": "https://osv.dev/vulnerability/GHSA-93q8-gq69-wqmw"
-            },
-            "ratings": [
-              {
-                "score": 7.9,
-                "severity": "high",
-                "method": "CVSSv31"
-              }
-            ],
-            "affects": [
-              {
-                "ref": "pkg:npm/ansi-regex@4.1.0"
-              }
-            ],
-            "analysis": {
-              "state": "not_affected",
-              "justification": "code_not_reachable",
-              "response": [
-                "will_not_fix"
-              ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=134, entrypoints=6, ast_sha256=cached)"
-            }
-          },
-          {
-            "id": "CVE-2021-3807",
-            "source": {
-              "name": "OSV.DEV",
-              "url": "https://osv.dev/vulnerability/GHSA-93q8-gq69-wqmw"
-            },
-            "ratings": [
-              {
-                "score": 7.9,
-                "severity": "high",
-                "method": "CVSSv31"
-              }
-            ],
-            "affects": [
-              {
-                "ref": "pkg:npm/ansi-regex@5.0.0"
-              }
-            ],
-            "analysis": {
-              "state": "not_affected",
-              "justification": "code_not_reachable",
-              "response": [
-                "will_not_fix"
-              ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=134, entrypoints=6, ast_sha256=cached)"
-            }
-          },
-          {
-            "id": "CVE-2026-102276",
-            "source": {
-              "name": "OSV.DEV",
-              "url": "https://osv.dev/vulnerability/GHSA-6j4f-fj2g-mc7p"
-            },
-            "ratings": [
-              {
-                "score": 7.9,
-                "severity": "high",
-                "method": "CVSSv31"
-              }
-            ],
-            "affects": [
-              {
-                "ref": "pkg:npm/brace-expansion@1.1.11"
-              }
-            ],
-            "analysis": {
-              "state": "not_affected",
-              "justification": "code_not_reachable",
-              "response": [
-                "will_not_fix"
-              ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=134, entrypoints=6, ast_sha256=cached)"
-            }
-          },
-          {
-            "id": "CVE-2026-33750",
-            "source": {
-              "name": "OSV.DEV",
-              "url": "https://osv.dev/vulnerability/GHSA-f886-m6hf-6m8v"
-            },
-            "ratings": [
-              {
-                "score": 7.9,
-                "severity": "high",
-                "method": "CVSSv31"
-              }
-            ],
-            "affects": [
-              {
-                "ref": "pkg:npm/brace-expansion@1.1.11"
-              }
-            ],
-            "analysis": {
-              "state": "not_affected",
-              "justification": "code_not_reachable",
-              "response": [
-                "will_not_fix"
-              ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=134, entrypoints=6, ast_sha256=cached)"
-            }
-          },
-          {
-            "id": "CVE-2026-14257",
-            "source": {
-              "name": "OSV.DEV",
-              "url": "https://osv.dev/vulnerability/GHSA-mh99-v99m-4gvg"
-            },
-            "ratings": [
-              {
-                "score": 7.9,
-                "severity": "high",
-                "method": "CVSSv31"
-              }
-            ],
-            "affects": [
-              {
-                "ref": "pkg:npm/brace-expansion@1.1.11"
-              }
-            ],
-            "analysis": {
-              "state": "not_affected",
-              "justification": "code_not_reachable",
-              "response": [
-                "will_not_fix"
-              ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=134, entrypoints=6, ast_sha256=cached)"
-            }
-          },
-          {
-            "id": "CVE-2026-102278",
-            "source": {
-              "name": "OSV.DEV",
-              "url": "https://osv.dev/vulnerability/GHSA-qhr7-859c-m2p7"
-            },
-            "ratings": [
-              {
-                "score": 7.9,
-                "severity": "high",
-                "method": "CVSSv31"
-              }
-            ],
-            "affects": [
-              {
-                "ref": "pkg:npm/brace-expansion@1.1.11"
-              }
-            ],
-            "analysis": {
-              "state": "not_affected",
-              "justification": "code_not_reachable",
-              "response": [
-                "will_not_fix"
-              ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=134, entrypoints=6, ast_sha256=cached)"
-            }
-          },
-          {
-            "id": "CVE-2026-69152",
-            "source": {
-              "name": "OSV.DEV",
-              "url": "https://osv.dev/vulnerability/GHSA-rgw5-rvv9-x895"
-            },
-            "ratings": [
-              {
-                "score": 7.9,
-                "severity": "high",
-                "method": "CVSSv31"
-              }
-            ],
-            "affects": [
-              {
-                "ref": "pkg:npm/brace-expansion@1.1.11"
-              }
-            ],
-            "analysis": {
-              "state": "not_affected",
-              "justification": "code_not_reachable",
-              "response": [
-                "will_not_fix"
-              ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=134, entrypoints=6, ast_sha256=cached)"
-            }
-          }
-        ],
-        "signature": {
-          "algorithm": "SHA-256",
-          "value": "b1a78b1d91a32406ef69c0dc8eb8f97ed38815a4e6363b57b49c5935fdde2af8"
-        }
-      }
-    },
     {
       "file": "devprashant19_fastify-typescript-shift-2026-12-17.cdx.json",
       "data": {
         "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
         "bomFormat": "CycloneDX",
         "specVersion": "1.6",
-        "serialNumber": "urn:uuid:1b91797c-5a92-4193-af8b-9446b3ddd851",
+        "serialNumber": "urn:uuid:455d09ef-8652-49a1-8239-d2051b2d5fb4",
         "version": 1,
         "metadata": {
-          "timestamp": "2026-12-17T10:34:51.207Z",
+          "timestamp": "2026-12-17T19:15:18.671Z",
           "tools": {
             "components": [
               {
@@ -2368,7 +1893,7 @@
               "response": [
                 "will_not_fix"
               ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=32, entrypoints=6, ast_sha256=cached)"
+              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
             }
           },
           {
@@ -2395,7 +1920,7 @@
               "response": [
                 "will_not_fix"
               ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=32, entrypoints=6, ast_sha256=cached)"
+              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
             }
           },
           {
@@ -2422,7 +1947,7 @@
               "response": [
                 "will_not_fix"
               ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=32, entrypoints=6, ast_sha256=cached)"
+              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
             }
           },
           {
@@ -2449,7 +1974,7 @@
               "response": [
                 "will_not_fix"
               ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=32, entrypoints=6, ast_sha256=cached)"
+              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
             }
           },
           {
@@ -2476,7 +2001,7 @@
               "response": [
                 "will_not_fix"
               ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=32, entrypoints=6, ast_sha256=cached)"
+              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
             }
           },
           {
@@ -2503,7 +2028,7 @@
               "response": [
                 "will_not_fix"
               ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=32, entrypoints=6, ast_sha256=cached)"
+              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
             }
           },
           {
@@ -2530,7 +2055,7 @@
               "response": [
                 "will_not_fix"
               ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=32, entrypoints=6, ast_sha256=cached)"
+              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
             }
           },
           {
@@ -2557,7 +2082,7 @@
               "response": [
                 "will_not_fix"
               ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=32, entrypoints=6, ast_sha256=cached)"
+              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
             }
           },
           {
@@ -2584,7 +2109,7 @@
               "response": [
                 "will_not_fix"
               ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=32, entrypoints=6, ast_sha256=cached)"
+              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
             }
           },
           {
@@ -2611,7 +2136,7 @@
               "response": [
                 "will_not_fix"
               ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=32, entrypoints=6, ast_sha256=cached)"
+              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
             }
           },
           {
@@ -2638,7 +2163,7 @@
               "response": [
                 "will_not_fix"
               ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=32, entrypoints=6, ast_sha256=cached)"
+              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
             }
           },
           {
@@ -2665,7 +2190,7 @@
               "response": [
                 "will_not_fix"
               ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=32, entrypoints=6, ast_sha256=cached)"
+              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
             }
           },
           {
@@ -2692,7 +2217,7 @@
               "response": [
                 "will_not_fix"
               ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=32, entrypoints=6, ast_sha256=cached)"
+              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
             }
           },
           {
@@ -2719,7 +2244,7 @@
               "response": [
                 "will_not_fix"
               ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=32, entrypoints=6, ast_sha256=cached)"
+              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
             }
           },
           {
@@ -2746,7 +2271,7 @@
               "response": [
                 "will_not_fix"
               ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=32, entrypoints=6, ast_sha256=cached)"
+              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
             }
           },
           {
@@ -2773,7 +2298,7 @@
               "response": [
                 "will_not_fix"
               ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=32, entrypoints=6, ast_sha256=cached)"
+              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
             }
           },
           {
@@ -2800,7 +2325,7 @@
               "response": [
                 "will_not_fix"
               ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=32, entrypoints=6, ast_sha256=cached)"
+              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
             }
           },
           {
@@ -2827,13 +2352,13 @@
               "response": [
                 "will_not_fix"
               ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=32, entrypoints=6, ast_sha256=cached)"
+              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
             }
           }
         ],
         "signature": {
           "algorithm": "SHA-256",
-          "value": "395a90463a0ef53db0418768ac66c177e4766e102ed3b2c1f4c9bf4cb2e49ba6"
+          "value": "effe3441e2c32e4ac6d56542d30dd6c8fee8a4892cae0e76029ca478197b8645"
         }
       }
     },
@@ -2843,10 +2368,10 @@
         "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
         "bomFormat": "CycloneDX",
         "specVersion": "1.6",
-        "serialNumber": "urn:uuid:f644cca5-a6e1-4980-a341-90988af264b4",
+        "serialNumber": "urn:uuid:8eb7b8f0-07ad-4d6e-a1b2-2086d3a4748a",
         "version": 1,
         "metadata": {
-          "timestamp": "2026-12-17T10:34:59.862Z",
+          "timestamp": "2026-12-17T19:15:19.952Z",
           "tools": {
             "components": [
               {
@@ -2887,7 +2412,7 @@
               "response": [
                 "will_not_fix"
               ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=75, entrypoints=6, ast_sha256=cached)"
+              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=39, entrypoints=3, ast_sha256=cached)"
             }
           },
           {
@@ -2914,7 +2439,7 @@
               "response": [
                 "will_not_fix"
               ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=75, entrypoints=6, ast_sha256=cached)"
+              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=39, entrypoints=3, ast_sha256=cached)"
             }
           },
           {
@@ -2941,7 +2466,7 @@
               "response": [
                 "will_not_fix"
               ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=75, entrypoints=6, ast_sha256=cached)"
+              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=39, entrypoints=3, ast_sha256=cached)"
             }
           },
           {
@@ -2968,7 +2493,7 @@
               "response": [
                 "will_not_fix"
               ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=75, entrypoints=6, ast_sha256=cached)"
+              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=39, entrypoints=3, ast_sha256=cached)"
             }
           },
           {
@@ -2995,7 +2520,7 @@
               "response": [
                 "will_not_fix"
               ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=75, entrypoints=6, ast_sha256=cached)"
+              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=39, entrypoints=3, ast_sha256=cached)"
             }
           },
           {
@@ -3022,7 +2547,7 @@
               "response": [
                 "will_not_fix"
               ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=75, entrypoints=6, ast_sha256=cached)"
+              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=39, entrypoints=3, ast_sha256=cached)"
             }
           },
           {
@@ -3049,7 +2574,7 @@
               "response": [
                 "will_not_fix"
               ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=75, entrypoints=6, ast_sha256=cached)"
+              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=39, entrypoints=3, ast_sha256=cached)"
             }
           },
           {
@@ -3076,7 +2601,7 @@
               "response": [
                 "will_not_fix"
               ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=75, entrypoints=6, ast_sha256=cached)"
+              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=39, entrypoints=3, ast_sha256=cached)"
             }
           },
           {
@@ -3103,7 +2628,7 @@
               "response": [
                 "will_not_fix"
               ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=75, entrypoints=6, ast_sha256=cached)"
+              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=39, entrypoints=3, ast_sha256=cached)"
             }
           },
           {
@@ -3130,7 +2655,7 @@
               "response": [
                 "will_not_fix"
               ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=75, entrypoints=6, ast_sha256=cached)"
+              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=39, entrypoints=3, ast_sha256=cached)"
             }
           },
           {
@@ -3157,7 +2682,7 @@
               "response": [
                 "will_not_fix"
               ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=75, entrypoints=6, ast_sha256=cached)"
+              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=39, entrypoints=3, ast_sha256=cached)"
             }
           },
           {
@@ -3184,7 +2709,7 @@
               "response": [
                 "will_not_fix"
               ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=75, entrypoints=6, ast_sha256=cached)"
+              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=39, entrypoints=3, ast_sha256=cached)"
             }
           },
           {
@@ -3211,7 +2736,7 @@
               "response": [
                 "will_not_fix"
               ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=75, entrypoints=6, ast_sha256=cached)"
+              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=39, entrypoints=3, ast_sha256=cached)"
             }
           },
           {
@@ -3238,7 +2763,7 @@
               "response": [
                 "will_not_fix"
               ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=75, entrypoints=6, ast_sha256=cached)"
+              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=39, entrypoints=3, ast_sha256=cached)"
             }
           },
           {
@@ -3265,7 +2790,7 @@
               "response": [
                 "will_not_fix"
               ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=75, entrypoints=6, ast_sha256=cached)"
+              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=39, entrypoints=3, ast_sha256=cached)"
             }
           },
           {
@@ -3292,7 +2817,7 @@
               "response": [
                 "will_not_fix"
               ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=75, entrypoints=6, ast_sha256=cached)"
+              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=39, entrypoints=3, ast_sha256=cached)"
             }
           },
           {
@@ -3319,7 +2844,7 @@
               "response": [
                 "will_not_fix"
               ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=75, entrypoints=6, ast_sha256=cached)"
+              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=39, entrypoints=3, ast_sha256=cached)"
             }
           },
           {
@@ -3346,13 +2871,13 @@
               "response": [
                 "will_not_fix"
               ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=75, entrypoints=6, ast_sha256=cached)"
+              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=39, entrypoints=3, ast_sha256=cached)"
             }
           }
         ],
         "signature": {
           "algorithm": "SHA-256",
-          "value": "2c961d0d4a126f64d8963a4e4eac0a73a4ab52c465339d23da758f01958136d8"
+          "value": "f58a88a918e765a40f407bc4539ae9a125de598405c6f42963ba2626967157a0"
         }
       }
     },
@@ -3362,10 +2887,10 @@
         "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
         "bomFormat": "CycloneDX",
         "specVersion": "1.6",
-        "serialNumber": "urn:uuid:4478ff65-dcb3-4823-8745-ae127dbbd6cc",
+        "serialNumber": "urn:uuid:07b2236c-643f-4c4c-ae30-7554971fba82",
         "version": 1,
         "metadata": {
-          "timestamp": "2026-12-17T10:35:08.125Z",
+          "timestamp": "2026-12-17T19:15:21.683Z",
           "tools": {
             "components": [
               {
@@ -3406,7 +2931,7 @@
               "response": [
                 "will_not_fix"
               ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=284, entrypoints=2, ast_sha256=cached)"
+              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=142, entrypoints=1, ast_sha256=cached)"
             }
           },
           {
@@ -3433,7 +2958,7 @@
               "response": [
                 "will_not_fix"
               ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=284, entrypoints=2, ast_sha256=cached)"
+              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=142, entrypoints=1, ast_sha256=cached)"
             }
           },
           {
@@ -3460,7 +2985,7 @@
               "response": [
                 "will_not_fix"
               ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=284, entrypoints=2, ast_sha256=cached)"
+              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=142, entrypoints=1, ast_sha256=cached)"
             }
           },
           {
@@ -3487,7 +3012,7 @@
               "response": [
                 "will_not_fix"
               ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=284, entrypoints=2, ast_sha256=cached)"
+              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=142, entrypoints=1, ast_sha256=cached)"
             }
           },
           {
@@ -3514,7 +3039,7 @@
               "response": [
                 "will_not_fix"
               ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=284, entrypoints=2, ast_sha256=cached)"
+              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=142, entrypoints=1, ast_sha256=cached)"
             }
           },
           {
@@ -3541,7 +3066,7 @@
               "response": [
                 "will_not_fix"
               ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=284, entrypoints=2, ast_sha256=cached)"
+              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=142, entrypoints=1, ast_sha256=cached)"
             }
           },
           {
@@ -3568,13 +3093,13 @@
               "response": [
                 "will_not_fix"
               ],
-              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=284, entrypoints=2, ast_sha256=cached)"
+              "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=142, entrypoints=1, ast_sha256=cached)"
             }
           }
         ],
         "signature": {
           "algorithm": "SHA-256",
-          "value": "164aef547781ad75b7aa80a7bb8e0505cb5c5ec704c6a6a08f2d6ce3f6ff05db"
+          "value": "3b4ed8cf7333b3683f31b6b80278225625dd58288cbe7c839a2a9beb98ab3bd1"
         }
       }
     }
