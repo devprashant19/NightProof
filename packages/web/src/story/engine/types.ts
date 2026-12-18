@@ -31,14 +31,14 @@ export interface GLState {
 
 export const GL_DEFAULTS: GLState = {
   lensVis: 1,
-  lensX: 0,
+  lensX: 1.42,
   lensY: 0,
   lensZ: 0,
   ringDraw: 1,
   dissolve: 0,
   lensMelt: 0,
-  beamIn: 1,
-  beamOut: 1,
+  beamIn: 0.72,
+  beamOut: 1.05,
   emberRate: 0.4,
   embersSpread: 0,
   particles: 1,
@@ -51,11 +51,11 @@ export const GL_DEFAULTS: GLState = {
   warp: 0,
   horizon: 0,
   vortex: 0,
-  camZ: 6.2,
+  camZ: 6.5,
   camY: 0,
   camX: 0,
   lookY: 0,
-  bloom: 0.45,
+  bloom: 0.42,
 };
 
 export interface BuildCtx {

@@ -5,6 +5,7 @@ import { Check, X } from '@phosphor-icons/react';
 import { fetchApi } from '@/lib/api';
 import { EmptyBanner, ErrorBanner, PageHeader, TelemetrySkeleton } from '@/components/PageState';
 import { WaitNodeFlow } from '@/components/WaitNodeFlow';
+import { Spotlight } from '@/components/fx';
 
 interface GateRow {
   workflow_run_id: string;
@@ -68,12 +69,12 @@ export default function ApprovalsPage() {
         subtitle="Verified Draft PR workflows park here in waiting status until an engineer or Judge approves or rejects promotion."
       />
 
-      <div className="mt-6">
+      <div className="mt-8">
         <WaitNodeFlow />
       </div>
 
-      <div className="mt-6 border border-slate-800 rounded-lg bg-[#0c1322] p-4 flex flex-col sm:flex-row sm:items-center gap-3">
-        <label htmlFor="judge-token" className="font-mono text-xs text-slate-300 shrink-0">
+      <Spotlight className="mt-6 glass p-5 flex flex-col sm:flex-row sm:items-center gap-3">
+        <label htmlFor="judge-token" className="font-mono text-xs text-[#7dd3fc] shrink-0">
           Judge Mode Bearer Token:
         </label>
         <input
@@ -84,9 +85,9 @@ export default function ApprovalsPage() {
           value={token}
           onChange={(e) => setToken(e.target.value)}
           placeholder="JUDGE_DEMO_TOKEN (required to mutate wait nodes)"
-          className="flex-1 px-3 py-1.5 rounded border border-slate-700 bg-[#090d16] font-mono text-xs text-slate-200 focus:outline-none focus:border-emerald-500"
+          className="flex-1 px-4 py-2 rounded-full border border-[rgba(125,211,252,0.22)] bg-[#04070f] font-mono text-xs text-[#eef6ff] focus:outline-none focus:border-[#38bdf8]"
         />
-      </div>
+      </Spotlight>
 
       {feedback ? (
         <p className="mt-4 font-mono text-xs text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 rounded px-3 py-2">

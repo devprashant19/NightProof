@@ -6,6 +6,8 @@ import { fetchApi, shortHash } from '@/lib/api';
 import { EmptyBanner, ErrorBanner, PageHeader, TelemetrySkeleton } from '@/components/PageState';
 import { ReceiptInspector } from '@/components/ReceiptInspector';
 import { ComplianceExportBar } from '@/components/ComplianceExportBar';
+import { HackathonProofsGallery } from '@/components/charts';
+import { Spotlight } from '@/components/fx';
 
 interface LedgerEntry {
   receiptId: string;
@@ -107,30 +109,31 @@ export default function ProofsPage() {
       ) : null}
 
       {data ? (
-        <div className="mt-6 space-y-4">
+        <div className="mt-8 space-y-8">
+          <HackathonProofsGallery />
           <ComplianceExportBar />
           {data.ledger.entries.length === 0 ? (
             <EmptyBanner title="No opr-* proof receipts emitted yet" command="npm run shift:run" />
           ) : (
-            <div className="space-y-3">
+            <div className="space-y-4">
               {data.ledger.entries.map((e, idx) => (
-              <div
+              <Spotlight
                 key={e.receiptId}
-                className={`border rounded-lg p-4 bg-[#0c1322] flex flex-col lg:flex-row lg:items-center justify-between gap-4 ${
-                  tamperedIdx === idx ? 'border-rose-500/70' : 'border-slate-800'
+                className={`glass p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 ${
+                  tamperedIdx === idx ? 'border-rose-500/70' : ''
                 }`}
               >
-                <div className="space-y-1">
-                  <div className="flex items-center gap-3">
-                    <span className="font-mono text-sm font-semibold text-emerald-300">
+                <div className="space-y-1.5">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <span className="font-mono text-sm font-semibold text-[#34f5a5]">
                       {e.receiptId}
                     </span>
-                    <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">
+                    <span className="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-[rgba(56,189,248,0.14)] text-[#7dd3fc] border border-[rgba(56,189,248,0.28)]">
                       {e.trustTier.toUpperCase()}
                     </span>
-                    <span className="font-mono text-xs text-slate-400">{e.oracleKind}</span>
+                    <span className="font-mono text-xs text-[#a9c0dc]">{e.oracleKind}</span>
                   </div>
-                  <p className="font-mono text-xs text-slate-400">
+                  <p className="font-mono text-xs text-[#6f88a8]">
                     job={e.jobId} · prev={shortHash(e.prevHash, 10)} · hash={shortHash(e.entryHash, 14)}
                   </p>
                   <ReceiptInspector receipt={e.receipt as Parameters<typeof ReceiptInspector>[0]['receipt']} />
@@ -138,11 +141,11 @@ export default function ProofsPage() {
                 <button
                   type="button"
                   onClick={() => runTamperSimulation(idx)}
-                  className="px-3 py-1.5 rounded border border-slate-700 hover:border-rose-400/60 font-mono text-xs text-slate-300 hover:text-rose-300 self-start"
+                  className="px-3.5 py-2 rounded-full border border-[rgba(125,211,252,0.24)] hover:border-[#fb5678] font-mono text-xs text-[#a9c0dc] hover:text-[#fb5678] self-start transition-colors"
                 >
                   Simulate 1-Byte Tamper
                 </button>
-              </div>
+              </Spotlight>
             ))}
           </div>
           )}

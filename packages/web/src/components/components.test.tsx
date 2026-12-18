@@ -24,7 +24,14 @@ import OtelScaleTelemetryPage from '../app/telemetry/page.js';
 import ReachabilityPage from '../app/reachability/page.js';
 import ResiliencePage from '../app/resilience/page.js';
 import SurgeryPage from '../app/surgery/page.js';
-import { AudioVisualizer, CountUp, Odometer, PowerOn, SceneSweep, ScoreRing, Sparkline, Spotlight } from './fx/index.js';
+import { AudioVisualizer, CountUp, Odometer, Preloader, PowerOn, SceneSweep, ScoreRing, Sparkline, Spotlight } from './fx/index.js';
+import {
+  AstCallGraphFlow,
+  CalibrationCurveChart,
+  HackathonProofsGallery,
+  OtelWaterfallChart,
+  ShiftContinuityChart,
+} from './charts/index.js';
 import { BenchmarkScorecard } from './BenchmarkScorecard.js';
 import { BlastRadiusBreakdown } from './BlastRadiusBreakdown.js';
 import { CommandCenterContent } from './CommandCenterView.js';
@@ -113,6 +120,25 @@ describe('NightProof Mission Control UI Components', () => {
       renderToStaticMarkup(<ReachabilityPage />),
       renderToStaticMarkup(<ResiliencePage />),
       renderToStaticMarkup(<SurgeryPage />),
+      renderToStaticMarkup(<Preloader />),
+      renderToStaticMarkup(<HackathonProofsGallery />),
+      renderToStaticMarkup(<AstCallGraphFlow totalAlerts={80} silencedCount={43} reachableCount={37} />),
+      renderToStaticMarkup(
+        <CalibrationCurveChart
+          bins={[
+            { binLow: 0, binHigh: 0.2, count: 100, meanPredicted: 0.1, empiricalRate: 0.09 },
+            { binLow: 0.2, binHigh: 0.4, count: 50, meanPredicted: 0.3, empiricalRate: 0.31 },
+          ]}
+        />,
+      ),
+      renderToStaticMarkup(<CalibrationCurveChart bins={[]} />),
+      renderToStaticMarkup(
+        <OtelWaterfallChart
+          stageLatencies={[{ stage: 'STAGE_1_MAPPED', count: 12, p50Ms: 120, p95Ms: 240, maxMs: 360 }]}
+        />,
+      ),
+      renderToStaticMarkup(<OtelWaterfallChart stageLatencies={[]} />),
+      renderToStaticMarkup(<ShiftContinuityChart crashes={1} recovered={1} status="completed" />),
       renderToStaticMarkup(<NightProofMark size={32} spin={45} />),
       renderToStaticMarkup(
         <StoryChrome
@@ -217,6 +243,10 @@ describe('NightProof Mission Control UI Components', () => {
     expect(combined).toContain('Sleep on it.');
     expect(combined).toContain('Where Tirion meets Omega');
     expect(combined).toContain('NightProof Command Center');
+    expect(combined).toContain('SonarQube Cloud Gate Passed');
+    expect(combined).toContain('Isotonic Probability Calibration');
+    expect(combined).toContain('W3C OTLP Latency Waterfall');
+    expect(combined).toContain('SQLite WAL Atomic Recovery Sawtooth');
     expect(/[\u{1F300}-\u{1FAFF}]/u.test(combined)).toBe(false);
   });
 

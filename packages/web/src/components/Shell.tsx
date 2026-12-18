@@ -138,7 +138,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
         ) : null}
       </header>
 
-      <main className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pb-14 pt-2">
+      <main className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pb-20 pt-4 space-y-6">
         <SnapshotModeBanner />
         {children}
       </main>

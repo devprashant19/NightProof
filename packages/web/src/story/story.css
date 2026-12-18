@@ -233,11 +233,44 @@
 .hero-wrap {
   position: absolute;
   inset: 0;
+  max-width: 1440px;
+  margin: 0 auto;
   display: grid;
   align-content: center;
   justify-items: start;
-  gap: 24px;
-  padding: 64px var(--s-gutter) 40px;
+  padding: clamp(92px, 11vh, 132px) clamp(24px, 5.5vw, 84px) 84px;
+}
+.hero-col {
+  display: grid;
+  gap: 20px;
+  max-width: 560px;
+  padding: 28px 30px;
+  border-radius: 22px;
+  background: radial-gradient(120% 100% at 0% 0%, rgba(4, 7, 15, 0.86), rgba(4, 7, 15, 0.56));
+  border: 1px solid rgba(125, 211, 252, 0.14);
+  backdrop-filter: blur(10px);
+}
+.hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding-top: 14px;
+  margin-top: 4px;
+  border-top: 1px solid rgba(125, 211, 252, 0.14);
+}
+.hero-metric {
+  display: grid;
+  gap: 4px;
+}
+.hero-metric-v {
+  font: 500 20px/1.1 var(--s-mono);
+  color: var(--s-ink);
+}
+.hero-metric-k {
+  font: 400 11px/1.25 var(--s-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--s-ink-3);
 }
 .hero-kicker {
   display: inline-flex;
@@ -857,10 +890,17 @@
 }
 
 /* ---- S13 Verify in 60s & S16 FAQ/Footer ----------------------------------------------- */
+.lies,
+.steps,
+.start,
+.faq-panel {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(92px, 11vh, 132px) clamp(24px, 5vw, 84px) 84px;
+}
 .start {
   position: absolute;
   inset: 0;
-  padding: 110px var(--s-gutter) 48px;
   display: grid;
   grid-template-columns: minmax(260px, 0.65fr) minmax(0, 1fr);
   gap: clamp(28px, 4vw, 72px);
@@ -913,7 +953,6 @@
 .faq-panel {
   position: absolute;
   inset: 0;
-  padding: 112px var(--s-gutter) 48px;
   display: grid;
   grid-template-columns: minmax(260px, 0.5fr) minmax(0, 1fr);
   gap: clamp(28px, 4vw, 72px);

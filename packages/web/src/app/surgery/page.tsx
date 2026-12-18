@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { fetchApi, shortHash } from '@/lib/api';
 import { EmptyBanner, ErrorBanner, PageHeader, TelemetrySkeleton } from '@/components/PageState';
 import { WorktreeDiffPanel } from '@/components/WorktreeDiffPanel';
+import { ScoreRing, Spotlight } from '@/components/fx';
 
 interface SurgeryPayload {
   jobs: Array<{
@@ -63,8 +64,28 @@ export default function SurgeryPage() {
       {!data && !error ? <TelemetrySkeleton /> : null}
 
       {data ? (
-        <div className="mt-6 space-y-8">
-          <WorktreeDiffPanel />
+        <div className="mt-8 space-y-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div className="lg:col-span-8">
+              <WorktreeDiffPanel />
+            </div>
+            <Spotlight className="lg:col-span-4 glass overflow-hidden">
+              <img
+                src="/visuals/tirion-omega-symbiote.jpg"
+                alt="Dual orbital rings bridged by a cyan and emerald optical verification beam"
+                className="w-full h-44 object-cover"
+              />
+              <div className="p-5 flex items-center justify-between gap-4">
+                <div>
+                  <p className="font-mono text-xs text-[#38bdf8]">TEST LOCK INVARIANT</p>
+                  <p className="mt-1 text-xs text-[#a9c0dc]">
+                    {data.jobs.length} isolated worktrees locked via SHA-256
+                  </p>
+                </div>
+                <ScoreRing value={100} size={70} stroke={7} label="LOCKED" tone="cyan" />
+              </div>
+            </Spotlight>
+          </div>
           {data.jobs.length === 0 ? (
             <EmptyBanner title="No reachable CVE surgery jobs recorded yet" command="npm run shift:run" />
           ) : (

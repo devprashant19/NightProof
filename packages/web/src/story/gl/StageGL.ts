@@ -207,21 +207,22 @@ function createLaserBeams(scene: THREE.Scene) {
       `,
     });
 
-  const beamInGeo = new THREE.CylinderGeometry(0.18, 0.28, 7.5, 24, 1, true);
+  const beamInGeo = new THREE.CylinderGeometry(0.08, 0.14, 7.2, 24, 1, true);
   const beamInMat = makeBeamMat([0.22, 0.74, 0.97]);
   const beamIn = new THREE.Mesh(beamInGeo, beamInMat);
-  beamIn.position.set(-4.3, 1.7, 0);
-  beamIn.rotation.z = Math.atan2(4.3, 1.7);
+  beamIn.position.set(-2.35, 1.35, 0);
+  beamIn.rotation.z = Math.atan2(3.1, 1.8);
 
-  const beamOutGeo = new THREE.CylinderGeometry(0.055, 0.095, 7.5, 24, 1, true);
+  const beamOutGeo = new THREE.CylinderGeometry(0.035, 0.06, 7.2, 24, 1, true);
   const beamOutMat = makeBeamMat([0.20, 0.96, 0.65]);
   const beamOut = new THREE.Mesh(beamOutGeo, beamOutMat);
-  beamOut.position.set(4.3, -1.7, 0);
-  beamOut.rotation.z = Math.atan2(4.3, 1.7);
+  beamOut.position.set(2.35, -1.35, 0);
+  beamOut.rotation.z = Math.atan2(3.1, 1.8);
 
-  scene.add(beamIn);
-  scene.add(beamOut);
-  return { beamIn, beamInGeo, beamInMat, beamOut, beamOutGeo, beamOutMat };
+  const beamGroup = new THREE.Group();
+  beamGroup.add(beamIn, beamOut);
+  scene.add(beamGroup);
+  return { beamGroup, beamIn, beamInGeo, beamInMat, beamOut, beamOutGeo, beamOutMat };
 }
 
 export class StageGL {
@@ -301,13 +302,17 @@ export class StageGL {
     this.camera.position.set(state.camX + this.ptrX * 0.25, state.camY - this.ptrY * 0.18, state.camZ);
     this.camera.lookAt(this.ptrX * 0.12, state.lookY, 0);
 
-    this.aperture.group.position.set(state.lensX, state.lensY, state.lensZ);
+    const ringOffsetX = this.camera.aspect < 1.15 ? 0 : state.lensX;
+    this.aperture.group.position.set(ringOffsetX, state.lensY, state.lensZ);
+    this.beams.beamGroup.position.set(ringOffsetX, state.lensY, state.lensZ);
     this.aperture.group.visible = state.lensVis > 0.01;
     this.aperture.group.rotation.y = this.t * 0.28 + this.ptrX * 0.25;
     this.aperture.group.rotation.x = Math.sin(this.t * 0.35) * 0.12 - this.ptrY * 0.18;
     this.aperture.ringMat.opacity = state.lensVis;
     this.aperture.dissolveUni.value = state.dissolve;
     this.aperture.discMat.uniforms.uVis.value = state.lensVis * (1 - state.dissolve);
+
+    this.swarm.points.position.set(ringOffsetX * (1 - state.scatter), 0, 0);
 
     this.beams.beamIn.visible = state.beamIn > 0.01 && state.lensVis > 0.05;
     this.beams.beamOut.visible = state.beamOut > 0.01 && state.lensVis > 0.05;

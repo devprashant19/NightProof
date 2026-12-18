@@ -113,6 +113,17 @@ export function StoryEngine({
 
       let cursor = 0;
       const layerEls = root.querySelectorAll<HTMLElement>('.s-scene');
+      const heroReveals = root.querySelectorAll('.scene-hero .hero-reveal');
+      if (heroReveals.length > 0) {
+        gsap.from(heroReveals, {
+          y: 28,
+          duration: 0.72,
+          delay: 0.15,
+          stagger: 0.1,
+          ease: 'expo.out',
+          clearProps: 'transform',
+        });
+      }
       scenes.forEach((sc, idx) => {
         const layerEl = layerEls[idx];
         const q = (sel: string) => (layerEl ? Array.from(layerEl.querySelectorAll(sel)) : []);

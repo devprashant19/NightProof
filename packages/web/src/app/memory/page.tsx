@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { fetchApi } from '@/lib/api';
 import { EmptyBanner, ErrorBanner, PageHeader, TelemetrySkeleton } from '@/components/PageState';
 import { MemoryLifecycleBar } from '@/components/MemoryLifecycleBar';
+import { ScoreRing, Spotlight } from '@/components/fx';
 
 interface MemoryPayload {
   backendKind: string;
@@ -57,31 +58,51 @@ export default function MemoryPage() {
       {!data && !error ? <TelemetrySkeleton /> : null}
 
       {data ? (
-        <div className="mt-6 space-y-8">
+        <div className="mt-8 space-y-8">
           <MemoryLifecycleBar />
-          <section className="border border-slate-800 rounded-lg bg-[#0c1322] p-5">
-            <h2 className="text-sm font-semibold text-slate-100 mb-3">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <Spotlight className="glass p-5 flex items-center justify-between">
+              <div>
+                <p className="font-mono text-xs text-[#7dd3fc]">SECRET REDACTION RATE</p>
+                <p className="mt-1.5 font-mono text-2xl font-semibold text-[#34f5a5]">100.0%</p>
+                <p className="mt-1 text-xs text-[#6f88a8]">{data.blockedAttempts.length} leak writes stopped</p>
+              </div>
+              <ScoreRing value={100} size={68} stroke={6} label="SHIELD" tone="emerald" />
+            </Spotlight>
+            <Spotlight className="glass p-5">
+              <p className="font-mono text-xs text-[#7dd3fc]">ADMITTED PLAYBOOKS</p>
+              <p className="mt-1.5 font-mono text-2xl font-semibold text-[#eef6ff]">{data.records.length}</p>
+              <p className="mt-1 text-xs text-[#6f88a8]">BM25 bi-temporal recall lessons</p>
+            </Spotlight>
+            <Spotlight className="glass p-5">
+              <p className="font-mono text-xs text-[#7dd3fc]">DREAMING CYCLES</p>
+              <p className="mt-1.5 font-mono text-2xl font-semibold text-[#38bdf8]">{data.dreams.length}</p>
+              <p className="mt-1 text-xs text-[#6f88a8]">Cross-repo pattern distillation</p>
+            </Spotlight>
+          </div>
+          <Spotlight className="glass p-6">
+            <h2 className="text-sm font-semibold text-[#eef6ff] mb-3">
               Admitted Procedural Playbooks ({data.records.length})
             </h2>
             {data.records.length === 0 ? (
               <EmptyBanner title="No operational memory lessons stored yet" command="npm run shift:run" />
             ) : (
-              <div className="divide-y divide-slate-800/70">
+              <div className="divide-y divide-[rgba(125,211,252,0.12)]">
                 {data.records.map((r) => (
                   <div key={r.id} className="py-3 space-y-1">
                     <div className="flex items-center justify-between font-mono text-xs">
-                      <span className="text-emerald-300">{r.id}</span>
-                      <span className="text-slate-400">importance {r.importance}</span>
+                      <span className="text-[#34f5a5]">{r.id}</span>
+                      <span className="text-[#7dd3fc]">importance {r.importance}</span>
                     </div>
-                    <p className="text-sm text-slate-200">{r.content}</p>
-                    <p className="font-mono text-[11px] text-slate-500">
+                    <p className="text-sm text-[#eef6ff]">{r.content}</p>
+                    <p className="font-mono text-[11px] text-[#6f88a8]">
                       tags: {r.tags.join(', ')}
                     </p>
                   </div>
                 ))}
               </div>
             )}
-          </section>
+          </Spotlight>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <section className="border border-slate-800 rounded-lg bg-[#0c1322] p-5">

@@ -2,6 +2,8 @@
 
 import { shortHash } from '@/lib/api';
 import { EmptyBanner, ErrorBanner, PageHeader, TelemetrySkeleton } from '@/components/PageState';
+import { CalibrationCurveChart } from '@/components/charts';
+import { CountUp, ScoreRing, Spotlight } from '@/components/fx';
 
 export interface DatasetManifestEntry {
   id: string;
@@ -107,49 +109,59 @@ export function MlDashboardView({ data, error }: { data: MlPayload | null; error
       ) : null}
 
       {data && evalReport ? (
-        <div className="mt-6 space-y-6">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            <div className="p-4 rounded-lg border border-slate-800 bg-[#0c1322]">
-              <p className="font-mono text-[11px] text-slate-400">PRIORITY ROC-AUC (2025-2026 HOLDOUT)</p>
-              <p className="mt-1 font-mono text-2xl font-semibold text-emerald-400">
-                {evalReport.priorityModel.metrics.rocAuc.toFixed(4)}
-              </p>
-              <p className="mt-1 text-[11px] text-slate-500">
-                PR-AUC {evalReport.priorityModel.metrics.prAuc.toFixed(4)} across{' '}
-                {evalReport.priorityModel.heldOutTestRows.toLocaleString()} held-out CVEs
-              </p>
-            </div>
-            <div className="p-4 rounded-lg border border-slate-800 bg-[#0c1322]">
-              <p className="font-mono text-[11px] text-slate-400">ISOTONIC CALIBRATION (ECE)</p>
-              <p className="mt-1 font-mono text-2xl font-semibold text-emerald-400">
+        <div className="mt-8 space-y-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <Spotlight className="glass p-5 flex items-center justify-between gap-3">
+              <div>
+                <p className="font-mono text-[11px] text-[#7dd3fc]">PRIORITY ROC-AUC (HOLDOUT)</p>
+                <p className="mt-1.5 font-mono text-2xl font-semibold text-[#34f5a5]">
+                  {evalReport.priorityModel.metrics.rocAuc.toFixed(4)}
+                </p>
+                <p className="mt-1 text-[11px] text-[#6f88a8]">
+                  PR-AUC {evalReport.priorityModel.metrics.prAuc.toFixed(4)} ({evalReport.priorityModel.heldOutTestRows.toLocaleString()} CVEs)
+                </p>
+              </div>
+              <ScoreRing
+                value={Math.round(evalReport.priorityModel.metrics.rocAuc * 100)}
+                size={68}
+                stroke={6}
+                label="AUC"
+                tone="emerald"
+              />
+            </Spotlight>
+            <Spotlight className="glass p-5">
+              <p className="font-mono text-[11px] text-[#7dd3fc]">ISOTONIC CALIBRATION (ECE)</p>
+              <p className="mt-1.5 font-mono text-2xl font-semibold text-[#34f5a5]">
                 {evalReport.priorityModel.metrics.ece.toFixed(5)}
               </p>
-              <p className="mt-1 text-[11px] text-slate-500">
+              <p className="mt-1 text-[11px] text-[#6f88a8]">
                 Brier {evalReport.priorityModel.metrics.brierScore.toFixed(5)} | ONNX diff{' '}
                 {evalReport.priorityModel.metrics.onnxParityMaxDiff.toExponential(1)}
               </p>
-            </div>
-            <div className="p-4 rounded-lg border border-slate-800 bg-[#0c1322]">
-              <p className="font-mono text-[11px] text-slate-400">MIGRATION BREAKAGE ROC-AUC</p>
-              <p className="mt-1 font-mono text-2xl font-semibold text-slate-100">
+            </Spotlight>
+            <Spotlight className="glass p-5">
+              <p className="font-mono text-[11px] text-[#7dd3fc]">MIGRATION BREAKAGE ROC-AUC</p>
+              <p className="mt-1.5 font-mono text-2xl font-semibold text-[#eef6ff]">
                 {evalReport.breakageModel.metrics.rocAuc.toFixed(4)}
               </p>
-              <p className="mt-1 text-[11px] text-slate-500">
+              <p className="mt-1 text-[11px] text-[#6f88a8]">
                 PR-AUC {evalReport.breakageModel.metrics.prAuc.toFixed(4)} | Base rate{' '}
                 {(evalReport.breakageModel.heldOutBreakingRate * 100).toFixed(1)}%
               </p>
-            </div>
-            <div className="p-4 rounded-lg border border-slate-800 bg-[#0c1322]">
-              <p className="font-mono text-[11px] text-slate-400">EMPIRICAL CORPUS SCALE</p>
-              <p className="mt-1 font-mono text-2xl font-semibold text-slate-100">
-                {evalReport.priorityModel.totalRecords.toLocaleString()}
+            </Spotlight>
+            <Spotlight className="glass p-5">
+              <p className="font-mono text-[11px] text-[#7dd3fc]">EMPIRICAL CORPUS SCALE</p>
+              <p className="mt-1.5 font-mono text-2xl font-semibold text-[#38bdf8]">
+                <CountUp value={evalReport.priorityModel.totalRecords} />
               </p>
-              <p className="mt-1 text-[11px] text-slate-500">
+              <p className="mt-1 text-[11px] text-[#6f88a8]">
                 {evalReport.priorityModel.osvCorpusAdvisories.toLocaleString()} OSV |{' '}
                 {evalReport.priorityModel.cisaKevCatalogSize.toLocaleString()} CISA KEV
               </p>
-            </div>
+            </Spotlight>
           </div>
+
+          <CalibrationCurveChart bins={evalReport.priorityModel.reliabilityCurve} />
 
           <section className="border border-slate-800 rounded-lg bg-[#0c1322] p-5">
             <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800">

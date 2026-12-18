@@ -8,6 +8,8 @@ import { BlastRadiusBreakdown } from '@/components/BlastRadiusBreakdown';
 import { ComplianceExportBar } from '@/components/ComplianceExportBar';
 import { SeverityBreakdownBar } from '@/components/SeverityBreakdownBar';
 import { VexInspectorDrawer } from '@/components/VexInspectorDrawer';
+import { AstCallGraphFlow } from '@/components/charts';
+import { Spotlight } from '@/components/fx';
 
 interface ReachabilityPayload {
   jobs: Array<{
@@ -104,7 +106,12 @@ export default function ReachabilityPage() {
       {!data && !error ? <TelemetrySkeleton /> : null}
 
       {data ? (
-        <div className="mt-6 space-y-8">
+        <div className="mt-8 space-y-8">
+          <AstCallGraphFlow
+            totalAlerts={data.jobs.length}
+            silencedCount={data.jobs.filter((j) => j.reachability_status === 'UNREACHABLE').length}
+            reachableCount={data.jobs.filter((j) => j.reachability_status !== 'UNREACHABLE').length}
+          />
           <ComplianceExportBar />
           {metrics ? (
             <SeverityBreakdownBar
@@ -115,33 +122,33 @@ export default function ReachabilityPage() {
           <BlastRadiusBreakdown />
 
           {data.vexDocs.length > 0 ? (
-            <section className="border border-slate-800 rounded-lg bg-[#0c1322] p-5">
-              <h2 className="text-sm font-semibold text-slate-100 mb-3">
+            <Spotlight className="glass p-6">
+              <h2 className="text-sm font-semibold text-[#eef6ff] mb-3">
                 Signed CycloneDX VEX 1.6 Artifacts ({data.vexDocs.length})
               </h2>
               <div className="flex flex-wrap gap-3">
                 {data.vexDocs.map((v) => (
-                  <div key={v.file} className="inline-flex rounded-md border border-slate-700 bg-slate-900 overflow-hidden">
+                  <div key={v.file} className="inline-flex rounded-full border border-[rgba(125,211,252,0.22)] bg-[#04070f]/80 overflow-hidden">
                     <button
                       type="button"
                       onClick={() => setSelectedVex(v)}
-                      className="inline-flex items-center gap-2 px-3 py-2 hover:bg-slate-800 text-xs font-mono text-slate-200"
+                      className="inline-flex items-center gap-2 px-3.5 py-2 hover:bg-[rgba(56,189,248,0.12)] text-xs font-mono text-[#eef6ff]"
                     >
-                      <Eye size={15} className="text-emerald-400" />
+                      <Eye size={15} className="text-[#34f5a5]" />
                       <span>{v.file}</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => downloadVex(v.file, v.data)}
                       aria-label={`Download ${v.file}`}
-                      className="px-2.5 py-2 border-l border-slate-700 hover:bg-slate-800 text-slate-400 hover:text-emerald-300"
+                      className="px-3 py-2 border-l border-[rgba(125,211,252,0.18)] hover:bg-[rgba(56,189,248,0.12)] text-[#a9c0dc] hover:text-[#34f5a5]"
                     >
                       <DownloadSimple size={15} />
                     </button>
                   </div>
                 ))}
               </div>
-            </section>
+            </Spotlight>
           ) : null}
 
           <VexInspectorDrawer doc={selectedVex} onClose={() => setSelectedVex(null)} />
@@ -149,9 +156,9 @@ export default function ReachabilityPage() {
           {jobs.length === 0 ? (
             <EmptyBanner title="No CVE reachability records match this filter" command="npm run scan:targets" />
           ) : (
-            <div className="border border-slate-800 rounded-lg bg-[#0c1322] overflow-x-auto">
+            <Spotlight className="glass overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="border-b border-slate-800 font-mono text-slate-400 bg-[#0b111e]">
+                <thead className="border-b border-[rgba(125,211,252,0.16)] font-mono text-[#7dd3fc] bg-[#04070f]/75">
                   <tr>
                     <th className="px-4 py-3">CVE</th>
                     <th className="px-4 py-3">Repository</th>
@@ -189,28 +196,28 @@ export default function ReachabilityPage() {
                   ))}
                 </tbody>
               </table>
-            </div>
+            </Spotlight>
           )}
 
           {data.debates.length > 0 ? (
-            <section className="border border-slate-800 rounded-lg bg-[#0c1322] p-5">
-              <h2 className="text-sm font-semibold text-slate-100 mb-3">
-                Omega Society Peer-Review Debates & Dissent ({data.debates.length})
+            <Spotlight className="glass p-6">
+              <h2 className="text-sm font-semibold text-[#eef6ff] mb-3">
+                Omega Society Peer-Review Debates &amp; Dissent ({data.debates.length})
               </h2>
-              <div className="divide-y divide-slate-800/70">
+              <div className="divide-y divide-[rgba(125,211,252,0.12)]">
                 {data.debates.map((d) => (
                   <div key={d.debate_id} className="py-3 text-xs space-y-1">
                     <div className="flex items-center justify-between font-mono">
-                      <span className="text-emerald-300">{d.job_id}</span>
-                      <span className="text-slate-300">
+                      <span className="text-[#34f5a5]">{d.job_id}</span>
+                      <span className="text-[#a9c0dc]">
                         Verdict: {d.verdict} (confidence {(d.confidence * 100).toFixed(0)}%)
                       </span>
                     </div>
-                    <p className="font-mono text-slate-400">{d.dissent_json}</p>
+                    <p className="font-mono text-[#6f88a8]">{d.dissent_json}</p>
                   </div>
                 ))}
               </div>
-            </section>
+            </Spotlight>
           ) : null}
         </div>
       ) : null}

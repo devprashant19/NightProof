@@ -1,6 +1,6 @@
 'use client';
 
-import { fadeOut, glTo, revealIn } from '../engine/helpers';
+import { fadeOut, glTo, gsap, revealIn } from '../engine/helpers';
 import type { StoryScene } from '../engine/types';
 
 const STEPS = [
@@ -94,6 +94,13 @@ export const stepsScene: StoryScene = {
     const cards = q('.steps-card');
     const nums = q('.steps-count-n');
     const bars = q('.steps-bar i');
+
+    cards.forEach((c, i) => {
+      if (i > 0) gsap.set(c, { autoAlpha: 0, y: 70 });
+    });
+    nums.forEach((n, j) => {
+      if (j > 0) gsap.set(n, { autoAlpha: 0 });
+    });
 
     cards.forEach((c, i) => {
       const t = at + 0.14 + i * 0.54;
