@@ -241,6 +241,7 @@ describe('NightProof Mission Control UI Components', () => {
     expect(combined).toContain('CYCLONEDX VEX 1.6 PROOF');
     expect(combined).toContain('Inspect Omega Receipt Assertions');
     expect(combined).toContain('Sleep on it.');
+    expect(combined).toContain('Patches are claims');
     expect(combined).toContain('Where Tirion meets Omega');
     expect(combined).toContain('NightProof Command Center');
     expect(combined).toContain('SonarQube Cloud Gate Passed');

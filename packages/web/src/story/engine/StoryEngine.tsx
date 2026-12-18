@@ -116,10 +116,10 @@ export function StoryEngine({
       const heroReveals = root.querySelectorAll('.scene-hero .hero-reveal');
       if (heroReveals.length > 0) {
         gsap.from(heroReveals, {
-          y: 28,
-          duration: 0.72,
-          delay: 0.15,
-          stagger: 0.1,
+          y: 16,
+          duration: 0.48,
+          delay: 0.05,
+          stagger: 0.06,
           ease: 'expo.out',
           clearProps: 'transform',
         });

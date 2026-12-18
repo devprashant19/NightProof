@@ -6,6 +6,15 @@ import { NightProofMark } from '@/components/NightProofMark';
 import type { EngineState } from './engine/StoryEngine';
 import type { StoryScene } from './engine/types';
 
+const TOP_LINKS = [
+  { href: '/command', label: 'Command' },
+  { href: '/handover', label: 'Handover' },
+  { href: '/reachability', label: 'AST & VEX' },
+  { href: '/proofs', label: 'Proofs' },
+  { href: '/ml', label: 'ML' },
+  { href: '/telemetry', label: 'OTel' },
+] as const;
+
 export function StoryChrome({
   api,
   scenes,
@@ -23,11 +32,22 @@ export function StoryChrome({
           <span>NightProof</span>
         </Link>
 
+        <nav className="s-top-nav" aria-label="Console Shortcuts">
+          <button
+            type="button"
+            onClick={() => api.jumpTo(0)}
+            className="s-top-nav-item is-active"
+          >
+            Overview
+          </button>
+          {TOP_LINKS.map((item) => (
+            <Link key={item.href} href={item.href} className="s-top-nav-item">
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+
         <div className="s-header-r">
-          <Link href="/command" className="s-btn">
-            <span>Open Mission Control</span>
-            <span aria-hidden>-&gt;</span>
-          </Link>
           <button
             type="button"
             className="s-menu-btn"
@@ -36,6 +56,11 @@ export function StoryChrome({
           >
             <span>{menuOpen ? 'Close' : 'Chapters'}</span>
           </button>
+          <Link href="/command" className="s-btn s-header-cta">
+            <span className="hidden sm:inline">Open the console</span>
+            <span className="sm:hidden">Console</span>
+            <span aria-hidden>-&gt;</span>
+          </Link>
         </div>
       </header>
 

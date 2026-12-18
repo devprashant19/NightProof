@@ -241,7 +241,7 @@ export function ShiftContinuityChart({
             SQLite WAL Atomic Recovery Sawtooth ({status.toUpperCase()})
           </h2>
         </div>
-        <span className="font-mono text-xs px-3 py-1 rounded-full bg-[rgba(52,245,165,0.14)] text-[#6ee7b7] border border-[rgba(52,245,165,0.3)]">
+        <span className="font-mono text-xs px-3 py-1 rounded-full bg-[rgba(52,245,165,0.14)] text-[#6ee7b7] border border-[rgba(52,245,165,0.3)] whitespace-nowrap self-start">
           CRASHES {crashes} · CLEAN RECOVERIES {recovered} · REPEATS 0
         </span>
       </div>
