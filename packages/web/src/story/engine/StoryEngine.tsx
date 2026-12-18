@@ -166,8 +166,13 @@ export function StoryEngine({
         {!reduce ? <canvas ref={canvasRef} className="s-canvas" role="presentation" /> : null}
         <div className="story-grain" aria-hidden />
         {children({ progress, activeScene, reducedMotion: reduce, jumpTo })}
-        {scenes.map((sc) => (
-          <section key={sc.id} className={`s-scene scene-${sc.id}`} aria-label={sc.title}>
+        {scenes.map((sc, idx) => (
+          <section
+            key={sc.id}
+            className={`s-scene scene-${sc.id}`}
+            aria-label={sc.title}
+            style={!reduce && idx > 0 ? { opacity: 0, visibility: 'hidden' } : undefined}
+          >
             <sc.Layer />
           </section>
         ))}

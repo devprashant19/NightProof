@@ -62,6 +62,14 @@
   pointer-events: none;
   z-index: 2;
 }
+/* Hide non-hero chapters & secondary card layers in pure CSS before JS hydration */
+.story:not(.story-static) .s-scene:not(.scene-hero),
+.story:not(.story-static) .steps-card:not(:first-child),
+.story:not(.story-static) .steps-count-n:not(:first-child),
+.story:not(.story-static) .fs-n:not(:first-child) {
+  opacity: 0;
+  visibility: hidden;
+}
 .s-scene a,
 .s-scene button {
   pointer-events: auto;
@@ -1242,6 +1250,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .story .s-scene,
   .story-static .s-scene {
     position: relative;
     inset: auto;
@@ -1249,7 +1258,10 @@
     padding: 80px var(--s-gutter);
     display: grid;
     align-items: center;
+    opacity: 1 !important;
+    visibility: visible !important;
   }
+  .story .s-stage,
   .story-static .s-stage {
     height: auto;
     overflow: visible;
