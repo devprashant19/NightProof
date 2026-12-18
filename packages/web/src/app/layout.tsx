@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Caveat, IBM_Plex_Mono, IBM_Plex_Sans, Outfit } from 'next/font/google';
 import './globals.css';
 import { Shell } from '@/components/Shell';
+import { Preloader } from '@/components/fx/Preloader';
 
 const outfit = Outfit({
   subsets: ['latin'],
@@ -51,6 +52,7 @@ export default function RootLayout({
       className={`${outfit.variable} ${plexSans.variable} ${plexMono.variable} ${caveat.variable} dark`}
     >
       <body className="min-h-[100dvh] bg-[#04070f] text-[#eef6ff] antialiased">
+        <Preloader />
         <Shell>{children}</Shell>
       </body>
     </html>
