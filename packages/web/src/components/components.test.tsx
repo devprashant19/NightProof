@@ -1,17 +1,33 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import gsap from 'gsap';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import { buildMorphSwarmBuffers, fibonacciSphere, hash3, PROCEDURAL_TURB_GLSL } from '../story/gl/geometry.js';
+import { blockSlideUp, cornerFlyIn, fadeOut, glTo, revealIn } from '../story/engine/helpers.js';
+import { GL_DEFAULTS } from '../story/engine/types.js';
+import { clamp01, easeBack, easeInOutQuint, easeOutExpo, segment, staggerDelay } from '../lib/motion.js';
+import { Shell } from './Shell.js';
+
+let mockPathname = '/command';
+vi.mock('next/navigation', () => ({
+  usePathname: () => mockPathname,
+}));
 import ApprovalsPage from '../app/approvals/page.js';
+import CommandPage from '../app/command/page.js';
 import GovernancePage from '../app/governance/page.js';
+import HandoverPage from '../app/handover/page.js';
 import MemoryPage from '../app/memory/page.js';
 import MlCalibrationPage from '../app/ml/page.js';
+import HomePage from '../app/page.js';
 import OtelScaleTelemetryPage from '../app/telemetry/page.js';
 import ReachabilityPage from '../app/reachability/page.js';
 import ResiliencePage from '../app/resilience/page.js';
 import SurgeryPage from '../app/surgery/page.js';
+import { AudioVisualizer, CountUp, Odometer, PowerOn, SceneSweep, ScoreRing, Sparkline, Spotlight } from './fx/index.js';
 import { BenchmarkScorecard } from './BenchmarkScorecard.js';
 import { BlastRadiusBreakdown } from './BlastRadiusBreakdown.js';
+import { CommandCenterContent } from './CommandCenterView.js';
 import { ComplianceExportBar } from './ComplianceExportBar.js';
 import { CostStrategyGrid } from './CostStrategyGrid.js';
 import { CrashRecoveryTimeline } from './CrashRecoveryTimeline.js';
@@ -19,6 +35,9 @@ import { GlossaryBar } from './GlossaryBar.js';
 import { JudgeReadinessView, type JudgeVerifyStripPayload } from './JudgeReadinessStrip.js';
 import { MemoryLifecycleBar } from './MemoryLifecycleBar.js';
 import { MlDashboardView, type MlPayload } from './MlDashboardView.js';
+import { NightProofMark } from './NightProofMark.js';
+import { StoryChrome } from '../story/StoryChrome.js';
+import { SCENES } from '../story/scenes/index.js';
 import { EmptyBanner, ErrorBanner, PageHeader, TelemetrySkeleton } from './PageState.js';
 import { PipelineDiagram } from './PipelineDiagram.js';
 import { ReceiptInspector } from './ReceiptInspector.js';
@@ -84,13 +103,75 @@ describe('NightProof Mission Control UI Components', () => {
       renderToStaticMarkup(<ErrorBanner message="offline" />),
       renderToStaticMarkup(<EmptyBanner title="Empty" command="npm run shift:run" />),
       renderToStaticMarkup(<ApprovalsPage />),
+      renderToStaticMarkup(<CommandPage />),
       renderToStaticMarkup(<GovernancePage />),
+      renderToStaticMarkup(<HandoverPage />),
+      renderToStaticMarkup(<HomePage />),
       renderToStaticMarkup(<MemoryPage />),
       renderToStaticMarkup(<MlCalibrationPage />),
       renderToStaticMarkup(<OtelScaleTelemetryPage />),
       renderToStaticMarkup(<ReachabilityPage />),
       renderToStaticMarkup(<ResiliencePage />),
       renderToStaticMarkup(<SurgeryPage />),
+      renderToStaticMarkup(<NightProofMark size={32} spin={45} />),
+      renderToStaticMarkup(
+        <StoryChrome
+          api={{ progress: 0.42, activeScene: 2, reducedMotion: false, jumpTo: () => {} }}
+          scenes={SCENES}
+        />,
+      ),
+      renderToStaticMarkup(
+        <Spotlight className="glass p-4">
+          <Odometer value={80} from={0} />
+          <CountUp value={73.8} decimals={1} suffix="%" />
+          <ScoreRing value={74} label="CUT" tone="cyan" />
+          <Sparkline points={[1, 4, 2, 7, 9]} />
+          <AudioVisualizer audioRef={{ current: null }} active />
+          <SceneSweep />
+          <PowerOn id="test-power">
+            <span>Ready</span>
+          </PowerOn>
+        </Spotlight>,
+      ),
+      renderToStaticMarkup(
+        <CommandCenterContent
+          data={{
+            handover: {
+              shift: {
+                shift_id: 'shift-1',
+                status: 'RUNNING',
+                crash_count: 1,
+                recovered_count: 1,
+                total_usd: 0.04,
+                max_run_usd: 8,
+                token_savings_pct: 31.2,
+              },
+              funnel: {
+                totalAlerts: 80,
+                unreachableSilenced: 59,
+                reachableOrEscalated: 21,
+                draftPrsReady: 4,
+                quarantinedCount: 0,
+              },
+              receiptCount: 8,
+            },
+            ledgerSummary: { valid: true, totalEntries: 8, reason: 'ok' },
+            events: [
+              {
+                event_id: 'ev-1',
+                job_id: 'job-1',
+                kind: 'STAGE_4_GATE_VERIFIED',
+                actor: 'gatekeeper-groq',
+                entry_hash: 'abcdef1234567890',
+                created_at: '2026-12-18T00:00:00Z',
+              },
+            ],
+          }}
+          sseLive
+          error={null}
+        />,
+      ),
+      renderToStaticMarkup(<CommandCenterContent data={null} sseLive={false} error="offline" />),
       renderToStaticMarkup(
         <MlDashboardView
           data={JSON.parse(
@@ -133,6 +214,73 @@ describe('NightProof Mission Control UI Components', () => {
     expect(combined).toContain('Machine-Readable Compliance &amp; Merkle Exports');
     expect(combined).toContain('CYCLONEDX VEX 1.6 PROOF');
     expect(combined).toContain('Inspect Omega Receipt Assertions');
+    expect(combined).toContain('Sleep on it.');
+    expect(combined).toContain('Where Tirion meets Omega');
+    expect(combined).toContain('NightProof Command Center');
     expect(/[\u{1F300}-\u{1FAFF}]/u.test(combined)).toBe(false);
+  });
+
+  it('exercises Shell, WebGL morph geometry, motion helpers, and all Story timeline builders', () => {
+    mockPathname = '/';
+    const storyShellHtml = renderToStaticMarkup(
+      <Shell>
+        <div>StoryBody</div>
+      </Shell>,
+    );
+    expect(storyShellHtml).toBe('<div>StoryBody</div>');
+
+    mockPathname = '/command';
+    const consoleShellHtml = renderToStaticMarkup(
+      <Shell>
+        <div>ConsoleBody</div>
+      </Shell>,
+    );
+    expect(consoleShellHtml).toContain('NightProof');
+    expect(consoleShellHtml).toContain('Command');
+    expect(consoleShellHtml).toContain('ConsoleBody');
+
+    const { pos, aRing, aGalaxy, aVortex, aSeed } = buildMorphSwarmBuffers(16, (idx) =>
+      fibonacciSphere(idx, 16, 1.25),
+    );
+    expect(pos).toHaveLength(48);
+    expect(aRing).toHaveLength(48);
+    expect(aGalaxy).toHaveLength(48);
+    expect(aVortex).toHaveLength(48);
+    expect(aSeed).toHaveLength(16);
+    expect(hash3(1)).toBeGreaterThanOrEqual(0);
+    expect(hash3(1)).toBeLessThan(1);
+    expect(PROCEDURAL_TURB_GLSL).toContain('npNoise');
+
+    expect(staggerDelay(20, 0.1)).toBeCloseTo(0.34, 5);
+    expect(clamp01(2)).toBe(1);
+    expect(clamp01(-1)).toBe(0);
+    expect(segment(0.5, 0, 1)).toBe(0.5);
+    expect(easeOutExpo(0.5)).toBeGreaterThan(0.9);
+    expect(easeOutExpo(1)).toBe(1);
+    expect(easeInOutQuint(0.25)).toBeLessThan(0.1);
+    expect(easeInOutQuint(0.75)).toBeGreaterThan(0.9);
+    expect(easeBack(0.5)).toBeGreaterThan(1);
+    expect(easeBack(1)).toBeCloseTo(1, 5);
+
+    const tl = gsap.timeline({ paused: true });
+    const dummyTargets = [
+      { autoAlpha: 1, y: 0, x: 0, scale: 1, style: {}, attr: { width: 0 } },
+      { autoAlpha: 1, y: 0, x: 0, scale: 1, style: {}, attr: { width: 0 } },
+      { autoAlpha: 1, y: 0, x: 0, scale: 1, style: {}, attr: { width: 0 } },
+    ] as unknown as Element[];
+    const gl = { ...GL_DEFAULTS };
+
+    revealIn(tl, dummyTargets, 0);
+    cornerFlyIn(tl, dummyTargets, 0.1);
+    blockSlideUp(tl, dummyTargets, 0.2);
+    fadeOut(tl, dummyTargets, 0.3);
+    glTo(tl, gl, { scatter: 1 }, 0, 0.2);
+
+    let at = 0;
+    for (const sc of SCENES) {
+      sc.build({ tl, at, len: sc.length, q: () => dummyTargets, gl });
+      at += sc.length;
+    }
+    expect(tl.duration()).toBeGreaterThan(5);
   });
 });

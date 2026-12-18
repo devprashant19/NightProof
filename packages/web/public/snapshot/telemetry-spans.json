@@ -1,7 +1,7 @@
 {
   "otel": {
     "protocol": "nightproof-otel/v1",
-    "generatedAt": "2026-12-17T13:39:55.200Z",
+    "generatedAt": "2026-12-18T10:31:59.257Z",
     "spanCount": 64,
     "spans": [
       {
