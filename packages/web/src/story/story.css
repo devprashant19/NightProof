@@ -647,9 +647,14 @@
   top: 0;
   bottom: 0;
   transform-origin: 50% 0%;
-  background:
-    linear-gradient(90deg, transparent calc(50% - 1px), rgba(165, 243, 252, 0.95) calc(50% - 1px), rgba(165, 243, 252, 0.95) calc(50% + 1px), transparent calc(50% + 1px)),
-    radial-gradient(45% 100% at 50% 100%, rgba(56, 189, 248, 0.35), transparent 100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(56, 189, 248, 0.25) 48%,
+    rgba(165, 243, 252, 0.95) 50%,
+    rgba(56, 189, 248, 0.25) 52%,
+    transparent 100%
+  );
   -webkit-mask-image: linear-gradient(to bottom, transparent 25%, #000 75%);
   mask-image: linear-gradient(to bottom, transparent 25%, #000 75%);
 }
