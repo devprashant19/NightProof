@@ -1,124 +1,146 @@
 'use client';
 
+import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { List, X } from '@phosphor-icons/react';
+import { NightProofMark } from '@/components/NightProofMark';
 import { SnapshotModeBanner } from '@/components/SnapshotModeBanner';
-import {
-  Pulse,
-  Brain,
-  ChartLineUp,
-  CheckSquareOffset,
-  Cpu,
-  FirstAidKit,
-  GitBranch,
-  Key,
-  List,
-  ShieldCheck,
-  SunHorizon,
-  TerminalWindow,
-  X,
-} from '@phosphor-icons/react';
+import { SceneSweep } from '@/components/fx/Transitions';
+import { TWEEN } from '@/lib/motion';
+import { API_BASE } from '@/lib/api';
 
 const NAV_ITEMS = [
-  { href: '/', label: 'Command Center', icon: Pulse },
-  { href: '/handover', label: '07:00 Handover', icon: SunHorizon },
-  { href: '/reachability', label: 'AST & VEX 1.6', icon: GitBranch },
-  { href: '/surgery', label: 'Tirion Surgery', icon: FirstAidKit },
-  { href: '/proofs', label: 'Proof Ledger', icon: ShieldCheck },
-  { href: '/resilience', label: 'SIGKILL Audit', icon: TerminalWindow },
-  { href: '/memory', label: 'Governed Memory', icon: Brain },
-  { href: '/ml', label: 'ML Calibration', icon: ChartLineUp },
-  { href: '/telemetry', label: 'OTel & Scale', icon: Cpu },
-  { href: '/governance', label: 'Hooks & Savings', icon: Key },
-  { href: '/approvals', label: 'Wait Nodes', icon: CheckSquareOffset },
+  { href: '/command', label: 'Command' },
+  { href: '/handover', label: 'Handover' },
+  { href: '/reachability', label: 'AST & VEX' },
+  { href: '/surgery', label: 'Surgery' },
+  { href: '/proofs', label: 'Proofs' },
+  { href: '/resilience', label: 'SIGKILL' },
+  { href: '/memory', label: 'Memory' },
+  { href: '/ml', label: 'ML' },
+  { href: '/telemetry', label: 'OTel' },
+  { href: '/governance', label: 'Hooks' },
+  { href: '/approvals', label: 'Approvals' },
 ] as const;
+
+function useLiveStreamStatus(): boolean {
+  const [live, setLive] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !API_BASE) return;
+    let alive = true;
+    const poll = () =>
+      fetch(`${API_BASE}/health`)
+        .then((r) => {
+          if (alive) setLive(r.ok);
+        })
+        .catch(() => {
+          if (alive) setLive(false);
+        });
+    void poll();
+    const id = window.setInterval(poll, 12000);
+    return () => {
+      alive = false;
+      window.clearInterval(id);
+    };
+  }, []);
+
+  return live;
+}
 
 export function Shell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const live = useLiveStreamStatus();
+
+  if (pathname === '/') {
+    return <>{children}</>;
+  }
 
   return (
-    <div className="min-h-[100dvh] flex flex-col lg:flex-row bg-[#090d16]">
-      <header className="lg:hidden flex items-center justify-between px-4 py-3 border-b border-slate-800/80 bg-[#0b111e]">
-        <div className="flex items-center gap-2.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="font-mono text-sm font-semibold tracking-tight text-slate-100">
-            NIGHTPROOF
-          </span>
+    <div className="console-ambient">
+      <SceneSweep key={pathname} />
+
+      <header className="ah">
+        <div className="ah-inner">
+          <Link href="/" className="ah-brand" aria-label="NightProof Overview">
+            <NightProofMark size={26} />
+            <span className="ah-word">NightProof</span>
+          </Link>
+
+          <nav aria-label="Primary" className="ah-nav hidden lg:flex">
+            {NAV_ITEMS.map((item) => {
+              const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={active ? 'page' : undefined}
+                  className="ah-link"
+                >
+                  {active ? (
+                    <motion.span className="ah-marker" layoutId="nav-marker" transition={TWEEN} />
+                  ) : null}
+                  <span className="ah-label">{item.label}</span>
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="ah-right">
+            <Link href="/" className="ah-story hidden sm:inline-flex" aria-label="Back to WebGL Story">
+              <span aria-hidden>&lt;-</span>
+              <span>Overview</span>
+            </Link>
+
+            <Link
+              href="/command"
+              className={`ah-live ${live ? 'on' : ''}`}
+              aria-label={live ? 'Live backend online' : 'Snapshot mode active'}
+            >
+              <span className="ah-live-dot" aria-hidden />
+              <span className="hidden md:inline">{live ? 'LIVE API' : 'SNAPSHOT'}</span>
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => setMobileOpen((v) => !v)}
+              aria-label="Toggle navigation"
+              className="lg:hidden p-2 rounded-full border border-[rgba(125,211,252,0.22)] text-slate-200 hover:border-[#38bdf8]"
+            >
+              {mobileOpen ? <X size={16} /> : <List size={16} />}
+            </button>
+          </div>
         </div>
-        <button
-          type="button"
-          onClick={() => setMobileOpen((v) => !v)}
-          aria-label="Toggle navigation"
-          className="p-2 rounded-md border border-slate-800 text-slate-300 hover:bg-slate-800/60"
-        >
-          {mobileOpen ? <X size={18} /> : <List size={18} />}
-        </button>
+
+        {mobileOpen ? (
+          <div className="lg:hidden mt-2 p-3 glass bg-[#080e1c]/95 pointer-events-auto grid grid-cols-2 sm:grid-cols-3 gap-1.5">
+            {NAV_ITEMS.map((item) => {
+              const active = pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  className={`px-3 py-2 rounded-xl text-xs font-mono border ${
+                    active
+                      ? 'border-sky-400/50 bg-sky-400/15 text-sky-200'
+                      : 'border-white/10 text-slate-300'
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </div>
+        ) : null}
       </header>
 
-      <aside
-        className={`${
-          mobileOpen ? 'block' : 'hidden'
-        } lg:block w-full lg:w-64 shrink-0 border-b lg:border-b-0 lg:border-r border-slate-800/80 bg-[#0b111e]`}
-      >
-        <div className="hidden lg:flex items-center justify-between px-5 py-5 border-b border-slate-800/80">
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-emerald-400" />
-              <span className="font-mono text-sm font-bold tracking-wider text-slate-100">
-                NIGHTPROOF
-              </span>
-            </div>
-            <p className="mt-1 text-[11px] font-mono text-slate-500">
-              TIRION + OMEGA CONTROL
-            </p>
-          </div>
-        </div>
-
-        <nav className="p-3 space-y-1" aria-label="Primary">
-          {NAV_ITEMS.map((item) => {
-            const active = pathname === item.href;
-            const Icon = item.icon;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className={`flex items-center gap-3 px-3 py-2.5 rounded-md text-sm transition-colors ${
-                  active
-                    ? 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 font-medium'
-                    : 'text-slate-400 hover:text-slate-100 hover:bg-slate-800/40 border border-transparent'
-                }`}
-              >
-                <Icon size={17} weight={active ? 'fill' : 'regular'} />
-                <span>{item.label}</span>
-              </Link>
-            );
-          })}
-        </nav>
-
-        <div className="px-5 py-4 mt-4 border-t border-slate-800/80 text-[11px] font-mono text-slate-500 space-y-1.5">
-          <div className="flex items-center justify-between">
-            <span>PROOF GATE</span>
-            <span className="text-emerald-400">FAIL-CLOSED</span>
-          </div>
-          <div className="flex items-center justify-between">
-            <span>LEDGER</span>
-            <span className="text-slate-300">SHA-256</span>
-          </div>
-          <div className="flex items-center justify-between">
-            <span>VEX SPEC</span>
-            <span className="text-slate-300">CycloneDX 1.6</span>
-          </div>
-        </div>
-      </aside>
-
-      <main className="flex-1 min-w-0">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
-          <SnapshotModeBanner />
-          {children}
-        </div>
+      <main className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pb-14 pt-2">
+        <SnapshotModeBanner />
+        {children}
       </main>
     </div>
   );

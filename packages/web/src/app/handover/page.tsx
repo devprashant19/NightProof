@@ -1,10 +1,11 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { CheckCircle, SpeakerHigh, WarningOctagon } from '@phosphor-icons/react';
 import { API_BASE, fetchApi } from '@/lib/api';
 import { EmptyBanner, ErrorBanner, PageHeader, TelemetrySkeleton } from '@/components/PageState';
 import { ReachabilityFunnel } from '@/components/ReachabilityFunnel';
+import { AudioVisualizer, Spotlight } from '@/components/fx';
 
 interface HandoverPayload {
   generatedAt: string;
@@ -43,6 +44,8 @@ interface HandoverPayload {
 export default function HandoverPage() {
   const [data, setData] = useState<HandoverPayload | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [playing, setPlaying] = useState(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
     fetchApi<HandoverPayload>('/api/handover')
@@ -71,42 +74,50 @@ export default function HandoverPage() {
             quarantinedCount={data.funnel.quarantinedCount}
           />
 
-          <section className="border border-slate-800 rounded-lg bg-[#0c1322] p-5">
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-800/80">
-              <div className="flex items-center gap-2.5">
-                <SpeakerHigh size={20} className="text-emerald-400" />
-                <h2 className="text-sm font-semibold text-slate-100">
+          <Spotlight className="glass p-5">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-[rgba(125,211,252,0.14)]">
+              <div className="flex items-center gap-3">
+                <SpeakerHigh size={20} className="text-[#38bdf8]" />
+                <h2 className="text-sm font-semibold text-[#eef6ff]">
                   45-Second Radio Voice Briefing
                 </h2>
               </div>
-              <audio
-                controls
-                preload="none"
-                src={data.audioUrl.startsWith('/snapshot/') ? data.audioUrl : `${API_BASE}${data.audioUrl}`}
-                className="w-full lg:w-96 h-9"
-              />
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <AudioVisualizer audioRef={audioRef} active={playing} />
+                <audio
+                  ref={audioRef}
+                  controls
+                  preload="none"
+                  crossOrigin="anonymous"
+                  onPlay={() => setPlaying(true)}
+                  onPause={() => setPlaying(false)}
+                  onEnded={() => setPlaying(false)}
+                  src={data.audioUrl.startsWith('/snapshot/') ? data.audioUrl : `${API_BASE}${data.audioUrl}`}
+                  className="w-full lg:w-80 h-9"
+                />
+              </div>
             </div>
-            <p className="mt-4 text-sm text-slate-300 leading-relaxed max-w-[85ch]">
+            <p className="mt-4 text-sm text-[#a9c0dc] leading-relaxed max-w-[85ch]">
               {data.briefingScript}
             </p>
-          </section>
+          </Spotlight>
 
-          <section className="border border-slate-800 rounded-lg bg-[#0c1322] p-4">
-            <h2 className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-3">
+          <Spotlight className="glass p-4">
+            <h2 className="text-xs font-mono uppercase tracking-wider text-[#38bdf8] mb-3">
               Data-Driven 4-Panel Shift Comic Strip
             </h2>
             <img
               src={data.comicUrl.startsWith('/snapshot/') ? data.comicUrl : `${API_BASE}${data.comicUrl}`}
               alt="NightProof 4-panel overnight telemetry summary"
-              className="w-full h-auto rounded border border-slate-800/80"
+              className="w-full h-auto rounded-xl border border-[rgba(125,211,252,0.14)]"
             />
-          </section>
+          </Spotlight>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <section className="border border-slate-800 rounded-lg bg-[#0c1322] overflow-hidden">
-              <div className="px-5 py-3.5 border-b border-slate-800/80 flex items-center gap-2">
-                <CheckCircle size={18} className="text-emerald-400" />
-                <h2 className="text-sm font-semibold text-slate-100">
+            <Spotlight className="glass overflow-hidden">
+              <div className="px-5 py-3.5 border-b border-[rgba(125,211,252,0.14)] flex items-center gap-2">
+                <CheckCircle size={18} className="text-[#34f5a5]" />
+                <h2 className="text-sm font-semibold text-[#eef6ff]">
                   Verified Draft PRs ({data.greenPrs.length})
                 </h2>
               </div>
@@ -115,19 +126,19 @@ export default function HandoverPage() {
                   <EmptyBanner title="No verified Draft PRs parked yet" command="npm run shift:run" />
                 </div>
               ) : (
-                <div className="divide-y divide-slate-800/70">
+                <div className="divide-y divide-[rgba(125,211,252,0.1)]">
                   {data.greenPrs.map((pr) => (
                     <div key={pr.jobId} className="p-4 space-y-1.5">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-xs text-emerald-400">{pr.cveId}</span>
-                        <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">
+                        <span className="font-mono text-xs text-[#34f5a5]">{pr.cveId}</span>
+                        <span className="font-mono text-[11px] px-2 py-0.5 rounded-full bg-[rgba(52,245,165,0.14)] text-[#6ee7b7] border border-[rgba(52,245,165,0.32)]">
                           {pr.approvalStatus.toUpperCase()}
                         </span>
                       </div>
-                      <p className="text-sm font-medium text-slate-100">
+                      <p className="text-sm font-medium text-[#eef6ff]">
                         {pr.repo} · <span className="font-mono">{pr.packageName}</span> (CVSS {pr.cvss})
                       </p>
-                      <p className="font-mono text-xs text-slate-400">
+                      <p className="font-mono text-xs text-[#a9c0dc]">
                         Receipts: {pr.receiptIds.join(', ') || 'pending'}
                       </p>
                       {pr.prUrl ? (
@@ -135,12 +146,12 @@ export default function HandoverPage() {
                           href={pr.prUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-block text-xs font-mono text-emerald-400 hover:underline"
+                          className="inline-block text-xs font-mono text-[#38bdf8] hover:underline"
                         >
                           {pr.prUrl}
                         </a>
                       ) : (
-                        <p className="font-mono text-xs text-slate-500">
+                        <p className="font-mono text-xs text-[#6f88a8]">
                           Local worktree branch: {pr.branchName ?? 'ready'}
                         </p>
                       )}
@@ -148,38 +159,36 @@ export default function HandoverPage() {
                   ))}
                 </div>
               )}
-            </section>
+            </Spotlight>
 
-            <section className="border border-slate-800 rounded-lg bg-[#0c1322] overflow-hidden">
-              <div className="px-5 py-3.5 border-b border-slate-800/80 flex items-center gap-2">
-                <WarningOctagon size={18} className="text-amber-400" />
-                <h2 className="text-sm font-semibold text-slate-100">
+            <Spotlight className="glass overflow-hidden">
+              <div className="px-5 py-3.5 border-b border-[rgba(125,211,252,0.14)] flex items-center gap-2">
+                <WarningOctagon size={18} className="text-[#fb5678]" />
+                <h2 className="text-sm font-semibold text-[#eef6ff]">
                   Honest Hall of Shame ({data.hallOfShame.length})
                 </h2>
               </div>
               {data.hallOfShame.length === 0 ? (
-                <p className="p-5 text-sm text-slate-400">
+                <p className="p-5 text-sm text-[#a9c0dc]">
                   Zero quarantined jobs in the current shift. Blocked Vortex findings and failed migrations appear here automatically.
                 </p>
               ) : (
-                <div className="divide-y divide-slate-800/70">
+                <div className="divide-y divide-[rgba(125,211,252,0.1)]">
                   {data.hallOfShame.map((q) => (
                     <div key={q.jobId} className="p-4 space-y-1">
                       <div className="flex items-center justify-between">
-                        <span className="font-mono text-xs text-amber-400">{q.cveId}</span>
-                        <span className="font-mono text-[11px] text-rose-400">
-                          QUARANTINED
-                        </span>
+                        <span className="font-mono text-xs text-[#fb5678]">{q.cveId}</span>
+                        <span className="font-mono text-[11px] text-[#fb5678]">QUARANTINED</span>
                       </div>
-                      <p className="text-sm font-medium text-slate-100">
+                      <p className="text-sm font-medium text-[#eef6ff]">
                         {q.repo} · <span className="font-mono">{q.packageName}</span>
                       </p>
-                      <p className="text-xs text-slate-400 leading-relaxed">{q.reason}</p>
+                      <p className="text-xs text-[#a9c0dc] leading-relaxed">{q.reason}</p>
                     </div>
                   ))}
                 </div>
               )}
-            </section>
+            </Spotlight>
           </div>
         </div>
       ) : null}
