@@ -164,15 +164,15 @@ flowchart TD
 
 ## What is verified, and what is not
 
-**Verified by running on the current repository and live GCP VM (`f4d2ff2` / `2abfcba`):**
+**Verified by running on the current repository and live GCP VM (`ee8301f`):**
 
 | Check | Measured Outcome | Command or Link |
 | :--- | :--- | :--- |
 | TypeScript strict compilation | Passed across all 7 packages (`exit 0`) | `npm run typecheck` |
 | Automated unit & view suite | `49` test files passed, `69` tests passed | `npm test` |
 | Production Next.js build | 16/16 routes built with bundled `@fontsource/*` fonts | `npm run build` |
-| GitHub Actions CI (`main`) | Build, V8 coverage, and SonarCloud scan passed | [Run #50342943554](https://github.com/devprashant19/NightProof/actions/runs/50342943554) |
-| SonarCloud Quality Gate | `OK` (Reliability `1`, Security `1`, Coverage `83.1%`, Duplication `0.2%`) | [SonarCloud Project](https://sonarcloud.io/summary/new_code?id=devprashant19_NightProof) |
+| GitHub Actions CI (`main`) | Build, run-logs, V8 coverage, and SonarCloud scan passed | [Run #50355635416](https://github.com/devprashant19/NightProof/actions/runs/50355635416) |
+| SonarCloud Quality Gate (Public) | `OK` (Reliability `1`, Security `1`, Coverage `83.1%`, Duplication `0.2%`, HTTP `200` public) | [SonarCloud Project](https://sonarcloud.io/summary/new_code?id=devprashant19_NightProof) |
 | Unattended overnight run | `661` JSONL events (`15.5h` log span, 9h 47m daemon) | [`runs/night-shift-2026-12-17.jsonl`](runs/night-shift-2026-12-17.jsonl) |
 | `SIGKILL` recovery drill | `0` repeated Stage 1 scans; Tirion session resumed intact | `npm run test:pull-the-plug` |
 | Ledger & side-effect verification | Verified `16` hash-chained `opr-*` entries + `SIGKILL` idempotent PR replay | `npm run verify:ledger` |
@@ -183,9 +183,8 @@ flowchart TD
 **What is not verified, and what would verify it:**
 
 1. **Unreachable or queued Draft PR targets (`5` of `8` approval gates still `prUrl: null`):** Two queued jobs target `devprashant19/leetcode-clone-youtube` (which returns `Repository not found` remotely), and three `express-typescript-starter` worktrees remain parked locally on the VM rather than promoted until their remotes are targeted; existing targets with commits now carry real Draft PR links (`#1` / `#2`). See [`docs/deviations.md`](docs/deviations.md).
-2. **Public SonarCloud badge access:** The GitHub repository (`devprashant19/NightProof`) is public (`isPrivate: false`); confirm SonarCloud project visibility is also set to Public so unauthenticated judge browsers load the badge without `404`.
-3. **Final 3-minute submission video & WeMakeDevs feedback form:** Pending recording of the live pull-the-plug walkthrough and submission form completion prior to deadline.
-4. **Linux `bubblewrap` namespaces on Windows hosts:** OS namespace sandboxing (`deploy/nightproof-worker.service`) is verified on Ubuntu Linux; Windows dev workstations enforce `.tirion/hooks.json` + NFKC prompt-injection scanning (`packages/core/src/injection-guard.ts`) without Linux `bwrap`.
+2. **Final 3-minute submission video & WeMakeDevs feedback form:** Pending recording of the live pull-the-plug walkthrough and submission form completion prior to deadline.
+3. **Linux `bubblewrap` namespaces on Windows hosts:** OS namespace sandboxing (`deploy/nightproof-worker.service`) is verified on Ubuntu Linux; Windows dev workstations enforce `.tirion/hooks.json` + NFKC prompt-injection scanning (`packages/core/src/injection-guard.ts`) without Linux `bwrap`.
 
 ---
 
