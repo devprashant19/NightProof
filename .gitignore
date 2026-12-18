@@ -2,6 +2,10 @@
 phases/
 memory.md
 nightproof-complete-*.md
+exposcope*
+*.mkv
+*.ui
+*.kv
 
 # Secrets and local environment files
 .env
