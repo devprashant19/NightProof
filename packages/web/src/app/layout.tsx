@@ -1,32 +1,17 @@
 import type { Metadata } from 'next';
-import { Caveat, IBM_Plex_Mono, IBM_Plex_Sans, Outfit } from 'next/font/google';
+import '@fontsource/outfit/300.css';
+import '@fontsource/outfit/400.css';
+import '@fontsource/outfit/500.css';
+import '@fontsource/outfit/600.css';
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '@fontsource/ibm-plex-sans/600.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '@fontsource/caveat/600.css';
 import './globals.css';
 import { Shell } from '@/components/Shell';
 import { Preloader } from '@/components/fx/Preloader';
-
-const outfit = Outfit({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600'],
-  variable: '--font-outfit',
-});
-
-const plexSans = IBM_Plex_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-ibm-plex-sans',
-});
-
-const plexMono = IBM_Plex_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500'],
-  variable: '--font-ibm-plex-mono',
-});
-
-const caveat = Caveat({
-  subsets: ['latin'],
-  weight: ['600'],
-  variable: '--font-caveat',
-});
 
 export const metadata: Metadata = {
   title: 'NightProof | Autonomous Overnight Remediation & Cryptographic Proof Engine',
@@ -47,10 +32,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${outfit.variable} ${plexSans.variable} ${plexMono.variable} ${caveat.variable} dark`}
-    >
+    <html lang="en" className="dark">
       <body className="min-h-[100dvh] bg-[#04070f] text-[#eef6ff] antialiased">
         <Preloader />
         <Shell>{children}</Shell>

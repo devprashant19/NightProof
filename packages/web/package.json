@@ -9,6 +9,10 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@fontsource/caveat": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "@fontsource/outfit": "^5.3.1",
     "@phosphor-icons/react": "^2.1.7",
     "framer-motion": "^12.10.0",
     "gsap": "^3.15.1",

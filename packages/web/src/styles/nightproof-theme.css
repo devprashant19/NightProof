@@ -34,10 +34,10 @@
   --info: #7dd3fc;
   --info-soft: rgba(125, 211, 252, 0.13);
 
-  --font-display: var(--font-outfit), 'Outfit', ui-sans-serif, system-ui, sans-serif;
-  --font-ui: var(--font-ibm-plex-sans), 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-ibm-plex-mono), 'IBM Plex Mono', ui-monospace, monospace;
-  --font-hand: var(--font-caveat), 'Caveat', cursive;
+  --font-display: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+  --font-ui: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-hand: 'Caveat', cursive;
 
   --radius: 18px;
   --radius-sm: 12px;
