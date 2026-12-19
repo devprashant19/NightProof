@@ -1,5 +1,10 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import {
+  validateAgentSpec,
+  validateAgentWorkflow,
+  type AgentWorkflow,
+} from '@future-agi/omega-core';
 
 export interface OmegaSpecAuditResult {
   valid: boolean;
@@ -8,11 +13,13 @@ export interface OmegaSpecAuditResult {
   simulationScenarios: number;
   evalCases: number;
   optimizationAccepted: boolean;
+  agentSpecValid: boolean;
+  workflowSpecValid: boolean;
 }
 
 /**
- * F36 (Omega Cookbook 61): Validate portable Omega v1.0.x agent, workflow, eval,
- * simulation, and optimization JSON specs cleanly with zero mock release gates.
+ * F36 (Omega Cookbook 61): Validate portable Omega v1.x agent, workflow, eval,
+ * simulation, and optimization JSON specs cleanly with native omega-core schema checks.
  */
 export function validateOmegaSpecs(rootDir: string): OmegaSpecAuditResult {
   const required = [
@@ -41,6 +48,14 @@ export function validateOmegaSpecs(rootDir: string): OmegaSpecAuditResult {
     }
   }
 
+  const agentCheck = parsed['omega.agent.json']
+    ? validateAgentSpec(parsed['omega.agent.json']).ok
+    : false;
+  const workflowIssues = parsed['omega.workflow.json']
+    ? validateAgentWorkflow(parsed['omega.workflow.json'] as unknown as AgentWorkflow)
+    : [{ severity: 'error' }];
+  const workflowCheck = workflowIssues.every((i) => i.severity !== 'error');
+
   const simArr = Array.isArray(parsed['omega.simulation.json']?.scenarios)
     ? (parsed['omega.simulation.json']!.scenarios as unknown[])
     : [];
@@ -53,11 +68,19 @@ export function validateOmegaSpecs(rootDir: string): OmegaSpecAuditResult {
   const optAccepted = optRun?.accepted === true;
 
   return {
-    valid: missingFiles.length === 0 && simArr.length >= 3 && evalArr.length >= 4 && optAccepted,
+    valid:
+      missingFiles.length === 0 &&
+      agentCheck &&
+      workflowCheck &&
+      simArr.length >= 3 &&
+      evalArr.length >= 4 &&
+      optAccepted,
     filesChecked,
     missingFiles,
     simulationScenarios: simArr.length,
     evalCases: evalArr.length,
     optimizationAccepted: optAccepted,
+    agentSpecValid: agentCheck,
+    workflowSpecValid: workflowCheck,
   };
 }

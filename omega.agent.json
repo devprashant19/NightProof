@@ -1,26 +1,38 @@
 {
-  "schema": "omega.agent/v1",
-  "name": "nightproof-commander",
+  "id": "nightproof-commander",
+  "name": "NightProof Overnight Commander",
   "version": "1.0.0",
   "description": "Autonomous Exploitability-Proof & Self-Forging CVE Migration Agent backed by Sonar Tirion, calibrated ONNX ML prioritization, and Fail-Closed Proof Receipts.",
-  "runtime": {
+  "instructions": "Run unattended CVE vulnerability triage, AST reachability pruning (CycloneDX VEX 1.6), shallow worktree Tirion patching under SHA-256 PoR locks, distinct-lineage Gatekeeper verification, and Recipe 35 Wait Node publication.",
+  "model": "gemini-2.5-pro",
+  "tools": "all",
+  "skills": [
+    "cve-reachability-trace",
+    "breaking-upgrade-surgeon",
+    "sonar-hotspot-remediator",
+    "vex-evidence-author"
+  ],
+  "handoffs": [
+    "ReachabilityScout",
+    "ReproArchitect",
+    "TirionSurgeon",
+    "GatekeeperVerifier"
+  ],
+  "metadata": {
     "package": "@future-agi/omega-core",
     "version": "1.4.2",
     "durableRoot": "./runs",
     "sandbox": "bubblewrap",
-    "failClosed": true
-  },
-  "roles": [
-    { "id": "ReachabilityScout", "model": "gemini-2.5-flash", "provider": "google" },
-    { "id": "ReproArchitect", "model": "gemini-2.5-pro", "provider": "google" },
-    { "id": "TirionSurgeon", "model": "gemini-2.5-pro", "provider": "google", "workerRuntime": "tirion-cli" },
-    { "id": "GatekeeperVerifier", "model": "llama-3.3-70b-versatile", "provider": "groq" }
-  ],
-  "budget": { "maxRunUsd": 8.0, "anomalyMultiplier": 3.0 },
-  "proofPolicy": {
-    "independentLineageRequired": true,
-    "rejectSelfGrading": true,
-    "requirePorSha256Lock": true,
-    "requireSonarQualityGate": "OK"
+    "failClosed": true,
+    "budget": {
+      "maxRunUsd": 8.0,
+      "anomalyMultiplier": 3.0
+    },
+    "proofPolicy": {
+      "independentLineageRequired": true,
+      "rejectSelfGrading": true,
+      "requirePorSha256Lock": true,
+      "requireSonarQualityGate": "OK"
+    }
   }
 }

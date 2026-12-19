@@ -22,6 +22,10 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run build
       - run: npm run check:run-logs
+      - name: Validate portable Omega specs via Omega CLI
+        run: |
+          npx --no-install omega validate --spec omega.agent.json --json
+          npx --no-install omega workflow validate omega.workflow.json --json
       - name: Run unit tests with coverage
         run: npx vitest run --coverage
       - name: SonarCloud Scan

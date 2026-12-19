@@ -1,12 +1,73 @@
 {
-  "schema": "omega.workflow/v1",
-  "name": "nightproof-overnight-shift",
-  "stages": [
-    { "id": "STAGE_1_MAPPED", "actor": "ReachabilityScout", "outputs": ["vex-1.6", "onnx-ml-score"] },
-    { "id": "STAGE_2_REPRO_RED", "actor": "ReproArchitect", "invariant": "sha256-por-lock" },
-    { "id": "STAGE_3_TIRION_PATCHED", "actor": "TirionSurgeon", "escalatesTo": "VerifiedTaskTree" },
-    { "id": "STAGE_4_GATE_VERIFIED", "actor": "GatekeeperVerifier", "invariant": "producer-lineage-conflict" },
-    { "id": "STAGE_5A_PR_WAITING", "actor": "ApprovalWaitNode", "recipe": 35, "humanGated": true },
-    { "id": "STAGE_5B_QUARANTINED", "actor": "SagaRollback", "recipe": 42, "humanGated": false }
+  "id": "nightproof-overnight-shift",
+  "name": "NightProof Overnight CVE Remediation Shift",
+  "entryNodeIds": ["STAGE_1_MAPPED"],
+  "outputNodeId": "MORNING_HANDOVER",
+  "nodes": [
+    {
+      "id": "STAGE_1_MAPPED",
+      "kind": "agent",
+      "config": {
+        "actor": "ReachabilityScout",
+        "outputs": ["vex-1.6", "onnx-ml-score"]
+      }
+    },
+    {
+      "id": "STAGE_2_REPRO_RED",
+      "kind": "tool",
+      "config": {
+        "actor": "ReproArchitect",
+        "invariant": "sha256-por-lock"
+      }
+    },
+    {
+      "id": "STAGE_3_TIRION_PATCHED",
+      "kind": "agent",
+      "config": {
+        "actor": "TirionSurgeon",
+        "escalatesTo": "VerifiedTaskTree"
+      }
+    },
+    {
+      "id": "STAGE_4_GATE_VERIFIED",
+      "kind": "decision",
+      "config": {
+        "actor": "GatekeeperVerifier",
+        "invariant": "producer-lineage-conflict"
+      }
+    },
+    {
+      "id": "STAGE_5A_PR_WAITING",
+      "kind": "approval",
+      "config": {
+        "actor": "ApprovalWaitNode",
+        "recipe": 35,
+        "humanGated": true
+      }
+    },
+    {
+      "id": "STAGE_5B_QUARANTINED",
+      "kind": "tool",
+      "config": {
+        "actor": "SagaRollback",
+        "recipe": 42
+      }
+    },
+    {
+      "id": "MORNING_HANDOVER",
+      "kind": "output",
+      "config": {
+        "deliverables": ["handover.json", "handover-comic.svg", "briefing.wav"]
+      }
+    }
+  ],
+  "edges": [
+    { "id": "e1-map-to-repro", "source": "STAGE_1_MAPPED", "target": "STAGE_2_REPRO_RED", "kind": "next" },
+    { "id": "e2-repro-to-patch", "source": "STAGE_2_REPRO_RED", "target": "STAGE_3_TIRION_PATCHED", "kind": "next" },
+    { "id": "e3-patch-to-gate", "source": "STAGE_3_TIRION_PATCHED", "target": "STAGE_4_GATE_VERIFIED", "kind": "next" },
+    { "id": "e4-gate-to-pr", "source": "STAGE_4_GATE_VERIFIED", "target": "STAGE_5A_PR_WAITING", "kind": "branch" },
+    { "id": "e5-gate-to-quarantine", "source": "STAGE_4_GATE_VERIFIED", "target": "STAGE_5B_QUARANTINED", "kind": "fallback" },
+    { "id": "e6-pr-to-handover", "source": "STAGE_5A_PR_WAITING", "target": "MORNING_HANDOVER", "kind": "next" },
+    { "id": "e7-quarantine-to-handover", "source": "STAGE_5B_QUARANTINED", "target": "MORNING_HANDOVER", "kind": "next" }
   ]
 }
