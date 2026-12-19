@@ -124,8 +124,9 @@ describe('NightProof Handover & Multi-Modal Generators', () => {
       const script = buildBriefingScript(handover);
       expect(script).toContain('3 real CVE advisories');
 
-      // Test WAV fallback directly without hitting external network in unit test
+      // Test WAV fallback and Gemini inline PCM-to-WAV wrapping without hitting external network
       const origKey = process.env.GEMINI_API_KEY;
+      const origFetch = globalThis.fetch;
       delete process.env.GEMINI_API_KEY;
       try {
         const audioPath = join(dir, 'briefing.wav');
@@ -133,8 +134,37 @@ describe('NightProof Handover & Multi-Modal Generators', () => {
         expect(existsSync(audioPath)).toBe(true);
         expect(tts.provider).toBe('wav-fallback');
         expect(readFileSync(audioPath).subarray(0, 4).toString('ascii')).toBe('RIFF');
+
+        process.env.GEMINI_API_KEY = 'test-gemini-tts-key';
+        globalThis.fetch = (async () =>
+          new Response(
+            JSON.stringify({
+              candidates: [
+                {
+                  content: {
+                    parts: [
+                      {
+                        inlineData: {
+                          mimeType: 'audio/L16;rate=24000',
+                          data: Buffer.alloc(64, 1).toString('base64'),
+                        },
+                      },
+                    ],
+                  },
+                },
+              ],
+            }),
+            { status: 200 },
+          )) as typeof fetch;
+
+        const gemPath = join(dir, 'briefing-gemini.wav');
+        const gemRes = await generateMorningVoiceBriefing(handover, gemPath);
+        expect(gemRes.provider).toBe('gemini-tts');
+        expect(readFileSync(gemPath).subarray(0, 4).toString('ascii')).toBe('RIFF');
       } finally {
+        globalThis.fetch = origFetch;
         if (origKey) process.env.GEMINI_API_KEY = origKey;
+        else delete process.env.GEMINI_API_KEY;
       }
     } finally {
       db.close();

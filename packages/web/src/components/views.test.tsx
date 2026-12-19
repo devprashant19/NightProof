@@ -15,6 +15,11 @@ import { ReceiptInspector } from './ReceiptInspector.js';
 import { SponsorSymbiosisBar } from './SponsorSymbiosisBar.js';
 import { SurgeryView, type SurgeryPayload } from './SurgeryView.js';
 import { VexInspectorDrawer } from './VexInspectorDrawer.js';
+import ProofsPage from '../app/proofs/page.js';
+import ApprovalsPage from '../app/approvals/page.js';
+import GovernancePage from '../app/governance/page.js';
+import MemoryPage from '../app/memory/page.js';
+import ResiliencePage from '../app/resilience/page.js';
 
 function loadSnap<T>(name: string): T {
   const fullPath = join(process.cwd(), 'packages', 'web', 'public', 'snapshot', name);
@@ -140,5 +145,16 @@ describe('NightProof Extracted Page Views & Interactive Controls', () => {
     expect(sponsorOmegaOff).toContain('FAIL-CLOSED SYSTEM CHECK');
     expect(sponsorTirionOff).toContain('STAGE 2-3 BLOCKED');
     expect(sponsorSonarOff).toContain('STAGE 4 DENIED');
+
+    const proofsHtml = renderToStaticMarkup(<ProofsPage />);
+    const approvalsHtml = renderToStaticMarkup(<ApprovalsPage />);
+    const governanceHtml = renderToStaticMarkup(<GovernancePage />);
+    const memoryHtml = renderToStaticMarkup(<MemoryPage />);
+    const resilienceHtml = renderToStaticMarkup(<ResiliencePage />);
+    expect(proofsHtml).toContain('Cryptographic Proof');
+    expect(approvalsHtml).toContain('Wait Node');
+    expect(governanceHtml).toContain('Capability Matrix');
+    expect(memoryHtml).toContain('omega-memory');
+    expect(resilienceHtml).toContain('Crash Recovery');
   });
 });

@@ -1,13 +1,15 @@
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { DurableFsmCheckpointer, NightProofDb } from '@nightproof/core';
+import { DurableFsmCheckpointer, NightProofDb, NightProofMemory } from '@nightproof/core';
 import {
   ProducerLineageConflictError,
   SelfGradingRejectedError,
   decideApprovalGate,
   issueAndRecordProofReceipts,
+  learnFromNightShiftTrace,
+  recordSessionReplayDiff,
   verifyProofLedgerFile,
 } from './index.js';
 
@@ -149,8 +151,63 @@ describe('NightProof Proof Kernel & Hash-Chained Ledger', () => {
 
       const err = new ProducerLineageConflictError('gemini', 'gemini');
       expect(err.message).toContain('producer-lineage-conflict');
+
+      const baseSession = {
+        id: 'sess-attempt-1',
+        task: 'Upgrade body-parser safely',
+        profileId: 'tirion-surgeon',
+        profileName: 'TirionSurgeon',
+        runtime: 'code-agent' as const,
+        status: 'failed' as const,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+        budget: { maxDurationMs: 60_000 },
+        error: 'Unhandled test assertion failure',
+      };
+      const fixedSession = {
+        ...baseSession,
+        id: 'sess-attempt-2',
+        status: 'succeeded' as const,
+        error: undefined,
+      };
+      const replayDiff = recordSessionReplayDiff(db, 'job-w1', baseSession, fixedSession);
+      expect(replayDiff.diffId.startsWith('rpl-')).toBe(true);
+      expect(replayDiff.severityDelta).toContain('critical:');
     } finally {
       db.close();
+    }
+  });
+
+  it('promotes trace playbooks only when held-out security evaluation passes', async () => {
+    const dir = makeTempDir();
+    const memory = await NightProofMemory.open(join(dir, 'mem.db'), join(dir, 'dream.jsonl'));
+    try {
+      const blocked = await learnFromNightShiftTrace({
+        memory,
+        skillsDraftDir: join(dir, 'drafts'),
+        repo: 'devprashant19/demo',
+        cveId: 'CVE-2026-9999',
+        packageName: 'ws',
+        failureTrace: 'Rejected because assertion hash changed',
+        heldOutCheckPassed: false,
+      });
+      expect(blocked.promoted).toBe(false);
+      expect(blocked.skillCandidatePath).toBeNull();
+
+      const promoted = await learnFromNightShiftTrace({
+        memory,
+        skillsDraftDir: join(dir, 'drafts'),
+        repo: 'devprashant19/demo',
+        cveId: 'CVE-2026-9999',
+        packageName: '@scope/ws',
+        failureTrace: 'Updated parser import signature from v1 to v2 cleanly.',
+        heldOutCheckPassed: true,
+      });
+      expect(promoted.promoted).toBe(true);
+      expect(promoted.lessonId).toBeTruthy();
+      expect(promoted.skillCandidatePath && existsSync(promoted.skillCandidatePath)).toBe(true);
+    } finally {
+      // Temp directory cleanup happens in afterEach
     }
   });
 });

@@ -10,6 +10,27 @@
           "version": "1.0.0",
           "rules": [
             {
+              "id": "CVE-2026-12590",
+              "name": "ReachableCVE_body-parser",
+              "shortDescription": {
+                "text": "CVE-2026-12590 in body-parser@1.19.0 (CVSS 7.9)"
+              }
+            },
+            {
+              "id": "CVE-2026-111181",
+              "name": "ReachableCVE_body-parser",
+              "shortDescription": {
+                "text": "CVE-2026-111181 in body-parser@1.19.0 (CVSS 7.9)"
+              }
+            },
+            {
+              "id": "CVE-2024-45590",
+              "name": "ReachableCVE_body-parser",
+              "shortDescription": {
+                "text": "CVE-2024-45590 in body-parser@1.19.0 (CVSS 7.9)"
+              }
+            },
+            {
               "id": "CVE-2026-42264",
               "name": "ReachableCVE_axios",
               "shortDescription": {
@@ -31,31 +52,10 @@
               }
             },
             {
-              "id": "CVE-2026-111181",
-              "name": "ReachableCVE_body-parser",
-              "shortDescription": {
-                "text": "CVE-2026-111181 in body-parser@1.19.0 (CVSS 7.9)"
-              }
-            },
-            {
-              "id": "CVE-2024-45590",
-              "name": "ReachableCVE_body-parser",
-              "shortDescription": {
-                "text": "CVE-2024-45590 in body-parser@1.19.0 (CVSS 7.9)"
-              }
-            },
-            {
               "id": "GHSA-2464-fhr4-w9xw",
               "name": "ReachableCVE_next",
               "shortDescription": {
                 "text": "GHSA-2464-fhr4-w9xw in next@13.2.4 (CVSS 9.8)"
-              }
-            },
-            {
-              "id": "CVE-2026-12590",
-              "name": "ReachableCVE_body-parser",
-              "shortDescription": {
-                "text": "CVE-2026-12590 in body-parser@1.19.0 (CVSS 7.9)"
               }
             },
             {
@@ -273,6 +273,63 @@
       },
       "results": [
         {
+          "ruleId": "CVE-2026-12590",
+          "level": "error",
+          "message": {
+            "text": "[STAGE_5A_PR_WAITING] CVE-2026-12590 (body-parser@1.19.0) -> 2.3.0"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "devprashant19/express-typescript-starter/package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2026-111181",
+          "level": "error",
+          "message": {
+            "text": "[STAGE_5A_PR_WAITING] CVE-2026-111181 (body-parser@1.19.0) -> 1.20.9"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "devprashant19/express-typescript-starter/package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CVE-2024-45590",
+          "level": "error",
+          "message": {
+            "text": "[STAGE_5A_PR_WAITING] CVE-2024-45590 (body-parser@1.19.0) -> 1.20.3"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "devprashant19/express-typescript-starter/package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
           "ruleId": "CVE-2026-42264",
           "level": "error",
           "message": {
@@ -330,44 +387,6 @@
           ]
         },
         {
-          "ruleId": "CVE-2026-111181",
-          "level": "error",
-          "message": {
-            "text": "[STAGE_5A_PR_WAITING] CVE-2026-111181 (body-parser@1.19.0) -> 1.20.9"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "devprashant19/express-typescript-starter/package.json"
-                },
-                "region": {
-                  "startLine": 1
-                }
-              }
-            }
-          ]
-        },
-        {
-          "ruleId": "CVE-2024-45590",
-          "level": "error",
-          "message": {
-            "text": "[STAGE_5A_PR_WAITING] CVE-2024-45590 (body-parser@1.19.0) -> 1.20.3"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "devprashant19/express-typescript-starter/package.json"
-                },
-                "region": {
-                  "startLine": 1
-                }
-              }
-            }
-          ]
-        },
-        {
           "ruleId": "GHSA-2464-fhr4-w9xw",
           "level": "error",
           "message": {
@@ -378,25 +397,6 @@
               "physicalLocation": {
                 "artifactLocation": {
                   "uri": "devprashant19/leetcode-clone-youtube/package.json"
-                },
-                "region": {
-                  "startLine": 1
-                }
-              }
-            }
-          ]
-        },
-        {
-          "ruleId": "CVE-2026-12590",
-          "level": "error",
-          "message": {
-            "text": "[STAGE_5A_PR_WAITING] CVE-2026-12590 (body-parser@1.19.0) -> 2.3.0"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "devprashant19/express-typescript-starter/package.json"
                 },
                 "region": {
                   "startLine": 1

@@ -37,7 +37,7 @@ Honest engineering log of where local development or external SDK behavior diffe
 - **Observed Behavior:** During live verification against four initial target repositories (`devprashant19/express-typescript-starter`, `devprashant19/fastify-typescript`, `devprashant19/lyricstify`, and `devprashant19/leetcode-clone-youtube`), `devprashant19/leetcode-clone-youtube` returned `Repository not found` on `git ls-remote`, leaving its two verified local worktrees unpushable without fabricating a remote target.
 - **Impact & Handling:** NightProof only executes remote `gh pr create --draft` on repositories that exist cleanly on the authenticated remote, recording `null` remote URLs for unreachable repositories rather than synthesizing URLs.
 
-## 7. Tirion Vortex Local Cache vs. SonarCloud CI Gate
+## 7. Tirion Vortex Organization Entitlement vs. SonarCloud CI Gate
 
-- **Observed Behavior:** `tirion vortex status` may report local Vortex rules inactive when executed without an active desktop IDE session, whereas remote SonarCloud Cloud scans run unmodified on every push to `main` in `.github/workflows/sonar.yml`.
+- **Observed Behavior:** Running `tirion vortex setup --cloud eu --organization devprashant19 --project devprashant19_NightProof` returns `{"command":"vortex.setup","error":{"kind":"state","message":"Vortex is not enabled for the organization \"devprashant19\""}}`, so `tirion vortex status --json` reports `phase: "disabled"` locally. Meanwhile, remote SonarQube Cloud scans execute unmodified on every push to `main` in `.github/workflows/sonar.yml`.
 - **Impact & Handling:** `ProofKernel` treats `GatekeeperVerifier`'s `fetchSonarCloudQualityGate()` cryptographic receipt (`opr-*` on `strong` tier) as the non-bypassable promotion gate alongside local `vitest` / PoR execution receipts.

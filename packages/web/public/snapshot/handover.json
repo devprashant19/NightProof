@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T17:54:23.485Z",
+  "generatedAt": "2026-12-19T08:57:18.852Z",
   "shift": {
     "shift_id": "shift-2026-12-17",
     "started_at": "2026-12-17T15:32:47.397Z",
@@ -90,12 +90,26 @@
       "approvalStatus": "waiting"
     },
     {
+      "jobId": "job-cve-2026-12590-08ef679da2405dd5",
+      "repo": "devprashant19/express-typescript-starter",
+      "cveId": "CVE-2026-12590",
+      "packageName": "body-parser",
+      "cvss": 7.9,
+      "prUrl": "https://github.com/devprashant19/express-typescript-starter/pull/4",
+      "branchName": "nightproof/job-cve-2026-12590-08ef679da2405dd5",
+      "receiptIds": [
+        "opr-7f31d046056887af",
+        "opr-74ae63f569c6a80c"
+      ],
+      "approvalStatus": "waiting"
+    },
+    {
       "jobId": "job-cve-2026-111181-f2c5f6cedab806b0",
       "repo": "devprashant19/express-typescript-starter",
       "cveId": "CVE-2026-111181",
       "packageName": "body-parser",
       "cvss": 7.9,
-      "prUrl": null,
+      "prUrl": "https://github.com/devprashant19/express-typescript-starter/pull/3",
       "branchName": "nightproof/job-cve-2026-111181-f2c5f6cedab806b0",
       "receiptIds": [
         "opr-7a1d00b70c553a98",
@@ -109,25 +123,11 @@
       "cveId": "CVE-2024-45590",
       "packageName": "body-parser",
       "cvss": 7.9,
-      "prUrl": null,
+      "prUrl": "https://github.com/devprashant19/express-typescript-starter/pull/2",
       "branchName": "nightproof/job-cve-2024-45590-f52358bf397d8de0",
       "receiptIds": [
         "opr-ce7a1547738f28f3",
         "opr-f2d849b309110b67"
-      ],
-      "approvalStatus": "waiting"
-    },
-    {
-      "jobId": "job-cve-2026-12590-08ef679da2405dd5",
-      "repo": "devprashant19/express-typescript-starter",
-      "cveId": "CVE-2026-12590",
-      "packageName": "body-parser",
-      "cvss": 7.9,
-      "prUrl": null,
-      "branchName": "nightproof/job-cve-2026-12590-08ef679da2405dd5",
-      "receiptIds": [
-        "opr-7f31d046056887af",
-        "opr-74ae63f569c6a80c"
       ],
       "approvalStatus": "waiting"
     }
