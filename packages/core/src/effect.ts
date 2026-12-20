@@ -17,6 +17,8 @@ export interface EffectSpec<T extends Record<string, unknown>> {
   readonly reconcile: () => Promise<T | undefined>;
   /** Performs the actual external side effect once claimed and verified absent remotely. */
   readonly act: () => Promise<T>;
+  /** Chaos-control test switch only: omits remote reconcile() to prove duplicate-write detection. */
+  readonly skipReconcileForChaosControl?: boolean;
 }
 
 export interface EffectExecutionResult<T> {
@@ -136,7 +138,7 @@ export class SideEffectGateway {
 
     this.acquireClaim(spec.key, spec.action, spec.leaseMs ?? 120_000);
     try {
-      const reconciled = await spec.reconcile();
+      const reconciled = spec.skipReconcileForChaosControl ? undefined : await spec.reconcile();
       const outcome = reconciled ?? (await spec.act());
       const source: 'reconciled' | 'performed' = reconciled ? 'reconciled' : 'performed';
       const resultHash = sha256Json(outcome);

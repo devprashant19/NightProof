@@ -6,7 +6,7 @@ import {
   simulateMultiNodeTenantCluster,
   type ShiftTargetRepo,
 } from '@nightproof/agents';
-import { atomicWriteJsonSync } from '@nightproof/core';
+import { atomicWriteJsonSync, exportTracesToFutureAgi, type ShiftLogEntry } from '@nightproof/core';
 import { buildNightWatchHandover, writeNightWatchComicSvg } from '@nightproof/handover';
 import { verifyProofLedgerFile } from '@nightproof/proof-kernel';
 
@@ -113,11 +113,28 @@ export async function runContinuousShift(options: {
       const ledgerCheck = verifyProofLedgerFile(join(runsDir, 'evidence', 'ledger.json'));
       const memoryStats = await commander.memory.getBiTemporalStats();
       const draftPrCount = commander.db.listApprovalGates().filter((g) => Boolean(g.pr_url)).length;
+      const jsonlPath = join(runsDir, `night-shift-${new Date().toISOString().slice(0, 10)}.jsonl`);
+      const recentEntries: Partial<ShiftLogEntry>[] = existsSync(jsonlPath)
+        ? readFileSync(jsonlPath, 'utf8')
+            .split(/\r?\n/)
+            .filter(Boolean)
+            .slice(-60)
+            .map((line) => JSON.parse(line) as ShiftLogEntry)
+        : [];
+      const fiExport = await exportTracesToFutureAgi(recentEntries, {
+        traceId: `nightproof-${shiftId}-c${cycle}`,
+      });
+      atomicWriteJsonSync(join(runsDir, 'future-agi-trace.json'), {
+        ...fiExport,
+        shiftId,
+        cycle,
+        checkedAt: new Date().toISOString(),
+      });
       commander.logger.log({
         shiftId,
         level: 'INFO',
         actor: 'ShiftAudit',
-        message: `[ShiftAudit] cycle=${cycle}/${maxCycles} targets=${targets.length} draftPrs=${draftPrCount} ledgerValid=${ledgerCheck.valid} receipts=${ledgerCheck.totalEntries} memoryActive=${memoryStats.activeRecords} leases=${persistedCluster.uniqueOwnersAssigned}`,
+        message: `[ShiftAudit] cycle=${cycle}/${maxCycles} targets=${targets.length} draftPrs=${draftPrCount} ledgerValid=${ledgerCheck.valid} receipts=${ledgerCheck.totalEntries} memoryActive=${memoryStats.activeRecords} leases=${persistedCluster.uniqueOwnersAssigned} fiExport=${fiExport.statusCode ?? 'offline'}`,
       });
 
       if (cycle < maxCycles) {
