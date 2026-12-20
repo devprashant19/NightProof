@@ -50,8 +50,11 @@ export function buildNightWatchHandover(
   shiftId?: string,
 ): NightWatchHandover {
   const shifts = db.listShiftRuns();
-  const shift = (shiftId ? db.getShiftRun(shiftId) : shifts[0]) ?? null;
-  const jobs: CveJobRow[] = db.listJobs(shift?.shift_id);
+  const shift =
+    (shiftId
+      ? db.getShiftRun(shiftId)
+      : shifts.find((s) => db.listJobs(s.shift_id).length > 0) ?? shifts[0]) ?? null;
+  const jobs: CveJobRow[] = shiftId ? db.listJobs(shift?.shift_id) : db.listJobs();
   const receipts: ProofReceiptRow[] = db.listProofReceipts();
   const gates: ApprovalGateRow[] = db.listApprovalGates();
   const vortexAudits: VortexAuditRow[] = db.listVortexAudits();

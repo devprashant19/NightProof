@@ -91,7 +91,7 @@ export async function runContinuousShift(options: {
         await commander.scanAndMapTarget(target, { runDebate: false, maxJobsPerRepo: 20 });
       }
 
-      const handover = buildNightWatchHandover(commander.db, shiftId);
+      const handover = buildNightWatchHandover(commander.db);
       writeNightWatchComicSvg(handover, join(runsDir, 'handover-comic.svg'));
 
       const ledgerCheck = verifyProofLedgerFile(join(runsDir, 'evidence', 'ledger.json'));
@@ -101,7 +101,7 @@ export async function runContinuousShift(options: {
         shiftId,
         level: 'INFO',
         actor: 'ShiftAudit',
-        message: `[ShiftAudit] cycle=${cycle}/${maxCycles} targets=${targets.length} draftPrs=${draftPrCount} ledgerValid=${ledgerCheck.valid} receipts=${ledgerCheck.entriesCount} memoryActive=${memoryStats.activeEntities}`,
+        message: `[ShiftAudit] cycle=${cycle}/${maxCycles} targets=${targets.length} draftPrs=${draftPrCount} ledgerValid=${ledgerCheck.valid} receipts=${ledgerCheck.totalEntries} memoryActive=${memoryStats.activeRecords}`,
       });
 
       if (cycle < maxCycles) {

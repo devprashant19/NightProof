@@ -148,21 +148,31 @@ export function readLatestShiftLogEntries(runsDir: string, maxLines = 120): {
   }
   const files = readdirSync(runsDir)
     .filter((f) => f.startsWith('night-shift-') && f.endsWith('.jsonl'))
-    .sort((a, b) => b.localeCompare(a));
+    .sort((a, b) => a.localeCompare(b));
   if (files.length === 0) {
     return { file: null, totalEvents: 0, logSpanHours: 0, entries: [] };
   }
-  const newest = files[0]!;
-  const lines = readFileSync(join(runsDir, newest), 'utf8')
-    .split(/\r?\n/)
-    .filter((line) => line.trim().length > 0);
-  const firstMs = parseTimestampMs(lines[0]);
-  const lastMs = parseTimestampMs(lines[lines.length - 1]);
-  const logSpanHours =
-    firstMs !== null && lastMs !== null && lastMs >= firstMs
-      ? Number(((lastMs - firstMs) / 3_600_000).toFixed(2))
-      : 0;
-  const tail = lines.slice(-maxLines);
+
+  let totalEvents = 0;
+  let totalSpanHours = 0;
+  const allLines: string[] = [];
+
+  for (const fileName of files) {
+    const lines = readFileSync(join(runsDir, fileName), 'utf8')
+      .split(/\r?\n/)
+      .filter((line) => line.trim().length > 0);
+    totalEvents += lines.length;
+    const firstMs = parseTimestampMs(lines[0]);
+    const lastMs = parseTimestampMs(lines[lines.length - 1]);
+    if (firstMs !== null && lastMs !== null && lastMs >= firstMs) {
+      totalSpanHours += (lastMs - firstMs) / 3_600_000;
+    }
+    allLines.push(...lines);
+  }
+
+  const newest = files[files.length - 1]!;
+  const logSpanHours = Number(totalSpanHours.toFixed(2));
+  const tail = allLines.slice(-maxLines);
   const entries: ShiftLogEntry[] = [];
   for (const line of tail) {
     try {
@@ -171,7 +181,7 @@ export function readLatestShiftLogEntries(runsDir: string, maxLines = 120): {
       // Skip malformed partial lines written during abrupt termination drills
     }
   }
-  return { file: newest, totalEvents: lines.length, logSpanHours, entries };
+  return { file: newest, totalEvents, logSpanHours, entries };
 }
 
 function computeMeanScorecard(signals: RealSignalsCorpus): number {
