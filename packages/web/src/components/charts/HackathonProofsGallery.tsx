@@ -7,15 +7,15 @@ const PROOF_ARTIFACTS = [
   {
     rule: 'Rule 05 · Quality Gate',
     title: 'SonarQube Cloud Gate Passed (OK)',
-    detail: 'All 6 new-code checks green: Reliability 1, Security 1, Coverage 83.1%, Duplication 0.2%, 100% hotspots.',
+    detail: 'All 6 new-code checks green: Reliability 1, Security 1, Coverage 83.2%, Duplication 0.2%, 100% hotspots.',
     href: 'https://sonarcloud.io/summary/new_code?id=devprashant19_NightProof',
     badge: 'GATE OK',
   },
   {
     rule: 'Rule 03 & 04 · Public Repo & CI',
-    title: 'GitHub Actions Verification Run #50342943554',
-    detail: 'Clean TypeScript build, Vitest suite + V8 coverage, and SonarCloud scanner run on main branch.',
-    href: 'https://github.com/devprashant19/NightProof/actions/runs/50342943554',
+    title: 'GitHub Actions Verification Run #50470527993',
+    detail: 'TypeScript build, run-logs audit, native Omega CLI validation, Vitest V8 coverage, and SonarCloud scan on main.',
+    href: 'https://github.com/devprashant19/NightProof/actions/runs/50470527993',
     badge: 'CI GREEN',
   },
   {

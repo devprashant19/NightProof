@@ -42,21 +42,26 @@ const SONAR_CACHE_TTL_MS = 30_000;
  */
 export async function fetchSonarQualityGateStatus(
   projectKey: string,
+  options?: { allowPublicFallback?: boolean },
 ): Promise<{ status: 'OK' | 'ERROR' | 'NONE'; details: string }> {
   const token = process.env.SONAR_TOKEN;
-  if (!token) {
+  if (!token && !options?.allowPublicFallback) {
     return { status: 'NONE', details: 'SONAR_TOKEN not set' };
   }
-  const cached = sonarCache.get(projectKey);
+  const cacheKey = `${projectKey}:${token ? 'auth' : 'public'}`;
+  const cached = sonarCache.get(cacheKey);
   if (cached && Date.now() - cached.at < SONAR_CACHE_TTL_MS) {
     return cached.value;
   }
   try {
-    const auth = Buffer.from(`${token}:`).toString('base64');
+    const headers: Record<string, string> = {};
+    if (token) {
+      headers.Authorization = `Basic ${Buffer.from(`${token}:`).toString('base64')}`;
+    }
     const res = await fetch(
       `https://sonarcloud.io/api/qualitygates/project_status?projectKey=${encodeURIComponent(projectKey)}`,
       {
-        headers: { Authorization: `Basic ${auth}` },
+        headers,
         signal: AbortSignal.timeout(4000),
       },
     );
@@ -71,7 +76,7 @@ export async function fetchSonarQualityGateStatus(
       status: st,
       details: `SonarCloud gate=${st} conditions=${json.projectStatus?.conditions?.length ?? 0}`,
     };
-    sonarCache.set(projectKey, { at: Date.now(), value: result });
+    sonarCache.set(cacheKey, { at: Date.now(), value: result });
     return result;
   } catch (err) {
     return cached?.value ?? { status: 'NONE', details: (err as Error).message };

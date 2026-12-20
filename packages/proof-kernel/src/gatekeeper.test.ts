@@ -111,6 +111,18 @@ describe('GatekeeperVerifier', () => {
       vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('timeout')));
       const fallback = await fetchSonarQualityGateStatus('sonar-err-key');
       expect(fallback.status).toBe('NONE');
+
+      // Verify allowPublicFallback queries SonarCloud cleanly even when SONAR_TOKEN is absent
+      delete process.env.SONAR_TOKEN;
+      const publicMock = vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({ projectStatus: { status: 'OK', conditions: [1, 2, 3] } }),
+      });
+      vi.stubGlobal('fetch', publicMock);
+      const pubRes = await fetchSonarQualityGateStatus('public-key', { allowPublicFallback: true });
+      expect(pubRes.status).toBe('OK');
+      expect(pubRes.details).toContain('conditions=3');
+
       vi.unstubAllGlobals();
       if (prevToken) process.env.SONAR_TOKEN = prevToken;
       else delete process.env.SONAR_TOKEN;

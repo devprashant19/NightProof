@@ -33,7 +33,7 @@ function buildChapters(m: {
       snippet: `{
   "protocol": "opr/v1",
   "qualityGate": "OK",
-  "newCoveragePct": 83.4,
+  "newCoveragePct": 83.2,
   "conditionsPassed": "6/6"
 }`,
     },

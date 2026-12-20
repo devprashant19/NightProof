@@ -1,7 +1,7 @@
 {
   "otel": {
     "protocol": "nightproof-otel/v1",
-    "generatedAt": "2026-12-19T08:57:20.711Z",
+    "generatedAt": "2026-12-20T15:47:08.357Z",
     "spanCount": 120,
     "spans": [
       {
@@ -2614,5 +2614,6 @@
     "sonar-gate-watch.toml"
   ],
   "latestShiftLogFile": "night-shift-2026-12-17.jsonl",
-  "totalShiftEvents": 661
+  "totalShiftEvents": 661,
+  "logSpanHours": 0
 }

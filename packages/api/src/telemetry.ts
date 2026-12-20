@@ -72,6 +72,44 @@ export interface TelemetrySpansPayload {
   automations: string[];
   latestShiftLogFile: string | null;
   totalShiftEvents: number;
+  logSpanHours: number;
+}
+
+interface RealSignalsCorpus {
+  epss?: Record<string, { epss?: number; percentile?: number }>;
+  osv?: Record<
+    string,
+    {
+      osvId?: string;
+      rangeCount?: number;
+      affectedPkgCount?: number;
+      cweCount?: number;
+      refCount?: number;
+      hasFixRef?: number;
+      summaryLen?: number;
+      aliases?: string[];
+    }
+  >;
+  packages?: Record<
+    string,
+    {
+      latestVersion?: string | null;
+      scorecardOverall?: number | null;
+      dependentCount?: number | null;
+    }
+  >;
+}
+
+function parseTimestampMs(rawLine: string | undefined): number | null {
+  if (!rawLine) return null;
+  try {
+    const parsed = JSON.parse(rawLine) as { timestamp?: string };
+    if (!parsed.timestamp) return null;
+    const ms = Date.parse(parsed.timestamp);
+    return Number.isFinite(ms) ? ms : null;
+  } catch {
+    return null;
+  }
 }
 
 function readJsonSafe<T>(filePath: string, fallback: T): T {
@@ -101,21 +139,28 @@ function parseMajorVersion(ver: string | null): number {
 export function readLatestShiftLogEntries(runsDir: string, maxLines = 120): {
   file: string | null;
   totalEvents: number;
+  logSpanHours: number;
   entries: ShiftLogEntry[];
 } {
   if (!existsSync(runsDir)) {
-    return { file: null, totalEvents: 0, entries: [] };
+    return { file: null, totalEvents: 0, logSpanHours: 0, entries: [] };
   }
   const files = readdirSync(runsDir)
     .filter((f) => f.startsWith('night-shift-') && f.endsWith('.jsonl'))
     .sort((a, b) => b.localeCompare(a));
   if (files.length === 0) {
-    return { file: null, totalEvents: 0, entries: [] };
+    return { file: null, totalEvents: 0, logSpanHours: 0, entries: [] };
   }
   const newest = files[0]!;
   const lines = readFileSync(join(runsDir, newest), 'utf8')
     .split(/\r?\n/)
     .filter((line) => line.trim().length > 0);
+  const firstMs = parseTimestampMs(lines[0]);
+  const lastMs = parseTimestampMs(lines[lines.length - 1]);
+  const logSpanHours =
+    firstMs !== null && lastMs !== null && lastMs >= firstMs
+      ? Number(((lastMs - firstMs) / 3_600_000).toFixed(2))
+      : 0;
   const tail = lines.slice(-maxLines);
   const entries: ShiftLogEntry[] = [];
   for (const line of tail) {
@@ -125,12 +170,20 @@ export function readLatestShiftLogEntries(runsDir: string, maxLines = 120): {
       // Skip malformed partial lines written during abrupt termination drills
     }
   }
-  return { file: newest, totalEvents: lines.length, entries };
+  return { file: newest, totalEvents: lines.length, logSpanHours, entries };
+}
+
+function computeMeanScorecard(signals: RealSignalsCorpus): number {
+  const vals = Object.values(signals.packages ?? {})
+    .map((p) => p.scorecardOverall)
+    .filter((v): v is number => typeof v === 'number' && Number.isFinite(v));
+  if (vals.length === 0) return 0;
+  return Number((vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(2));
 }
 
 /**
  * Score top processed/queued advisories deterministically with the trained LightGBM ONNX
- * models and pair them with the real dataset manifest & held-out evaluation report.
+ * models and real EPSS, OSV, and deps.dev signals extracted from ml/real_signals.json.
  */
 export async function computeMlTelemetry(rootDir: string, db: NightProofDb): Promise<MlTelemetryPayload> {
   const mlDir = join(rootDir, 'ml');
@@ -148,6 +201,8 @@ export async function computeMlTelemetry(rootDir: string, db: NightProofDb): Pro
       ? rawManifest.generatedAt
       : null;
   const evalReport = readJsonSafe<EvalReportShape | null>(join(mlDir, 'eval_report.json'), null);
+  const realSignals = readJsonSafe<RealSignalsCorpus>(join(mlDir, 'real_signals.json'), {});
+  const corpusMeanScorecard = computeMeanScorecard(realSignals);
 
   const hasModels =
     existsSync(join(mlDir, 'exploitability_priority.onnx')) &&
@@ -163,27 +218,37 @@ export async function computeMlTelemetry(rootDir: string, db: NightProofDb): Pro
     const jobs: CveJobRow[] = db.listJobs().slice(0, 15);
     const jobPredictions: JobMlPredictionRow[] = [];
     for (const job of jobs) {
-      const epssEst = Math.min(0.95, Math.max(0.02, (job.cvss / 10) * (job.reachable ? 0.55 : 0.12)));
+      const osvMeta = realSignals.osv?.[job.cve_id];
+      const aliasCve = osvMeta?.aliases?.find((a) => a.startsWith('CVE-'));
+      const epssMeta = realSignals.epss?.[job.cve_id] ?? (aliasCve ? realSignals.epss?.[aliasCve] : undefined);
+      const pkgMeta = realSignals.packages?.[job.package];
+      const openssfScore =
+        typeof pkgMeta?.scorecardOverall === 'number' ? pkgMeta.scorecardOverall : corpusMeanScorecard;
+      const dependentCount =
+        typeof pkgMeta?.dependentCount === 'number' && pkgMeta.dependentCount >= 0
+          ? pkgMeta.dependentCount
+          : Math.max(0, Math.round(job.blast_radius));
+
       const priority = await engine.predictPriority({
-        epssProb: epssEst,
-        epssPercentile: Math.min(0.99, Math.max(0.1, job.cvss / 10)),
-        cveAgeYears: parseCveAgeYears(job.cve_id),
+        epssProb: typeof epssMeta?.epss === 'number' ? epssMeta.epss : 0,
+        epssPercentile: typeof epssMeta?.percentile === 'number' ? epssMeta.percentile : 0,
+        cveAgeYears: parseCveAgeYears(aliasCve ?? job.cve_id),
         cvssBase: job.cvss,
-        hasOsvAdvisory: 1,
-        cweCount: job.reachable ? 2 : 1,
-        openssfScore: 6.2,
-        dependentLogCount: Math.log1p(Math.max(1, job.blast_radius * 120)),
+        hasOsvAdvisory: osvMeta ? 1 : 0,
+        cweCount: osvMeta?.cweCount ?? 0,
+        openssfScore,
+        dependentLogCount: Math.log1p(dependentCount),
       });
       const breakage = await engine.predictBreakage({
         severityScore: job.cvss,
         introMajor: parseMajorVersion(job.installed_version),
-        rangeCount: 2,
-        affectedPkgCount: Math.max(1, Math.min(8, job.blast_radius)),
-        cweCount: 1,
-        refLogCount: Math.log1p(5),
-        hasFixRef: job.fixed_version ? 1 : 0,
+        rangeCount: osvMeta?.rangeCount ?? 0,
+        affectedPkgCount: osvMeta?.affectedPkgCount ?? 0,
+        cweCount: osvMeta?.cweCount ?? 0,
+        refLogCount: Math.log1p(osvMeta?.refCount ?? 0),
+        hasFixRef: osvMeta?.hasFixRef ?? (job.fixed_version ? 1 : 0),
         isNpm: 1,
-        summaryLogLen: Math.log1p(Math.max(60, job.package.length * 14)),
+        summaryLogLen: Math.log1p(osvMeta?.summaryLen ?? 0),
       });
       jobPredictions.push({
         jobId: job.job_id,
@@ -220,13 +285,9 @@ export async function computeOtelAndScaleTelemetry(
   const jobs = db.listJobs();
   const gatesByJob = new Map(db.listApprovalGates().map((g) => [g.job_id, g]));
   const distinctRepos = [...new Set(jobs.map((j) => j.repo))].slice(0, 6);
-  const reposForCluster =
-    distinctRepos.length > 0
-      ? distinctRepos
-      : ['devprashant19/nightproof-target-alpha', 'devprashant19/nightproof-target-beta'];
 
   const clusterRaw = await simulateMultiNodeTenantCluster(
-    reposForCluster,
+    distinctRepos,
     ['node-1', 'node-2', 'node-3'],
     join(runsDir, 'tenant-leases.db'),
   );
@@ -260,6 +321,7 @@ export async function computeOtelAndScaleTelemetry(
     automations,
     latestShiftLogFile: shiftLog.file,
     totalShiftEvents: shiftLog.totalEvents,
+    logSpanHours: shiftLog.logSpanHours,
   };
 }
 
@@ -286,6 +348,7 @@ export interface JudgeVerifyPayload {
     spanCount: number;
     stageLatencies: NightProofOtelReport['stageLatencies'];
     totalShiftEvents: number;
+    logSpanHours: number;
   };
   verificationLayers: string[];
 }
@@ -300,6 +363,7 @@ export async function buildJudgeVerifyPayload(
   const handover = buildNightWatchHandover(db);
   const sonarGate = await fetchSonarQualityGateStatus(
     process.env.SONAR_PROJECT_KEY ?? 'devprashant19_NightProof',
+    { allowPublicFallback: true },
   );
   const omegaSpecs = validateOmegaSpecs(rootDir);
   const evalReport = readJsonSafe<EvalReportShape | null>(join(rootDir, 'ml', 'eval_report.json'), null);
@@ -331,6 +395,7 @@ export async function buildJudgeVerifyPayload(
       spanCount: otel.spanCount,
       stageLatencies: otel.stageLatencies,
       totalShiftEvents: shiftLog.totalEvents,
+      logSpanHours: shiftLog.logSpanHours,
     },
     verificationLayers: [
       'npm run test:unit',

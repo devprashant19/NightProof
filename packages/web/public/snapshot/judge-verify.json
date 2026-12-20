@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "checkedAt": "2026-12-19T08:57:22.187Z",
+  "checkedAt": "2026-12-20T15:47:10.189Z",
   "ledger": {
     "valid": true,
     "totalEntries": 16,
@@ -42,7 +42,9 @@
     "missingFiles": [],
     "simulationScenarios": 3,
     "evalCases": 4,
-    "optimizationAccepted": true
+    "optimizationAccepted": true,
+    "agentSpecValid": true,
+    "workflowSpecValid": true
   },
   "mlMetrics": {
     "priorityRocAuc": 0.969918,
@@ -72,7 +74,8 @@
         "maxMs": 300000
       }
     ],
-    "totalShiftEvents": 661
+    "totalShiftEvents": 661,
+    "logSpanHours": 0
   },
   "verificationLayers": [
     "npm run test:unit",

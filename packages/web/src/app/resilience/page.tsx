@@ -80,9 +80,9 @@ export default function ResiliencePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             <div className="lg:col-span-7">
               <ShiftContinuityChart
-                crashes={data.handover.shift?.crash_count ?? 1}
-                recovered={data.handover.shift?.recovered_count ?? 1}
-                status={data.handover.shift?.status ?? 'COMPLETED'}
+                crashes={data.handover.shift?.crash_count ?? 0}
+                recovered={data.handover.shift?.recovered_count ?? 0}
+                status={data.handover.shift?.status ?? 'PENDING'}
               />
             </div>
             <Spotlight className="lg:col-span-5 glass overflow-hidden flex flex-col justify-between">

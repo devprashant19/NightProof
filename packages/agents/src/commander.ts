@@ -1,3 +1,4 @@
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   FileSubagentSessionStore,
@@ -249,7 +250,7 @@ export class ShiftCommander {
         impactedFiles: astReport.impactedFiles,
         astFanIn: astReport.astFanIn,
         sonarComplexity: astReport.avgComplexity,
-        coverageRatio: 0.35,
+        coverageRatio: readTargetCoverageRatio(target.dir),
       });
 
       const isReachable = finalStatus !== 'UNREACHABLE';
@@ -400,5 +401,25 @@ export class ShiftCommander {
     });
 
     return { patched: false, worktreePath, porTestRelPath };
+  }
+}
+
+/**
+ * Read actual statement coverage ratio from a target repository's `coverage/lcov.info`.
+ * Returns 0 (conservative unmeasured blast-radius baseline) when no LCOV file exists.
+ */
+function readTargetCoverageRatio(repoDir: string): number {
+  const lcovPath = join(repoDir, 'coverage', 'lcov.info');
+  if (!existsSync(lcovPath)) return 0;
+  try {
+    let linesFound = 0;
+    let linesHit = 0;
+    for (const line of readFileSync(lcovPath, 'utf8').split(/\r?\n/)) {
+      if (line.startsWith('LF:')) linesFound += Number(line.slice(3)) || 0;
+      else if (line.startsWith('LH:')) linesHit += Number(line.slice(3)) || 0;
+    }
+    return linesFound > 0 ? Math.min(0.99, Math.max(0, linesHit / linesFound)) : 0;
+  } catch {
+    return 0;
   }
 }

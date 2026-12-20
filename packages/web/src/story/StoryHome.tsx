@@ -25,7 +25,7 @@ interface PartialJudgeVerifyPayload {
   sonarGate?: { status?: string; details?: string };
   receiptCount?: number;
   mlMetrics?: { totalPriorityRecords?: number } | null;
-  telemetry?: { totalShiftEvents?: number };
+  telemetry?: { totalShiftEvents?: number; logSpanHours?: number };
 }
 
 export function StoryHome() {
@@ -45,6 +45,11 @@ export function StoryHome() {
         const parsedSonarConditions = sonarMatch
           ? Number(sonarMatch[1])
           : DEFAULT_STORY_METRICS.sonarConditionsOk;
+        const spanHours = jv?.telemetry?.logSpanHours;
+        const spanLabel =
+          typeof spanHours === 'number' && spanHours > 0
+            ? `${spanHours.toFixed(1)}h`
+            : DEFAULT_STORY_METRICS.unattendedSpanLabel;
 
         setMetrics({
           totalAlerts: st?.handover?.funnel?.totalAlerts ?? DEFAULT_STORY_METRICS.totalAlerts,
@@ -58,7 +63,7 @@ export function StoryHome() {
           sonarConditionsOk: parsedSonarConditions,
           mlRecordsCount:
             jv?.mlMetrics?.totalPriorityRecords ?? DEFAULT_STORY_METRICS.mlRecordsCount,
-          unattendedSpanLabel: DEFAULT_STORY_METRICS.unattendedSpanLabel,
+          unattendedSpanLabel: spanLabel,
         });
       })
       .catch(() => {
