@@ -20,6 +20,8 @@ Chronological record of architectural milestones, real defects caught by SonarQu
 | `33a22bf`, `635e320`, `7bf8277` | New-code test coverage dropped below SonarCloud's unmodified `80%` threshold (`79.3%`) | Extracted testable pure views (`MlDashboardView`, `TelemetryDashboardView`) and added SSR, WebGL lifecycle, and interactive state tests; lifted coverage to `83.1%` (`OK` gate) |
 | `ea5636b` | Next.js Google Fonts TLS fetch failed inside offline/restricted CI runners | Replaced Google Font network imports in `packages/web/src/app/layout.tsx` with locally bundled `@fontsource/inter`, `@fontsource/plus-jakarta-sans`, and `@fontsource/jetbrains-mono` |
 | `1d34945`, `53eadac`, `852f306` | Vitest worker timeouts and pool limits flaked CI runs | Bounded Vitest `minWorkers` / `maxWorkers` and raised subprocess timeouts on Tirion CI watcher tests (`packages/proof-kernel/src/ci-watcher.test.ts`) |
+| `55afb82` (`S6825`) | SonarCloud flagged `aria-hidden` directly on interactive `<canvas>` element in `StoryEngine.tsx` | Wrapped WebGL canvas inside `<div className="s-canvas" aria-hidden="true">` without altering rules |
+| [PR #1](https://github.com/devprashant19/NightProof/pull/1) (`S7767`, `new_coverage: 33.2%`) | SonarCloud failed PR #1 gate on `| 0` bitwise cast (`S7767`) in `mulberry32` and unmeasured coverage under `scripts/` (`vitest.config.ts`) | Replaced `| 0` with `>>> 0`, moved `runChaosSoak` into `@nightproof/core` (`packages/core/src/chaos-soak.ts`), added `scripts/chaos-soak.ts` to `vitest` coverage + offline/error OTel tests |
 
 ---
 

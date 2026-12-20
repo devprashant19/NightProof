@@ -1,0 +1,9 @@
+# Tirion Sessions & Build Trace
+
+Verified `tirion --format result-json` runs executed against NightProof on headless profiles and `--resume` recovery. Earlier commit-level SonarQube catches and fixes across `main` are documented in [`docs/build-journal.md`](build-journal.md).
+
+| Date (UTC) | Session ID | Action / Scope | Provider & Model | Outcome | Notes / Cost |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-20 18:13 | `sess_45cc88ab4abde34d` | Headless provider profile verification (`--build-provider-profile google`) | `google` / `gemini-2.5-flash` | `completed` (`exit 0`) | 12,101 in / 2 out tokens (`$0.003635`) |
+| 2026-12-20 19:08 | `sess_cb2bc06fb7b28655` (turn 1) | Review of `scripts/chaos-soak.ts`, `packages/core/src/otel.ts`, and `JUDGES.md` (`--mode build --max-model-requests 4`) | `google` / `gemini-2.5-flash` | `incomplete` (`step_limit`, resumed next turn) | 70,803 in (47,073 cached) / 144 out tokens (`$0.008888`) |
+| 2026-12-20 19:10 | `sess_cb2bc06fb7b28655` (turn 2, `--resume`) | Continued review via `tirion --resume sess_cb2bc06fb7b28655` | `google` / `gemini-2.5-flash` | `completed` (`exit 0`) | 45,862 in (21,032 cached) / 532 out tokens (`$0.009408`) |

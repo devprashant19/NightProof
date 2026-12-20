@@ -16,7 +16,7 @@
 - **Overnight run log (661 events):** [`runs/night-shift-2026-12-17.jsonl`](runs/night-shift-2026-12-17.jsonl)
 - **Demo video (< 3 min):** link added on final WeMakeDevs submission before cutoff
 
-**Jump to:** [For judges](#for-judges) · [Run it](#run-it-in-2-minutes) · [What it looks like](#what-it-looks-like) · [Why Tirion + Omega](#why-tirion--omega-are-load-bearing) · [Architecture](#architecture) · [What is verified](#what-is-verified-and-what-is-not) · [Docs](docs/README.md) · [Architecture details](ARCHITECTURE.md) · [Testing guide](TESTING.md)
+**Jump to:** [For judges (`JUDGES.md`)](JUDGES.md) · [Run it](#run-it-in-2-minutes) · [What it looks like](#what-it-looks-like) · [Why Tirion + Omega](#why-tirion--omega-are-load-bearing) · [Architecture](#architecture) · [What is verified](#what-is-verified-and-what-is-not) · [Docs](docs/README.md) · [Testing guide](TESTING.md)
 
 > **Start here**
 >
@@ -77,6 +77,8 @@ npm run judge:verify
 
 ```bash
 npm run test:pull-the-plug   # Fires real SIGKILL mid-Stage-3 and verifies WAL recovery
+npm run test:chaos-soak      # Seeded 20-kill SIGKILL matrix across before/during/after windows
+npm run test:chaos-control   # Negative control (--without-reconcile) proving duplicate detection
 npm run scan:targets         # Scans repos against live OSV.dev + ts-morph AST
 npm run shift:run            # Executes one full overnight cycle + handover generation
 npm run dev:api              # Starts Fastify API (:4000)
@@ -169,12 +171,13 @@ flowchart TD
 | Check | Measured Outcome | Command or Link |
 | :--- | :--- | :--- |
 | TypeScript strict compilation | Passed across all 7 packages (`exit 0`) | `npm run typecheck` |
-| Automated unit & view suite | `51` test files passed, `79` tests passed (`80.27%` overall statement coverage) | `npm test` |
+| Automated unit & view suite | `52` test files passed, `83` tests passed (`84.21%` overall statement coverage) | `npm test` |
 | Production Next.js build | 16/16 routes built with bundled `@fontsource/*` fonts | `npm run build` |
 | GitHub Actions CI (`main`) | Build, run-logs, native `omega validate`, V8 coverage, and SonarCloud scan | [`sonar.yml`](.github/workflows/sonar.yml) |
 | SonarCloud Quality Gate (Public) | `OK` (Reliability `1`, Security `1`, Coverage `83.1%`, Duplication `0.2%`, HTTP `200` public) | [SonarCloud Project](https://sonarcloud.io/summary/new_code?id=devprashant19_NightProof) |
 | Unattended overnight run | `661` JSONL events (`15.5h` log span, 9h 47m daemon) | [`runs/night-shift-2026-12-17.jsonl`](runs/night-shift-2026-12-17.jsonl) |
-| `SIGKILL` recovery drill | `0` repeated Stage 1 scans; Tirion session resumed intact | `npm run test:pull-the-plug` |
+| `SIGKILL` recovery & chaos soak | `0` repeated Stage 1 scans; `20`-kill chaos matrix (`0` repeated, `0` lost) vs `--without-reconcile` (`4` duplicates) | [`JUDGES.md`](JUDGES.md), [`results/chaos.csv`](results/chaos.csv) |
+| Future AGI OTLP cloud tracing | `FutureAgiTraceExporter` (`X-Api-Key` + `X-Secret-Key`) exported live spans with HTTP `200` | `packages/core/src/otel.ts` |
 | Ledger & side-effect verification | Verified `12` hash-chained `opr-*` entries + `SIGKILL` idempotent PR replay | `npm run verify:ledger` |
 | Run log & OTel audit | Verified `661` overnight events with zero `OMEGA_WORKFLOW_TOOL_JOURNAL_ABSENT` errors | `npm run check:run-logs` |
 | Live GitHub Draft PRs | Published `7` live Draft PRs across all `3` existing target repos via `SideEffectGateway` | [`express-typescript-starter#1`](https://github.com/devprashant19/express-typescript-starter/pull/1), [`#2`](https://github.com/devprashant19/express-typescript-starter/pull/2), [`#3`](https://github.com/devprashant19/express-typescript-starter/pull/3), [`#4`](https://github.com/devprashant19/express-typescript-starter/pull/4), [`fastify-typescript#1`](https://github.com/devprashant19/fastify-typescript/pull/1), [`lyricstify#1`](https://github.com/devprashant19/lyricstify/pull/1), [`#2`](https://github.com/devprashant19/lyricstify/pull/2) |

@@ -1,0 +1,7 @@
+n,seed,target,step,moment,recover_s,repeated,lost
+1,12,repro-architect,STAGE_2_REPRO_RED:worktree,during,0.07,1,0
+2,13,tirion-surgeon,STAGE_5A_PR_WAITING:handover,before,0.09,0,0
+3,14,commander,STAGE_4_GATE_VERIFIED:draft_pr,during,0.07,1,0
+4,15,tirion-surgeon,STAGE_4_GATE_VERIFIED:draft_pr,before,0.08,0,0
+5,16,gatekeeper,STAGE_3_TIRION_PATCHED:surgery,during,0.07,1,0
+6,17,tirion-surgeon,STAGE_4_GATE_VERIFIED:draft_pr,during,0.07,1,0

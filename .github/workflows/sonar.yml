@@ -28,6 +28,10 @@ jobs:
           npx --no-install omega workflow validate omega.workflow.json --json
       - name: Run unit tests with coverage
         run: npx vitest run --coverage
+      - name: Multi-kill chaos soak matrix (10 SIGKILLs + negative control)
+        run: |
+          npx tsx scripts/chaos-soak.ts --kills 10 --seed "${{ github.run_id }}" --no-csv
+          npx tsx scripts/chaos-soak.ts --kills 3 --seed 12 --without-reconcile --no-csv
       - name: SonarCloud Scan
         uses: SonarSource/sonarqube-scan-action@2f77a1ec69fb1d595b06f35ab27e97605bdef703
         env:

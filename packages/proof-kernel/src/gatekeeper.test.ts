@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -7,7 +8,9 @@ import {
   NightProofDb,
   ResilientModelRouter,
   SharedSpendLedger,
+  sha256Hex,
 } from '@nightproof/core';
+import { extractAssertionLines } from '@nightproof/agents';
 import {
   ProducerLineageConflictError,
   fetchSonarQualityGateStatus,
@@ -127,6 +130,136 @@ describe('GatekeeperVerifier', () => {
       if (prevToken) process.env.SONAR_TOKEN = prevToken;
       else delete process.env.SONAR_TOKEN;
     } finally {
+      db.close();
+    }
+  });
+
+  it('passes STAGE_4_GATE_VERIFIED when PoR passes, Sonar gate is OK, and independent reviewer approves, and rejects REJECT verdict', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'nightproof-gk-pass-'));
+    tempDirs.push(dir);
+    const worktreeDir = join(dir, 'wt');
+    execFileSync('git', ['init', worktreeDir], { stdio: 'pipe' });
+    execFileSync('git', ['-C', worktreeDir, 'config', 'user.email', 'test@nightproof.local'], { stdio: 'pipe' });
+    execFileSync('git', ['-C', worktreeDir, 'config', 'user.name', 'NightProof Test'], { stdio: 'pipe' });
+    writeFileSync(join(worktreeDir, 'package.json'), '{"name":"demo","dependencies":{"ws":"^7.5.0"}}\n', 'utf8');
+    writeFileSync(join(worktreeDir, 'package-lock.json'), '{"packages":{"node_modules/ws":{"version":"7.5.0"}}}\n', 'utf8');
+    execFileSync('git', ['-C', worktreeDir, 'add', '.'], { stdio: 'pipe' });
+    execFileSync('git', ['-C', worktreeDir, 'commit', '-m', 'chore: baseline'], { stdio: 'pipe' });
+
+    // Apply upgraded package + PoR green script with matching assertion hash
+    writeFileSync(join(worktreeDir, 'package.json'), '{"name":"demo","dependencies":{"ws":"^8.18.0"}}\n', 'utf8');
+    writeFileSync(join(worktreeDir, 'package-lock.json'), '{"packages":{"node_modules/ws":{"version":"8.18.0"}}}\n', 'utf8');
+    const porRel = 'nightproof.por.job-gk-pass.mjs';
+    const porCode = "import assert from 'node:assert/strict';\nassert.equal(1 + 1, 2);\n";
+    writeFileSync(join(worktreeDir, porRel), porCode, 'utf8');
+    const reproHash = sha256Hex(extractAssertionLines(porCode));
+
+    const db = new NightProofDb(join(dir, 'gk-pass.db'));
+    const fsm = new DurableFsmCheckpointer(db, join(dir, 'snapshots'));
+    db.upsertShiftRun({
+      shift_id: 's-gk-pass',
+      started_at: new Date().toISOString(),
+      status: 'running',
+      crash_count: 0,
+      recovered_count: 0,
+      total_usd: 0,
+      max_run_usd: 5,
+      token_savings_pct: 0,
+    });
+    const job = {
+      job_id: 'job-gk-pass',
+      shift_id: 's-gk-pass',
+      repo: 'devprashant19/demo',
+      cve_id: 'CVE-2026-7777',
+      package: 'ws',
+      installed_version: '7.5.0',
+      fixed_version: '8.18.0',
+      cvss: 8.4,
+      reachable: 1,
+      reachability_status: 'REACHABLE' as const,
+      blast_radius: 10,
+      stage: 'STAGE_3_TIRION_PATCHED' as const,
+      worktree_path: worktreeDir,
+      branch_name: 'nightproof/job-gk-pass',
+      pr_url: null,
+      tirion_session_id: 'sess-pass',
+      repro_hash: reproHash,
+      stage_1_runs: 1,
+      attempts: 1,
+      error_message: null,
+      updated_at: new Date().toISOString(),
+    };
+    db.upsertJob(job);
+
+    const ledger = new SharedSpendLedger(db, 's-gk-pass', 5);
+    const router = new ResilientModelRouter(ledger, 's-gk-pass');
+    const prevToken = process.env.SONAR_TOKEN;
+    process.env.SONAR_TOKEN = 'test-sonar-token';
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({ projectStatus: { status: 'OK', conditions: [1, 2, 3, 4, 5, 6] } }),
+      }),
+    );
+
+    try {
+      const completeSpy = vi.spyOn(router, 'complete').mockResolvedValueOnce({
+        text: 'Upgrade verified cleanly. VERDICT: REJECT',
+        provider: 'groq',
+        model: 'llama-3.3-70b-versatile',
+        promptTokens: 0,
+        completionTokens: 0,
+        usdCost: 0,
+        attempts: 1,
+      });
+
+      const rejected = await runIndependentGatekeeper({
+        db,
+        fsm,
+        router,
+        job,
+        worktreePath: worktreeDir,
+        porTestRelPath: porRel,
+        reproHash,
+        surgeonLineage: 'gemini-tirion',
+        gatekeeperLineage: 'groq-gatekeeper',
+        sonarProjectKey: 'gk-pass-test',
+      });
+      expect(rejected.passed).toBe(false);
+      expect(rejected.independentReviewVerdict).toBe('REJECT');
+
+      completeSpy.mockResolvedValueOnce({
+        text: 'Lockfile upgrade and PoR verified. VERDICT: APPROVE',
+        provider: 'groq',
+        model: 'llama-3.3-70b-versatile',
+        promptTokens: 0,
+        completionTokens: 0,
+        usdCost: 0,
+        attempts: 1,
+      });
+
+      const approved = await runIndependentGatekeeper({
+        db,
+        fsm,
+        router,
+        job,
+        worktreePath: worktreeDir,
+        porTestRelPath: porRel,
+        reproHash,
+        surgeonLineage: 'gemini-tirion',
+        gatekeeperLineage: 'groq-gatekeeper',
+        sonarProjectKey: 'gk-pass-test',
+      });
+      expect(approved.passed).toBe(true);
+      expect(approved.sonarGateStatus).toBe('OK');
+      expect(approved.independentReviewVerdict).toBe('APPROVE');
+      expect(db.getJob('job-gk-pass')?.stage).toBe('STAGE_4_GATE_VERIFIED');
+    } finally {
+      vi.unstubAllGlobals();
+      vi.restoreAllMocks();
+      if (prevToken) process.env.SONAR_TOKEN = prevToken;
+      else delete process.env.SONAR_TOKEN;
       db.close();
     }
   });
