@@ -14,3 +14,4 @@ export * from './memory.js';
 export * from './effect.js';
 export * from './omega-cli.js';
 export * from './injection-guard.js';
+export * from './chaos-soak.js';

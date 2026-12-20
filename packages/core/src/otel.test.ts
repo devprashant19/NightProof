@@ -107,5 +107,37 @@ describe('buildOtelSpanReport', () => {
     expect(requests).toHaveLength(1);
     expect(requests[0]?.url).toBe('https://api.futureagi.com/tracer/v1/traces');
     expect(requests[0]?.body).toContain('nightproof.STAGE_4_GATE_VERIFIED');
+
+    const prevKey = process.env.FI_API_KEY;
+    const prevSec = process.env.FI_SECRET_KEY;
+    delete process.env.FI_API_KEY;
+    delete process.env.FI_SECRET_KEY;
+    const disabled = await exportTracesToFutureAgi([]);
+    expect(disabled.enabled).toBe(false);
+
+    const empty = await exportTracesToFutureAgi([], {
+      endpoint: 'https://api.futureagi.com/tracer/v1/traces',
+      apiKey: 'k',
+      secretKey: 's',
+    });
+    expect(empty.exportedCount).toBe(0);
+
+    const failed = await exportTracesToFutureAgi(
+      [{ ts: '2026-12-20T01:00:00.000Z', actor: 'ShiftAudit', message: 'fail' }],
+      {
+        endpoint: 'https://api.futureagi.com/tracer/v1/traces',
+        apiKey: 'k',
+        secretKey: 's',
+        fetch: async () => {
+          throw new Error('network unreachable');
+        },
+      },
+    );
+    expect(failed.enabled).toBe(true);
+    expect(failed.statusCode).toBeNull();
+    expect(failed.reason).toContain('network unreachable');
+
+    if (prevKey) process.env.FI_API_KEY = prevKey;
+    if (prevSec) process.env.FI_SECRET_KEY = prevSec;
   });
 });

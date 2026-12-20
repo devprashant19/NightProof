@@ -2,7 +2,7 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { runChaosSoak } from './chaos-soak.js';
+import { runChaosCli, readChaosArg, runChaosSoak } from './chaos-soak.js';
 
 const tempDirs: string[] = [];
 
@@ -39,5 +39,11 @@ describe('Multi-Kill Chaos Soak Matrix & Negative Control', () => {
     });
     expect(control.totalRepeated).toBeGreaterThanOrEqual(1);
     expect(control.totalLost).toBe(0);
+
+    expect(readChaosArg(['--kills', '10'], '--kills', '20')).toBe('10');
+    expect(readChaosArg([], '--seed', '7')).toBe('7');
+
+    await runChaosCli(['node', 'chaos-soak.ts', '--kills', '1', '--seed', '12', '--no-csv']);
+    await runChaosCli(['node', 'chaos-soak.ts', '--kills', '1', '--seed', '12', '--without-reconcile', '--no-csv']);
   });
 });
