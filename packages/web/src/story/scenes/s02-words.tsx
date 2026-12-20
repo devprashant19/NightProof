@@ -6,7 +6,7 @@ import { useStoryMetrics } from '../StoryDataContext';
 
 function WordsLayer() {
   const m = useStoryMetrics();
-  const noisePct = m.totalAlerts > 0 ? ((m.unreachableSilenced / m.totalAlerts) * 100).toFixed(1) : '73.8';
+  const noisePct = m.totalAlerts > 0 ? ((m.unreachableSilenced / m.totalAlerts) * 100).toFixed(1) : '0.0';
 
   return (
     <div className="words">

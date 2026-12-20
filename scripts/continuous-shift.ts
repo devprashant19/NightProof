@@ -1,7 +1,12 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { ShiftCommander, type ShiftTargetRepo } from '@nightproof/agents';
+import {
+  ShiftCommander,
+  simulateMultiNodeTenantCluster,
+  type ShiftTargetRepo,
+} from '@nightproof/agents';
+import { atomicWriteJsonSync } from '@nightproof/core';
 import { buildNightWatchHandover, writeNightWatchComicSvg } from '@nightproof/handover';
 import { verifyProofLedgerFile } from '@nightproof/proof-kernel';
 
@@ -94,6 +99,17 @@ export async function runContinuousShift(options: {
       const handover = buildNightWatchHandover(commander.db);
       writeNightWatchComicSvg(handover, join(runsDir, 'handover-comic.svg'));
 
+      const clusterReport = await simulateMultiNodeTenantCluster(
+        targets.map((t) => t.slug),
+        ['node-1', 'node-2', 'node-3'],
+        join(runsDir, 'tenant-leases.db'),
+      );
+      const { dbPath: _omitDbPath, ...persistedCluster } = clusterReport;
+      atomicWriteJsonSync(join(runsDir, 'tenant-cluster.json'), {
+        ...persistedCluster,
+        recordedAt: new Date().toISOString(),
+      });
+
       const ledgerCheck = verifyProofLedgerFile(join(runsDir, 'evidence', 'ledger.json'));
       const memoryStats = await commander.memory.getBiTemporalStats();
       const draftPrCount = commander.db.listApprovalGates().filter((g) => Boolean(g.pr_url)).length;
@@ -101,7 +117,7 @@ export async function runContinuousShift(options: {
         shiftId,
         level: 'INFO',
         actor: 'ShiftAudit',
-        message: `[ShiftAudit] cycle=${cycle}/${maxCycles} targets=${targets.length} draftPrs=${draftPrCount} ledgerValid=${ledgerCheck.valid} receipts=${ledgerCheck.totalEntries} memoryActive=${memoryStats.activeRecords}`,
+        message: `[ShiftAudit] cycle=${cycle}/${maxCycles} targets=${targets.length} draftPrs=${draftPrCount} ledgerValid=${ledgerCheck.valid} receipts=${ledgerCheck.totalEntries} memoryActive=${memoryStats.activeRecords} leases=${persistedCluster.uniqueOwnersAssigned}`,
       });
 
       if (cycle < maxCycles) {

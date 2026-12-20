@@ -38,8 +38,28 @@ export interface CommandStatePayload {
     kind: string;
     actor: string;
     entry_hash: string;
+    payload_json?: string;
     created_at: string;
   }>;
+}
+
+function derivePrTrendPoints(
+  events: Array<{ kind: string; payload_json?: string }>,
+  draftPrsReady: number,
+): number[] {
+  const milestones: number[] = [0];
+  let cumulative = 0;
+  for (const ev of events.slice().reverse()) {
+    const isPrStage =
+      ev.kind === 'STAGE_5A_PR_WAITING' ||
+      (typeof ev.payload_json === 'string' && ev.payload_json.includes('STAGE_5A_PR_WAITING'));
+    if (isPrStage) {
+      cumulative += 1;
+      milestones.push(cumulative);
+    }
+  }
+  if (milestones.length > 1) return milestones;
+  return draftPrsReady > 0 ? [0, draftPrsReady] : [0];
 }
 
 export function CommandCenterContent({
@@ -121,7 +141,7 @@ export function CommandCenterContent({
                   <Odometer value={funnel.draftPrsReady} whenInView={false} />
                 </p>
                 <Sparkline
-                  points={[1, 2, 2, 3, Math.max(1, funnel.draftPrsReady)]}
+                  points={derivePrTrendPoints(data.events, funnel.draftPrsReady)}
                   width={92}
                   height={32}
                   color="#34f5a5"

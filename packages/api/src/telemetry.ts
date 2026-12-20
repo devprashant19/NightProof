@@ -297,12 +297,22 @@ export async function computeOtelAndScaleTelemetry(
   const gatesByJob = new Map(db.listApprovalGates().map((g) => [g.job_id, g]));
   const distinctRepos = [...new Set(jobs.map((j) => j.repo))].slice(0, 6);
 
-  const clusterRaw = await simulateMultiNodeTenantCluster(
-    distinctRepos,
-    ['node-1', 'node-2', 'node-3'],
-    join(runsDir, 'tenant-leases.db'),
+  const persistedCluster = readJsonSafe<Omit<MultiNodeScaleReport, 'dbPath'> | null>(
+    join(runsDir, 'tenant-cluster.json'),
+    null,
   );
-  const { dbPath: _omitDbPath, ...cluster } = clusterRaw;
+  let cluster: Omit<MultiNodeScaleReport, 'dbPath'>;
+  if (persistedCluster && persistedCluster.totalTenants === distinctRepos.length) {
+    cluster = persistedCluster;
+  } else {
+    const clusterRaw = await simulateMultiNodeTenantCluster(
+      distinctRepos,
+      ['node-1', 'node-2', 'node-3'],
+      join(runsDir, 'tenant-leases.db'),
+    );
+    const { dbPath: _omitDbPath, ...computed } = clusterRaw;
+    cluster = computed;
+  }
 
   const ciWatch: DraftPrWatchEntry[] = jobs
     .filter((j) => Boolean(j.pr_url))

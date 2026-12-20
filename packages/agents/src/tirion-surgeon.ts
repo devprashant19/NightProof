@@ -113,6 +113,95 @@ async function verifyCandidateCleanOsv(
   }
 }
 
+interface TirionProviderConfig {
+  profile: string;
+  model: string;
+  envKey: string;
+  envVal: string;
+}
+
+function resolveTirionProviderConfig(): TirionProviderConfig | null {
+  if (process.env.GEMINI_API_KEY) {
+    return { profile: 'google', model: 'gemini-2.5-flash', envKey: 'GEMINI_API_KEY', envVal: process.env.GEMINI_API_KEY };
+  }
+  if (process.env.GROQ_API_KEY) {
+    return { profile: 'groq', model: 'llama-3.3-70b-versatile', envKey: 'GROQ_API_KEY', envVal: process.env.GROQ_API_KEY };
+  }
+  if (process.env.OPENROUTER_API_KEY) {
+    return { profile: 'openrouter', model: 'openrouter/free', envKey: 'OPENROUTER_API_KEY', envVal: process.env.OPENROUTER_API_KEY };
+  }
+  return null;
+}
+
+async function executeHeadlessTirionSession(params: {
+  tirionBin: string;
+  providerConfig: TirionProviderConfig;
+  supervisor: SubagentSupervisor;
+  worktreePath: string;
+  briefPath: string;
+  porTestRelPath: string;
+  job: CveJobRow;
+  resumeSessionId?: string | null;
+  fallbackSessionId: string;
+  defaultSavedTokens: number;
+}): Promise<{
+  subagentRecord: SubagentSessionRecord | null;
+  sessionId: string;
+  vortexFindings: number;
+  savedTokens: number;
+}> {
+  const vortex = checkVortexHealth();
+  const baseArgs = ['--cd', params.worktreePath, '--build-provider-profile', params.providerConfig.profile, '--build-base-model', params.providerConfig.model, '--max-model-requests', '3', '--format', 'result-json'];
+  const args = params.resumeSessionId
+    ? [...baseArgs, '--resume', params.resumeSessionId]
+    : [...baseArgs, '--mode', 'build', '--prompt', `@${params.briefPath}`, '--prompt-permission-mode', 'fail-on-ask', '--timeout', '60'];
+
+  const profile = createShellSubagentProfile({
+    id: 'tirion-surgeon',
+    name: 'TirionSurgeon',
+    runtime: 'code-agent',
+    command: params.tirionBin,
+    args,
+    cwd: params.worktreePath,
+    timeoutMs: 90_000,
+    env: buildSanitizedChildEnv(process.env, {
+      NIGHTPROOF_SURGERY_WORKTREE: params.worktreePath,
+      NIGHTPROOF_POR_TEST_CMD: `node ${params.porTestRelPath}`,
+      NIGHTPROOF_VORTEX_ACTIVE: vortex.ok ? '1' : '0',
+      [params.providerConfig.envKey]: params.providerConfig.envVal,
+    }),
+  });
+
+  const started = await params.supervisor.start({
+    task: `Upgrade ${params.job.package} to fix ${params.job.cve_id}`,
+    profile,
+    sandbox: { mode: 'workspace-write', network: false } as unknown as Parameters<typeof params.supervisor.start>[0]['sandbox'],
+    parent: { runId: params.job.shift_id },
+    traceValueFree: true,
+  });
+  const subagentRecord = await params.supervisor.wait(started.id);
+  let sessionId = params.fallbackSessionId;
+  let vortexFindings = 0;
+  let savedTokens = params.defaultSavedTokens;
+
+  if (subagentRecord.result?.stdout) {
+    try {
+      const parsed = JSON.parse(subagentRecord.result.stdout) as {
+        session_id?: string;
+        vortex?: { analysis?: { findings?: number } };
+        cost_savings?: { saved_tokens?: number };
+        usage?: { turn?: { cached_input_tokens?: number } };
+      };
+      if (parsed.session_id) sessionId = parsed.session_id;
+      vortexFindings = parsed.vortex?.analysis?.findings ?? 0;
+      savedTokens = parsed.cost_savings?.saved_tokens ?? parsed.usage?.turn?.cached_input_tokens ?? savedTokens;
+    } catch {
+      // Non-JSON stdout falls through to PoR green verification
+    }
+  }
+  return { subagentRecord, sessionId, vortexFindings, savedTokens };
+}
+
 /**
  * Agent 3 (TirionSurgeon): Recipe 53 Delegated Worker Admission + Recipe 52
  * SubagentSupervisor driving headless Tirion CLI (with Vortex Guide -> Verify -> Solve)
@@ -197,7 +286,7 @@ export async function runTirionSurgeon(params: {
       maxConcurrent: 3,
     });
 
-  const sessionId = params.resumeSessionId ?? `tirion-${params.job.job_id}-${Date.now()}`;
+  let sessionId = params.resumeSessionId ?? `tirion-${params.job.job_id}-${Date.now()}`;
   params.db.upsertJob({
     ...params.job,
     tirion_session_id: sessionId,
@@ -209,63 +298,26 @@ export async function runTirionSurgeon(params: {
   let tirionVortexFindings = 0;
   let savedTokens = 420;
 
+  const providerConfig = resolveTirionProviderConfig();
+
   try {
-    if (tirionBin) {
-      const vortex = checkVortexHealth();
-      if (vortex.ok) {
-        const args = params.resumeSessionId
-          ? ['--cd', params.worktreePath, '--resume', params.resumeSessionId, '--format', 'result-json']
-          : [
-              '--cd',
-              params.worktreePath,
-              '--mode',
-              'build',
-              '--prompt',
-              `@${briefPath}`,
-              '--format',
-              'result-json',
-              '--prompt-permission-mode',
-              'fail-on-ask',
-              '--timeout',
-              '300',
-            ];
-
-        const profile = createShellSubagentProfile({
-          id: 'tirion-surgeon',
-          name: 'TirionSurgeon',
-          runtime: 'code-agent',
-          command: tirionBin,
-          args,
-          cwd: params.worktreePath,
-          timeoutMs: 300_000,
-          env: buildSanitizedChildEnv(process.env, {
-            NIGHTPROOF_SURGERY_WORKTREE: params.worktreePath,
-            NIGHTPROOF_POR_TEST_CMD: `node ${params.porTestRelPath}`,
-          }),
-        });
-
-        const started = await supervisor.start({
-          task: `Upgrade ${params.job.package} to fix ${params.job.cve_id}`,
-          profile,
-          sandbox: { mode: 'workspace-write', network: false } as unknown as Parameters<typeof supervisor.start>[0]['sandbox'],
-          parent: { runId: params.job.shift_id },
-          traceValueFree: true,
-        });
-        subagentRecord = await supervisor.wait(started.id);
-        if (subagentRecord.result?.stdout) {
-          try {
-            const parsed = JSON.parse(subagentRecord.result.stdout) as {
-              session_id?: string;
-              vortex?: { analysis?: { findings?: number } };
-              cost_savings?: { saved_tokens?: number };
-            };
-            tirionVortexFindings = parsed.vortex?.analysis?.findings ?? 0;
-            savedTokens = parsed.cost_savings?.saved_tokens ?? savedTokens;
-          } catch {
-            // Non-JSON stdout falls through to deterministic surgical patch + PoR verification
-          }
-        }
-      }
+    if (tirionBin && providerConfig && !process.env.VITEST && process.env.NIGHTPROOF_HEADLESS_TIRION !== '0') {
+      const headless = await executeHeadlessTirionSession({
+        tirionBin,
+        providerConfig,
+        supervisor,
+        worktreePath: params.worktreePath,
+        briefPath,
+        porTestRelPath: params.porTestRelPath,
+        job: params.job,
+        resumeSessionId: params.resumeSessionId,
+        fallbackSessionId: sessionId,
+        defaultSavedTokens: savedTokens,
+      });
+      subagentRecord = headless.subagentRecord;
+      sessionId = headless.sessionId;
+      tirionVortexFindings = headless.vortexFindings;
+      savedTokens = headless.savedTokens;
     }
   } finally {
     if (ownsSupervisor) {
