@@ -197,6 +197,7 @@ describe('NightProof API Validation & Telemetry Routes', () => {
       expect(spansRes.statusCode).toBe(200);
       const spansBody = JSON.parse(spansRes.body);
       expect(spansBody.otel.spanCount).toBe(2);
+      expect(spansBody.logSpanHours).toBeGreaterThanOrEqual(0);
       expect(spansBody.cluster.duplicateGrants).toBe(0);
       expect(spansBody.ciWatch.length).toBe(1);
       expect(spansBody.automations.length).toBeGreaterThanOrEqual(2);

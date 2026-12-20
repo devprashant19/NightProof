@@ -1,7 +1,7 @@
 {
   "otel": {
     "protocol": "nightproof-otel/v1",
-    "generatedAt": "2026-12-20T15:47:08.357Z",
+    "generatedAt": "2026-12-20T16:08:15.149Z",
     "spanCount": 120,
     "spans": [
       {
@@ -2615,5 +2615,5 @@
   ],
   "latestShiftLogFile": "night-shift-2026-12-17.jsonl",
   "totalShiftEvents": 661,
-  "logSpanHours": 0
+  "logSpanHours": 15.53
 }

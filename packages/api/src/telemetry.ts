@@ -103,9 +103,10 @@ interface RealSignalsCorpus {
 function parseTimestampMs(rawLine: string | undefined): number | null {
   if (!rawLine) return null;
   try {
-    const parsed = JSON.parse(rawLine) as { timestamp?: string };
-    if (!parsed.timestamp) return null;
-    const ms = Date.parse(parsed.timestamp);
+    const parsed = JSON.parse(rawLine) as { ts?: string; timestamp?: string };
+    const rawTs = parsed.ts ?? parsed.timestamp;
+    if (!rawTs) return null;
+    const ms = Date.parse(rawTs);
     return Number.isFinite(ms) ? ms : null;
   } catch {
     return null;

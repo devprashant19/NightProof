@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "checkedAt": "2026-12-20T15:47:10.189Z",
+  "checkedAt": "2026-12-20T16:08:18.969Z",
   "ledger": {
     "valid": true,
     "totalEntries": 16,
@@ -75,7 +75,7 @@
       }
     ],
     "totalShiftEvents": 661,
-    "logSpanHours": 0
+    "logSpanHours": 15.53
   },
   "verificationLayers": [
     "npm run test:unit",

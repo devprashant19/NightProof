@@ -1,6 +1,6 @@
 {
   "protocol": "nightproof-vex-bundle/v1",
-  "generatedAt": "2026-12-20T15:47:06.267Z",
+  "generatedAt": "2026-12-20T16:08:12.449Z",
   "repositoryCount": 3,
   "totalSilencedAdvisories": 43,
   "verifiedSignatureCount": 3,
@@ -1257,5 +1257,5 @@
       }
     }
   ],
-  "bundleDigest": "4c12e55e2a5095dce6ea9e7f0ac8053d03fbb4a18d21145a692b76ce86d78c59"
+  "bundleDigest": "8122d9d8fe9c8f3b524f280e5397e97b719051e571b6630b5e5db03e76fa3abd"
 }
