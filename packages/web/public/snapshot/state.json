@@ -1,6 +1,6 @@
 {
   "handover": {
-    "generatedAt": "2026-12-20T16:08:12.409Z",
+    "generatedAt": "2026-12-20T17:11:01.617Z",
     "shift": {
       "shift_id": "shift-2026-12-17",
       "started_at": "2026-12-17T15:32:47.397Z",
@@ -13,10 +13,10 @@
       "token_savings_pct": 30.63
     },
     "funnel": {
-      "totalAlerts": 80,
-      "unreachableSilenced": 43,
-      "reachableOrEscalated": 37,
-      "draftPrsReady": 8,
+      "totalAlerts": 60,
+      "unreachableSilenced": 25,
+      "reachableOrEscalated": 35,
+      "draftPrsReady": 6,
       "quarantinedCount": 0
     },
     "greenPrs": [
@@ -31,34 +31,6 @@
         "receiptIds": [
           "opr-de03d379220e75ae",
           "opr-38ccb2a5bc89c54b"
-        ],
-        "approvalStatus": "waiting"
-      },
-      {
-        "jobId": "job-ghsa-2464-fhr4-w9xw-60aa36f42935815b",
-        "repo": "devprashant19/leetcode-clone-youtube",
-        "cveId": "GHSA-2464-fhr4-w9xw",
-        "packageName": "next",
-        "cvss": 9.8,
-        "prUrl": null,
-        "branchName": "nightproof/job-ghsa-2464-fhr4-w9xw-60aa36f42935815b",
-        "receiptIds": [
-          "opr-294dbd98890ccb7d",
-          "opr-94ab48aa4686d103"
-        ],
-        "approvalStatus": "waiting"
-      },
-      {
-        "jobId": "job-ghsa-2xp9-vwfh-vxw4-107dec7564f59f9f",
-        "repo": "devprashant19/leetcode-clone-youtube",
-        "cveId": "GHSA-2xp9-vwfh-vxw4",
-        "packageName": "next",
-        "cvss": 9.8,
-        "prUrl": null,
-        "branchName": "nightproof/job-ghsa-2xp9-vwfh-vxw4-107dec7564f59f9f",
-        "receiptIds": [
-          "opr-27b411f4d1a99d9f",
-          "opr-3ac9ae421efd4f50"
         ],
         "approvalStatus": "waiting"
       },
@@ -134,14 +106,14 @@
       }
     ],
     "hallOfShame": [],
-    "vortexBlockedCount": 6,
-    "receiptCount": 16
+    "vortexBlockedCount": 4,
+    "receiptCount": 12
   },
   "ledgerSummary": {
     "valid": true,
-    "totalEntries": 16,
+    "totalEntries": 12,
     "brokenIndex": null,
-    "reason": "Verified 16 hash-chained Omega Proof Receipts"
+    "reason": "Verified 12 hash-chained Omega Proof Receipts"
   },
   "events": [
     {

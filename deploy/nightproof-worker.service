@@ -10,12 +10,12 @@ Group=nightproof
 WorkingDirectory=/var/lib/nightproof/repo
 EnvironmentFile=/etc/nightproof/nightproof.env
 ExecStartPre=/usr/local/bin/tirion doctor --linux-sandbox
-ExecStart=/usr/bin/node --no-warnings /var/lib/nightproof/repo/node_modules/.bin/tsx /var/lib/nightproof/repo/scripts/continuous-shift.ts --hours 6.5 --interval-min 30
+ExecStart=/usr/bin/node --no-warnings /var/lib/nightproof/repo/node_modules/.bin/tsx /var/lib/nightproof/repo/scripts/continuous-shift.ts --hours 6.5 --interval-min 20
 Restart=on-failure
 RestartSec=10
 KillMode=mixed
-StandardOutput=append:/var/lib/nightproof/runs/night-shift.log
-StandardError=append:/var/lib/nightproof/runs/night-shift.log
+StandardOutput=journal
+StandardError=journal
 
 [Install]
 WantedBy=multi-user.target

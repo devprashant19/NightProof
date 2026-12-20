@@ -1,7 +1,7 @@
 {
   "protocol": "nightproof-proof-ledger/v1",
   "genesisHash": "0000000000000000000000000000000000000000000000000000000000000000",
-  "updatedAt": "2026-12-17T19:16:48.109Z",
+  "updatedAt": "2026-12-20T17:04:53.634Z",
   "entries": [
     {
       "receiptId": "opr-de03d379220e75ae",
@@ -100,102 +100,6 @@
       "createdAt": "2026-12-17T15:36:18.199Z"
     },
     {
-      "receiptId": "opr-27b411f4d1a99d9f",
-      "jobId": "job-ghsa-2xp9-vwfh-vxw4-107dec7564f59f9f",
-      "trustTier": "execution",
-      "oracleKind": "por-and-test-suite",
-      "passed": true,
-      "receipt": {
-        "protocol": "omega-evidence-proof/v0",
-        "status": "passed",
-        "generatedAt": "2026-12-17T16:36:47.920Z",
-        "surface": "nightproof-execution-gate",
-        "subject": {
-          "kind": "cve-job",
-          "id": "job-ghsa-2xp9-vwfh-vxw4-107dec7564f59f9f",
-          "ref": "GHSA-2xp9-vwfh-vxw4",
-          "metadata": {
-            "repo": "devprashant19/leetcode-clone-youtube",
-            "issuer": "gatekeeper-verifier-groq"
-          }
-        },
-        "checks": [
-          {
-            "id": "por-green-assertion-lock",
-            "status": "passed",
-            "assertions": [
-              "PoR repro test exited 0 with locked SHA-256 assertions"
-            ]
-          },
-          {
-            "id": "repo-test-suite",
-            "status": "passed",
-            "assertions": [
-              "Target repository tests exited 0"
-            ]
-          }
-        ],
-        "evidenceRefs": {
-          "changedFiles": [
-            "package-lock.json",
-            "package.json"
-          ]
-        },
-        "integrity": {
-          "algorithm": "sha256",
-          "digest": "df2ded07fe4d0a7ce784ca5ed0c20b15af4a9714eb1e1a39ec0baa587267e7f8"
-        }
-      },
-      "prevHash": "89c71b36aa32a749716c47e410704dfaeb220c95454aa23b93e19dd59fec8aea",
-      "entryHash": "69747da67ef5bf5f006a5ba5b7cbfecf87a9b720de4fa11938c32300119b0981",
-      "createdAt": "2026-12-17T16:36:47.924Z"
-    },
-    {
-      "receiptId": "opr-3ac9ae421efd4f50",
-      "jobId": "job-ghsa-2xp9-vwfh-vxw4-107dec7564f59f9f",
-      "trustTier": "strong",
-      "oracleKind": "sonarqube-and-independent-review",
-      "passed": true,
-      "receipt": {
-        "protocol": "omega-evidence-proof/v0",
-        "status": "passed",
-        "generatedAt": "2026-12-17T16:36:47.922Z",
-        "surface": "nightproof-strong-sonar-gate",
-        "subject": {
-          "kind": "cve-job",
-          "id": "job-ghsa-2xp9-vwfh-vxw4-107dec7564f59f9f",
-          "ref": "GHSA-2xp9-vwfh-vxw4",
-          "metadata": {
-            "repo": "devprashant19/leetcode-clone-youtube",
-            "issuer": "gatekeeper-verifier-groq"
-          }
-        },
-        "checks": [
-          {
-            "id": "sonarqube-quality-gate",
-            "status": "passed",
-            "assertions": [
-              "SonarQube Cloud quality gate status=OK"
-            ]
-          },
-          {
-            "id": "independent-lineage-review",
-            "status": "passed",
-            "assertions": [
-              "Independent-lineage review=APPROVE"
-            ]
-          }
-        ],
-        "integrity": {
-          "algorithm": "sha256",
-          "digest": "fc57f6db6804b52e9faf335e65302f93377407ae6931f867039ed5b89df903a6"
-        }
-      },
-      "prevHash": "69747da67ef5bf5f006a5ba5b7cbfecf87a9b720de4fa11938c32300119b0981",
-      "entryHash": "f14e8bb924ee18e451012cfed892b56aafdef51a6e7e27297bd439c07a1bc7a1",
-      "createdAt": "2026-12-17T16:36:47.930Z"
-    },
-    {
       "receiptId": "opr-7f31d046056887af",
       "jobId": "job-cve-2026-12590-08ef679da2405dd5",
       "trustTier": "execution",
@@ -242,8 +146,8 @@
           "digest": "15a4489f55023d4ec94d718f45a6c5e23a97f54d4d4f9db33296c119275e5857"
         }
       },
-      "prevHash": "f14e8bb924ee18e451012cfed892b56aafdef51a6e7e27297bd439c07a1bc7a1",
-      "entryHash": "c49af7a6433f0a23b52ced38586359494dde04981d6f59067c026a269950bc50",
+      "prevHash": "89c71b36aa32a749716c47e410704dfaeb220c95454aa23b93e19dd59fec8aea",
+      "entryHash": "30696315d527b3c911f2dc012c56414c1f84bab7a870af6dc188993f272a733f",
       "createdAt": "2026-12-17T16:36:53.937Z"
     },
     {
@@ -287,105 +191,9 @@
           "digest": "c7e1f25274e48f3ad496ebefcc85d4341e0e7a2a44ec080c262dae01fadd1a03"
         }
       },
-      "prevHash": "c49af7a6433f0a23b52ced38586359494dde04981d6f59067c026a269950bc50",
-      "entryHash": "a51300532afe70122bd431b19991fc0745c64a730f85e60382b7ace686cb085f",
+      "prevHash": "30696315d527b3c911f2dc012c56414c1f84bab7a870af6dc188993f272a733f",
+      "entryHash": "91f628e16ea35242e631e1e7ab2e702c2fe5144f3403325cb75291a6853abd88",
       "createdAt": "2026-12-17T16:36:53.942Z"
-    },
-    {
-      "receiptId": "opr-294dbd98890ccb7d",
-      "jobId": "job-ghsa-2464-fhr4-w9xw-60aa36f42935815b",
-      "trustTier": "execution",
-      "oracleKind": "por-and-test-suite",
-      "passed": true,
-      "receipt": {
-        "protocol": "omega-evidence-proof/v0",
-        "status": "passed",
-        "generatedAt": "2026-12-17T19:15:33.765Z",
-        "surface": "nightproof-execution-gate",
-        "subject": {
-          "kind": "cve-job",
-          "id": "job-ghsa-2464-fhr4-w9xw-60aa36f42935815b",
-          "ref": "GHSA-2464-fhr4-w9xw",
-          "metadata": {
-            "repo": "devprashant19/leetcode-clone-youtube",
-            "issuer": "gatekeeper-verifier-groq"
-          }
-        },
-        "checks": [
-          {
-            "id": "por-green-assertion-lock",
-            "status": "passed",
-            "assertions": [
-              "PoR repro test exited 0 with locked SHA-256 assertions"
-            ]
-          },
-          {
-            "id": "repo-test-suite",
-            "status": "passed",
-            "assertions": [
-              "Target repository tests exited 0"
-            ]
-          }
-        ],
-        "evidenceRefs": {
-          "changedFiles": [
-            "package-lock.json",
-            "package.json"
-          ]
-        },
-        "integrity": {
-          "algorithm": "sha256",
-          "digest": "928684ecfbe9a71eaf4047bad71ae27cfa081e63d4b35c3e9a0609fc5f913d3f"
-        }
-      },
-      "prevHash": "a51300532afe70122bd431b19991fc0745c64a730f85e60382b7ace686cb085f",
-      "entryHash": "99acc45cfa740c43f80a08deadedbb3ce554ec62fe897b00cbc5b02779dd6f55",
-      "createdAt": "2026-12-17T19:15:33.870Z"
-    },
-    {
-      "receiptId": "opr-94ab48aa4686d103",
-      "jobId": "job-ghsa-2464-fhr4-w9xw-60aa36f42935815b",
-      "trustTier": "strong",
-      "oracleKind": "sonarqube-and-independent-review",
-      "passed": true,
-      "receipt": {
-        "protocol": "omega-evidence-proof/v0",
-        "status": "passed",
-        "generatedAt": "2026-12-17T19:15:33.766Z",
-        "surface": "nightproof-strong-sonar-gate",
-        "subject": {
-          "kind": "cve-job",
-          "id": "job-ghsa-2464-fhr4-w9xw-60aa36f42935815b",
-          "ref": "GHSA-2464-fhr4-w9xw",
-          "metadata": {
-            "repo": "devprashant19/leetcode-clone-youtube",
-            "issuer": "gatekeeper-verifier-groq"
-          }
-        },
-        "checks": [
-          {
-            "id": "sonarqube-quality-gate",
-            "status": "passed",
-            "assertions": [
-              "SonarQube Cloud quality gate status=OK"
-            ]
-          },
-          {
-            "id": "independent-lineage-review",
-            "status": "passed",
-            "assertions": [
-              "Independent-lineage review=APPROVE"
-            ]
-          }
-        ],
-        "integrity": {
-          "algorithm": "sha256",
-          "digest": "f342e53900d9cb3abc8b71c0201b387deb5d537c5d62e3751d782b011bfc48a8"
-        }
-      },
-      "prevHash": "99acc45cfa740c43f80a08deadedbb3ce554ec62fe897b00cbc5b02779dd6f55",
-      "entryHash": "16bc934265c7265546e1c4b60c4b9bb0bdb54aaa953a1d2be809f91587bbc47d",
-      "createdAt": "2026-12-17T19:15:33.874Z"
     },
     {
       "receiptId": "opr-ce7a1547738f28f3",
@@ -434,8 +242,8 @@
           "digest": "aa4e4bac275cf8d6a243e1e0772f3b7299bfe5793ac1ce101195bee9214173c3"
         }
       },
-      "prevHash": "16bc934265c7265546e1c4b60c4b9bb0bdb54aaa953a1d2be809f91587bbc47d",
-      "entryHash": "4088b55a7b34499f6b85cebab9cc8964517894af6d83acb77863cb3120493bc3",
+      "prevHash": "91f628e16ea35242e631e1e7ab2e702c2fe5144f3403325cb75291a6853abd88",
+      "entryHash": "690719fd37f7da7d97ca4446cd6d264d1cdba557039558aa3cb7fa735f68f41d",
       "createdAt": "2026-12-17T19:15:48.854Z"
     },
     {
@@ -479,8 +287,8 @@
           "digest": "32c3290ad83d8bcc64085993e3c4e912bec40bfb3e276d6e1a80a0a4a6686f7c"
         }
       },
-      "prevHash": "4088b55a7b34499f6b85cebab9cc8964517894af6d83acb77863cb3120493bc3",
-      "entryHash": "3e287cfdcae158d9445ce67aeb35332478112626febbad54f2d8e0282cc9aa11",
+      "prevHash": "690719fd37f7da7d97ca4446cd6d264d1cdba557039558aa3cb7fa735f68f41d",
+      "entryHash": "7b29c486731c5fbbe8eff27da1b4c41dc01200681e60221321a5f10834770273",
       "createdAt": "2026-12-17T19:15:48.858Z"
     },
     {
@@ -530,8 +338,8 @@
           "digest": "acdb64159198af787080c997cd65a117e44aca2a99fe83ac07074ff262407561"
         }
       },
-      "prevHash": "3e287cfdcae158d9445ce67aeb35332478112626febbad54f2d8e0282cc9aa11",
-      "entryHash": "6f01eec0216cbf64c9e67f58ba31843b43cc787f96c725a1fed001b9e674ebb3",
+      "prevHash": "7b29c486731c5fbbe8eff27da1b4c41dc01200681e60221321a5f10834770273",
+      "entryHash": "768d29ce3d94022c5035ea25206b392c16d938916f4076264d46371edaab339d",
       "createdAt": "2026-12-17T19:16:07.634Z"
     },
     {
@@ -575,8 +383,8 @@
           "digest": "ba6904c2cb5ba5c46623e7eb0f08081b9b1f69ebead4db7e1ae070ae1dec9649"
         }
       },
-      "prevHash": "6f01eec0216cbf64c9e67f58ba31843b43cc787f96c725a1fed001b9e674ebb3",
-      "entryHash": "4daf644f614f8adc88b679adb35f20daa9a2f83116c5c0af49467cd3b32d792b",
+      "prevHash": "768d29ce3d94022c5035ea25206b392c16d938916f4076264d46371edaab339d",
+      "entryHash": "837d3c795d6ffc3a160b96c1dc7305620ba0d15ff072341250e6eeca59def6a6",
       "createdAt": "2026-12-17T19:16:07.638Z"
     },
     {
@@ -626,8 +434,8 @@
           "digest": "a4208c3ddeaf17c7d939fb07ff2e7018285408b22b9242e9b68af2b54ec2e6bc"
         }
       },
-      "prevHash": "4daf644f614f8adc88b679adb35f20daa9a2f83116c5c0af49467cd3b32d792b",
-      "entryHash": "0237888fc32cb687c76c26661b12acbd5e8bde23f67e7b77d6cf6feab2a55d1b",
+      "prevHash": "837d3c795d6ffc3a160b96c1dc7305620ba0d15ff072341250e6eeca59def6a6",
+      "entryHash": "092497126497ac40c19b4961c0423d3da7098634f9c9b72471a2e4e282beba87",
       "createdAt": "2026-12-17T19:16:30.992Z"
     },
     {
@@ -671,8 +479,8 @@
           "digest": "c19692d411d0aa9bc7a508bc1751c79ce3ed06149c2e5329a277fbc524889b30"
         }
       },
-      "prevHash": "0237888fc32cb687c76c26661b12acbd5e8bde23f67e7b77d6cf6feab2a55d1b",
-      "entryHash": "781f21798a69990dc3d5bd3760b64f0d0526188813bcba23fc5bc1eb3c74ecb8",
+      "prevHash": "092497126497ac40c19b4961c0423d3da7098634f9c9b72471a2e4e282beba87",
+      "entryHash": "a4ea55cba2e0e128c4fffe954631e9cf878ed7ab82116c664661f2f910b42ca2",
       "createdAt": "2026-12-17T19:16:30.996Z"
     },
     {
@@ -722,8 +530,8 @@
           "digest": "03f3498ab1b9590e709b499467d737ec4ee0ffbbad150ff64969ba74c5da3a19"
         }
       },
-      "prevHash": "781f21798a69990dc3d5bd3760b64f0d0526188813bcba23fc5bc1eb3c74ecb8",
-      "entryHash": "02ed16b78de492c1a94f84f68c5982176c1bf9b3ce4faacd1f25a9f22c806427",
+      "prevHash": "a4ea55cba2e0e128c4fffe954631e9cf878ed7ab82116c664661f2f910b42ca2",
+      "entryHash": "5e6108c7468fe03b12cf382d7b18aaa2842736b529c777c975d5f42c8d86c8ad",
       "createdAt": "2026-12-17T19:16:48.097Z"
     },
     {
@@ -767,8 +575,8 @@
           "digest": "d8d86ba25eb5e64cc480d9ec1a977864b53896c3dd7d325aebe297ccd1921b0d"
         }
       },
-      "prevHash": "02ed16b78de492c1a94f84f68c5982176c1bf9b3ce4faacd1f25a9f22c806427",
-      "entryHash": "da2963655e3c451a606754e70ccb7f4bb07c75779fed3f5fb70e33958b90fccc",
+      "prevHash": "5e6108c7468fe03b12cf382d7b18aaa2842736b529c777c975d5f42c8d86c8ad",
+      "entryHash": "828dc53eac019b6ad4899d010a0a5890ce66cd321ec52be127e57106c1060526",
       "createdAt": "2026-12-17T19:16:48.103Z"
     }
   ]

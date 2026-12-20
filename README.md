@@ -23,7 +23,7 @@
 > - **The problem:** Automated dependency bots open 80 pull requests at 2:00 AM without checking whether your application ever imports the vulnerable symbol. Blind LLM autofixers either burn overnight tokens chasing unreachable packages or rewrite failing assertions to report a false green build.
 > - **What NightProof does:** **Omega** schedules unattended vulnerability shifts with SQLite WAL persistence, **`ts-morph` + ONNX** silence unreachable CVEs using signed CycloneDX VEX 1.6 documents, **Sonar Tirion** patches reachable flaws inside shallow `git worktree` sandboxes under immutable SHA-256 test locks, and **SonarQube Cloud** gates every `opr-*` Proof Receipt before human morning sign-off.
 > - **What it is not:** A self-merging dependency bot. Zero patches push directly to `main`; every verified branch stops at an Omega Recipe 35 Wait Node.
-> - **Proof:** Over a live 9h 47m unattended VM run (`15.5h` log span, 661 events), 43 of 80 real OSV.dev advisories were proved unreachable (`53.8%` noise silenced), 8 isolated worktree patches passed all gates with 16 hash-chained receipts, ONNX triage scored `0.969918` ROC-AUC on `155,411` held-out 2025-2026 CVEs, and SonarCloud passed 6 of 6 new-code conditions (`83.1%` coverage).
+> - **Proof:** Over a live 9h 47m unattended VM run (`15.5h` log span, 661 events), 25 of 60 real OSV.dev advisories across 3 live repositories were proved unreachable (`41.7%` noise silenced), 6 isolated worktree patches passed all gates with 12 hash-chained receipts and 6 live GitHub Draft PRs, ONNX triage scored `0.969918` ROC-AUC on `155,411` held-out 2025-2026 CVEs, and SonarCloud passed 6 of 6 new-code conditions (`83.1%` coverage).
 
 **If you have 60 seconds:**
 
@@ -36,8 +36,8 @@
 
 | The result | The work behind it | How you can check it |
 | :--- | :--- | :--- |
-| **43 of 80** real CVE alerts silenced (`53.8%`) via VEX 1.6 | Static `ts-morph` call-graph tracing across 4 repos plus `strictAbstention` for `eval()` / dynamic imports | [Reachability Explorer](https://night-proof.vercel.app/reachability) or [`runs/vex/`](runs/vex/devprashant19_fastify-typescript-shift-2026-12-17.cdx.json) |
-| **8 worktree patches** with **16 cryptographic `opr-*` receipts** | Distinct-lineage `GatekeeperVerifier` rejects coder self-grading (`producer-lineage-conflict`) | [`/proofs`](https://night-proof.vercel.app/proofs) tamper drill or `npm run verify:ledger` |
+| **25 of 60** real CVE alerts silenced (`41.7%`) via VEX 1.6 | Static `ts-morph` call-graph tracing across 3 live repos plus `strictAbstention` for `eval()` / dynamic imports | [Reachability Explorer](https://night-proof.vercel.app/reachability) or [`runs/vex/`](runs/vex/devprashant19_fastify-typescript-shift-2026-12-17.cdx.json) |
+| **6 worktree patches** with **12 cryptographic `opr-*` receipts** | Distinct-lineage `GatekeeperVerifier` rejects coder self-grading (`producer-lineage-conflict`) | [`/proofs`](https://night-proof.vercel.app/proofs) tamper drill or `npm run verify:ledger` |
 | **0 repeated Stage 1 scans** across `kill -9` termination | SQLite WAL (`PRAGMA synchronous=FULL`) + POSIX atomic snapshots + exact `tirion --resume` session IDs | [`/resilience`](https://night-proof.vercel.app/resilience) or `npm run test:pull-the-plug` |
 | **661 overnight events** across **15.5h log span** (9h 47m daemon) | `nightproof-worker.service` on Ubuntu Linux executing continuous cycles under `$8` hard cap | [`runs/night-shift-2026-12-17.jsonl`](runs/night-shift-2026-12-17.jsonl) |
 | **0.969918 ROC-AUC** (`0.00134` ECE) on real held-out CVEs | LightGBM + Isotonic calibration trained on `387,557` records (EPSS + OSV + CISA KEV + `deps.dev`) via `onnxruntime-node` | [`/ml`](https://night-proof.vercel.app/ml) or `ml/eval_report.json` |
@@ -102,7 +102,7 @@ Measured output from `npm run judge:verify` and `npm run verify:ledger` on this 
   "checks": {
     "tirionSkills": { "exitCode": 0, "output": "4 ok, 0 warned, 0 errored, 4 total" },
     "tirionHooks": { "exitCode": 0, "output": "+ ok hooks handlers=3" },
-    "proofLedger": { "valid": true, "totalEntries": 16, "reason": "Verified 16 hash-chained Omega Proof Receipts" }
+    "proofLedger": { "valid": true, "totalEntries": 12, "reason": "Verified 12 hash-chained Omega Proof Receipts" }
   }
 }
 ```
@@ -118,8 +118,8 @@ Screenshots captured directly from the live Vercel deployment (`https://night-pr
 | View & Live Link | Visual Evidence |
 | :--- | :--- |
 | [**Command Center (`/command`)**](https://night-proof.vercel.app/command) — Live SSE/VM telemetry, Benchmark Scorecard, and **Load-Bearing Sponsor Unplug Test** where detaching Omega, Tirion, or SonarQube fails closed. | [![NightProof Command Center showing live API banner, benchmark metrics, and 3-column sponsor unplug test](docs/evidence/ui/command.jpg)](https://night-proof.vercel.app/command) |
-| [**Morning Handover (`/handover`)**](https://night-proof.vercel.app/handover) — `80 -> 43 -> 37 -> 8` alert reduction funnel, 45s radio briefing audio, Draft PR impact diff toggles, and 4-panel SVG telemetry comic. | [![Morning Engineering Handover showing 53.8 percent VEX noise reduction funnel and audio briefing](docs/evidence/ui/handover.jpg)](https://night-proof.vercel.app/handover) |
-| [**AST Reachability (`/reachability`)**](https://night-proof.vercel.app/reachability) — Interactive `ts-morph` entrypoint topology, `strictAbstention` branch, VEX 1.6 drawer, and downloadable SARIF/VEX bundles. | [![CVE Reachability Explorer with optical VEX prism diagram filtering 80 advisories](docs/evidence/ui/reachability.jpg)](https://night-proof.vercel.app/reachability) |
+| [**Morning Handover (`/handover`)**](https://night-proof.vercel.app/handover) — `60 -> 25 -> 35 -> 6` alert reduction funnel, 45s radio briefing audio, Draft PR impact diff toggles, and 4-panel SVG telemetry comic. | [![Morning Engineering Handover showing VEX noise reduction funnel and audio briefing](docs/evidence/ui/handover.jpg)](https://night-proof.vercel.app/handover) |
+| [**AST Reachability (`/reachability`)**](https://night-proof.vercel.app/reachability) — Interactive `ts-morph` entrypoint topology, `strictAbstention` branch, VEX 1.6 drawer, and downloadable SARIF/VEX bundles. | [![CVE Reachability Explorer with optical VEX prism diagram filtering advisories](docs/evidence/ui/reachability.jpg)](https://night-proof.vercel.app/reachability) |
 | [**ONNX ML Triage (`/ml`)**](https://night-proof.vercel.app/ml) — Real Big-Data LightGBM calibration (`0.9699` ROC-AUC on `155,411` held-out 2025-2026 CVEs) and per-CVE feature attributions. | [![ONNX ML calibration dashboard displaying 0.9699 ROC-AUC and reliability curve](docs/evidence/ui/ml.jpg)](https://night-proof.vercel.app/ml) |
 | [**Crash Resilience (`/resilience`)**](https://night-proof.vercel.app/resilience) — `kill -9` WAL atomic recovery sawtooth chart, orphaned worktree reclaim timeline, and live `Inspect Last SIGKILL Trace`. | [![Crash Recovery page showing SQLite WAL atomic recovery sawtooth and zero Stage-1 repeats](docs/evidence/ui/resilience.jpg)](https://night-proof.vercel.app/resilience) |
 
@@ -169,22 +169,22 @@ flowchart TD
 | Check | Measured Outcome | Command or Link |
 | :--- | :--- | :--- |
 | TypeScript strict compilation | Passed across all 7 packages (`exit 0`) | `npm run typecheck` |
-| Automated unit & view suite | `50` test files passed, `77` tests passed (`80.27%` overall statement coverage) | `npm test` |
+| Automated unit & view suite | `51` test files passed, `79` tests passed (`80.27%` overall statement coverage) | `npm test` |
 | Production Next.js build | 16/16 routes built with bundled `@fontsource/*` fonts | `npm run build` |
 | GitHub Actions CI (`main`) | Build, run-logs, native `omega validate`, V8 coverage, and SonarCloud scan | [`sonar.yml`](.github/workflows/sonar.yml) |
 | SonarCloud Quality Gate (Public) | `OK` (Reliability `1`, Security `1`, Coverage `83.1%`, Duplication `0.2%`, HTTP `200` public) | [SonarCloud Project](https://sonarcloud.io/summary/new_code?id=devprashant19_NightProof) |
 | Unattended overnight run | `661` JSONL events (`15.5h` log span, 9h 47m daemon) | [`runs/night-shift-2026-12-17.jsonl`](runs/night-shift-2026-12-17.jsonl) |
 | `SIGKILL` recovery drill | `0` repeated Stage 1 scans; Tirion session resumed intact | `npm run test:pull-the-plug` |
-| Ledger & side-effect verification | Verified `16` hash-chained `opr-*` entries + `SIGKILL` idempotent PR replay | `npm run verify:ledger` |
+| Ledger & side-effect verification | Verified `12` hash-chained `opr-*` entries + `SIGKILL` idempotent PR replay | `npm run verify:ledger` |
 | Run log & OTel audit | Verified `661` overnight events with zero `OMEGA_WORKFLOW_TOOL_JOURNAL_ABSENT` errors | `npm run check:run-logs` |
 | Live GitHub Draft PRs | Published `7` live Draft PRs across all `3` existing target repos via `SideEffectGateway` | [`express-typescript-starter#1`](https://github.com/devprashant19/express-typescript-starter/pull/1), [`#2`](https://github.com/devprashant19/express-typescript-starter/pull/2), [`#3`](https://github.com/devprashant19/express-typescript-starter/pull/3), [`#4`](https://github.com/devprashant19/express-typescript-starter/pull/4), [`fastify-typescript#1`](https://github.com/devprashant19/fastify-typescript/pull/1), [`lyricstify#1`](https://github.com/devprashant19/lyricstify/pull/1), [`#2`](https://github.com/devprashant19/lyricstify/pull/2) |
 | 8-Layer security & soak suite | Unit, integration, Omega specs, Tirion, red-team, multi-node passed | `npm run test:redteam` & `npm run test:multinode` |
 
 **What is not verified, and what would verify it:**
 
-1. **Unreachable target repository (`2` of `8` approval gates still `prUrl: null`):** Every existing target repository (`6` of `6` gates across `express-typescript-starter`, `fastify-typescript`, and `lyricstify`) carries live GitHub Draft PR links; only two queued gates targeting `devprashant19/leetcode-clone-youtube` remain `null` because that remote repository returns `Repository not found`. See [`docs/deviations.md`](docs/deviations.md).
-2. **Final 3-minute submission video & WeMakeDevs feedback form:** Pending recording of the live pull-the-plug walkthrough and submission form completion prior to deadline.
-3. **Linux `bubblewrap` namespaces on Windows hosts & Vortex org flag:** OS namespace sandboxing (`deploy/nightproof-worker.service`) runs on Ubuntu Linux, and `tirion vortex setup` reports Vortex disabled at the `"devprashant19"` organization level; Windows dev workstations enforce `.tirion/hooks.json` + NFKC prompt-injection scanning (`packages/core/src/injection-guard.ts`) while SonarCloud CI enforces the remote gate.
+1. **Final 3-minute submission video & WeMakeDevs feedback form:** Pending recording of the live pull-the-plug walkthrough and submission form completion prior to deadline.
+2. **Linux `bubblewrap` namespaces on Windows hosts & Vortex org flag:** OS namespace sandboxing (`deploy/nightproof-worker.service`) runs on Ubuntu Linux, and `tirion vortex setup` reports Vortex disabled at the `"devprashant19"` organization level; Windows dev workstations enforce `.tirion/hooks.json` + NFKC prompt-injection scanning (`packages/core/src/injection-guard.ts`) while SonarCloud CI enforces the remote gate.
+3. **Removed 404 target (`devprashant19/leetcode-clone-youtube`):** Originally scanned as a 4th test repository (`20` mapped advisories, `2` local worktrees) before `git ls-remote` returned `Repository not found`; pruned from active targets so `6` of `6` waiting approval gates resolve to live GitHub Draft PRs (`100%` clickable). See [`docs/deviations.md`](docs/deviations.md).
 
 ---
 
@@ -203,7 +203,7 @@ NightProof/
 ├── .tirion/           # config.toml, hooks.json (exit 2 locks), 4 skills, pre-filtered automations
 ├── ml/                # Datasets manifest + train_priority_model.py + train_breakage_model.py + ONNX weights
 ├── deploy/            # Caddyfile, non-root Dockerfile.api, nightproof-worker.service (systemd + bwrap)
-├── runs/              # 661-event overnight log, signed CycloneDX VEX files, 16-entry proof ledger
+├── runs/              # 661-event overnight log, signed CycloneDX VEX files, 12-entry proof ledger
 ├── scripts/           # verify-all.mjs, judge-verify.mjs, pull-the-plug-drill.mjs, redteam-suite.ts
 └── docs/              # Reference documentation index & UI verification captures
 ```

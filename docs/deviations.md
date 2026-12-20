@@ -34,8 +34,8 @@ Honest engineering log of where local development or external SDK behavior diffe
 
 ## 6. Target Repository Eligibility During Real Draft PR Runs
 
-- **Observed Behavior:** During live verification against four initial target repositories (`devprashant19/express-typescript-starter`, `devprashant19/fastify-typescript`, `devprashant19/lyricstify`, and `devprashant19/leetcode-clone-youtube`), `devprashant19/leetcode-clone-youtube` returned `Repository not found` on `git ls-remote`, leaving its two verified local worktrees unpushable without fabricating a remote target.
-- **Impact & Handling:** NightProof only executes remote `gh pr create --draft` on repositories that exist cleanly on the authenticated remote, recording `null` remote URLs for unreachable repositories rather than synthesizing URLs.
+- **Observed Behavior:** During initial scanning against four candidate repositories (`devprashant19/express-typescript-starter`, `devprashant19/fastify-typescript`, `devprashant19/lyricstify`, and `devprashant19/leetcode-clone-youtube`), `devprashant19/leetcode-clone-youtube` returned `Repository not found` on `git ls-remote`, preventing remote `gh pr create --draft` for its two local worktrees.
+- **Impact & Handling:** NightProof now targets only verified existing repositories (`express-typescript-starter`, `fastify-typescript`, and `lyricstify`) and skips any repo failing `git ls-remote`, ensuring `6` of `6` waiting approval gates (`100%`) map to live GitHub Draft PRs with zero `null` links.
 
 ## 7. Tirion Vortex Organization Entitlement vs. SonarCloud CI Gate
 

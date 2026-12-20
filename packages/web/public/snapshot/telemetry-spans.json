@@ -1,7 +1,7 @@
 {
   "otel": {
     "protocol": "nightproof-otel/v1",
-    "generatedAt": "2026-12-20T16:08:15.149Z",
+    "generatedAt": "2026-12-20T17:11:03.946Z",
     "spanCount": 120,
     "spans": [
       {
@@ -2504,9 +2504,9 @@
   },
   "cluster": {
     "nodesCount": 3,
-    "totalTenants": 4,
-    "uniqueOwnersAssigned": 4,
-    "fencedConflictsPrevented": 8,
+    "totalTenants": 3,
+    "uniqueOwnersAssigned": 3,
+    "fencedConflictsPrevented": 6,
     "duplicateGrants": 0,
     "nodeRuns": [
       {
@@ -2514,11 +2514,10 @@
         "acquiredRepos": [
           "devprashant19/express-typescript-starter",
           "devprashant19/lyricstify",
-          "devprashant19/fastify-typescript",
-          "devprashant19/leetcode-clone-youtube"
+          "devprashant19/fastify-typescript"
         ],
         "deniedRepos": [],
-        "processedJobs": 4,
+        "processedJobs": 3,
         "released": true
       },
       {
@@ -2527,7 +2526,6 @@
         "deniedRepos": [
           "devprashant19/lyricstify",
           "devprashant19/fastify-typescript",
-          "devprashant19/leetcode-clone-youtube",
           "devprashant19/express-typescript-starter"
         ],
         "processedJobs": 0,
@@ -2538,7 +2536,6 @@
         "acquiredRepos": [],
         "deniedRepos": [
           "devprashant19/fastify-typescript",
-          "devprashant19/leetcode-clone-youtube",
           "devprashant19/express-typescript-starter",
           "devprashant19/lyricstify"
         ],

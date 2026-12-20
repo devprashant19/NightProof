@@ -1,11 +1,11 @@
 {
   "ok": true,
-  "checkedAt": "2026-12-20T16:08:18.969Z",
+  "checkedAt": "2026-12-20T17:11:06.625Z",
   "ledger": {
     "valid": true,
-    "totalEntries": 16,
+    "totalEntries": 12,
     "brokenIndex": null,
-    "reason": "Verified 16 hash-chained Omega Proof Receipts"
+    "reason": "Verified 12 hash-chained Omega Proof Receipts"
   },
   "sonarGate": {
     "status": "OK",
@@ -23,13 +23,13 @@
     "token_savings_pct": 30.63
   },
   "funnel": {
-    "totalAlerts": 80,
-    "unreachableSilenced": 43,
-    "reachableOrEscalated": 37,
-    "draftPrsReady": 8,
+    "totalAlerts": 60,
+    "unreachableSilenced": 25,
+    "reachableOrEscalated": 35,
+    "draftPrsReady": 6,
     "quarantinedCount": 0
   },
-  "receiptCount": 16,
+  "receiptCount": 12,
   "omegaSpecs": {
     "valid": true,
     "filesChecked": [

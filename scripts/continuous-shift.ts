@@ -3,6 +3,7 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ShiftCommander, type ShiftTargetRepo } from '@nightproof/agents';
 import { buildNightWatchHandover, writeNightWatchComicSvg } from '@nightproof/handover';
+import { verifyProofLedgerFile } from '@nightproof/proof-kernel';
 
 function loadDotEnv(rootDir: string): void {
   const envPath = join(rootDir, '.env');
@@ -58,7 +59,6 @@ export async function runContinuousShift(options: {
     [
       { slug: 'devprashant19/express-typescript-starter', dir: resolve(rootDir, 'targets/express-typescript-starter') },
       { slug: 'devprashant19/fastify-typescript', dir: resolve(rootDir, 'targets/fastify-typescript') },
-      { slug: 'devprashant19/leetcode-clone-youtube', dir: resolve(rootDir, 'targets/leetcode-clone-youtube') },
       { slug: 'devprashant19/lyricstify', dir: resolve(rootDir, 'targets/lyricstify') },
     ].filter((t) => existsSync(t.dir));
 
@@ -93,6 +93,16 @@ export async function runContinuousShift(options: {
 
       const handover = buildNightWatchHandover(commander.db, shiftId);
       writeNightWatchComicSvg(handover, join(runsDir, 'handover-comic.svg'));
+
+      const ledgerCheck = verifyProofLedgerFile(join(runsDir, 'evidence', 'ledger.json'));
+      const memoryStats = await commander.memory.getBiTemporalStats();
+      const draftPrCount = commander.db.listApprovalGates().filter((g) => Boolean(g.pr_url)).length;
+      commander.logger.log({
+        shiftId,
+        level: 'INFO',
+        actor: 'ShiftAudit',
+        message: `[ShiftAudit] cycle=${cycle}/${maxCycles} targets=${targets.length} draftPrs=${draftPrCount} ledgerValid=${ledgerCheck.valid} receipts=${ledgerCheck.entriesCount} memoryActive=${memoryStats.activeEntities}`,
+      });
 
       if (cycle < maxCycles) {
         await new Promise((r) => setTimeout(r, intervalMinutes * 60_000));

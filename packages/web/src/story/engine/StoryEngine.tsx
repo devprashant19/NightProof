@@ -163,7 +163,11 @@ export function StoryEngine({
   return (
     <div ref={rootRef} className={`story ${reduce ? 'story-static' : ''}`}>
       <div ref={stageRef} className="s-stage">
-        {!reduce ? <canvas ref={canvasRef} className="s-canvas" aria-hidden /> : null}
+        {!reduce ? (
+          <div className="s-canvas" aria-hidden="true">
+            <canvas ref={canvasRef} className="block w-full h-full" />
+          </div>
+        ) : null}
         <div className="story-grain" aria-hidden />
         {children({ progress, activeScene, reducedMotion: reduce, jumpTo })}
         {scenes.map((sc, idx) => (

@@ -25,7 +25,6 @@ async function main(): Promise<void> {
   const targets: ShiftTargetRepo[] = [
     { slug: 'devprashant19/express-typescript-starter', dir: resolve(rootDir, 'targets/express-typescript-starter') },
     { slug: 'devprashant19/fastify-typescript', dir: resolve(rootDir, 'targets/fastify-typescript') },
-    { slug: 'devprashant19/leetcode-clone-youtube', dir: resolve(rootDir, 'targets/leetcode-clone-youtube') },
     { slug: 'devprashant19/lyricstify', dir: resolve(rootDir, 'targets/lyricstify') },
   ].filter((t) => existsSync(t.dir));
 

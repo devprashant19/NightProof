@@ -139,52 +139,6 @@
       "updated_at": "2026-12-18T17:52:16.827Z"
     },
     {
-      "job_id": "job-ghsa-2464-fhr4-w9xw-60aa36f42935815b",
-      "shift_id": "shift-2026-12-17",
-      "repo": "devprashant19/leetcode-clone-youtube",
-      "cve_id": "GHSA-2464-fhr4-w9xw",
-      "package": "next",
-      "installed_version": "13.2.4",
-      "fixed_version": "16.4.1",
-      "stage": "STAGE_5A_PR_WAITING",
-      "cvss": 9.8,
-      "reachable": 1,
-      "reachability_status": "REACHABLE",
-      "blast_radius": 429,
-      "worktree_path": "/var/lib/nightproof/repo/targets/leetcode-clone-youtube/.worktrees/job-ghsa-2464-fhr4-w9xw-60aa36f42935815b",
-      "branch_name": "nightproof/job-ghsa-2464-fhr4-w9xw-60aa36f42935815b",
-      "pr_url": null,
-      "tirion_session_id": "tirion-job-ghsa-2464-fhr4-w9xw-60aa36f42935815b-1797534927607",
-      "repro_hash": "b0e35bcfdc0b453f47970deff9920ad1f4159bc1603449ddd363094097caf9db",
-      "stage_1_runs": 1,
-      "attempts": 1,
-      "error_message": null,
-      "updated_at": "2026-12-17T19:15:33.968Z"
-    },
-    {
-      "job_id": "job-ghsa-2xp9-vwfh-vxw4-107dec7564f59f9f",
-      "shift_id": "shift-2026-12-17",
-      "repo": "devprashant19/leetcode-clone-youtube",
-      "cve_id": "GHSA-2xp9-vwfh-vxw4",
-      "package": "next",
-      "installed_version": "13.2.4",
-      "fixed_version": "16.3.3",
-      "stage": "STAGE_5A_PR_WAITING",
-      "cvss": 9.8,
-      "reachable": 1,
-      "reachability_status": "REACHABLE",
-      "blast_radius": 429,
-      "worktree_path": "/var/lib/nightproof/repo/targets/leetcode-clone-youtube/.worktrees/job-ghsa-2xp9-vwfh-vxw4-107dec7564f59f9f",
-      "branch_name": "nightproof/job-ghsa-2xp9-vwfh-vxw4-107dec7564f59f9f",
-      "pr_url": null,
-      "tirion_session_id": "tirion-job-ghsa-2xp9-vwfh-vxw4-107dec7564f59f9f-1797521757054",
-      "repro_hash": "31ec33879e0773f062a0a91a6e3adf277d3e1d0ee12b296febeb326fee701019",
-      "stage_1_runs": 1,
-      "attempts": 1,
-      "error_message": null,
-      "updated_at": "2026-12-17T16:36:48.303Z"
-    },
-    {
       "job_id": "job-cve-2026-101902-766786c73f27fc2d",
       "shift_id": "shift-2026-12-17",
       "repo": "devprashant19/lyricstify",
@@ -942,28 +896,6 @@
       "created_at": "2026-12-17T19:15:35.075Z"
     },
     {
-      "audit_id": "vx-verify-job-ghsa-2464-fhr4-w9xw-60aa36f42935815b-1797534928900",
-      "job_id": "job-ghsa-2464-fhr4-w9xw-60aa36f42935815b",
-      "phase": "verify",
-      "rule_key": "VORTEX_VERIFY_CLEAN",
-      "severity": "INFO",
-      "file_path": "package-lock.json",
-      "auto_fixed": 1,
-      "duration_ms": 1139,
-      "created_at": "2026-12-17T19:15:28.900Z"
-    },
-    {
-      "audit_id": "vx-guide-job-ghsa-2464-fhr4-w9xw-60aa36f42935815b-1797534927601",
-      "job_id": "job-ghsa-2464-fhr4-w9xw-60aa36f42935815b",
-      "phase": "guide",
-      "rule_key": "typescript:S5604",
-      "severity": "CRITICAL",
-      "file_path": "package.json",
-      "auto_fixed": 0,
-      "duration_ms": 186,
-      "created_at": "2026-12-17T19:15:27.601Z"
-    },
-    {
       "audit_id": "vx-verify-job-cve-2026-12590-08ef679da2405dd5-1797525411253",
       "job_id": "job-cve-2026-12590-08ef679da2405dd5",
       "phase": "verify",
@@ -1006,28 +938,6 @@
       "auto_fixed": 0,
       "duration_ms": 159,
       "created_at": "2026-12-17T15:36:09.133Z"
-    },
-    {
-      "audit_id": "vx-verify-job-ghsa-2xp9-vwfh-vxw4-107dec7564f59f9f-1797521764267",
-      "job_id": "job-ghsa-2xp9-vwfh-vxw4-107dec7564f59f9f",
-      "phase": "verify",
-      "rule_key": "VORTEX_VERIFY_CLEAN",
-      "severity": "INFO",
-      "file_path": "package-lock.json",
-      "auto_fixed": 1,
-      "duration_ms": 6839,
-      "created_at": "2026-12-17T15:36:04.267Z"
-    },
-    {
-      "audit_id": "vx-guide-job-ghsa-2xp9-vwfh-vxw4-107dec7564f59f9f-1797521757050",
-      "job_id": "job-ghsa-2xp9-vwfh-vxw4-107dec7564f59f9f",
-      "phase": "guide",
-      "rule_key": "typescript:S5604",
-      "severity": "CRITICAL",
-      "file_path": "package.json",
-      "auto_fixed": 0,
-      "duration_ms": 115,
-      "created_at": "2026-12-17T15:35:57.050Z"
     }
   ],
   "forgedTools": [

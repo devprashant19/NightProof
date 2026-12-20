@@ -16,7 +16,7 @@ This document records every structural, algorithmic, operational, and UX decisio
 - **Decision:** Parse each repository's TypeScript AST once (`buildRepoAstIndex`) and trace actual import/call reachability before invoking reasoning models. Unreachable transitive advisories emit signed CycloneDX VEX 1.6 (`not_affected` / `code_not_reachable`) artifacts; ambiguous dynamic paths (`require()` / `eval()`) enter strict abstention (`INDETERMINATE_ESCALATE`) and Omega Society Debate.
 - **Rejected Alternative:** Sending all raw OSV.dev / Dependabot advisories directly to an LLM coding agent.
 - **Why Chosen:** Most JS/TS advisories sit in unreachable build scripts or unused transitive dependency subgraphs. Static pruning silences noise mathematically before spending tokens, while strict abstention prevents false negatives on dynamic code.
-- **Project Impact:** Measured `53.8%` noise reduction (`43/80` advisories converted to signed VEX 1.6 statements across target repositories on the live unattended shift; see `README.md`), yielding direct token and review savings.
+- **Project Impact:** Measured `41.7%` noise reduction (`25/60` advisories across 3 live repositories converted to signed VEX 1.6 statements on the unattended shift; see `README.md`), yielding direct token and review savings.
 
 ## ADR-003: Isolated `git worktree` Sandboxes + SHA-256 Assertion-Locked Red PoR Tests
 

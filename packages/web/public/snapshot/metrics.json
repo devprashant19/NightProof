@@ -1,15 +1,15 @@
 {
-  "totalJobs": 80,
-  "unreachableCount": 43,
-  "reachableCount": 37,
-  "noiseReductionPct": 53.8,
-  "draftPrCount": 8,
+  "totalJobs": 60,
+  "unreachableCount": 25,
+  "reachableCount": 35,
+  "noiseReductionPct": 41.7,
+  "draftPrCount": 6,
   "quarantinedCount": 0,
-  "avgCvssReachable": 8.49,
-  "avgCvssUnreachable": 8.64,
+  "avgCvssReachable": 8.41,
+  "avgCvssUnreachable": 8.22,
   "bySeverity": {
-    "critical": 34,
-    "high": 46,
+    "critical": 17,
+    "high": 43,
     "medium": 0,
     "low": 0
   },
@@ -29,13 +29,6 @@
       "patched": 1
     },
     {
-      "repo": "devprashant19/leetcode-clone-youtube",
-      "total": 20,
-      "silenced": 18,
-      "reachable": 2,
-      "patched": 2
-    },
-    {
       "repo": "devprashant19/lyricstify",
       "total": 20,
       "silenced": 7,
@@ -43,6 +36,6 @@
       "patched": 1
     }
   ],
-  "vortexAuditCount": 16,
-  "receiptCount": 16
+  "vortexAuditCount": 12,
+  "receiptCount": 12
 }

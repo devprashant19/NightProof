@@ -52,20 +52,6 @@
               }
             },
             {
-              "id": "GHSA-2464-fhr4-w9xw",
-              "name": "ReachableCVE_next",
-              "shortDescription": {
-                "text": "GHSA-2464-fhr4-w9xw in next@13.2.4 (CVSS 9.8)"
-              }
-            },
-            {
-              "id": "GHSA-2xp9-vwfh-vxw4",
-              "name": "ReachableCVE_next",
-              "shortDescription": {
-                "text": "GHSA-2xp9-vwfh-vxw4 in next@13.2.4 (CVSS 9.8)"
-              }
-            },
-            {
               "id": "CVE-2026-101902",
               "name": "ReachableCVE_axios",
               "shortDescription": {
@@ -378,44 +364,6 @@
               "physicalLocation": {
                 "artifactLocation": {
                   "uri": "devprashant19/express-typescript-starter/package.json"
-                },
-                "region": {
-                  "startLine": 1
-                }
-              }
-            }
-          ]
-        },
-        {
-          "ruleId": "GHSA-2464-fhr4-w9xw",
-          "level": "error",
-          "message": {
-            "text": "[STAGE_5A_PR_WAITING] GHSA-2464-fhr4-w9xw (next@13.2.4) -> 16.4.1"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "devprashant19/leetcode-clone-youtube/package.json"
-                },
-                "region": {
-                  "startLine": 1
-                }
-              }
-            }
-          ]
-        },
-        {
-          "ruleId": "GHSA-2xp9-vwfh-vxw4",
-          "level": "error",
-          "message": {
-            "text": "[STAGE_5A_PR_WAITING] GHSA-2xp9-vwfh-vxw4 (next@13.2.4) -> 16.3.3"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "devprashant19/leetcode-clone-youtube/package.json"
                 },
                 "region": {
                   "startLine": 1
@@ -1185,86 +1133,10 @@
           ]
         },
         {
-          "ruleId": "typescript:S5604",
-          "level": "error",
-          "message": {
-            "text": "Sonar Vortex [guide] typescript:S5604 (CRITICAL)"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package.json"
-                },
-                "region": {
-                  "startLine": 1
-                }
-              }
-            }
-          ]
-        },
-        {
-          "ruleId": "VORTEX_VERIFY_CLEAN",
-          "level": "note",
-          "message": {
-            "text": "Sonar Vortex [verify] VORTEX_VERIFY_CLEAN (INFO)"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json"
-                },
-                "region": {
-                  "startLine": 1
-                }
-              }
-            }
-          ]
-        },
-        {
           "ruleId": "VORTEX_GUIDE_OK",
           "level": "note",
           "message": {
             "text": "Sonar Vortex [guide] VORTEX_GUIDE_OK (INFO)"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package.json"
-                },
-                "region": {
-                  "startLine": 1
-                }
-              }
-            }
-          ]
-        },
-        {
-          "ruleId": "VORTEX_VERIFY_CLEAN",
-          "level": "note",
-          "message": {
-            "text": "Sonar Vortex [verify] VORTEX_VERIFY_CLEAN (INFO)"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "package-lock.json"
-                },
-                "region": {
-                  "startLine": 1
-                }
-              }
-            }
-          ]
-        },
-        {
-          "ruleId": "typescript:S5604",
-          "level": "error",
-          "message": {
-            "text": "Sonar Vortex [guide] typescript:S5604 (CRITICAL)"
           },
           "locations": [
             {

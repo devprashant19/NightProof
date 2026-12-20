@@ -15,10 +15,10 @@ export interface StoryLiveMetrics {
 }
 
 export const DEFAULT_STORY_METRICS: StoryLiveMetrics = {
-  totalAlerts: 80,
-  unreachableSilenced: 43,
-  draftPrsReady: 8,
-  receiptCount: 16,
+  totalAlerts: 60,
+  unreachableSilenced: 25,
+  draftPrsReady: 6,
+  receiptCount: 12,
   savingsPct: 30.63,
   totalEvents: 661,
   sonarConditionsOk: 6,
