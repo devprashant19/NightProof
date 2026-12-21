@@ -186,6 +186,42 @@ describe('ShiftCommander', () => {
       // Second processReachableJob short-circuits cleanly on completed STAGE_3_TIRION_PATCHED
       const again = await commander.processReachableJob(commander.db.getJob(reachableJob.job_id)!, targetDir);
       expect(again.patched).toBe(true);
+
+      // Repeated failure on another reachable job exercises task-tree decomposition, codemod forge, & saga quarantine
+      const quarantineJob = {
+        ...reachableJob,
+        job_id: 'job-quarantine-1',
+        cve_id: 'CVE-2026-QUAR',
+        stage: 'STAGE_1_MAPPED' as const,
+        fixed_version: null,
+        tirion_session_id: null,
+        worktree_path: null,
+        branch_name: null,
+      };
+      commander.db.upsertJob(quarantineJob);
+      vi.spyOn(commander.router, 'complete').mockResolvedValue({
+        text: '- Impossible upgrade cycle\n- Cannot patch lockfile',
+        provider: 'gemini',
+        model: 'gemini-2.5-flash',
+        promptTokens: 0,
+        completionTokens: 0,
+        usdCost: 0,
+        attempts: 1,
+      });
+
+      const firstFail = await commander.processReachableJob(quarantineJob, targetDir);
+      expect(firstFail.patched).toBe(false);
+      expect(commander.db.getJob('job-quarantine-1')?.stage).toBe('STAGE_5B_QUARANTINED');
+
+      // Second identical failure reason flips curiosity.recordFailure().repeated -> task tree + codemod forge
+      const secondFailJob = {
+        ...quarantineJob,
+        job_id: 'job-quarantine-2',
+        cve_id: 'CVE-2026-QUAR2',
+      };
+      commander.db.upsertJob(secondFailJob);
+      const secondFail = await commander.processReachableJob(secondFailJob, targetDir);
+      expect(secondFail.patched).toBe(false);
     } finally {
       commander.close();
       globalThis.fetch = origFetch;

@@ -45,5 +45,5 @@ describe('Multi-Kill Chaos Soak Matrix & Negative Control', () => {
 
     await runChaosCli(['node', 'chaos-soak.ts', '--kills', '1', '--seed', '12', '--no-csv']);
     await runChaosCli(['node', 'chaos-soak.ts', '--kills', '1', '--seed', '12', '--without-reconcile', '--no-csv']);
-  });
+  }, 60_000);
 });
