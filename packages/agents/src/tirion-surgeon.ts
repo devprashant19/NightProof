@@ -356,10 +356,10 @@ export async function runTirionSurgeon(params: {
     agentRole: 'TirionSurgeon',
     provider: migrationPlan.provider,
     model: migrationPlan.model,
-    promptTokens: migrationPlan.promptTokens,
-    completionTokens: migrationPlan.completionTokens,
+    promptTokens: migrationPlan.promptTokens ?? 0,
+    completionTokens: migrationPlan.completionTokens ?? 0,
     savedTokens,
-    usdCost: migrationPlan.usdCost,
+    usdCost: migrationPlan.usdCost ?? 0,
     strategiesUsed: [...TIRION_41_STRATEGIES],
   });
 
