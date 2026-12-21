@@ -43,6 +43,8 @@ describe('NightProof API Validation & Telemetry Routes', () => {
         '/api/vex/bundle',
         '/api/benchmark',
         '/api/ml',
+        '/api/ablation',
+        '/api/telemetry',
         '/api/telemetry/spans',
         '/metrics',
         '/api/memory',
@@ -193,9 +195,12 @@ describe('NightProof API Validation & Telemetry Routes', () => {
       expect(mlBody.jobPredictions.length).toBe(1);
       expect(mlBody.jobPredictions[0].priority.topDrivers.length).toBeGreaterThan(0);
 
+      const telemetryRes = await app.inject({ method: 'GET', url: '/api/telemetry' });
+      expect(telemetryRes.statusCode).toBe(200);
       const spansRes = await app.inject({ method: 'GET', url: '/api/telemetry/spans' });
       expect(spansRes.statusCode).toBe(200);
       const spansBody = JSON.parse(spansRes.body);
+      expect(JSON.parse(telemetryRes.body).otel.spanCount).toBe(spansBody.otel.spanCount);
       expect(spansBody.otel.spanCount).toBe(2);
       expect(spansBody.logSpanHours).toBeGreaterThanOrEqual(0);
       expect(spansBody.cluster.duplicateGrants).toBe(0);

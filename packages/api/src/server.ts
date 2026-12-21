@@ -131,6 +131,8 @@ export async function createNightProofApiServer(
         '',
         '## Live Machine-Readable Endpoints',
         '- GET /api/judge/verify : Real-time doctor, ledger, and shift verification status',
+        '- GET /api/ablation : 3-arm and 5-repo empirical ablation scorecard',
+        '- GET /api/telemetry : OpenTelemetry spans, stage latencies, cluster leases, and CI watch',
         '- GET /api/provenance.json : Complete run provenance and target repository metadata',
         '- GET /api/handover : 07:00 AM Night Watch Handover JSON (funnel, Draft PRs, Honest Hall of Shame)',
         '- GET /api/handover/comic.svg : Dynamic data-driven 4-panel SVG comic strip',
@@ -203,14 +205,17 @@ export async function createNightProofApiServer(
     }
   });
 
-  app.get('/api/telemetry/spans', async () => {
+  const readTelemetryPayload = async () => {
     const db = getDb();
     try {
       return await computeOtelAndScaleTelemetry(opts.rootDir, opts.runsDir, db);
     } finally {
       db.close();
     }
-  });
+  };
+
+  app.get('/api/telemetry', readTelemetryPayload);
+  app.get('/api/telemetry/spans', readTelemetryPayload);
 
   app.get('/api/state', async () => {
     const db = getDb();

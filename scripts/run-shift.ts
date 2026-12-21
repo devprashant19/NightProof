@@ -1,5 +1,5 @@
 import { existsSync, readFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { join, relative, resolve } from 'node:path';
 import { atomicWriteJsonSync, executeSagaQuarantine } from '@nightproof/core';
 import {
   ShiftCommander,
@@ -78,7 +78,11 @@ async function main(): Promise<void> {
         runDebate: true,
         maxJobsPerRepo: 20,
       });
-      targetSummaries.push({ repo: target.slug, ...scanRes });
+      const rawVexPath = typeof scanRes.vexPath === 'string' ? scanRes.vexPath : '';
+      const normalizedVexPath = rawVexPath
+        ? relative(rootDir, rawVexPath).replace(/\\/g, '/')
+        : rawVexPath;
+      targetSummaries.push({ repo: target.slug, ...scanRes, vexPath: normalizedVexPath });
     }
 
     const allJobs = commander.db.listJobs(shiftId);
@@ -263,7 +267,8 @@ async function main(): Promise<void> {
       shiftId,
       completedAt: new Date().toISOString(),
       targets: targetSummaries,
-      patchedCount,
+      patchedCount: handover.funnel.draftPrsReady,
+      patchedInRunCount: patchedCount,
       quarantinedCount,
       dreamId: dream.dreamId,
       ttsProvider: tts.provider,
