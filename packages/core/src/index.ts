@@ -15,3 +15,4 @@ export * from './effect.js';
 export * from './omega-cli.js';
 export * from './injection-guard.js';
 export * from './chaos-soak.js';
+export * from './judge-kill.js';
