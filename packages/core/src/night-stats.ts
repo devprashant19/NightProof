@@ -105,11 +105,16 @@ function analyzeJsonlFile(runsDir: string, file: string): RunLogStatsEntry {
   };
 }
 
+function hashSealedFile(absPath: string): string {
+  const normalized = readFileSync(absPath, 'utf8').replace(/\r\n/g, '\n');
+  return sha256Hex(normalized);
+}
+
 export function writeRunsSha256Sums(runsDirInput: string): { path: string; filesSealed: number } {
   const runsDir = resolve(runsDirInput);
   const files = listSealedFiles(runsDir);
   const lines = files.map((absPath) => {
-    const digest = sha256Hex(readFileSync(absPath));
+    const digest = hashSealedFile(absPath);
     const rel = relative(runsDir, absPath).replace(/\\/g, '/');
     return `${digest}  ${rel}`;
   });
@@ -147,7 +152,7 @@ export function verifyRunsSha256Sums(runsDirInput: string): NightStatsReport['su
       missing.push(relPath);
       continue;
     }
-    const actualHash = sha256Hex(readFileSync(absPath));
+    const actualHash = hashSealedFile(absPath);
     if (actualHash !== expectedHash) {
       mismatches.push(relPath);
     } else {

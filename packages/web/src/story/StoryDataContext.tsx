@@ -20,10 +20,10 @@ export const DEFAULT_STORY_METRICS: StoryLiveMetrics = {
   draftPrsReady: 6,
   receiptCount: 12,
   savingsPct: 30.63,
-  totalEvents: 661,
+  totalEvents: 993,
   sonarConditionsOk: 6,
   mlRecordsCount: 387557,
-  unattendedSpanLabel: '15.5h',
+  unattendedSpanLabel: '23.8h',
 };
 
 const StoryMetricsCtx = createContext<StoryLiveMetrics>(DEFAULT_STORY_METRICS);

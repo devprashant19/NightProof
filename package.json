@@ -25,6 +25,7 @@
     "night:stats": "tsx scripts/night-stats.ts",
     "night:seal": "tsx scripts/night-stats.ts --write-sums --verify",
     "night:verify": "tsx scripts/night-stats.ts --verify",
+    "evidence:sync": "tsx scripts/generate-evidence.ts",
     "verify:ledger": "node scripts/verify-ledger.mjs",
     "test:cheat-guards": "tsx scripts/cheat-guards.ts",
     "test:pull-the-plug": "node scripts/pull-the-plug-drill.mjs",

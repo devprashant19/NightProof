@@ -3,38 +3,45 @@
 import { ArrowSquareOut, CheckCircle, FileCode, ShieldCheck, Timer } from '@phosphor-icons/react';
 import { Spotlight } from '@/components/fx';
 
-const PROOF_ARTIFACTS = [
-  {
-    rule: 'Rule 05 · Quality Gate',
-    title: 'SonarQube Cloud Gate Passed (OK)',
-    detail: 'All 6 new-code checks green: Reliability 1, Security 1, Coverage 83.2%, Duplication 0.2%, 100% hotspots.',
-    href: 'https://sonarcloud.io/summary/new_code?id=devprashant19_NightProof',
-    badge: 'GATE OK',
-  },
-  {
-    rule: 'Rule 03 & 04 · Public Repo & CI',
-    title: 'GitHub Actions Verification Run #50470527993',
-    detail: 'TypeScript build, run-logs audit, native Omega CLI validation, Vitest V8 coverage, and SonarCloud scan on main.',
-    href: 'https://github.com/devprashant19/NightProof/actions/runs/50470527993',
-    badge: 'CI GREEN',
-  },
-  {
-    rule: 'Rule 06 · 6+ Hr Unattended Run',
-    title: '9h 47m Daemon / 15.5h Shift Telemetry (661 Events)',
-    detail: 'Systemd nightproof-worker logged 661 JSONL events across Dec 17 09:48Z to Dec 18 01:20Z into SQLite WAL.',
-    href: 'https://34.67.249.73.sslip.io/api/judge/verify',
-    badge: '661 EVENTS',
-  },
-  {
-    rule: 'Rule 07 & Evidence · ML + OTel',
-    title: 'ONNX 387,557 CVE Holdout & Live Spans JSON',
-    detail: 'Download static snapshot bundles for held-out 2025-2026 calibration, W3C OTel waterfalls, and CycloneDX VEX 1.6.',
-    href: '/snapshot/judge-verify.json',
-    badge: 'VERIFIABLE JSON',
-  },
-] as const;
-
-export function HackathonProofsGallery() {
+export function HackathonProofsGallery({
+  totalEvents = 993,
+  continuousHours = 8.22,
+  sonarCoveragePct = '90.0%',
+}: {
+  totalEvents?: number;
+  continuousHours?: number;
+  sonarCoveragePct?: string;
+} = {}) {
+  const proofArtifacts = [
+    {
+      rule: 'Rule 05 · Quality Gate',
+      title: 'SonarQube Cloud Gate Passed (OK)',
+      detail: `Reliability 1, Security 1, Overall Coverage ${sonarCoveragePct} (0 open issues), Duplication 0.0%, 100% hotspots.`,
+      href: 'https://sonarcloud.io/summary/new_code?id=devprashant19_NightProof',
+      badge: 'GATE OK',
+    },
+    {
+      rule: 'Rule 03 & 04 · Public Repo & CI',
+      title: 'GitHub Actions Node 22 & 24 Verification Matrix',
+      detail: 'TypeScript build, run-logs & SHA256SUMS seal audit, native Omega CLI validation, 12-case cheat guards, & SonarCloud scan.',
+      href: 'https://github.com/devprashant19/NightProof/actions',
+      badge: 'CI GREEN',
+    },
+    {
+      rule: 'Rule 06 · 6+ Hr Unattended Run',
+      title: `${continuousHours.toFixed(2)}h Uninterrupted Daemon / ${totalEvents.toLocaleString()} Events Sealed`,
+      detail: `Systemd nightproof-worker logged continuous 20-min heartbeats into SQLite WAL & runs/SHA256SUMS with Future AGI fiExport=200.`,
+      href: 'https://34.67.249.73.sslip.io/api/judge/verify',
+      badge: `${totalEvents.toLocaleString()} EVENTS`,
+    },
+    {
+      rule: 'Rule 07 & Evidence · ML + Ablation',
+      title: 'ONNX 387,557 CVE Holdout & 3-Arm Ablation CSV',
+      detail: 'Download static snapshot bundles for held-out 2025-2026 calibration, W3C OTel waterfalls, and CycloneDX VEX 1.6.',
+      href: '/snapshot/judge-verify.json',
+      badge: 'VERIFIABLE JSON',
+    },
+  ] as const;
   return (
     <Spotlight className="glass p-6 space-y-6">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center pb-5 border-b border-[rgba(125,211,252,0.14)]">
@@ -58,7 +65,7 @@ export function HackathonProofsGallery() {
               <FileCode size={14} /> Future AGI Omega v1.0.x
             </span>
             <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[rgba(56,189,248,0.12)] text-[#a5f3fc] border border-[rgba(56,189,248,0.3)]">
-              <Timer size={14} /> 9h 47m Unattended / 15.5h Log Verified
+              <Timer size={14} /> {continuousHours.toFixed(2)}h Uninterrupted / {totalEvents.toLocaleString()} Events Sealed
             </span>
           </div>
         </div>
@@ -73,7 +80,7 @@ export function HackathonProofsGallery() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {PROOF_ARTIFACTS.map((item) => (
+        {proofArtifacts.map((item) => (
           <a
             key={item.title}
             href={item.href}

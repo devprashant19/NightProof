@@ -45,14 +45,19 @@ npm run test:chaos-control  # Negative control (--without-reconcile -> proves du
 
 ---
 
-## 3. Sponsor & Cryptographic Checks
+## 3. Sponsor, Sealed Logs, Cheat-Guards & Ablation Checks
 
 ```bash
-npm run judge:verify   # Validates .tirion/skills, .tirion/hooks.json, run logs, & 12-entry opr-* hash ledger
-npm run verify:ledger  # Recomputes SHA-256 chain across runs/evidence/ledger.json
-npm run check:run-logs # Asserts 0 OMEGA_WORKFLOW_TOOL_JOURNAL_ABSENT violations
-npm run test:redteam   # Prompt-injection & sandbox guard suite
+npm run judge:verify     # Validates .tirion/skills, .tirion/hooks.json, run logs, & 12-entry opr-* hash ledger
+npm run night:verify     # Verifies monotonic timestamps & SHA256SUMS over all 993 committed JSONL events
+npm run test:cheat-guards # Proves 12/12 adversarial cheat-patch fixtures (skip/only/tautology/sonar-edit) behave deterministically
+npm run bench:real       # Recomputes 3-arm empirical ablation (Arm-A vs B vs C) -> results/bench-ablation.csv
+npm run verify:ledger    # Recomputes SHA-256 chain across runs/evidence/ledger.json
+npm run check:run-logs   # Asserts 0 OMEGA_WORKFLOW_TOOL_JOURNAL_ABSENT violations
+npm run test:redteam     # Prompt-injection & sandbox guard suite
 ```
+
+See [`docs/omega-map.md`](docs/omega-map.md) for every `@future-agi/omega*` symbol (by exact file & line) and [`docs/EVIDENCE.md`](docs/EVIDENCE.md) for API-generated GitHub Check Runs across all PRs.
 
 On the `Command Center` (`/command`), click **Test Unplug Impact** under **Future AGI Omega**, **Sonar Tirion**, or **SonarQube Cloud** to inspect the exact fail-closed runtime halts when any sponsor tool is removed.
 

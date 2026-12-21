@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { NightProofDb, NightProofMlEngine } from '@nightproof/core';
 import { computeBenchmarkScorecard } from '../packages/api/src/benchmark.js';
+import { computeEmpiricalAblationArms, writeAblationCsv } from '../packages/api/src/ablation.js';
 import { verifyProofLedgerFile } from '@nightproof/proof-kernel';
 
 /**
@@ -19,6 +20,16 @@ async function main(): Promise<void> {
   try {
     const ledger = verifyProofLedgerFile(ledgerPath);
     const scorecard = computeBenchmarkScorecard(db, ledger);
+    const ablationArms = computeEmpiricalAblationArms({
+      db,
+      ledger,
+      chaosCsvPath: join(rootDir, 'results', 'chaos.csv'),
+      chaosControlCsvPath: join(rootDir, 'results', 'chaos-control.csv'),
+    });
+    const ablationCsvPath = writeAblationCsv(
+      ablationArms,
+      join(rootDir, 'results', 'bench-ablation.csv'),
+    );
     const jobs = db.listJobs();
     const reachable = jobs.filter((j) => j.reachable === 1);
     const reproLocked = reachable.filter((j) => Boolean(j.repro_hash)).length;
@@ -49,6 +60,8 @@ async function main(): Promise<void> {
         breakageRocAuc: ml.evalReport.breakageModel.metrics.rocAuc,
         breakagePrAuc: ml.evalReport.breakageModel.metrics.prAuc,
       },
+      ablationCsvPath,
+      ablationArms,
     };
 
     console.log(JSON.stringify(report, null, 2));

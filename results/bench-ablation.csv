@@ -1,0 +1,4 @@
+arm,advisories_scanned,vex_silenced,noise_reduction_pct,cheat_fixtures_blocked,cheat_fixtures_total,verified_draft_prs,repeated_writes_under_kill,usd_spent,sonar_gate
+Arm-A:raw-semver-audit,60,0,0,0,11,0,4,0,UNCHECKED
+Arm-B:bare-agent-no-guards,60,0,0,0,11,6,4,0.006931,BYPASSED
+Arm-C:nightproof-full-crew,60,25,41.7,11,11,6,0,0.004813,OK
