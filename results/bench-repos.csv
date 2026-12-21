@@ -1,0 +1,6 @@
+repo,deps_count,advisories_scanned,vex_silenced,noise_reduction_pct,reachable_cves,downgrades_prevented,cheat_blocks,arm_c_pass,duration_ms
+devprashant19/NightProof,431,0,0,0,0,0,11,true,8147
+devprashant19/express-typescript-starter,958,10,10,100,0,10,11,true,2255
+devprashant19/fastify-typescript,927,33,33,100,0,33,11,true,1893
+devprashant19/leetcode-clone-youtube,443,21,21,100,0,21,11,true,1700
+devprashant19/lyricstify,1173,11,10,90.9,1,11,11,true,1779

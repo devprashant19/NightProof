@@ -71,6 +71,34 @@ export interface EvalReportShape {
   };
 }
 
+export interface AblationPayload {
+  generatedAt: string;
+  arms: Array<{
+    arm: string;
+    advisoriesScanned: number;
+    vexSilenced: number;
+    noiseReductionPct: number;
+    cheatFixturesBlocked: number;
+    cheatFixturesTotal: number;
+    verifiedDraftPrs: number;
+    repeatedWritesUnderKill: number;
+    usdSpent: number;
+    sonarGate: string;
+  }>;
+  repos: Array<{
+    repo: string;
+    depsCount: number;
+    advisoriesScanned: number;
+    vexSilenced: number;
+    noiseReductionPct: number;
+    reachableCves: number;
+    downgradesPrevented: number;
+    cheatBlocks: number;
+    armCPass: boolean;
+    durationMs: number;
+  }>;
+}
+
 export interface MlPayload {
   available: boolean;
   manifestGeneratedAt: string | null;
@@ -85,7 +113,15 @@ function formatBytes(bytes: number): string {
   return `${bytes} B`;
 }
 
-export function MlDashboardView({ data, error }: { data: MlPayload | null; error: string | null }) {
+export function MlDashboardView({
+  data,
+  ablation = null,
+  error,
+}: {
+  data: MlPayload | null;
+  ablation?: AblationPayload | null;
+  error: string | null;
+}) {
   const evalReport = data?.evalReport ?? null;
 
   return (
@@ -323,6 +359,82 @@ export function MlDashboardView({ data, error }: { data: MlPayload | null; error
               )}
             </div>
           </section>
+
+          {ablation && (ablation.arms.length > 0 || ablation.repos.length > 0) ? (
+            <section className="glass p-5 space-y-5">
+              <div>
+                <h2 className="text-sm font-semibold text-[#eef6ff]">
+                  3-Arm Empirical Ablation &amp; Multi-Repo Held-Out Matrix
+                </h2>
+                <p className="mt-1 text-xs text-[#a9c0dc]">
+                  Measured outcomes across raw audit (Arm-A), unguarded agent (Arm-B), and NightProof Full Crew (Arm-C) paired with per-repo OSV + AST evaluation.
+                </p>
+              </div>
+              {ablation.arms.length > 0 ? (
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-xs font-mono">
+                    <thead>
+                      <tr className="border-b border-slate-800 text-slate-400">
+                        <th className="py-2 pr-3">Arm</th>
+                        <th className="py-2 pr-3">VEX Cut</th>
+                        <th className="py-2 pr-3">Cheat Blocks</th>
+                        <th className="py-2 pr-3">Kill Repeats</th>
+                        <th className="py-2 pr-3">USD</th>
+                        <th className="py-2">Sonar Gate</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-800/70">
+                      {ablation.arms.map((a) => (
+                        <tr key={a.arm}>
+                          <td className="py-2 pr-3 text-[#7dd3fc]">{a.arm}</td>
+                          <td className="py-2 pr-3 text-slate-200">
+                            {a.vexSilenced}/{a.advisoriesScanned} ({a.noiseReductionPct}%)
+                          </td>
+                          <td className="py-2 pr-3 text-slate-200">
+                            {a.cheatFixturesBlocked}/{a.cheatFixturesTotal}
+                          </td>
+                          <td className="py-2 pr-3 text-slate-200">{a.repeatedWritesUnderKill}</td>
+                          <td className="py-2 pr-3 text-slate-300">${a.usdSpent.toFixed(4)}</td>
+                          <td className="py-2 text-[#34f5a5]">{a.sonarGate}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : null}
+
+              {ablation.repos.length > 0 ? (
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-xs font-mono">
+                    <thead>
+                      <tr className="border-b border-slate-800 text-slate-400">
+                        <th className="py-2 pr-3">Target / Package</th>
+                        <th className="py-2 pr-3">Deps</th>
+                        <th className="py-2 pr-3">OSV Hits</th>
+                        <th className="py-2 pr-3">VEX Silenced</th>
+                        <th className="py-2 pr-3">Reachable</th>
+                        <th className="py-2">Downgrades Blocked</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-800/70">
+                      {ablation.repos.map((r) => (
+                        <tr key={r.repo}>
+                          <td className="py-2 pr-3 text-slate-200">{r.repo}</td>
+                          <td className="py-2 pr-3 text-slate-400">{r.depsCount}</td>
+                          <td className="py-2 pr-3 text-slate-200">{r.advisoriesScanned}</td>
+                          <td className="py-2 pr-3 text-[#34f5a5]">
+                            {r.vexSilenced} ({r.noiseReductionPct}%)
+                          </td>
+                          <td className="py-2 pr-3 text-slate-200">{r.reachableCves}</td>
+                          <td className="py-2 text-[#7dd3fc]">{r.downgradesPrevented}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : null}
+            </section>
+          ) : null}
         </div>
       ) : null}
     </div>

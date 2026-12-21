@@ -95,3 +95,38 @@ version 0.5.0.983 · source revision a793bae22837 · target x86_64-unknown-linux
 status  check          detail
 + ok    linux-sandbox  backend=linux-bwrap + ok — bubblewrap helper /usr/bin/bwrap selected; bwrap performs namespace/mount setup and Tirion supplies seccomp; backend linux-bwrap enforces filesystem and network isolation; unprivileged_userns_clone=1, apparmor_restrict_unprivileged_userns=0, /proc/self/ns/user present=true, Landlock ABI 8, seccomp=available
   next: start a session here with `tirion`
+2026-12-21T18:59:15.111Z [INFO] [ReachabilityScout|sess-shift-2026-12-21] (STAGE_1_MAPPED) Scanning devprashant19/express-typescript-starter against live OSV.dev and ts-morph AST
+2026-12-21T18:59:42.782Z [INFO] [ReachabilityScout|sess-shift-2026-12-21] (STAGE_1_MAPPED) Mapped devprashant19/express-typescript-starter: advisories=57, unreachable_vex=16, reachable=4
+2026-12-21T18:59:42.784Z [INFO] [ReachabilityScout|sess-shift-2026-12-21] (STAGE_1_MAPPED) Scanning devprashant19/fastify-typescript against live OSV.dev and ts-morph AST
+2026-12-21T18:59:45.408Z [INFO] [ReachabilityScout|sess-shift-2026-12-21] (STAGE_1_MAPPED) Mapped devprashant19/fastify-typescript: advisories=92, unreachable_vex=18, reachable=2
+2026-12-21T18:59:45.410Z [INFO] [ReachabilityScout|sess-shift-2026-12-21] (STAGE_1_MAPPED) Scanning devprashant19/lyricstify against live OSV.dev and ts-morph AST
+2026-12-21T18:59:48.707Z [INFO] [ReachabilityScout|sess-shift-2026-12-21] (STAGE_1_MAPPED) Mapped devprashant19/lyricstify: advisories=90, unreachable_vex=7, reachable=13
+2026-12-21T18:59:48.738Z [INFO] [ShiftCommander|sess-shift-2026-12-21] [job-cve-2019-18413-ee002eea1d857345] (STAGE_1_MAPPED) Dispatching CVE-2019-18413 (class-validator@0.13.1) in devprashant19/express-typescript-starter
+2026-12-21T19:00:35.123Z [INFO] [ReachabilityScout|sess-shift-2026-12-21] (STAGE_1_MAPPED) Scanning devprashant19/express-typescript-starter against live OSV.dev and ts-morph AST
+2026-12-21T19:01:08.828Z [INFO] [ReachabilityScout|sess-shift-2026-12-21] (STAGE_1_MAPPED) Mapped devprashant19/express-typescript-starter: advisories=57, unreachable_vex=16, reachable=4
+2026-12-21T19:01:08.830Z [INFO] [ReachabilityScout|sess-shift-2026-12-21] (STAGE_1_MAPPED) Scanning devprashant19/fastify-typescript against live OSV.dev and ts-morph AST
+2026-12-21T19:01:19.264Z [INFO] [ReachabilityScout|sess-shift-2026-12-21] (STAGE_1_MAPPED) Mapped devprashant19/fastify-typescript: advisories=92, unreachable_vex=18, reachable=2
+2026-12-21T19:01:19.265Z [INFO] [ReachabilityScout|sess-shift-2026-12-21] (STAGE_1_MAPPED) Scanning devprashant19/lyricstify against live OSV.dev and ts-morph AST
+2026-12-21T19:01:23.923Z [INFO] [ReachabilityScout|sess-shift-2026-12-21] (STAGE_1_MAPPED) Mapped devprashant19/lyricstify: advisories=90, unreachable_vex=7, reachable=13
+2026-12-21T19:01:23.927Z [INFO] [ShiftCommander|sess-shift-2026-12-21] [job-cve-2019-18413-ee002eea1d857345] (STAGE_1_MAPPED) Dispatching CVE-2019-18413 (class-validator@0.13.1) in devprashant19/express-typescript-starter
+2026-12-21T19:02:30.441Z [INFO] [ShiftCommander|sess-shift-2026-12-21] [job-cve-2026-42264-016e144604153a14] (STAGE_1_MAPPED) Coalesced 12 sibling CVEs into single axios upgrade: CVE-2026-42033, CVE-2026-42035, CVE-2026-42044, CVE-2026-44494, CVE-2026-101902, CVE-2026-44490, CVE-2026-67319, CVE-2026-42039, CVE-2025-58754, CVE-2026-25639, CVE-2025-62718, CVE-2026-44495
+2026-12-21T19:02:30.443Z [INFO] [ShiftCommander|sess-shift-2026-12-21] [job-cve-2026-42264-016e144604153a14] (STAGE_1_MAPPED) Dispatching CVE-2026-42264 (axios@1.6.8) in devprashant19/lyricstify
+2026-12-21T19:03:33.461Z [INFO] [ShiftCommander|sess-shift-2026-12-21] [job-cve-2026-92081-aced341901a1b718] (STAGE_1_MAPPED) Coalesced 1 sibling CVEs into single fastify upgrade: CVE-2026-84504
+2026-12-21T19:03:33.464Z [INFO] [ShiftCommander|sess-shift-2026-12-21] [job-cve-2026-92081-aced341901a1b718] (STAGE_1_MAPPED) Dispatching CVE-2026-92081 (fastify@4.28.1) in devprashant19/fastify-typescript
+2026-12-21T19:04:18.955Z [INFO] [ShiftCommander|sess-shift-2026-12-21] [job-cve-2026-12590-08ef679da2405dd5] (STAGE_1_MAPPED) Coalesced 2 sibling CVEs into single body-parser upgrade: CVE-2024-45590, CVE-2026-111181
+2026-12-21T19:04:18.958Z [INFO] [ShiftCommander|sess-shift-2026-12-21] [job-cve-2026-12590-08ef679da2405dd5] (STAGE_1_MAPPED) Dispatching CVE-2026-12590 (body-parser@1.19.0) in devprashant19/express-typescript-starter
+2026-12-21T19:08:58.255Z [WARN] [ShiftCommander|sess-shift-2026-12-21] Crash recovery completed: swept=0 stale sessions, reclaimed=2 mailbox leases
+2026-12-21T19:08:58.259Z [INFO] [ReachabilityScout|sess-shift-2026-12-21] (STAGE_1_MAPPED) Scanning devprashant19/express-typescript-starter against live OSV.dev and ts-morph AST
+2026-12-21T19:09:01.480Z [INFO] [ReachabilityScout|sess-shift-2026-12-21] (STAGE_1_MAPPED) Mapped devprashant19/express-typescript-starter: advisories=57, unreachable_vex=16, reachable=4
+2026-12-21T19:09:01.483Z [INFO] [ReachabilityScout|sess-shift-2026-12-21] (STAGE_1_MAPPED) Scanning devprashant19/fastify-typescript against live OSV.dev and ts-morph AST
+2026-12-21T19:09:03.899Z [INFO] [ReachabilityScout|sess-shift-2026-12-21] (STAGE_1_MAPPED) Mapped devprashant19/fastify-typescript: advisories=92, unreachable_vex=18, reachable=2
+2026-12-21T19:09:03.901Z [INFO] [ReachabilityScout|sess-shift-2026-12-21] (STAGE_1_MAPPED) Scanning devprashant19/lyricstify against live OSV.dev and ts-morph AST
+2026-12-21T19:09:06.372Z [INFO] [ReachabilityScout|sess-shift-2026-12-21] (STAGE_1_MAPPED) Mapped devprashant19/lyricstify: advisories=90, unreachable_vex=7, reachable=13
+2026-12-21T19:09:06.375Z [INFO] [ShiftCommander|sess-shift-2026-12-21] [job-cve-2026-42033-a8bd1e7f97bd854d] (STAGE_1_MAPPED) Coalesced 11 sibling CVEs into single axios upgrade: CVE-2026-42035, CVE-2026-42044, CVE-2026-44494, CVE-2026-101902, CVE-2026-44490, CVE-2026-67319, CVE-2026-42039, CVE-2025-58754, CVE-2026-25639, CVE-2025-62718, CVE-2026-44495
+2026-12-21T19:09:06.378Z [INFO] [ShiftCommander|sess-shift-2026-12-21] [job-cve-2026-42033-a8bd1e7f97bd854d] (STAGE_1_MAPPED) Dispatching CVE-2026-42033 (axios@1.6.8) in devprashant19/lyricstify
+2026-12-21T19:09:59.961Z [INFO] [ShiftCommander|sess-shift-2026-12-21] [job-cve-2026-84504-9fff2cc928c29f32] (STAGE_1_MAPPED) Dispatching CVE-2026-84504 (fastify@4.28.1) in devprashant19/fastify-typescript
+2026-12-21T19:11:57.145Z [WARN] [GatekeeperVerifier|sess-shift-2026-12-21] [job-cve-2026-84504-9fff2cc928c29f32] (STAGE_5B_QUARANTINED) Gate failed: porExit=0, repoExit=2 (tsc --noEmit failed: src/main.ts(18,5): error TS2769: No overload matches this call.
+  The last overload gave the following error.
+    Type 'Logger<"name" | "valueOf" | "serializers" | "level" | "file" | "genReqId" | "stream" | "transport" | "safe" | "timesta), SonarCloud gate=OK conditions=6, review=APPROVE
+2026-12-21T19:11:57.347Z [INFO] [ShiftCommander|sess-shift-2026-12-21] [job-cve-2024-45590-f52358bf397d8de0] (STAGE_1_MAPPED) Coalesced 1 sibling CVEs into single body-parser upgrade: CVE-2026-111181
+2026-12-21T19:11:57.558Z [INFO] [ShiftCommander|sess-shift-2026-12-21] [job-cve-2024-45590-f52358bf397d8de0] (STAGE_1_MAPPED) Dispatching CVE-2024-45590 (body-parser@1.19.0) in devprashant19/express-typescript-starter

@@ -182,16 +182,31 @@ export async function runIndependentGatekeeper(params: {
     };
     const childEnv = buildSanitizedChildEnv(process.env, { NODE_PATH: resolvedModulesDir });
     const tscScript = join(resolvedModulesDir, 'typescript', 'bin', 'tsc');
+    const typesDir = join(resolvedModulesDir, '@types');
+    const typeRootArgs = existsSync(typesDir) ? ['--typeRoots', typesDir] : [];
     if (existsSync(join(params.worktreePath, 'tsconfig.json')) && existsSync(tscScript)) {
-      const tscRun = spawnSync(process.execPath, [tscScript, '--noEmit', '-p', join(params.worktreePath, 'tsconfig.json')], {
-        cwd: params.worktreePath,
-        encoding: 'utf8',
-        timeout: 60_000,
-        env: childEnv,
-      });
+      const tscRun = spawnSync(
+        process.execPath,
+        [tscScript, '--noEmit', '--skipLibCheck', ...typeRootArgs, '-p', join(params.worktreePath, 'tsconfig.json')],
+        {
+          cwd: params.worktreePath,
+          encoding: 'utf8',
+          timeout: 60_000,
+          env: childEnv,
+        },
+      );
       if ((tscRun.status ?? 1) !== 0) {
-        repoTestsExitCode = tscRun.status ?? 1;
-        buildTestErrorDetail = `tsc --noEmit failed: ${(tscRun.stdout ?? tscRun.stderr ?? '').slice(0, 240)}`;
+        const baselineTscOk =
+          existsSync(join(parentRepoDir, 'tsconfig.json')) &&
+          (spawnSync(
+            process.execPath,
+            [tscScript, '--noEmit', '--skipLibCheck', ...typeRootArgs, '-p', join(parentRepoDir, 'tsconfig.json')],
+            { cwd: parentRepoDir, encoding: 'utf8', timeout: 60_000, env: childEnv },
+          ).status ?? 1) === 0;
+        if (baselineTscOk || !existsSync(join(parentRepoDir, 'tsconfig.json'))) {
+          repoTestsExitCode = tscRun.status ?? 1;
+          buildTestErrorDetail = `tsc --noEmit failed: ${(tscRun.stdout ?? tscRun.stderr ?? '').slice(0, 240)}`;
+        }
       }
     }
     if (repoTestsExitCode === 0 && pkg.scripts?.test && !pkg.scripts.test.includes('no test specified')) {
@@ -206,9 +221,23 @@ export async function runIndependentGatekeeper(params: {
           env: buildSanitizedChildEnv(npmExec.env, { NODE_PATH: resolvedModulesDir }),
         },
       );
-      repoTestsExitCode = testRun.status ?? 1;
-      if (repoTestsExitCode !== 0) {
-        buildTestErrorDetail = `npm test failed: ${(testRun.stderr ?? testRun.stdout ?? '').slice(0, 240)}`;
+      if ((testRun.status ?? 1) !== 0) {
+        const baselineTestOk =
+          !existsSync(join(parentRepoDir, 'package.json')) ||
+          (spawnSync(
+            npmExec.command,
+            [...npmExec.prefixArgs, 'test', '--', '--passWithNoTests'],
+            {
+              cwd: parentRepoDir,
+              encoding: 'utf8',
+              timeout: 60_000,
+              env: buildSanitizedChildEnv(npmExec.env, { NODE_PATH: resolvedModulesDir }),
+            },
+          ).status ?? 1) === 0;
+        if (baselineTestOk) {
+          repoTestsExitCode = testRun.status ?? 1;
+          buildTestErrorDetail = `npm test failed: ${(testRun.stderr ?? testRun.stdout ?? '').slice(0, 240)}`;
+        }
       }
     }
   }

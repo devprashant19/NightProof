@@ -1,22 +1,22 @@
 {
-  "generatedAt": "2026-12-21T15:36:40.077Z",
+  "generatedAt": "2026-12-21T19:20:06.560Z",
   "shift": {
-    "shift_id": "shift-2026-12-17",
-    "started_at": "2026-12-17T15:32:47.397Z",
-    "ended_at": "2026-12-17T19:16:48.502Z",
+    "shift_id": "shift-2026-12-21",
+    "started_at": "2026-12-21T19:00:35.121Z",
+    "ended_at": "2026-12-21T19:13:18.423Z",
     "status": "completed",
     "crash_count": 1,
     "recovered_count": 1,
-    "total_usd": 0.004813,
+    "total_usd": 0.006628,
     "max_run_usd": 8,
-    "token_savings_pct": 30.63
+    "token_savings_pct": 23.56
   },
   "funnel": {
     "totalAlerts": 60,
-    "unreachableSilenced": 25,
-    "reachableOrEscalated": 35,
-    "draftPrsReady": 6,
-    "quarantinedCount": 0
+    "unreachableSilenced": 41,
+    "reachableOrEscalated": 19,
+    "draftPrsReady": 3,
+    "quarantinedCount": 1
   },
   "greenPrs": [
     {
@@ -25,39 +25,11 @@
       "cveId": "CVE-2026-12590",
       "packageName": "body-parser",
       "cvss": 7.9,
-      "prUrl": "https://github.com/devprashant19/express-typescript-starter/pull/4",
+      "prUrl": "https://github.com/devprashant19/express-typescript-starter/pull/6",
       "branchName": "nightproof/job-cve-2026-12590-08ef679da2405dd5",
       "receiptIds": [
-        "opr-7f31d046056887af",
-        "opr-74ae63f569c6a80c"
-      ],
-      "approvalStatus": "waiting"
-    },
-    {
-      "jobId": "job-cve-2026-111181-f2c5f6cedab806b0",
-      "repo": "devprashant19/express-typescript-starter",
-      "cveId": "CVE-2026-111181",
-      "packageName": "body-parser",
-      "cvss": 7.9,
-      "prUrl": "https://github.com/devprashant19/express-typescript-starter/pull/3",
-      "branchName": "nightproof/job-cve-2026-111181-f2c5f6cedab806b0",
-      "receiptIds": [
-        "opr-7a1d00b70c553a98",
-        "opr-0420aab1beeeff0b"
-      ],
-      "approvalStatus": "waiting"
-    },
-    {
-      "jobId": "job-cve-2024-45590-f52358bf397d8de0",
-      "repo": "devprashant19/express-typescript-starter",
-      "cveId": "CVE-2024-45590",
-      "packageName": "body-parser",
-      "cvss": 7.9,
-      "prUrl": "https://github.com/devprashant19/express-typescript-starter/pull/2",
-      "branchName": "nightproof/job-cve-2024-45590-f52358bf397d8de0",
-      "receiptIds": [
-        "opr-ce7a1547738f28f3",
-        "opr-f2d849b309110b67"
+        "opr-661f38da55edd68c",
+        "opr-3be8a0214fb27d7e"
       ],
       "approvalStatus": "waiting"
     },
@@ -67,25 +39,11 @@
       "cveId": "CVE-2026-42264",
       "packageName": "axios",
       "cvss": 9,
-      "prUrl": "https://github.com/devprashant19/lyricstify/pull/2",
+      "prUrl": "https://github.com/devprashant19/lyricstify/pull/3",
       "branchName": "nightproof/job-cve-2026-42264-016e144604153a14",
       "receiptIds": [
-        "opr-30981ed766ec6646",
-        "opr-686f8d9584dcc642"
-      ],
-      "approvalStatus": "waiting"
-    },
-    {
-      "jobId": "job-cve-2026-92081-aced341901a1b718",
-      "repo": "devprashant19/fastify-typescript",
-      "cveId": "CVE-2026-92081",
-      "packageName": "fastify",
-      "cvss": 9,
-      "prUrl": "https://github.com/devprashant19/fastify-typescript/pull/1",
-      "branchName": "nightproof/job-cve-2026-92081-aced341901a1b718",
-      "receiptIds": [
-        "opr-ca4dd445e5c4341d",
-        "opr-94ff8336e0b6b3e8"
+        "opr-a443e495e00d6d16",
+        "opr-21d713a192d4f095"
       ],
       "approvalStatus": "waiting"
     },
@@ -95,19 +53,29 @@
       "cveId": "CVE-2019-18413",
       "packageName": "class-validator",
       "cvss": 9.8,
-      "prUrl": "https://github.com/devprashant19/express-typescript-starter/pull/1",
+      "prUrl": "https://github.com/devprashant19/express-typescript-starter/pull/5",
       "branchName": "nightproof/job-cve-2019-18413-ee002eea1d857345",
       "receiptIds": [
-        "opr-de03d379220e75ae",
-        "opr-38ccb2a5bc89c54b"
+        "opr-a2138b2bf873abc6",
+        "opr-457cb745f9b12bf1"
       ],
       "approvalStatus": "waiting"
     }
   ],
-  "hallOfShame": [],
-  "vortexBlockedCount": 4,
+  "hallOfShame": [
+    {
+      "jobId": "job-cve-2026-84504-9fff2cc928c29f32",
+      "repo": "devprashant19/fastify-typescript",
+      "cveId": "CVE-2026-84504",
+      "packageName": "fastify",
+      "reason": "Gate failed: porExit=0, repoExit=2 (tsc --noEmit failed: src/main.ts(18,5): error TS2769: No overload matches this call.\r\n  The last overload gave the following error.\r\n    Type 'Logger<\"name\" | \"valueOf\" | \"serializers\" | \"level\" | \"file\" | \"genReqId\" | \"stream\" | \"transport\" | \"safe\" | \"timesta), SonarCloud gate=OK conditions=6, review=APPROVE",
+      "vortexFindings": 1,
+      "updatedAt": "2026-12-21T19:11:56.743Z"
+    }
+  ],
+  "vortexBlockedCount": 6,
   "receiptCount": 12,
-  "briefingScript": "Good morning. Here is your 07:00 AM NightProof security watch briefing. Overnight, ReachabilityScout scanned 60 real CVE advisories across your repositories. Static AST call-graph tracing proved 25 transitive alerts unreachable and sealed them with signed CycloneDX VEX documents. For the 35 reachable vulnerabilities, ReproArchitect locked failing exploitability tests and TirionSurgeon ran inside sandboxed worktrees under Sonar Vortex. Your worker survived 1 hard crash recovery drills with zero repeated steps. By 7 AM, 6 Draft PRs passed independent Proof Kernel validation with 12 cryptographic receipts, while 0 complex upgrades were honestly quarantined for review. Total shift spend was $0.00 with 31 percent token savings. Your approval wait nodes are ready.",
+  "briefingScript": "Good morning. Here is your 07:00 AM NightProof security watch briefing. Overnight, ReachabilityScout scanned 60 real CVE advisories across your repositories. Static AST call-graph tracing proved 41 transitive alerts unreachable and sealed them with signed CycloneDX VEX documents. For the 19 reachable vulnerabilities, ReproArchitect locked failing exploitability tests and TirionSurgeon ran inside sandboxed worktrees under Sonar Vortex. Your worker survived 1 hard crash recovery drills with zero repeated steps. By 7 AM, 3 Draft PRs passed independent Proof Kernel validation with 12 cryptographic receipts, while 1 complex upgrades were honestly quarantined for review. Total shift spend was $0.0066 with 24 percent token savings. Your approval wait nodes are ready.",
   "comicUrl": "/snapshot/handover-comic.svg",
   "audioUrl": "/snapshot/handover-briefing.wav"
 }

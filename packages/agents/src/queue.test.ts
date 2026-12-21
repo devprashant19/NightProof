@@ -52,5 +52,13 @@ describe('FairCveQueue', () => {
     const dedup = deduplicateBatchByRepoPackage([c1, c2]);
     expect(dedup.primaryJobs.map((j) => j.job_id)).toEqual(['c1']);
     expect(dedup.siblingCvesByJob.get('c1')).toEqual(['CVE-2026-2']);
+
+    const alreadyParked = makeJob({
+      job_id: 'c0',
+      repo: 'devprashant19/a',
+      package: 'axios',
+      stage: 'STAGE_5A_PR_WAITING',
+    });
+    expect(deduplicateBatchByRepoPackage([c1, c2], [alreadyParked]).primaryJobs).toHaveLength(0);
   });
 });

@@ -10,6 +10,7 @@ vi.mock('next/navigation', () => ({
 import { BenchmarkScorecard, type BenchmarkPayload } from './BenchmarkScorecard.js';
 import { GlossaryBar } from './GlossaryBar.js';
 import { HandoverView, type HandoverPayload } from './HandoverView.js';
+import { MlDashboardView, type AblationPayload, type MlPayload } from './MlDashboardView.js';
 import { ReachabilityView, type ReachabilityMetrics, type ReachabilityPayload } from './ReachabilityView.js';
 import { ReceiptInspector } from './ReceiptInspector.js';
 import { SponsorSymbiosisBar } from './SponsorSymbiosisBar.js';
@@ -156,5 +157,11 @@ describe('NightProof Extracted Page Views & Interactive Controls', () => {
     expect(governanceHtml).toContain('Capability Matrix');
     expect(memoryHtml).toContain('omega-memory');
     expect(resilienceHtml).toContain('Crash Recovery');
+
+    const mlData = loadSnap<MlPayload>('ml.json');
+    const ablationData = loadSnap<AblationPayload>('ablation.json');
+    const mlHtml = renderToStaticMarkup(<MlDashboardView data={mlData} ablation={ablationData} error={null} />);
+    expect(mlHtml).toContain('3-Arm Empirical Ablation');
+    expect(mlHtml).toContain('Arm-C:nightproof-full-crew');
   });
 });

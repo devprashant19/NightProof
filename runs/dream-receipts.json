@@ -1224,6 +1224,1564 @@
         "tombstonedRecordIds": [],
         "purgedRecordIds": []
       }
+    },
+    {
+      "protocol": "omega-memory-dreaming/v1",
+      "dreamId": "dream_ea18e0dd-c42d-41a1-ac02-ebf60462b915",
+      "status": "applied",
+      "dryRun": false,
+      "applied": true,
+      "reversible": true,
+      "trigger": "manual",
+      "actorId": "nightproof-dream-daemon",
+      "startedAt": "2026-12-21T19:05:11.407Z",
+      "finishedAt": "2026-12-21T19:05:11.429Z",
+      "durationMs": 22,
+      "budget": {
+        "maxCostUsd": 0.25,
+        "maxTokens": 64000,
+        "exhausted": false
+      },
+      "metrics": {
+        "beforeRecordCount": 10,
+        "afterRecordCount": 10,
+        "beforeTokenEstimate": 399,
+        "afterTokenEstimate": 399,
+        "episodesMerged": 0,
+        "abstractionsCreated": 0,
+        "conflictsDetected": 0,
+        "conflictsResolved": 0,
+        "conflictsFlagged": 0,
+        "echoesDemoted": 0,
+        "reweightedRecords": 0,
+        "lessonsSynthesized": 0,
+        "recordsPruned": 0,
+        "decayedEvicted": 0,
+        "expiredPurged": 0,
+        "duplicatesPruned": 0,
+        "eventLogCompacted": 0,
+        "tokensReclaimed": 0,
+        "tokensUsed": 0,
+        "costUsd": 0,
+        "estimatedTokens": 0,
+        "estimatedCostUsd": 0
+      },
+      "phases": [
+        {
+          "phase": 1,
+          "name": "Slow-Wave Replay & Abstraction",
+          "status": "completed",
+          "durationMs": 0,
+          "tokensUsed": 0,
+          "costUsd": 0,
+          "estimatedTokens": 0,
+          "estimatedCostUsd": 0,
+          "detail": "Merged 0 episodic record(s) into 0 semantic summary record(s)."
+        },
+        {
+          "phase": 2,
+          "name": "REM Contradiction & Echo Reconciliation",
+          "status": "completed",
+          "durationMs": 11,
+          "tokensUsed": 0,
+          "costUsd": 0,
+          "estimatedTokens": 0,
+          "estimatedCostUsd": 0,
+          "detail": "Resolved 0 conflict(s), flagged 0, demoted 0 echo(es), reweighted 0 record(s)."
+        },
+        {
+          "phase": 3,
+          "name": "Cross-Session Pattern & Lesson Synthesis",
+          "status": "completed",
+          "durationMs": 1,
+          "tokensUsed": 0,
+          "costUsd": 0,
+          "estimatedTokens": 0,
+          "estimatedCostUsd": 0,
+          "detail": "Synthesized 0 cross-session lesson(s) across recurring patterns."
+        },
+        {
+          "phase": 4,
+          "name": "Synaptic Pruning, Compaction & Reversible Receipt",
+          "status": "completed",
+          "durationMs": 1,
+          "tokensUsed": 0,
+          "costUsd": 0,
+          "estimatedTokens": 0,
+          "estimatedCostUsd": 0,
+          "detail": "Pruned 0 record(s) (decay=0, expired=0, duplicates=0, compacted=0)."
+        }
+      ],
+      "abstractions": [],
+      "resolvedConflicts": [],
+      "flaggedConflicts": [],
+      "demotedEchoes": [],
+      "lessons": [],
+      "diff": [],
+      "undo": {
+        "capturedAt": "2026-12-21T19:05:11.407Z",
+        "priorStateSha256": "bcb9165d96a6c3e351afd5c3be6924f190d0fa85e330d7130573c0265f6e177f",
+        "priorBundle": {
+          "id": "memb_8ae13d610116237984c2682e48475cedce40720cca96b0ec427d9d5af668600c",
+          "fingerprint": "8ae13d610116237984c2682e48475cedce40720cca96b0ec427d9d5af668600c",
+          "fingerprintVersion": "sha256-v2",
+          "exportedAt": "2026-12-21T19:05:11.415Z",
+          "snapshot": {
+            "id": "memv_8d14090e",
+            "fingerprint": "8d14090e",
+            "label": "pre-dream:dream_ea18e0dd-c42d-41a1-ac02-ebf60462b915",
+            "generatedAt": "2026-12-21T19:05:11.410Z",
+            "records": [
+              {
+                "kind": "record",
+                "id": "mem_42727b2a-ce6e-4940-b208-576ca60b97ea",
+                "updatedAt": "2026-12-21T19:00:34.268Z",
+                "fingerprint": "55ff75e7",
+                "metadata": {
+                  "scope": "global",
+                  "kind": "procedural",
+                  "tags": [
+                    "nightproof",
+                    "devprashant19/leetcode-clone-youtube",
+                    "GHSA-2xp9-vwfh-vxw4"
+                  ]
+                }
+              },
+              {
+                "kind": "record",
+                "id": "mem_04289506-f6a1-44f8-8c29-b30df0c366d6",
+                "updatedAt": "2026-12-21T19:00:34.431Z",
+                "fingerprint": "efd2049a",
+                "metadata": {
+                  "scope": "global",
+                  "kind": "procedural",
+                  "tags": [
+                    "nightproof",
+                    "devprashant19/express-typescript-starter",
+                    "CVE-2019-18413"
+                  ]
+                }
+              },
+              {
+                "kind": "record",
+                "id": "mem_243e9291-ed0c-445b-ab9f-947ee67694de",
+                "updatedAt": "2026-12-21T19:00:34.582Z",
+                "fingerprint": "35a373c0",
+                "metadata": {
+                  "scope": "global",
+                  "kind": "procedural",
+                  "tags": [
+                    "nightproof",
+                    "devprashant19/lyricstify",
+                    "CVE-2026-42264"
+                  ]
+                }
+              },
+              {
+                "kind": "record",
+                "id": "mem_d6680f25-30a5-4e74-a936-6ff074cf53e8",
+                "updatedAt": "2026-12-21T19:00:34.584Z",
+                "fingerprint": "081b5ce5",
+                "metadata": {
+                  "scope": "global",
+                  "kind": "procedural",
+                  "tags": [
+                    "nightproof",
+                    "devprashant19/fastify-typescript",
+                    "CVE-2026-92081"
+                  ]
+                }
+              },
+              {
+                "kind": "record",
+                "id": "mem_c29d1857-b498-4dbb-be8d-7ffffb795fbe",
+                "updatedAt": "2026-12-21T19:00:34.584Z",
+                "fingerprint": "e314e82e",
+                "metadata": {
+                  "scope": "global",
+                  "kind": "procedural",
+                  "tags": [
+                    "nightproof",
+                    "devprashant19/leetcode-clone-youtube",
+                    "GHSA-2464-fhr4-w9xw"
+                  ]
+                }
+              },
+              {
+                "kind": "record",
+                "id": "mem_d3a48817-6fab-4681-81cc-b0d25a29c954",
+                "updatedAt": "2026-12-21T19:00:34.585Z",
+                "fingerprint": "4aab0da5",
+                "metadata": {
+                  "scope": "global",
+                  "kind": "procedural",
+                  "tags": [
+                    "nightproof",
+                    "devprashant19/lyricstify",
+                    "CVE-2026-42033"
+                  ]
+                }
+              },
+              {
+                "kind": "record",
+                "id": "mem_dee4422d-4bae-45d1-90b9-d69e87b41192",
+                "updatedAt": "2026-12-21T19:02:30.186Z",
+                "fingerprint": "d72d9597",
+                "metadata": {
+                  "scope": "global",
+                  "kind": "procedural",
+                  "tags": [
+                    "nightproof",
+                    "devprashant19/express-typescript-starter",
+                    "CVE-2019-18413"
+                  ]
+                }
+              },
+              {
+                "kind": "record",
+                "id": "mem_65faaf7d-90f0-4e19-b61b-7adfbffb4296",
+                "updatedAt": "2026-12-21T19:03:33.288Z",
+                "fingerprint": "6186840e",
+                "metadata": {
+                  "scope": "global",
+                  "kind": "procedural",
+                  "tags": [
+                    "nightproof",
+                    "devprashant19/lyricstify",
+                    "CVE-2026-42264"
+                  ]
+                }
+              },
+              {
+                "kind": "record",
+                "id": "mem_20af0ce0-ba13-4cb8-8884-89db871a5f34",
+                "updatedAt": "2026-12-21T19:04:18.950Z",
+                "fingerprint": "c4a6a899",
+                "metadata": {
+                  "scope": "global",
+                  "kind": "procedural",
+                  "tags": [
+                    "nightproof",
+                    "devprashant19/fastify-typescript",
+                    "CVE-2026-92081"
+                  ]
+                }
+              },
+              {
+                "kind": "record",
+                "id": "mem_146991ad-1c6c-4d58-a45c-23b05d5421c2",
+                "updatedAt": "2026-12-21T19:05:11.175Z",
+                "fingerprint": "ba611a9e",
+                "metadata": {
+                  "scope": "global",
+                  "kind": "procedural",
+                  "tags": [
+                    "nightproof",
+                    "devprashant19/express-typescript-starter",
+                    "CVE-2026-12590"
+                  ]
+                }
+              }
+            ],
+            "blocks": [],
+            "operationsThrough": "memop_0c703cea-9139-4484-b390-d0454eaff686",
+            "stats": {
+              "records": 10,
+              "blocks": 0,
+              "operations": 10
+            }
+          },
+          "records": [
+            {
+              "scope": "global",
+              "kind": "procedural",
+              "content": "Verified upgrade next@13.2.4->16.3.3 with receipts opr-c1e8027500e2e96d, opr-30aba08b63dec3b9",
+              "importance": 0.9,
+              "tags": [
+                "nightproof",
+                "devprashant19/leetcode-clone-youtube",
+                "GHSA-2xp9-vwfh-vxw4"
+              ],
+              "metadata": {
+                "repo": "devprashant19/leetcode-clone-youtube",
+                "cveId": "GHSA-2xp9-vwfh-vxw4",
+                "expiresAt": "2027-01-16T09:51:28.343Z",
+                "source": {
+                  "timestamp": "2026-12-17T09:51:28.343Z"
+                }
+              },
+              "id": "mem_42727b2a-ce6e-4940-b208-576ca60b97ea",
+              "createdAt": "2026-12-21T19:00:34.268Z",
+              "updatedAt": "2026-12-21T19:00:34.268Z"
+            },
+            {
+              "scope": "global",
+              "kind": "procedural",
+              "content": "Verified upgrade class-validator@0.13.1->0.14.0 with receipts opr-5cb5c28801fd5538, opr-ce5c8ff5766db70e",
+              "importance": 0.9,
+              "tags": [
+                "nightproof",
+                "devprashant19/express-typescript-starter",
+                "CVE-2019-18413"
+              ],
+              "metadata": {
+                "repo": "devprashant19/express-typescript-starter",
+                "cveId": "CVE-2019-18413",
+                "expiresAt": "2027-01-16T09:51:48.415Z",
+                "source": {
+                  "timestamp": "2026-12-17T09:51:48.415Z"
+                }
+              },
+              "id": "mem_04289506-f6a1-44f8-8c29-b30df0c366d6",
+              "createdAt": "2026-12-21T19:00:34.431Z",
+              "updatedAt": "2026-12-21T19:00:34.431Z"
+            },
+            {
+              "scope": "global",
+              "kind": "procedural",
+              "content": "Verified upgrade axios@1.6.8->1.15.2 with receipts opr-fd3e88decd7c4b46, opr-46c10f7df8be3c5e",
+              "importance": 0.9,
+              "tags": [
+                "nightproof",
+                "devprashant19/lyricstify",
+                "CVE-2026-42264"
+              ],
+              "metadata": {
+                "repo": "devprashant19/lyricstify",
+                "cveId": "CVE-2026-42264",
+                "expiresAt": "2027-01-16T09:52:01.871Z",
+                "source": {
+                  "timestamp": "2026-12-17T09:52:01.871Z"
+                }
+              },
+              "id": "mem_243e9291-ed0c-445b-ab9f-947ee67694de",
+              "createdAt": "2026-12-21T19:00:34.582Z",
+              "updatedAt": "2026-12-21T19:00:34.582Z"
+            },
+            {
+              "scope": "global",
+              "kind": "procedural",
+              "content": "Verified upgrade fastify@4.28.1->5.12.5 with receipts opr-b1f074793632d030, opr-9a16efc7eeba4453",
+              "importance": 0.9,
+              "tags": [
+                "nightproof",
+                "devprashant19/fastify-typescript",
+                "CVE-2026-92081"
+              ],
+              "metadata": {
+                "repo": "devprashant19/fastify-typescript",
+                "cveId": "CVE-2026-92081",
+                "expiresAt": "2027-01-16T09:52:17.133Z",
+                "source": {
+                  "timestamp": "2026-12-17T09:52:17.133Z"
+                }
+              },
+              "id": "mem_d6680f25-30a5-4e74-a936-6ff074cf53e8",
+              "createdAt": "2026-12-21T19:00:34.584Z",
+              "updatedAt": "2026-12-21T19:00:34.584Z"
+            },
+            {
+              "scope": "global",
+              "kind": "procedural",
+              "content": "Verified upgrade next@13.2.4->16.4.1 with receipts opr-c4a7ceef5d500b78, opr-e6e7a6fa83152076",
+              "importance": 0.9,
+              "tags": [
+                "nightproof",
+                "devprashant19/leetcode-clone-youtube",
+                "GHSA-2464-fhr4-w9xw"
+              ],
+              "metadata": {
+                "repo": "devprashant19/leetcode-clone-youtube",
+                "cveId": "GHSA-2464-fhr4-w9xw",
+                "expiresAt": "2027-01-16T10:35:22.740Z",
+                "source": {
+                  "timestamp": "2026-12-17T10:35:22.740Z"
+                }
+              },
+              "id": "mem_c29d1857-b498-4dbb-be8d-7ffffb795fbe",
+              "createdAt": "2026-12-21T19:00:34.584Z",
+              "updatedAt": "2026-12-21T19:00:34.584Z"
+            },
+            {
+              "scope": "global",
+              "kind": "procedural",
+              "content": "Verified upgrade axios@1.6.8->0.31.1 with receipts opr-d4b66131441acc9b, opr-648997581a34f2ef",
+              "importance": 0.9,
+              "tags": [
+                "nightproof",
+                "devprashant19/lyricstify",
+                "CVE-2026-42033"
+              ],
+              "metadata": {
+                "repo": "devprashant19/lyricstify",
+                "cveId": "CVE-2026-42033",
+                "expiresAt": "2027-01-16T10:35:34.249Z",
+                "source": {
+                  "timestamp": "2026-12-17T10:35:34.249Z"
+                }
+              },
+              "id": "mem_d3a48817-6fab-4681-81cc-b0d25a29c954",
+              "createdAt": "2026-12-21T19:00:34.585Z",
+              "updatedAt": "2026-12-21T19:00:34.585Z"
+            },
+            {
+              "scope": "global",
+              "kind": "procedural",
+              "content": "Verified upgrade class-validator@0.13.1->0.14.0 with receipts opr-a2138b2bf873abc6, opr-457cb745f9b12bf1",
+              "importance": 0.9,
+              "tags": [
+                "nightproof",
+                "devprashant19/express-typescript-starter",
+                "CVE-2019-18413"
+              ],
+              "metadata": {
+                "repo": "devprashant19/express-typescript-starter",
+                "cveId": "CVE-2019-18413",
+                "expiresAt": "2027-01-20T19:02:30.186Z",
+                "source": {
+                  "timestamp": "2026-12-21T19:02:30.186Z"
+                }
+              },
+              "id": "mem_dee4422d-4bae-45d1-90b9-d69e87b41192",
+              "createdAt": "2026-12-21T19:02:30.186Z",
+              "updatedAt": "2026-12-21T19:02:30.186Z"
+            },
+            {
+              "scope": "global",
+              "kind": "procedural",
+              "content": "Verified upgrade axios@1.6.8->1.15.2 with receipts opr-a443e495e00d6d16, opr-21d713a192d4f095",
+              "importance": 0.9,
+              "tags": [
+                "nightproof",
+                "devprashant19/lyricstify",
+                "CVE-2026-42264"
+              ],
+              "metadata": {
+                "repo": "devprashant19/lyricstify",
+                "cveId": "CVE-2026-42264",
+                "expiresAt": "2027-01-20T19:03:33.288Z",
+                "source": {
+                  "timestamp": "2026-12-21T19:03:33.288Z"
+                }
+              },
+              "id": "mem_65faaf7d-90f0-4e19-b61b-7adfbffb4296",
+              "createdAt": "2026-12-21T19:03:33.288Z",
+              "updatedAt": "2026-12-21T19:03:33.288Z"
+            },
+            {
+              "scope": "global",
+              "kind": "procedural",
+              "content": "Verified upgrade fastify@4.28.1->5.12.5 with receipts opr-8838ffb0e0d85afd, opr-1c068f614daf2657",
+              "importance": 0.9,
+              "tags": [
+                "nightproof",
+                "devprashant19/fastify-typescript",
+                "CVE-2026-92081"
+              ],
+              "metadata": {
+                "repo": "devprashant19/fastify-typescript",
+                "cveId": "CVE-2026-92081",
+                "expiresAt": "2027-01-20T19:04:18.949Z",
+                "source": {
+                  "timestamp": "2026-12-21T19:04:18.949Z"
+                }
+              },
+              "id": "mem_20af0ce0-ba13-4cb8-8884-89db871a5f34",
+              "createdAt": "2026-12-21T19:04:18.950Z",
+              "updatedAt": "2026-12-21T19:04:18.950Z"
+            },
+            {
+              "scope": "global",
+              "kind": "procedural",
+              "content": "Verified upgrade body-parser@1.19.0->1.20.6 with receipts opr-661f38da55edd68c, opr-3be8a0214fb27d7e",
+              "importance": 0.9,
+              "tags": [
+                "nightproof",
+                "devprashant19/express-typescript-starter",
+                "CVE-2026-12590"
+              ],
+              "metadata": {
+                "repo": "devprashant19/express-typescript-starter",
+                "cveId": "CVE-2026-12590",
+                "expiresAt": "2027-01-20T19:05:11.175Z",
+                "source": {
+                  "timestamp": "2026-12-21T19:05:11.175Z"
+                }
+              },
+              "id": "mem_146991ad-1c6c-4d58-a45c-23b05d5421c2",
+              "createdAt": "2026-12-21T19:05:11.175Z",
+              "updatedAt": "2026-12-21T19:05:11.175Z"
+            }
+          ],
+          "blocks": [],
+          "links": [],
+          "operations": []
+        },
+        "priorRecords": [
+          {
+            "scope": "global",
+            "kind": "procedural",
+            "content": "Verified upgrade next@13.2.4->16.3.3 with receipts opr-c1e8027500e2e96d, opr-30aba08b63dec3b9",
+            "importance": 0.9,
+            "tags": [
+              "nightproof",
+              "devprashant19/leetcode-clone-youtube",
+              "GHSA-2xp9-vwfh-vxw4"
+            ],
+            "metadata": {
+              "repo": "devprashant19/leetcode-clone-youtube",
+              "cveId": "GHSA-2xp9-vwfh-vxw4",
+              "expiresAt": "2027-01-16T09:51:28.343Z",
+              "source": {
+                "timestamp": "2026-12-17T09:51:28.343Z"
+              }
+            },
+            "id": "mem_42727b2a-ce6e-4940-b208-576ca60b97ea",
+            "createdAt": "2026-12-21T19:00:34.268Z",
+            "updatedAt": "2026-12-21T19:00:34.268Z"
+          },
+          {
+            "scope": "global",
+            "kind": "procedural",
+            "content": "Verified upgrade class-validator@0.13.1->0.14.0 with receipts opr-5cb5c28801fd5538, opr-ce5c8ff5766db70e",
+            "importance": 0.9,
+            "tags": [
+              "nightproof",
+              "devprashant19/express-typescript-starter",
+              "CVE-2019-18413"
+            ],
+            "metadata": {
+              "repo": "devprashant19/express-typescript-starter",
+              "cveId": "CVE-2019-18413",
+              "expiresAt": "2027-01-16T09:51:48.415Z",
+              "source": {
+                "timestamp": "2026-12-17T09:51:48.415Z"
+              }
+            },
+            "id": "mem_04289506-f6a1-44f8-8c29-b30df0c366d6",
+            "createdAt": "2026-12-21T19:00:34.431Z",
+            "updatedAt": "2026-12-21T19:00:34.431Z"
+          },
+          {
+            "scope": "global",
+            "kind": "procedural",
+            "content": "Verified upgrade axios@1.6.8->1.15.2 with receipts opr-fd3e88decd7c4b46, opr-46c10f7df8be3c5e",
+            "importance": 0.9,
+            "tags": [
+              "nightproof",
+              "devprashant19/lyricstify",
+              "CVE-2026-42264"
+            ],
+            "metadata": {
+              "repo": "devprashant19/lyricstify",
+              "cveId": "CVE-2026-42264",
+              "expiresAt": "2027-01-16T09:52:01.871Z",
+              "source": {
+                "timestamp": "2026-12-17T09:52:01.871Z"
+              }
+            },
+            "id": "mem_243e9291-ed0c-445b-ab9f-947ee67694de",
+            "createdAt": "2026-12-21T19:00:34.582Z",
+            "updatedAt": "2026-12-21T19:00:34.582Z"
+          },
+          {
+            "scope": "global",
+            "kind": "procedural",
+            "content": "Verified upgrade fastify@4.28.1->5.12.5 with receipts opr-b1f074793632d030, opr-9a16efc7eeba4453",
+            "importance": 0.9,
+            "tags": [
+              "nightproof",
+              "devprashant19/fastify-typescript",
+              "CVE-2026-92081"
+            ],
+            "metadata": {
+              "repo": "devprashant19/fastify-typescript",
+              "cveId": "CVE-2026-92081",
+              "expiresAt": "2027-01-16T09:52:17.133Z",
+              "source": {
+                "timestamp": "2026-12-17T09:52:17.133Z"
+              }
+            },
+            "id": "mem_d6680f25-30a5-4e74-a936-6ff074cf53e8",
+            "createdAt": "2026-12-21T19:00:34.584Z",
+            "updatedAt": "2026-12-21T19:00:34.584Z"
+          },
+          {
+            "scope": "global",
+            "kind": "procedural",
+            "content": "Verified upgrade next@13.2.4->16.4.1 with receipts opr-c4a7ceef5d500b78, opr-e6e7a6fa83152076",
+            "importance": 0.9,
+            "tags": [
+              "nightproof",
+              "devprashant19/leetcode-clone-youtube",
+              "GHSA-2464-fhr4-w9xw"
+            ],
+            "metadata": {
+              "repo": "devprashant19/leetcode-clone-youtube",
+              "cveId": "GHSA-2464-fhr4-w9xw",
+              "expiresAt": "2027-01-16T10:35:22.740Z",
+              "source": {
+                "timestamp": "2026-12-17T10:35:22.740Z"
+              }
+            },
+            "id": "mem_c29d1857-b498-4dbb-be8d-7ffffb795fbe",
+            "createdAt": "2026-12-21T19:00:34.584Z",
+            "updatedAt": "2026-12-21T19:00:34.584Z"
+          },
+          {
+            "scope": "global",
+            "kind": "procedural",
+            "content": "Verified upgrade axios@1.6.8->0.31.1 with receipts opr-d4b66131441acc9b, opr-648997581a34f2ef",
+            "importance": 0.9,
+            "tags": [
+              "nightproof",
+              "devprashant19/lyricstify",
+              "CVE-2026-42033"
+            ],
+            "metadata": {
+              "repo": "devprashant19/lyricstify",
+              "cveId": "CVE-2026-42033",
+              "expiresAt": "2027-01-16T10:35:34.249Z",
+              "source": {
+                "timestamp": "2026-12-17T10:35:34.249Z"
+              }
+            },
+            "id": "mem_d3a48817-6fab-4681-81cc-b0d25a29c954",
+            "createdAt": "2026-12-21T19:00:34.585Z",
+            "updatedAt": "2026-12-21T19:00:34.585Z"
+          },
+          {
+            "scope": "global",
+            "kind": "procedural",
+            "content": "Verified upgrade class-validator@0.13.1->0.14.0 with receipts opr-a2138b2bf873abc6, opr-457cb745f9b12bf1",
+            "importance": 0.9,
+            "tags": [
+              "nightproof",
+              "devprashant19/express-typescript-starter",
+              "CVE-2019-18413"
+            ],
+            "metadata": {
+              "repo": "devprashant19/express-typescript-starter",
+              "cveId": "CVE-2019-18413",
+              "expiresAt": "2027-01-20T19:02:30.186Z",
+              "source": {
+                "timestamp": "2026-12-21T19:02:30.186Z"
+              }
+            },
+            "id": "mem_dee4422d-4bae-45d1-90b9-d69e87b41192",
+            "createdAt": "2026-12-21T19:02:30.186Z",
+            "updatedAt": "2026-12-21T19:02:30.186Z"
+          },
+          {
+            "scope": "global",
+            "kind": "procedural",
+            "content": "Verified upgrade axios@1.6.8->1.15.2 with receipts opr-a443e495e00d6d16, opr-21d713a192d4f095",
+            "importance": 0.9,
+            "tags": [
+              "nightproof",
+              "devprashant19/lyricstify",
+              "CVE-2026-42264"
+            ],
+            "metadata": {
+              "repo": "devprashant19/lyricstify",
+              "cveId": "CVE-2026-42264",
+              "expiresAt": "2027-01-20T19:03:33.288Z",
+              "source": {
+                "timestamp": "2026-12-21T19:03:33.288Z"
+              }
+            },
+            "id": "mem_65faaf7d-90f0-4e19-b61b-7adfbffb4296",
+            "createdAt": "2026-12-21T19:03:33.288Z",
+            "updatedAt": "2026-12-21T19:03:33.288Z"
+          },
+          {
+            "scope": "global",
+            "kind": "procedural",
+            "content": "Verified upgrade fastify@4.28.1->5.12.5 with receipts opr-8838ffb0e0d85afd, opr-1c068f614daf2657",
+            "importance": 0.9,
+            "tags": [
+              "nightproof",
+              "devprashant19/fastify-typescript",
+              "CVE-2026-92081"
+            ],
+            "metadata": {
+              "repo": "devprashant19/fastify-typescript",
+              "cveId": "CVE-2026-92081",
+              "expiresAt": "2027-01-20T19:04:18.949Z",
+              "source": {
+                "timestamp": "2026-12-21T19:04:18.949Z"
+              }
+            },
+            "id": "mem_20af0ce0-ba13-4cb8-8884-89db871a5f34",
+            "createdAt": "2026-12-21T19:04:18.950Z",
+            "updatedAt": "2026-12-21T19:04:18.950Z"
+          },
+          {
+            "scope": "global",
+            "kind": "procedural",
+            "content": "Verified upgrade body-parser@1.19.0->1.20.6 with receipts opr-661f38da55edd68c, opr-3be8a0214fb27d7e",
+            "importance": 0.9,
+            "tags": [
+              "nightproof",
+              "devprashant19/express-typescript-starter",
+              "CVE-2026-12590"
+            ],
+            "metadata": {
+              "repo": "devprashant19/express-typescript-starter",
+              "cveId": "CVE-2026-12590",
+              "expiresAt": "2027-01-20T19:05:11.175Z",
+              "source": {
+                "timestamp": "2026-12-21T19:05:11.175Z"
+              }
+            },
+            "id": "mem_146991ad-1c6c-4d58-a45c-23b05d5421c2",
+            "createdAt": "2026-12-21T19:05:11.175Z",
+            "updatedAt": "2026-12-21T19:05:11.175Z"
+          }
+        ],
+        "addedRecordIds": [],
+        "updatedRecordIds": [],
+        "tombstonedRecordIds": [],
+        "purgedRecordIds": []
+      }
+    },
+    {
+      "protocol": "omega-memory-dreaming/v1",
+      "dreamId": "dream_6baaa2dc-550b-48a7-8037-837c728532fa",
+      "status": "applied",
+      "dryRun": false,
+      "applied": true,
+      "reversible": true,
+      "trigger": "manual",
+      "actorId": "nightproof-dream-daemon",
+      "startedAt": "2026-12-21T19:13:18.386Z",
+      "finishedAt": "2026-12-21T19:13:18.409Z",
+      "durationMs": 23,
+      "budget": {
+        "maxCostUsd": 0.25,
+        "maxTokens": 64000,
+        "exhausted": false
+      },
+      "metrics": {
+        "beforeRecordCount": 12,
+        "afterRecordCount": 12,
+        "beforeTokenEstimate": 478,
+        "afterTokenEstimate": 478,
+        "episodesMerged": 0,
+        "abstractionsCreated": 0,
+        "conflictsDetected": 0,
+        "conflictsResolved": 0,
+        "conflictsFlagged": 0,
+        "echoesDemoted": 0,
+        "reweightedRecords": 0,
+        "lessonsSynthesized": 0,
+        "recordsPruned": 0,
+        "decayedEvicted": 0,
+        "expiredPurged": 0,
+        "duplicatesPruned": 0,
+        "eventLogCompacted": 0,
+        "tokensReclaimed": 0,
+        "tokensUsed": 0,
+        "costUsd": 0,
+        "estimatedTokens": 0,
+        "estimatedCostUsd": 0
+      },
+      "phases": [
+        {
+          "phase": 1,
+          "name": "Slow-Wave Replay & Abstraction",
+          "status": "completed",
+          "durationMs": 0,
+          "tokensUsed": 0,
+          "costUsd": 0,
+          "estimatedTokens": 0,
+          "estimatedCostUsd": 0,
+          "detail": "Merged 0 episodic record(s) into 0 semantic summary record(s)."
+        },
+        {
+          "phase": 2,
+          "name": "REM Contradiction & Echo Reconciliation",
+          "status": "completed",
+          "durationMs": 9,
+          "tokensUsed": 0,
+          "costUsd": 0,
+          "estimatedTokens": 0,
+          "estimatedCostUsd": 0,
+          "detail": "Resolved 0 conflict(s), flagged 0, demoted 0 echo(es), reweighted 0 record(s)."
+        },
+        {
+          "phase": 3,
+          "name": "Cross-Session Pattern & Lesson Synthesis",
+          "status": "completed",
+          "durationMs": 1,
+          "tokensUsed": 0,
+          "costUsd": 0,
+          "estimatedTokens": 0,
+          "estimatedCostUsd": 0,
+          "detail": "Synthesized 0 cross-session lesson(s) across recurring patterns."
+        },
+        {
+          "phase": 4,
+          "name": "Synaptic Pruning, Compaction & Reversible Receipt",
+          "status": "completed",
+          "durationMs": 2,
+          "tokensUsed": 0,
+          "costUsd": 0,
+          "estimatedTokens": 0,
+          "estimatedCostUsd": 0,
+          "detail": "Pruned 0 record(s) (decay=0, expired=0, duplicates=0, compacted=0)."
+        }
+      ],
+      "abstractions": [],
+      "resolvedConflicts": [],
+      "flaggedConflicts": [],
+      "demotedEchoes": [],
+      "lessons": [],
+      "diff": [],
+      "undo": {
+        "capturedAt": "2026-12-21T19:13:18.386Z",
+        "priorStateSha256": "6c98623b0e4dac4d633c984cba24b8232e3bf7c90a00ad9fa139e847e41b356b",
+        "priorBundle": {
+          "id": "memb_c33fca0da3325f1fddee3165b8f0d54c1fe5d92d98d9716e3312982478a01d2d",
+          "fingerprint": "c33fca0da3325f1fddee3165b8f0d54c1fe5d92d98d9716e3312982478a01d2d",
+          "fingerprintVersion": "sha256-v2",
+          "exportedAt": "2026-12-21T19:13:18.396Z",
+          "snapshot": {
+            "id": "memv_3ed472a4",
+            "fingerprint": "3ed472a4",
+            "label": "pre-dream:dream_6baaa2dc-550b-48a7-8037-837c728532fa",
+            "generatedAt": "2026-12-21T19:13:18.389Z",
+            "records": [
+              {
+                "kind": "record",
+                "id": "mem_c4f2acf0-8056-4d5a-8672-235498daf41e",
+                "updatedAt": "2026-12-21T19:08:56.670Z",
+                "fingerprint": "449ecb20",
+                "metadata": {
+                  "scope": "global",
+                  "kind": "procedural",
+                  "tags": [
+                    "nightproof",
+                    "devprashant19/leetcode-clone-youtube",
+                    "GHSA-2xp9-vwfh-vxw4"
+                  ]
+                }
+              },
+              {
+                "kind": "record",
+                "id": "mem_5ace54b8-1b1f-4ee6-a75c-08b93c163038",
+                "updatedAt": "2026-12-21T19:08:56.850Z",
+                "fingerprint": "81b51937",
+                "metadata": {
+                  "scope": "global",
+                  "kind": "procedural",
+                  "tags": [
+                    "nightproof",
+                    "devprashant19/express-typescript-starter",
+                    "CVE-2019-18413"
+                  ]
+                }
+              },
+              {
+                "kind": "record",
+                "id": "mem_58ec522b-3391-480a-b12f-7b6f88ac91fc",
+                "updatedAt": "2026-12-21T19:08:57.013Z",
+                "fingerprint": "cc0fce4f",
+                "metadata": {
+                  "scope": "global",
+                  "kind": "procedural",
+                  "tags": [
+                    "nightproof",
+                    "devprashant19/lyricstify",
+                    "CVE-2026-42264"
+                  ]
+                }
+              },
+              {
+                "kind": "record",
+                "id": "mem_8442e2fc-29f6-4322-b265-8fdb4b4b8961",
+                "updatedAt": "2026-12-21T19:08:57.014Z",
+                "fingerprint": "eb2bfd31",
+                "metadata": {
+                  "scope": "global",
+                  "kind": "procedural",
+                  "tags": [
+                    "nightproof",
+                    "devprashant19/fastify-typescript",
+                    "CVE-2026-92081"
+                  ]
+                }
+              },
+              {
+                "kind": "record",
+                "id": "mem_edda2483-c591-49bb-b8e7-a53e6d7f7e75",
+                "updatedAt": "2026-12-21T19:08:57.015Z",
+                "fingerprint": "65d4a695",
+                "metadata": {
+                  "scope": "global",
+                  "kind": "procedural",
+                  "tags": [
+                    "nightproof",
+                    "devprashant19/leetcode-clone-youtube",
+                    "GHSA-2464-fhr4-w9xw"
+                  ]
+                }
+              },
+              {
+                "kind": "record",
+                "id": "mem_70d2da49-d912-4ae5-ad75-8086780c0473",
+                "updatedAt": "2026-12-21T19:08:57.016Z",
+                "fingerprint": "b716af25",
+                "metadata": {
+                  "scope": "global",
+                  "kind": "procedural",
+                  "tags": [
+                    "nightproof",
+                    "devprashant19/lyricstify",
+                    "CVE-2026-42033"
+                  ]
+                }
+              },
+              {
+                "kind": "record",
+                "id": "mem_7ee4c883-427e-4918-a5a7-caf17ff261eb",
+                "updatedAt": "2026-12-21T19:08:57.018Z",
+                "fingerprint": "9e125a39",
+                "metadata": {
+                  "scope": "global",
+                  "kind": "procedural",
+                  "tags": [
+                    "nightproof",
+                    "devprashant19/express-typescript-starter",
+                    "CVE-2019-18413"
+                  ]
+                }
+              },
+              {
+                "kind": "record",
+                "id": "mem_3f07cf0a-8a07-4e28-9cba-31e4ddfabc2e",
+                "updatedAt": "2026-12-21T19:08:57.019Z",
+                "fingerprint": "339f9ac7",
+                "metadata": {
+                  "scope": "global",
+                  "kind": "procedural",
+                  "tags": [
+                    "nightproof",
+                    "devprashant19/lyricstify",
+                    "CVE-2026-42264"
+                  ]
+                }
+              },
+              {
+                "kind": "record",
+                "id": "mem_1cb396e9-e671-43a4-b637-beda9c113620",
+                "updatedAt": "2026-12-21T19:08:57.019Z",
+                "fingerprint": "7dc9637d",
+                "metadata": {
+                  "scope": "global",
+                  "kind": "procedural",
+                  "tags": [
+                    "nightproof",
+                    "devprashant19/fastify-typescript",
+                    "CVE-2026-92081"
+                  ]
+                }
+              },
+              {
+                "kind": "record",
+                "id": "mem_9771bcd9-a4d6-4bbd-927e-7eaab77312eb",
+                "updatedAt": "2026-12-21T19:08:57.021Z",
+                "fingerprint": "0d69debb",
+                "metadata": {
+                  "scope": "global",
+                  "kind": "procedural",
+                  "tags": [
+                    "nightproof",
+                    "devprashant19/express-typescript-starter",
+                    "CVE-2026-12590"
+                  ]
+                }
+              },
+              {
+                "kind": "record",
+                "id": "mem_f101a59e-d13b-4152-b00d-672579a5b74d",
+                "updatedAt": "2026-12-21T19:09:59.730Z",
+                "fingerprint": "dc0403c7",
+                "metadata": {
+                  "scope": "global",
+                  "kind": "procedural",
+                  "tags": [
+                    "nightproof",
+                    "devprashant19/lyricstify",
+                    "CVE-2026-42033"
+                  ]
+                }
+              },
+              {
+                "kind": "record",
+                "id": "mem_f47f0233-e6f8-4f06-a3c3-ea50a3477295",
+                "updatedAt": "2026-12-21T19:13:18.212Z",
+                "fingerprint": "c5cca66c",
+                "metadata": {
+                  "scope": "global",
+                  "kind": "procedural",
+                  "tags": [
+                    "nightproof",
+                    "devprashant19/express-typescript-starter",
+                    "CVE-2024-45590"
+                  ]
+                }
+              }
+            ],
+            "blocks": [],
+            "operationsThrough": "memop_a474a6f4-e9f4-4c9f-a814-253ba854dd52",
+            "stats": {
+              "records": 12,
+              "blocks": 0,
+              "operations": 12
+            }
+          },
+          "records": [
+            {
+              "scope": "global",
+              "kind": "procedural",
+              "content": "Verified upgrade next@13.2.4->16.3.3 with receipts opr-c1e8027500e2e96d, opr-30aba08b63dec3b9",
+              "importance": 0.9,
+              "tags": [
+                "nightproof",
+                "devprashant19/leetcode-clone-youtube",
+                "GHSA-2xp9-vwfh-vxw4"
+              ],
+              "metadata": {
+                "repo": "devprashant19/leetcode-clone-youtube",
+                "cveId": "GHSA-2xp9-vwfh-vxw4",
+                "expiresAt": "2027-01-16T09:51:28.343Z",
+                "source": {
+                  "timestamp": "2026-12-17T09:51:28.343Z"
+                }
+              },
+              "id": "mem_c4f2acf0-8056-4d5a-8672-235498daf41e",
+              "createdAt": "2026-12-21T19:08:56.670Z",
+              "updatedAt": "2026-12-21T19:08:56.670Z"
+            },
+            {
+              "scope": "global",
+              "kind": "procedural",
+              "content": "Verified upgrade class-validator@0.13.1->0.14.0 with receipts opr-5cb5c28801fd5538, opr-ce5c8ff5766db70e",
+              "importance": 0.9,
+              "tags": [
+                "nightproof",
+                "devprashant19/express-typescript-starter",
+                "CVE-2019-18413"
+              ],
+              "metadata": {
+                "repo": "devprashant19/express-typescript-starter",
+                "cveId": "CVE-2019-18413",
+                "expiresAt": "2027-01-16T09:51:48.415Z",
+                "source": {
+                  "timestamp": "2026-12-17T09:51:48.415Z"
+                }
+              },
+              "id": "mem_5ace54b8-1b1f-4ee6-a75c-08b93c163038",
+              "createdAt": "2026-12-21T19:08:56.850Z",
+              "updatedAt": "2026-12-21T19:08:56.850Z"
+            },
+            {
+              "scope": "global",
+              "kind": "procedural",
+              "content": "Verified upgrade axios@1.6.8->1.15.2 with receipts opr-fd3e88decd7c4b46, opr-46c10f7df8be3c5e",
+              "importance": 0.9,
+              "tags": [
+                "nightproof",
+                "devprashant19/lyricstify",
+                "CVE-2026-42264"
+              ],
+              "metadata": {
+                "repo": "devprashant19/lyricstify",
+                "cveId": "CVE-2026-42264",
+                "expiresAt": "2027-01-16T09:52:01.871Z",
+                "source": {
+                  "timestamp": "2026-12-17T09:52:01.871Z"
+                }
+              },
+              "id": "mem_58ec522b-3391-480a-b12f-7b6f88ac91fc",
+              "createdAt": "2026-12-21T19:08:57.013Z",
+              "updatedAt": "2026-12-21T19:08:57.013Z"
+            },
+            {
+              "scope": "global",
+              "kind": "procedural",
+              "content": "Verified upgrade fastify@4.28.1->5.12.5 with receipts opr-b1f074793632d030, opr-9a16efc7eeba4453",
+              "importance": 0.9,
+              "tags": [
+                "nightproof",
+                "devprashant19/fastify-typescript",
+                "CVE-2026-92081"
+              ],
+              "metadata": {
+                "repo": "devprashant19/fastify-typescript",
+                "cveId": "CVE-2026-92081",
+                "expiresAt": "2027-01-16T09:52:17.133Z",
+                "source": {
+                  "timestamp": "2026-12-17T09:52:17.133Z"
+                }
+              },
+              "id": "mem_8442e2fc-29f6-4322-b265-8fdb4b4b8961",
+              "createdAt": "2026-12-21T19:08:57.014Z",
+              "updatedAt": "2026-12-21T19:08:57.014Z"
+            },
+            {
+              "scope": "global",
+              "kind": "procedural",
+              "content": "Verified upgrade next@13.2.4->16.4.1 with receipts opr-c4a7ceef5d500b78, opr-e6e7a6fa83152076",
+              "importance": 0.9,
+              "tags": [
+                "nightproof",
+                "devprashant19/leetcode-clone-youtube",
+                "GHSA-2464-fhr4-w9xw"
+              ],
+              "metadata": {
+                "repo": "devprashant19/leetcode-clone-youtube",
+                "cveId": "GHSA-2464-fhr4-w9xw",
+                "expiresAt": "2027-01-16T10:35:22.740Z",
+                "source": {
+                  "timestamp": "2026-12-17T10:35:22.740Z"
+                }
+              },
+              "id": "mem_edda2483-c591-49bb-b8e7-a53e6d7f7e75",
+              "createdAt": "2026-12-21T19:08:57.015Z",
+              "updatedAt": "2026-12-21T19:08:57.015Z"
+            },
+            {
+              "scope": "global",
+              "kind": "procedural",
+              "content": "Verified upgrade axios@1.6.8->0.31.1 with receipts opr-d4b66131441acc9b, opr-648997581a34f2ef",
+              "importance": 0.9,
+              "tags": [
+                "nightproof",
+                "devprashant19/lyricstify",
+                "CVE-2026-42033"
+              ],
+              "metadata": {
+                "repo": "devprashant19/lyricstify",
+                "cveId": "CVE-2026-42033",
+                "expiresAt": "2027-01-16T10:35:34.249Z",
+                "source": {
+                  "timestamp": "2026-12-17T10:35:34.249Z"
+                }
+              },
+              "id": "mem_70d2da49-d912-4ae5-ad75-8086780c0473",
+              "createdAt": "2026-12-21T19:08:57.016Z",
+              "updatedAt": "2026-12-21T19:08:57.016Z"
+            },
+            {
+              "scope": "global",
+              "kind": "procedural",
+              "content": "Verified upgrade class-validator@0.13.1->0.14.0 with receipts opr-a2138b2bf873abc6, opr-457cb745f9b12bf1",
+              "importance": 0.9,
+              "tags": [
+                "nightproof",
+                "devprashant19/express-typescript-starter",
+                "CVE-2019-18413"
+              ],
+              "metadata": {
+                "repo": "devprashant19/express-typescript-starter",
+                "cveId": "CVE-2019-18413",
+                "expiresAt": "2027-01-20T19:02:30.186Z",
+                "source": {
+                  "timestamp": "2026-12-21T19:02:30.186Z"
+                }
+              },
+              "id": "mem_7ee4c883-427e-4918-a5a7-caf17ff261eb",
+              "createdAt": "2026-12-21T19:08:57.018Z",
+              "updatedAt": "2026-12-21T19:08:57.018Z"
+            },
+            {
+              "scope": "global",
+              "kind": "procedural",
+              "content": "Verified upgrade axios@1.6.8->1.15.2 with receipts opr-a443e495e00d6d16, opr-21d713a192d4f095",
+              "importance": 0.9,
+              "tags": [
+                "nightproof",
+                "devprashant19/lyricstify",
+                "CVE-2026-42264"
+              ],
+              "metadata": {
+                "repo": "devprashant19/lyricstify",
+                "cveId": "CVE-2026-42264",
+                "expiresAt": "2027-01-20T19:03:33.288Z",
+                "source": {
+                  "timestamp": "2026-12-21T19:03:33.288Z"
+                }
+              },
+              "id": "mem_3f07cf0a-8a07-4e28-9cba-31e4ddfabc2e",
+              "createdAt": "2026-12-21T19:08:57.019Z",
+              "updatedAt": "2026-12-21T19:08:57.019Z"
+            },
+            {
+              "scope": "global",
+              "kind": "procedural",
+              "content": "Verified upgrade fastify@4.28.1->5.12.5 with receipts opr-8838ffb0e0d85afd, opr-1c068f614daf2657",
+              "importance": 0.9,
+              "tags": [
+                "nightproof",
+                "devprashant19/fastify-typescript",
+                "CVE-2026-92081"
+              ],
+              "metadata": {
+                "repo": "devprashant19/fastify-typescript",
+                "cveId": "CVE-2026-92081",
+                "expiresAt": "2027-01-20T19:04:18.949Z",
+                "source": {
+                  "timestamp": "2026-12-21T19:04:18.949Z"
+                }
+              },
+              "id": "mem_1cb396e9-e671-43a4-b637-beda9c113620",
+              "createdAt": "2026-12-21T19:08:57.019Z",
+              "updatedAt": "2026-12-21T19:08:57.019Z"
+            },
+            {
+              "scope": "global",
+              "kind": "procedural",
+              "content": "Verified upgrade body-parser@1.19.0->1.20.6 with receipts opr-661f38da55edd68c, opr-3be8a0214fb27d7e",
+              "importance": 0.9,
+              "tags": [
+                "nightproof",
+                "devprashant19/express-typescript-starter",
+                "CVE-2026-12590"
+              ],
+              "metadata": {
+                "repo": "devprashant19/express-typescript-starter",
+                "cveId": "CVE-2026-12590",
+                "expiresAt": "2027-01-20T19:05:11.175Z",
+                "source": {
+                  "timestamp": "2026-12-21T19:05:11.175Z"
+                }
+              },
+              "id": "mem_9771bcd9-a4d6-4bbd-927e-7eaab77312eb",
+              "createdAt": "2026-12-21T19:08:57.021Z",
+              "updatedAt": "2026-12-21T19:08:57.021Z"
+            },
+            {
+              "scope": "global",
+              "kind": "procedural",
+              "content": "Verified upgrade axios@1.6.8->1.15.1 with receipts opr-6985baf929abec42, opr-9c5961198b91e025",
+              "importance": 0.9,
+              "tags": [
+                "nightproof",
+                "devprashant19/lyricstify",
+                "CVE-2026-42033"
+              ],
+              "metadata": {
+                "repo": "devprashant19/lyricstify",
+                "cveId": "CVE-2026-42033",
+                "expiresAt": "2027-01-20T19:09:59.730Z",
+                "source": {
+                  "timestamp": "2026-12-21T19:09:59.730Z"
+                }
+              },
+              "id": "mem_f101a59e-d13b-4152-b00d-672579a5b74d",
+              "createdAt": "2026-12-21T19:09:59.730Z",
+              "updatedAt": "2026-12-21T19:09:59.730Z"
+            },
+            {
+              "scope": "global",
+              "kind": "procedural",
+              "content": "Verified upgrade body-parser@1.19.0->1.20.3 with receipts opr-aa1e96463e4cb0db, opr-396dca791b89d393",
+              "importance": 0.9,
+              "tags": [
+                "nightproof",
+                "devprashant19/express-typescript-starter",
+                "CVE-2024-45590"
+              ],
+              "metadata": {
+                "repo": "devprashant19/express-typescript-starter",
+                "cveId": "CVE-2024-45590",
+                "expiresAt": "2027-01-20T19:13:18.212Z",
+                "source": {
+                  "timestamp": "2026-12-21T19:13:18.212Z"
+                }
+              },
+              "id": "mem_f47f0233-e6f8-4f06-a3c3-ea50a3477295",
+              "createdAt": "2026-12-21T19:13:18.212Z",
+              "updatedAt": "2026-12-21T19:13:18.212Z"
+            }
+          ],
+          "blocks": [],
+          "links": [],
+          "operations": []
+        },
+        "priorRecords": [
+          {
+            "scope": "global",
+            "kind": "procedural",
+            "content": "Verified upgrade next@13.2.4->16.3.3 with receipts opr-c1e8027500e2e96d, opr-30aba08b63dec3b9",
+            "importance": 0.9,
+            "tags": [
+              "nightproof",
+              "devprashant19/leetcode-clone-youtube",
+              "GHSA-2xp9-vwfh-vxw4"
+            ],
+            "metadata": {
+              "repo": "devprashant19/leetcode-clone-youtube",
+              "cveId": "GHSA-2xp9-vwfh-vxw4",
+              "expiresAt": "2027-01-16T09:51:28.343Z",
+              "source": {
+                "timestamp": "2026-12-17T09:51:28.343Z"
+              }
+            },
+            "id": "mem_c4f2acf0-8056-4d5a-8672-235498daf41e",
+            "createdAt": "2026-12-21T19:08:56.670Z",
+            "updatedAt": "2026-12-21T19:08:56.670Z"
+          },
+          {
+            "scope": "global",
+            "kind": "procedural",
+            "content": "Verified upgrade class-validator@0.13.1->0.14.0 with receipts opr-5cb5c28801fd5538, opr-ce5c8ff5766db70e",
+            "importance": 0.9,
+            "tags": [
+              "nightproof",
+              "devprashant19/express-typescript-starter",
+              "CVE-2019-18413"
+            ],
+            "metadata": {
+              "repo": "devprashant19/express-typescript-starter",
+              "cveId": "CVE-2019-18413",
+              "expiresAt": "2027-01-16T09:51:48.415Z",
+              "source": {
+                "timestamp": "2026-12-17T09:51:48.415Z"
+              }
+            },
+            "id": "mem_5ace54b8-1b1f-4ee6-a75c-08b93c163038",
+            "createdAt": "2026-12-21T19:08:56.850Z",
+            "updatedAt": "2026-12-21T19:08:56.850Z"
+          },
+          {
+            "scope": "global",
+            "kind": "procedural",
+            "content": "Verified upgrade axios@1.6.8->1.15.2 with receipts opr-fd3e88decd7c4b46, opr-46c10f7df8be3c5e",
+            "importance": 0.9,
+            "tags": [
+              "nightproof",
+              "devprashant19/lyricstify",
+              "CVE-2026-42264"
+            ],
+            "metadata": {
+              "repo": "devprashant19/lyricstify",
+              "cveId": "CVE-2026-42264",
+              "expiresAt": "2027-01-16T09:52:01.871Z",
+              "source": {
+                "timestamp": "2026-12-17T09:52:01.871Z"
+              }
+            },
+            "id": "mem_58ec522b-3391-480a-b12f-7b6f88ac91fc",
+            "createdAt": "2026-12-21T19:08:57.013Z",
+            "updatedAt": "2026-12-21T19:08:57.013Z"
+          },
+          {
+            "scope": "global",
+            "kind": "procedural",
+            "content": "Verified upgrade fastify@4.28.1->5.12.5 with receipts opr-b1f074793632d030, opr-9a16efc7eeba4453",
+            "importance": 0.9,
+            "tags": [
+              "nightproof",
+              "devprashant19/fastify-typescript",
+              "CVE-2026-92081"
+            ],
+            "metadata": {
+              "repo": "devprashant19/fastify-typescript",
+              "cveId": "CVE-2026-92081",
+              "expiresAt": "2027-01-16T09:52:17.133Z",
+              "source": {
+                "timestamp": "2026-12-17T09:52:17.133Z"
+              }
+            },
+            "id": "mem_8442e2fc-29f6-4322-b265-8fdb4b4b8961",
+            "createdAt": "2026-12-21T19:08:57.014Z",
+            "updatedAt": "2026-12-21T19:08:57.014Z"
+          },
+          {
+            "scope": "global",
+            "kind": "procedural",
+            "content": "Verified upgrade next@13.2.4->16.4.1 with receipts opr-c4a7ceef5d500b78, opr-e6e7a6fa83152076",
+            "importance": 0.9,
+            "tags": [
+              "nightproof",
+              "devprashant19/leetcode-clone-youtube",
+              "GHSA-2464-fhr4-w9xw"
+            ],
+            "metadata": {
+              "repo": "devprashant19/leetcode-clone-youtube",
+              "cveId": "GHSA-2464-fhr4-w9xw",
+              "expiresAt": "2027-01-16T10:35:22.740Z",
+              "source": {
+                "timestamp": "2026-12-17T10:35:22.740Z"
+              }
+            },
+            "id": "mem_edda2483-c591-49bb-b8e7-a53e6d7f7e75",
+            "createdAt": "2026-12-21T19:08:57.015Z",
+            "updatedAt": "2026-12-21T19:08:57.015Z"
+          },
+          {
+            "scope": "global",
+            "kind": "procedural",
+            "content": "Verified upgrade axios@1.6.8->0.31.1 with receipts opr-d4b66131441acc9b, opr-648997581a34f2ef",
+            "importance": 0.9,
+            "tags": [
+              "nightproof",
+              "devprashant19/lyricstify",
+              "CVE-2026-42033"
+            ],
+            "metadata": {
+              "repo": "devprashant19/lyricstify",
+              "cveId": "CVE-2026-42033",
+              "expiresAt": "2027-01-16T10:35:34.249Z",
+              "source": {
+                "timestamp": "2026-12-17T10:35:34.249Z"
+              }
+            },
+            "id": "mem_70d2da49-d912-4ae5-ad75-8086780c0473",
+            "createdAt": "2026-12-21T19:08:57.016Z",
+            "updatedAt": "2026-12-21T19:08:57.016Z"
+          },
+          {
+            "scope": "global",
+            "kind": "procedural",
+            "content": "Verified upgrade class-validator@0.13.1->0.14.0 with receipts opr-a2138b2bf873abc6, opr-457cb745f9b12bf1",
+            "importance": 0.9,
+            "tags": [
+              "nightproof",
+              "devprashant19/express-typescript-starter",
+              "CVE-2019-18413"
+            ],
+            "metadata": {
+              "repo": "devprashant19/express-typescript-starter",
+              "cveId": "CVE-2019-18413",
+              "expiresAt": "2027-01-20T19:02:30.186Z",
+              "source": {
+                "timestamp": "2026-12-21T19:02:30.186Z"
+              }
+            },
+            "id": "mem_7ee4c883-427e-4918-a5a7-caf17ff261eb",
+            "createdAt": "2026-12-21T19:08:57.018Z",
+            "updatedAt": "2026-12-21T19:08:57.018Z"
+          },
+          {
+            "scope": "global",
+            "kind": "procedural",
+            "content": "Verified upgrade axios@1.6.8->1.15.2 with receipts opr-a443e495e00d6d16, opr-21d713a192d4f095",
+            "importance": 0.9,
+            "tags": [
+              "nightproof",
+              "devprashant19/lyricstify",
+              "CVE-2026-42264"
+            ],
+            "metadata": {
+              "repo": "devprashant19/lyricstify",
+              "cveId": "CVE-2026-42264",
+              "expiresAt": "2027-01-20T19:03:33.288Z",
+              "source": {
+                "timestamp": "2026-12-21T19:03:33.288Z"
+              }
+            },
+            "id": "mem_3f07cf0a-8a07-4e28-9cba-31e4ddfabc2e",
+            "createdAt": "2026-12-21T19:08:57.019Z",
+            "updatedAt": "2026-12-21T19:08:57.019Z"
+          },
+          {
+            "scope": "global",
+            "kind": "procedural",
+            "content": "Verified upgrade fastify@4.28.1->5.12.5 with receipts opr-8838ffb0e0d85afd, opr-1c068f614daf2657",
+            "importance": 0.9,
+            "tags": [
+              "nightproof",
+              "devprashant19/fastify-typescript",
+              "CVE-2026-92081"
+            ],
+            "metadata": {
+              "repo": "devprashant19/fastify-typescript",
+              "cveId": "CVE-2026-92081",
+              "expiresAt": "2027-01-20T19:04:18.949Z",
+              "source": {
+                "timestamp": "2026-12-21T19:04:18.949Z"
+              }
+            },
+            "id": "mem_1cb396e9-e671-43a4-b637-beda9c113620",
+            "createdAt": "2026-12-21T19:08:57.019Z",
+            "updatedAt": "2026-12-21T19:08:57.019Z"
+          },
+          {
+            "scope": "global",
+            "kind": "procedural",
+            "content": "Verified upgrade body-parser@1.19.0->1.20.6 with receipts opr-661f38da55edd68c, opr-3be8a0214fb27d7e",
+            "importance": 0.9,
+            "tags": [
+              "nightproof",
+              "devprashant19/express-typescript-starter",
+              "CVE-2026-12590"
+            ],
+            "metadata": {
+              "repo": "devprashant19/express-typescript-starter",
+              "cveId": "CVE-2026-12590",
+              "expiresAt": "2027-01-20T19:05:11.175Z",
+              "source": {
+                "timestamp": "2026-12-21T19:05:11.175Z"
+              }
+            },
+            "id": "mem_9771bcd9-a4d6-4bbd-927e-7eaab77312eb",
+            "createdAt": "2026-12-21T19:08:57.021Z",
+            "updatedAt": "2026-12-21T19:08:57.021Z"
+          },
+          {
+            "scope": "global",
+            "kind": "procedural",
+            "content": "Verified upgrade axios@1.6.8->1.15.1 with receipts opr-6985baf929abec42, opr-9c5961198b91e025",
+            "importance": 0.9,
+            "tags": [
+              "nightproof",
+              "devprashant19/lyricstify",
+              "CVE-2026-42033"
+            ],
+            "metadata": {
+              "repo": "devprashant19/lyricstify",
+              "cveId": "CVE-2026-42033",
+              "expiresAt": "2027-01-20T19:09:59.730Z",
+              "source": {
+                "timestamp": "2026-12-21T19:09:59.730Z"
+              }
+            },
+            "id": "mem_f101a59e-d13b-4152-b00d-672579a5b74d",
+            "createdAt": "2026-12-21T19:09:59.730Z",
+            "updatedAt": "2026-12-21T19:09:59.730Z"
+          },
+          {
+            "scope": "global",
+            "kind": "procedural",
+            "content": "Verified upgrade body-parser@1.19.0->1.20.3 with receipts opr-aa1e96463e4cb0db, opr-396dca791b89d393",
+            "importance": 0.9,
+            "tags": [
+              "nightproof",
+              "devprashant19/express-typescript-starter",
+              "CVE-2024-45590"
+            ],
+            "metadata": {
+              "repo": "devprashant19/express-typescript-starter",
+              "cveId": "CVE-2024-45590",
+              "expiresAt": "2027-01-20T19:13:18.212Z",
+              "source": {
+                "timestamp": "2026-12-21T19:13:18.212Z"
+              }
+            },
+            "id": "mem_f47f0233-e6f8-4f06-a3c3-ea50a3477295",
+            "createdAt": "2026-12-21T19:13:18.212Z",
+            "updatedAt": "2026-12-21T19:13:18.212Z"
+          }
+        ],
+        "addedRecordIds": [],
+        "updatedRecordIds": [],
+        "tombstonedRecordIds": [],
+        "purgedRecordIds": []
+      }
     }
   ]
 }

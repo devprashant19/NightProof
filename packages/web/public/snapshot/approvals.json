@@ -1,76 +1,40 @@
 {
   "gates": [
     {
-      "workflow_run_id": "wfr-job-cve-2026-111181-f2c5f6cedab806b0",
-      "job_id": "job-cve-2026-111181-f2c5f6cedab806b0",
+      "workflow_run_id": "wfr-job-cve-2026-12590-08ef679da2405dd5",
+      "job_id": "job-cve-2026-12590-08ef679da2405dd5",
       "repo": "devprashant19/express-typescript-starter",
-      "cve_id": "CVE-2026-111181",
-      "pr_url": "https://github.com/devprashant19/express-typescript-starter/pull/3",
+      "cve_id": "CVE-2026-12590",
+      "pr_url": "https://github.com/devprashant19/express-typescript-starter/pull/6",
       "status": "waiting",
       "approver": null,
       "reason": null,
       "decided_at": null,
-      "created_at": "2026-12-17T19:16:48.184Z"
-    },
-    {
-      "workflow_run_id": "wfr-job-cve-2026-92081-aced341901a1b718",
-      "job_id": "job-cve-2026-92081-aced341901a1b718",
-      "repo": "devprashant19/fastify-typescript",
-      "cve_id": "CVE-2026-92081",
-      "pr_url": "https://github.com/devprashant19/fastify-typescript/pull/1",
-      "status": "waiting",
-      "approver": null,
-      "reason": null,
-      "decided_at": null,
-      "created_at": "2026-12-17T19:16:31.072Z"
+      "created_at": "2026-12-21T19:05:11.165Z"
     },
     {
       "workflow_run_id": "wfr-job-cve-2026-42264-016e144604153a14",
       "job_id": "job-cve-2026-42264-016e144604153a14",
       "repo": "devprashant19/lyricstify",
       "cve_id": "CVE-2026-42264",
-      "pr_url": "https://github.com/devprashant19/lyricstify/pull/2",
+      "pr_url": "https://github.com/devprashant19/lyricstify/pull/3",
       "status": "waiting",
       "approver": null,
       "reason": null,
       "decided_at": null,
-      "created_at": "2026-12-17T19:16:07.740Z"
-    },
-    {
-      "workflow_run_id": "wfr-job-cve-2024-45590-f52358bf397d8de0",
-      "job_id": "job-cve-2024-45590-f52358bf397d8de0",
-      "repo": "devprashant19/express-typescript-starter",
-      "cve_id": "CVE-2024-45590",
-      "pr_url": "https://github.com/devprashant19/express-typescript-starter/pull/2",
-      "status": "waiting",
-      "approver": null,
-      "reason": null,
-      "decided_at": null,
-      "created_at": "2026-12-17T19:15:48.932Z"
-    },
-    {
-      "workflow_run_id": "wfr-job-cve-2026-12590-08ef679da2405dd5",
-      "job_id": "job-cve-2026-12590-08ef679da2405dd5",
-      "repo": "devprashant19/express-typescript-starter",
-      "cve_id": "CVE-2026-12590",
-      "pr_url": "https://github.com/devprashant19/express-typescript-starter/pull/4",
-      "status": "waiting",
-      "approver": null,
-      "reason": null,
-      "decided_at": null,
-      "created_at": "2026-12-17T16:36:54.026Z"
+      "created_at": "2026-12-21T19:03:33.278Z"
     },
     {
       "workflow_run_id": "wfr-job-cve-2019-18413-ee002eea1d857345",
       "job_id": "job-cve-2019-18413-ee002eea1d857345",
       "repo": "devprashant19/express-typescript-starter",
       "cve_id": "CVE-2019-18413",
-      "pr_url": "https://github.com/devprashant19/express-typescript-starter/pull/1",
+      "pr_url": "https://github.com/devprashant19/express-typescript-starter/pull/5",
       "status": "waiting",
       "approver": null,
       "reason": null,
       "decided_at": null,
-      "created_at": "2026-12-17T15:36:18.375Z"
+      "created_at": "2026-12-21T19:02:30.176Z"
     }
   ]
 }

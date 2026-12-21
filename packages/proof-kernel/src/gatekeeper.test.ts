@@ -316,6 +316,40 @@ describe('GatekeeperVerifier', () => {
       });
       expect(testFail.passed).toBe(false);
       expect(testFail.reason).toContain('npm test failed');
+
+      // When parentRepoDir also has failing baseline tests, pre-existing test setup gap does not trigger false block
+      const nestedRoot = mkdtempSync(join(tmpdir(), 'nightproof-parent-base-'));
+      tempDirs.push(nestedRoot);
+      const wtDir = join(nestedRoot, '.worktrees', 'job-b');
+      mkdirSync(join(wtDir, 'node_modules', 'typescript', 'bin'), { recursive: true });
+      mkdirSync(join(wtDir, 'node_modules', '@types'), { recursive: true });
+      writeFileSync(join(nestedRoot, 'package.json'), '{"name":"root","scripts":{"test":"node -e \\"process.exit(1)\\""}}', 'utf8');
+      writeFileSync(join(nestedRoot, 'tsconfig.json'), '{"compilerOptions":{"strict":true}}', 'utf8');
+      execFileSync('git', ['init', wtDir], { stdio: 'pipe' });
+      execFileSync('git', ['-C', wtDir, 'config', 'user.email', 'test@nightproof.local'], { stdio: 'pipe' });
+      execFileSync('git', ['-C', wtDir, 'config', 'user.name', 'NightProof Test'], { stdio: 'pipe' });
+      writeFileSync(join(wtDir, 'package.json'), '{"name":"root","scripts":{"test":"node -e \\"process.exit(1)\\""}}', 'utf8');
+      writeFileSync(join(wtDir, 'package-lock.json'), '{"packages":{"node_modules/ws":{"version":"7.5.0"}}}', 'utf8');
+      writeFileSync(join(wtDir, 'tsconfig.json'), '{"compilerOptions":{"strict":true}}', 'utf8');
+      writeFileSync(join(wtDir, 'node_modules', 'typescript', 'bin', 'tsc'), 'process.exit(0);\n', 'utf8');
+      writeFileSync(join(wtDir, porRel), porCode, 'utf8');
+      execFileSync('git', ['-C', wtDir, 'add', 'package.json', 'package-lock.json', 'tsconfig.json'], { stdio: 'pipe' });
+      execFileSync('git', ['-C', wtDir, 'commit', '-m', 'chore: init nested'], { stdio: 'pipe' });
+      writeFileSync(join(wtDir, 'package-lock.json'), '{"packages":{"node_modules/ws":{"version":"8.18.0"}}}', 'utf8');
+
+      const baselineBypassed = await runIndependentGatekeeper({
+        db,
+        fsm,
+        router,
+        job: { ...job, worktree_path: wtDir },
+        worktreePath: wtDir,
+        porTestRelPath: porRel,
+        reproHash,
+        surgeonLineage: 'gemini-tirion',
+        gatekeeperLineage: 'groq-gatekeeper',
+        sonarProjectKey: 'gk-pass-test',
+      });
+      expect(baselineBypassed.passed).toBe(true);
     } finally {
       vi.unstubAllGlobals();
       vi.restoreAllMocks();

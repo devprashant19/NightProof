@@ -37,7 +37,7 @@ export function publishDraftPrAndWaitNode(params: {
   const ghExec = resolveSafeExecutable('gh');
 
   try {
-    execFileSync(gitExec.command, ['-C', params.worktreePath, 'add', '-A'], {
+    execFileSync(gitExec.command, ['-C', params.worktreePath, 'add', '-A', '--', '.', ':!node_modules'], {
       stdio: 'pipe',
       env: gitExec.env,
     });

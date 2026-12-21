@@ -1,8 +1,15 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { NightProofDb, NightProofMlEngine } from '@nightproof/core';
+import { queryLiveOsvAdvisories } from '@nightproof/reachability';
 import { computeBenchmarkScorecard } from '../packages/api/src/benchmark.js';
-import { computeEmpiricalAblationArms, writeAblationCsv } from '../packages/api/src/ablation.js';
+import {
+  computeEmpiricalAblationArms,
+  evaluateRepoPortfolio,
+  writeAblationCsv,
+  writeRepoAblationCsv,
+  type RepoBenchTarget,
+} from '../packages/api/src/ablation.js';
 import { verifyProofLedgerFile } from '@nightproof/proof-kernel';
 
 /**
@@ -29,6 +36,31 @@ async function main(): Promise<void> {
     const ablationCsvPath = writeAblationCsv(
       ablationArms,
       join(rootDir, 'results', 'bench-ablation.csv'),
+    );
+
+    const portfolioTargets: RepoBenchTarget[] = [
+      { repo: 'devprashant19/NightProof', dir: rootDir },
+    ];
+    const targetsParent = resolve(rootDir, 'targets');
+    if (existsSync(targetsParent)) {
+      for (const name of readdirSync(targetsParent)) {
+        const dir = join(targetsParent, name);
+        if (existsSync(join(dir, 'package-lock.json'))) {
+          portfolioTargets.push({
+            repo: `devprashant19/${name}`,
+            dir,
+          });
+        }
+      }
+    }
+
+    const repoRows = await evaluateRepoPortfolio({
+      targets: portfolioTargets,
+      queryAdvisories: async (deps) => (deps.length > 0 ? queryLiveOsvAdvisories(deps, 120) : []),
+    });
+    const repoCsvPath = writeRepoAblationCsv(
+      repoRows,
+      join(rootDir, 'results', 'bench-repos.csv'),
     );
     const jobs = db.listJobs();
     const reachable = jobs.filter((j) => j.reachable === 1);
@@ -62,6 +94,8 @@ async function main(): Promise<void> {
       },
       ablationCsvPath,
       ablationArms,
+      repoCsvPath,
+      repoPortfolioCount: repoRows.length,
     };
 
     console.log(JSON.stringify(report, null, 2));

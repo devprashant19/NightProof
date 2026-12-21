@@ -42,23 +42,20 @@ export function prepareWorktreeAndRedRepro(
 
   if (!existsSync(worktreePath)) {
     const gitExec = resolveSafeExecutable('git');
+    spawnSync(gitExec.command, ['-C', repoDir, 'worktree', 'prune'], {
+      stdio: 'pipe',
+      env: gitExec.env,
+    });
     const branchExists = spawnSync(
       gitExec.command,
       ['-C', repoDir, 'rev-parse', '--verify', branchName],
       { encoding: 'utf8', env: gitExec.env },
     );
-    if (branchExists.status === 0) {
-      execFileSync(gitExec.command, ['-C', repoDir, 'worktree', 'add', worktreePath, branchName], {
-        stdio: 'pipe',
-        env: gitExec.env,
-      });
-    } else {
-      execFileSync(
-        gitExec.command,
-        ['-C', repoDir, 'worktree', 'add', '-b', branchName, worktreePath],
-        { stdio: 'pipe', env: gitExec.env },
-      );
-    }
+    const wtArgs =
+      branchExists.status === 0 && job.stage !== 'STAGE_1_MAPPED'
+        ? ['-C', repoDir, 'worktree', 'add', '-f', worktreePath, branchName]
+        : ['-C', repoDir, 'worktree', 'add', '-f', '-B', branchName, worktreePath];
+    execFileSync(gitExec.command, wtArgs, { stdio: 'pipe', env: gitExec.env });
   }
 
   const porTestRelPath = `nightproof.por.${safeId}.mjs`;

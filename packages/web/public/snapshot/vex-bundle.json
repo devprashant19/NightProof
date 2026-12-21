@@ -1,10 +1,472 @@
 {
   "protocol": "nightproof-vex-bundle/v1",
-  "generatedAt": "2026-12-21T15:36:40.104Z",
-  "repositoryCount": 2,
-  "totalSilencedAdvisories": 25,
-  "verifiedSignatureCount": 2,
+  "generatedAt": "2026-12-21T19:20:06.601Z",
+  "repositoryCount": 5,
+  "totalSilencedAdvisories": 66,
+  "verifiedSignatureCount": 5,
   "documents": [
+    {
+      "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+      "bomFormat": "CycloneDX",
+      "specVersion": "1.6",
+      "serialNumber": "urn:uuid:5fa8ce1c-3cfc-4083-90f7-b83deba6d706",
+      "version": 1,
+      "metadata": {
+        "timestamp": "2026-12-21T19:09:01.474Z",
+        "tools": {
+          "components": [
+            {
+              "type": "application",
+              "name": "NightProof ReachabilityScout (ts-morph + Tirion + SonarQube)",
+              "version": "1.0.0"
+            }
+          ]
+        },
+        "component": {
+          "type": "application",
+          "name": "devprashant19/express-typescript-starter",
+          "bom-ref": "pkg:github/devprashant19/express-typescript-starter"
+        }
+      },
+      "vulnerabilities": [
+        {
+          "id": "CVE-2026-137199",
+          "source": {
+            "name": "OSV.DEV",
+            "url": "https://osv.dev/vulnerability/GHSA-ghv9-86vm-4v8m"
+          },
+          "ratings": [
+            {
+              "score": 9.8,
+              "severity": "critical",
+              "method": "CVSSv31"
+            }
+          ],
+          "affects": [
+            {
+              "ref": "pkg:npm/cross-spawn@7.0.3"
+            }
+          ],
+          "analysis": {
+            "state": "not_affected",
+            "justification": "code_not_reachable",
+            "response": [
+              "will_not_fix"
+            ],
+            "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=68, entrypoints=3, ast_sha256=cached)"
+          }
+        },
+        {
+          "id": "CVE-2026-137197",
+          "source": {
+            "name": "OSV.DEV",
+            "url": "https://osv.dev/vulnerability/GHSA-w3gc-668g-rf8f"
+          },
+          "ratings": [
+            {
+              "score": 9.8,
+              "severity": "critical",
+              "method": "CVSSv31"
+            }
+          ],
+          "affects": [
+            {
+              "ref": "pkg:npm/cross-spawn@7.0.3"
+            }
+          ],
+          "analysis": {
+            "state": "not_affected",
+            "justification": "code_not_reachable",
+            "response": [
+              "will_not_fix"
+            ],
+            "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=68, entrypoints=3, ast_sha256=cached)"
+          }
+        },
+        {
+          "id": "CVE-2022-29078",
+          "source": {
+            "name": "OSV.DEV",
+            "url": "https://osv.dev/vulnerability/GHSA-phwq-j96m-2c2q"
+          },
+          "ratings": [
+            {
+              "score": 9.8,
+              "severity": "critical",
+              "method": "CVSSv31"
+            }
+          ],
+          "affects": [
+            {
+              "ref": "pkg:npm/ejs@3.1.6"
+            }
+          ],
+          "analysis": {
+            "state": "not_affected",
+            "justification": "code_not_reachable",
+            "response": [
+              "will_not_fix"
+            ],
+            "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=68, entrypoints=3, ast_sha256=cached)"
+          }
+        },
+        {
+          "id": "CVE-2024-29415",
+          "source": {
+            "name": "OSV.DEV",
+            "url": "https://osv.dev/vulnerability/GHSA-2p57-rm9w-gvfp"
+          },
+          "ratings": [
+            {
+              "score": 9.8,
+              "severity": "critical",
+              "method": "CVSSv31"
+            }
+          ],
+          "affects": [
+            {
+              "ref": "pkg:npm/ip@1.1.5"
+            }
+          ],
+          "analysis": {
+            "state": "not_affected",
+            "justification": "code_not_reachable",
+            "response": [
+              "will_not_fix"
+            ],
+            "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=68, entrypoints=3, ast_sha256=cached)"
+          }
+        },
+        {
+          "id": "CVE-2025-7783",
+          "source": {
+            "name": "OSV.DEV",
+            "url": "https://osv.dev/vulnerability/GHSA-fjxv-7rqg-78g4"
+          },
+          "ratings": [
+            {
+              "score": 9,
+              "severity": "critical",
+              "method": "CVSSv31"
+            }
+          ],
+          "affects": [
+            {
+              "ref": "pkg:npm/form-data@3.0.1"
+            }
+          ],
+          "analysis": {
+            "state": "not_affected",
+            "justification": "code_not_reachable",
+            "response": [
+              "will_not_fix"
+            ],
+            "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=68, entrypoints=3, ast_sha256=cached)"
+          }
+        },
+        {
+          "id": "CVE-2023-45133",
+          "source": {
+            "name": "OSV.DEV",
+            "url": "https://osv.dev/vulnerability/GHSA-67hx-6x53-jw92"
+          },
+          "ratings": [
+            {
+              "score": 8.6,
+              "severity": "high",
+              "method": "CVSSv31"
+            }
+          ],
+          "affects": [
+            {
+              "ref": "pkg:npm/@babel/traverse@7.15.4"
+            }
+          ],
+          "analysis": {
+            "state": "not_affected",
+            "justification": "code_not_reachable",
+            "response": [
+              "will_not_fix"
+            ],
+            "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=68, entrypoints=3, ast_sha256=cached)"
+          }
+        },
+        {
+          "id": "CVE-2022-25883",
+          "source": {
+            "name": "OSV.DEV",
+            "url": "https://osv.dev/vulnerability/GHSA-c2qf-rxjj-qqgw"
+          },
+          "ratings": [
+            {
+              "score": 7.9,
+              "severity": "high",
+              "method": "CVSSv31"
+            }
+          ],
+          "affects": [
+            {
+              "ref": "pkg:npm/semver@6.3.0"
+            }
+          ],
+          "analysis": {
+            "state": "not_affected",
+            "justification": "code_not_reachable",
+            "response": [
+              "will_not_fix"
+            ],
+            "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=68, entrypoints=3, ast_sha256=cached)"
+          }
+        },
+        {
+          "id": "CVE-2022-25883",
+          "source": {
+            "name": "OSV.DEV",
+            "url": "https://osv.dev/vulnerability/GHSA-c2qf-rxjj-qqgw"
+          },
+          "ratings": [
+            {
+              "score": 7.9,
+              "severity": "high",
+              "method": "CVSSv31"
+            }
+          ],
+          "affects": [
+            {
+              "ref": "pkg:npm/semver@7.3.4"
+            }
+          ],
+          "analysis": {
+            "state": "not_affected",
+            "justification": "code_not_reachable",
+            "response": [
+              "will_not_fix"
+            ],
+            "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=68, entrypoints=3, ast_sha256=cached)"
+          }
+        },
+        {
+          "id": "CVE-2022-25883",
+          "source": {
+            "name": "OSV.DEV",
+            "url": "https://osv.dev/vulnerability/GHSA-c2qf-rxjj-qqgw"
+          },
+          "ratings": [
+            {
+              "score": 7.9,
+              "severity": "high",
+              "method": "CVSSv31"
+            }
+          ],
+          "affects": [
+            {
+              "ref": "pkg:npm/semver@7.3.5"
+            }
+          ],
+          "analysis": {
+            "state": "not_affected",
+            "justification": "code_not_reachable",
+            "response": [
+              "will_not_fix"
+            ],
+            "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=68, entrypoints=3, ast_sha256=cached)"
+          }
+        },
+        {
+          "id": "CVE-2021-3807",
+          "source": {
+            "name": "OSV.DEV",
+            "url": "https://osv.dev/vulnerability/GHSA-93q8-gq69-wqmw"
+          },
+          "ratings": [
+            {
+              "score": 7.9,
+              "severity": "high",
+              "method": "CVSSv31"
+            }
+          ],
+          "affects": [
+            {
+              "ref": "pkg:npm/ansi-regex@4.1.0"
+            }
+          ],
+          "analysis": {
+            "state": "not_affected",
+            "justification": "code_not_reachable",
+            "response": [
+              "will_not_fix"
+            ],
+            "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=68, entrypoints=3, ast_sha256=cached)"
+          }
+        },
+        {
+          "id": "CVE-2021-3807",
+          "source": {
+            "name": "OSV.DEV",
+            "url": "https://osv.dev/vulnerability/GHSA-93q8-gq69-wqmw"
+          },
+          "ratings": [
+            {
+              "score": 7.9,
+              "severity": "high",
+              "method": "CVSSv31"
+            }
+          ],
+          "affects": [
+            {
+              "ref": "pkg:npm/ansi-regex@5.0.0"
+            }
+          ],
+          "analysis": {
+            "state": "not_affected",
+            "justification": "code_not_reachable",
+            "response": [
+              "will_not_fix"
+            ],
+            "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=68, entrypoints=3, ast_sha256=cached)"
+          }
+        },
+        {
+          "id": "CVE-2026-102276",
+          "source": {
+            "name": "OSV.DEV",
+            "url": "https://osv.dev/vulnerability/GHSA-6j4f-fj2g-mc7p"
+          },
+          "ratings": [
+            {
+              "score": 7.9,
+              "severity": "high",
+              "method": "CVSSv31"
+            }
+          ],
+          "affects": [
+            {
+              "ref": "pkg:npm/brace-expansion@1.1.11"
+            }
+          ],
+          "analysis": {
+            "state": "not_affected",
+            "justification": "code_not_reachable",
+            "response": [
+              "will_not_fix"
+            ],
+            "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=68, entrypoints=3, ast_sha256=cached)"
+          }
+        },
+        {
+          "id": "CVE-2026-33750",
+          "source": {
+            "name": "OSV.DEV",
+            "url": "https://osv.dev/vulnerability/GHSA-f886-m6hf-6m8v"
+          },
+          "ratings": [
+            {
+              "score": 7.9,
+              "severity": "high",
+              "method": "CVSSv31"
+            }
+          ],
+          "affects": [
+            {
+              "ref": "pkg:npm/brace-expansion@1.1.11"
+            }
+          ],
+          "analysis": {
+            "state": "not_affected",
+            "justification": "code_not_reachable",
+            "response": [
+              "will_not_fix"
+            ],
+            "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=68, entrypoints=3, ast_sha256=cached)"
+          }
+        },
+        {
+          "id": "CVE-2026-14257",
+          "source": {
+            "name": "OSV.DEV",
+            "url": "https://osv.dev/vulnerability/GHSA-mh99-v99m-4gvg"
+          },
+          "ratings": [
+            {
+              "score": 7.9,
+              "severity": "high",
+              "method": "CVSSv31"
+            }
+          ],
+          "affects": [
+            {
+              "ref": "pkg:npm/brace-expansion@1.1.11"
+            }
+          ],
+          "analysis": {
+            "state": "not_affected",
+            "justification": "code_not_reachable",
+            "response": [
+              "will_not_fix"
+            ],
+            "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=68, entrypoints=3, ast_sha256=cached)"
+          }
+        },
+        {
+          "id": "CVE-2026-102278",
+          "source": {
+            "name": "OSV.DEV",
+            "url": "https://osv.dev/vulnerability/GHSA-qhr7-859c-m2p7"
+          },
+          "ratings": [
+            {
+              "score": 7.9,
+              "severity": "high",
+              "method": "CVSSv31"
+            }
+          ],
+          "affects": [
+            {
+              "ref": "pkg:npm/brace-expansion@1.1.11"
+            }
+          ],
+          "analysis": {
+            "state": "not_affected",
+            "justification": "code_not_reachable",
+            "response": [
+              "will_not_fix"
+            ],
+            "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=68, entrypoints=3, ast_sha256=cached)"
+          }
+        },
+        {
+          "id": "CVE-2026-69152",
+          "source": {
+            "name": "OSV.DEV",
+            "url": "https://osv.dev/vulnerability/GHSA-rgw5-rvv9-x895"
+          },
+          "ratings": [
+            {
+              "score": 7.9,
+              "severity": "high",
+              "method": "CVSSv31"
+            }
+          ],
+          "affects": [
+            {
+              "ref": "pkg:npm/brace-expansion@1.1.11"
+            }
+          ],
+          "analysis": {
+            "state": "not_affected",
+            "justification": "code_not_reachable",
+            "response": [
+              "will_not_fix"
+            ],
+            "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=68, entrypoints=3, ast_sha256=cached)"
+          }
+        }
+      ],
+      "signature": {
+        "algorithm": "SHA-256",
+        "value": "5b31ea2738bdaaf2ebbe51ccc19d74028898d63d46090e6782a38d8e2382d77d"
+      }
+    },
     {
       "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
       "bomFormat": "CycloneDX",
@@ -525,6 +987,522 @@
       "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
       "bomFormat": "CycloneDX",
       "specVersion": "1.6",
+      "serialNumber": "urn:uuid:a476980b-8457-456f-8668-880d7dbaa0ac",
+      "version": 1,
+      "metadata": {
+        "timestamp": "2026-12-21T19:09:03.892Z",
+        "tools": {
+          "components": [
+            {
+              "type": "application",
+              "name": "NightProof ReachabilityScout (ts-morph + Tirion + SonarQube)",
+              "version": "1.0.0"
+            }
+          ]
+        },
+        "component": {
+          "type": "application",
+          "name": "devprashant19/fastify-typescript",
+          "bom-ref": "pkg:github/devprashant19/fastify-typescript"
+        }
+      },
+      "vulnerabilities": [
+        {
+          "id": "CVE-2026-137199",
+          "source": {
+            "name": "OSV.DEV",
+            "url": "https://osv.dev/vulnerability/GHSA-ghv9-86vm-4v8m"
+          },
+          "ratings": [
+            {
+              "score": 9.8,
+              "severity": "critical",
+              "method": "CVSSv31"
+            }
+          ],
+          "affects": [
+            {
+              "ref": "pkg:npm/cross-spawn@7.0.3"
+            }
+          ],
+          "analysis": {
+            "state": "not_affected",
+            "justification": "code_not_reachable",
+            "response": [
+              "will_not_fix"
+            ],
+            "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
+          }
+        },
+        {
+          "id": "CVE-2026-137197",
+          "source": {
+            "name": "OSV.DEV",
+            "url": "https://osv.dev/vulnerability/GHSA-w3gc-668g-rf8f"
+          },
+          "ratings": [
+            {
+              "score": 9.8,
+              "severity": "critical",
+              "method": "CVSSv31"
+            }
+          ],
+          "affects": [
+            {
+              "ref": "pkg:npm/cross-spawn@7.0.3"
+            }
+          ],
+          "analysis": {
+            "state": "not_affected",
+            "justification": "code_not_reachable",
+            "response": [
+              "will_not_fix"
+            ],
+            "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
+          }
+        },
+        {
+          "id": "CVE-2026-33228",
+          "source": {
+            "name": "OSV.DEV",
+            "url": "https://osv.dev/vulnerability/GHSA-rf6f-7fwh-wjgh"
+          },
+          "ratings": [
+            {
+              "score": 9.8,
+              "severity": "critical",
+              "method": "CVSSv31"
+            }
+          ],
+          "affects": [
+            {
+              "ref": "pkg:npm/flatted@3.3.1"
+            }
+          ],
+          "analysis": {
+            "state": "not_affected",
+            "justification": "code_not_reachable",
+            "response": [
+              "will_not_fix"
+            ],
+            "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
+          }
+        },
+        {
+          "id": "CVE-2025-64756",
+          "source": {
+            "name": "OSV.DEV",
+            "url": "https://osv.dev/vulnerability/GHSA-5j98-mcp5-4vw2"
+          },
+          "ratings": [
+            {
+              "score": 9.1,
+              "severity": "critical",
+              "method": "CVSSv31"
+            }
+          ],
+          "affects": [
+            {
+              "ref": "pkg:npm/glob@10.4.5"
+            }
+          ],
+          "analysis": {
+            "state": "not_affected",
+            "justification": "code_not_reachable",
+            "response": [
+              "will_not_fix"
+            ],
+            "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
+          }
+        },
+        {
+          "id": "CVE-2025-64756",
+          "source": {
+            "name": "OSV.DEV",
+            "url": "https://osv.dev/vulnerability/GHSA-5j98-mcp5-4vw2"
+          },
+          "ratings": [
+            {
+              "score": 9.1,
+              "severity": "critical",
+              "method": "CVSSv31"
+            }
+          ],
+          "affects": [
+            {
+              "ref": "pkg:npm/glob@11.0.0"
+            }
+          ],
+          "analysis": {
+            "state": "not_affected",
+            "justification": "code_not_reachable",
+            "response": [
+              "will_not_fix"
+            ],
+            "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
+          }
+        },
+        {
+          "id": "CVE-2026-102276",
+          "source": {
+            "name": "OSV.DEV",
+            "url": "https://osv.dev/vulnerability/GHSA-6j4f-fj2g-mc7p"
+          },
+          "ratings": [
+            {
+              "score": 7.9,
+              "severity": "high",
+              "method": "CVSSv31"
+            }
+          ],
+          "affects": [
+            {
+              "ref": "pkg:npm/brace-expansion@1.1.11"
+            }
+          ],
+          "analysis": {
+            "state": "not_affected",
+            "justification": "code_not_reachable",
+            "response": [
+              "will_not_fix"
+            ],
+            "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
+          }
+        },
+        {
+          "id": "CVE-2026-33750",
+          "source": {
+            "name": "OSV.DEV",
+            "url": "https://osv.dev/vulnerability/GHSA-f886-m6hf-6m8v"
+          },
+          "ratings": [
+            {
+              "score": 7.9,
+              "severity": "high",
+              "method": "CVSSv31"
+            }
+          ],
+          "affects": [
+            {
+              "ref": "pkg:npm/brace-expansion@1.1.11"
+            }
+          ],
+          "analysis": {
+            "state": "not_affected",
+            "justification": "code_not_reachable",
+            "response": [
+              "will_not_fix"
+            ],
+            "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
+          }
+        },
+        {
+          "id": "CVE-2026-14257",
+          "source": {
+            "name": "OSV.DEV",
+            "url": "https://osv.dev/vulnerability/GHSA-mh99-v99m-4gvg"
+          },
+          "ratings": [
+            {
+              "score": 7.9,
+              "severity": "high",
+              "method": "CVSSv31"
+            }
+          ],
+          "affects": [
+            {
+              "ref": "pkg:npm/brace-expansion@1.1.11"
+            }
+          ],
+          "analysis": {
+            "state": "not_affected",
+            "justification": "code_not_reachable",
+            "response": [
+              "will_not_fix"
+            ],
+            "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
+          }
+        },
+        {
+          "id": "CVE-2026-102278",
+          "source": {
+            "name": "OSV.DEV",
+            "url": "https://osv.dev/vulnerability/GHSA-qhr7-859c-m2p7"
+          },
+          "ratings": [
+            {
+              "score": 7.9,
+              "severity": "high",
+              "method": "CVSSv31"
+            }
+          ],
+          "affects": [
+            {
+              "ref": "pkg:npm/brace-expansion@1.1.11"
+            }
+          ],
+          "analysis": {
+            "state": "not_affected",
+            "justification": "code_not_reachable",
+            "response": [
+              "will_not_fix"
+            ],
+            "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
+          }
+        },
+        {
+          "id": "CVE-2026-69152",
+          "source": {
+            "name": "OSV.DEV",
+            "url": "https://osv.dev/vulnerability/GHSA-rgw5-rvv9-x895"
+          },
+          "ratings": [
+            {
+              "score": 7.9,
+              "severity": "high",
+              "method": "CVSSv31"
+            }
+          ],
+          "affects": [
+            {
+              "ref": "pkg:npm/brace-expansion@1.1.11"
+            }
+          ],
+          "analysis": {
+            "state": "not_affected",
+            "justification": "code_not_reachable",
+            "response": [
+              "will_not_fix"
+            ],
+            "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
+          }
+        },
+        {
+          "id": "CVE-2026-27904",
+          "source": {
+            "name": "OSV.DEV",
+            "url": "https://osv.dev/vulnerability/GHSA-23c5-xmqv-rm74"
+          },
+          "ratings": [
+            {
+              "score": 7.9,
+              "severity": "high",
+              "method": "CVSSv31"
+            }
+          ],
+          "affects": [
+            {
+              "ref": "pkg:npm/minimatch@3.1.2"
+            }
+          ],
+          "analysis": {
+            "state": "not_affected",
+            "justification": "code_not_reachable",
+            "response": [
+              "will_not_fix"
+            ],
+            "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
+          }
+        },
+        {
+          "id": "CVE-2026-26996",
+          "source": {
+            "name": "OSV.DEV",
+            "url": "https://osv.dev/vulnerability/GHSA-3ppc-4f35-3m26"
+          },
+          "ratings": [
+            {
+              "score": 7.9,
+              "severity": "high",
+              "method": "CVSSv31"
+            }
+          ],
+          "affects": [
+            {
+              "ref": "pkg:npm/minimatch@3.1.2"
+            }
+          ],
+          "analysis": {
+            "state": "not_affected",
+            "justification": "code_not_reachable",
+            "response": [
+              "will_not_fix"
+            ],
+            "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
+          }
+        },
+        {
+          "id": "CVE-2026-27903",
+          "source": {
+            "name": "OSV.DEV",
+            "url": "https://osv.dev/vulnerability/GHSA-7r86-cg39-jmmj"
+          },
+          "ratings": [
+            {
+              "score": 7.9,
+              "severity": "high",
+              "method": "CVSSv31"
+            }
+          ],
+          "affects": [
+            {
+              "ref": "pkg:npm/minimatch@3.1.2"
+            }
+          ],
+          "analysis": {
+            "state": "not_affected",
+            "justification": "code_not_reachable",
+            "response": [
+              "will_not_fix"
+            ],
+            "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
+          }
+        },
+        {
+          "id": "CVE-2026-110725",
+          "source": {
+            "name": "OSV.DEV",
+            "url": "https://osv.dev/vulnerability/GHSA-333x-w4r6-6crp"
+          },
+          "ratings": [
+            {
+              "score": 7.9,
+              "severity": "high",
+              "method": "CVSSv31"
+            }
+          ],
+          "affects": [
+            {
+              "ref": "pkg:npm/fast-uri@3.0.1"
+            }
+          ],
+          "analysis": {
+            "state": "not_affected",
+            "justification": "code_not_reachable",
+            "response": [
+              "will_not_fix"
+            ],
+            "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
+          }
+        },
+        {
+          "id": "CVE-2026-13676",
+          "source": {
+            "name": "OSV.DEV",
+            "url": "https://osv.dev/vulnerability/GHSA-4c8g-83qw-93j6"
+          },
+          "ratings": [
+            {
+              "score": 7.9,
+              "severity": "high",
+              "method": "CVSSv31"
+            }
+          ],
+          "affects": [
+            {
+              "ref": "pkg:npm/fast-uri@3.0.1"
+            }
+          ],
+          "analysis": {
+            "state": "not_affected",
+            "justification": "code_not_reachable",
+            "response": [
+              "will_not_fix"
+            ],
+            "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
+          }
+        },
+        {
+          "id": "CVE-2026-18446",
+          "source": {
+            "name": "OSV.DEV",
+            "url": "https://osv.dev/vulnerability/GHSA-7p8r-x3mc-p8w7"
+          },
+          "ratings": [
+            {
+              "score": 7.9,
+              "severity": "high",
+              "method": "CVSSv31"
+            }
+          ],
+          "affects": [
+            {
+              "ref": "pkg:npm/fast-uri@3.0.1"
+            }
+          ],
+          "analysis": {
+            "state": "not_affected",
+            "justification": "code_not_reachable",
+            "response": [
+              "will_not_fix"
+            ],
+            "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
+          }
+        },
+        {
+          "id": "CVE-2026-75975",
+          "source": {
+            "name": "OSV.DEV",
+            "url": "https://osv.dev/vulnerability/GHSA-f65p-4m7j-42xc"
+          },
+          "ratings": [
+            {
+              "score": 7.9,
+              "severity": "high",
+              "method": "CVSSv31"
+            }
+          ],
+          "affects": [
+            {
+              "ref": "pkg:npm/fast-uri@3.0.1"
+            }
+          ],
+          "analysis": {
+            "state": "not_affected",
+            "justification": "code_not_reachable",
+            "response": [
+              "will_not_fix"
+            ],
+            "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
+          }
+        },
+        {
+          "id": "CVE-2026-86472",
+          "source": {
+            "name": "OSV.DEV",
+            "url": "https://osv.dev/vulnerability/GHSA-hrr3-gc8f-f4qj"
+          },
+          "ratings": [
+            {
+              "score": 7.9,
+              "severity": "high",
+              "method": "CVSSv31"
+            }
+          ],
+          "affects": [
+            {
+              "ref": "pkg:npm/fast-uri@3.0.1"
+            }
+          ],
+          "analysis": {
+            "state": "not_affected",
+            "justification": "code_not_reachable",
+            "response": [
+              "will_not_fix"
+            ],
+            "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=17, entrypoints=3, ast_sha256=cached)"
+          }
+        }
+      ],
+      "signature": {
+        "algorithm": "SHA-256",
+        "value": "1402c3b4de49a9e7721bf2d97263764e0cdefee09e9df7d5e341cb2ce8024c03"
+      }
+    },
+    {
+      "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+      "bomFormat": "CycloneDX",
+      "specVersion": "1.6",
       "serialNumber": "urn:uuid:07b2236c-643f-4c4c-ae30-7554971fba82",
       "version": 1,
       "metadata": {
@@ -739,7 +1717,226 @@
         "algorithm": "SHA-256",
         "value": "3b4ed8cf7333b3683f31b6b80278225625dd58288cbe7c839a2a9beb98ab3bd1"
       }
+    },
+    {
+      "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+      "bomFormat": "CycloneDX",
+      "specVersion": "1.6",
+      "serialNumber": "urn:uuid:1ed18049-8214-488a-8fda-f636d3d61e2b",
+      "version": 1,
+      "metadata": {
+        "timestamp": "2026-12-21T19:09:06.368Z",
+        "tools": {
+          "components": [
+            {
+              "type": "application",
+              "name": "NightProof ReachabilityScout (ts-morph + Tirion + SonarQube)",
+              "version": "1.0.0"
+            }
+          ]
+        },
+        "component": {
+          "type": "application",
+          "name": "devprashant19/lyricstify",
+          "bom-ref": "pkg:github/devprashant19/lyricstify"
+        }
+      },
+      "vulnerabilities": [
+        {
+          "id": "CVE-2022-25883",
+          "source": {
+            "name": "OSV.DEV",
+            "url": "https://osv.dev/vulnerability/GHSA-c2qf-rxjj-qqgw"
+          },
+          "ratings": [
+            {
+              "score": 7.9,
+              "severity": "high",
+              "method": "CVSSv31"
+            }
+          ],
+          "affects": [
+            {
+              "ref": "pkg:npm/semver@6.3.0"
+            }
+          ],
+          "analysis": {
+            "state": "not_affected",
+            "justification": "code_not_reachable",
+            "response": [
+              "will_not_fix"
+            ],
+            "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=142, entrypoints=1, ast_sha256=cached)"
+          }
+        },
+        {
+          "id": "CVE-2026-84375",
+          "source": {
+            "name": "OSV.DEV",
+            "url": "https://osv.dev/vulnerability/GHSA-2883-xcg3-v3hh"
+          },
+          "ratings": [
+            {
+              "score": 7.9,
+              "severity": "high",
+              "method": "CVSSv31"
+            }
+          ],
+          "affects": [
+            {
+              "ref": "pkg:npm/js-yaml@3.14.1"
+            }
+          ],
+          "analysis": {
+            "state": "not_affected",
+            "justification": "code_not_reachable",
+            "response": [
+              "will_not_fix"
+            ],
+            "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=142, entrypoints=1, ast_sha256=cached)"
+          }
+        },
+        {
+          "id": "CVE-2026-59869",
+          "source": {
+            "name": "OSV.DEV",
+            "url": "https://osv.dev/vulnerability/GHSA-52cp-r559-cp3m"
+          },
+          "ratings": [
+            {
+              "score": 7.9,
+              "severity": "high",
+              "method": "CVSSv31"
+            }
+          ],
+          "affects": [
+            {
+              "ref": "pkg:npm/js-yaml@3.14.1"
+            }
+          ],
+          "analysis": {
+            "state": "not_affected",
+            "justification": "code_not_reachable",
+            "response": [
+              "will_not_fix"
+            ],
+            "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=142, entrypoints=1, ast_sha256=cached)"
+          }
+        },
+        {
+          "id": "GHSA-5p4m-2wfm-xmqj",
+          "source": {
+            "name": "OSV.DEV",
+            "url": "https://osv.dev/vulnerability/GHSA-5p4m-2wfm-xmqj"
+          },
+          "ratings": [
+            {
+              "score": 7.9,
+              "severity": "high",
+              "method": "CVSSv31"
+            }
+          ],
+          "affects": [
+            {
+              "ref": "pkg:npm/js-yaml@3.14.1"
+            }
+          ],
+          "analysis": {
+            "state": "not_affected",
+            "justification": "code_not_reachable",
+            "response": [
+              "will_not_fix"
+            ],
+            "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=142, entrypoints=1, ast_sha256=cached)"
+          }
+        },
+        {
+          "id": "CVE-2026-111181",
+          "source": {
+            "name": "OSV.DEV",
+            "url": "https://osv.dev/vulnerability/GHSA-27r3-jxmh-p828"
+          },
+          "ratings": [
+            {
+              "score": 7.9,
+              "severity": "high",
+              "method": "CVSSv31"
+            }
+          ],
+          "affects": [
+            {
+              "ref": "pkg:npm/body-parser@1.20.2"
+            }
+          ],
+          "analysis": {
+            "state": "not_affected",
+            "justification": "code_not_reachable",
+            "response": [
+              "will_not_fix"
+            ],
+            "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=142, entrypoints=1, ast_sha256=cached)"
+          }
+        },
+        {
+          "id": "CVE-2024-45590",
+          "source": {
+            "name": "OSV.DEV",
+            "url": "https://osv.dev/vulnerability/GHSA-qwcr-r2fm-qrc7"
+          },
+          "ratings": [
+            {
+              "score": 7.9,
+              "severity": "high",
+              "method": "CVSSv31"
+            }
+          ],
+          "affects": [
+            {
+              "ref": "pkg:npm/body-parser@1.20.2"
+            }
+          ],
+          "analysis": {
+            "state": "not_affected",
+            "justification": "code_not_reachable",
+            "response": [
+              "will_not_fix"
+            ],
+            "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=142, entrypoints=1, ast_sha256=cached)"
+          }
+        },
+        {
+          "id": "CVE-2026-12590",
+          "source": {
+            "name": "OSV.DEV",
+            "url": "https://osv.dev/vulnerability/GHSA-v422-hmwv-36x6"
+          },
+          "ratings": [
+            {
+              "score": 7.9,
+              "severity": "high",
+              "method": "CVSSv31"
+            }
+          ],
+          "affects": [
+            {
+              "ref": "pkg:npm/body-parser@1.20.2"
+            }
+          ],
+          "analysis": {
+            "state": "not_affected",
+            "justification": "code_not_reachable",
+            "response": [
+              "will_not_fix"
+            ],
+            "detail": "Previously mapped unreachable in SQLite WAL checkpoint (AST files=142, entrypoints=1, ast_sha256=cached)"
+          }
+        }
+      ],
+      "signature": {
+        "algorithm": "SHA-256",
+        "value": "804c54e8ac69ad565e5022d9f4beb12812ca05c2c01284a8e9cd2e860c3020a7"
+      }
     }
   ],
-  "bundleDigest": "9962625982b341827505bd8bf7a07efac34451fdb03c728cff1397d71b399803"
+  "bundleDigest": "fe7739035e7744357c9d56fd42afa63782b5c1ea275c6cbbc5762430b2c80f7a"
 }

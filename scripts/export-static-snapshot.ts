@@ -19,6 +19,7 @@ import {
   renderNightWatchComicSvg,
 } from '@nightproof/handover';
 import { computeBenchmarkScorecard } from '../packages/api/src/benchmark.js';
+import { computeEmpiricalAblationArms, readRepoAblationCsv } from '../packages/api/src/ablation.js';
 import { computeMetricsSummary } from '../packages/api/src/metrics.js';
 import {
   buildJudgeVerifyPayload,
@@ -136,6 +137,16 @@ export async function exportStaticSnapshot(
     });
 
     atomicWriteJsonSync(join(outDir, 'ml.json'), await computeMlTelemetry(rootDir, db));
+    atomicWriteJsonSync(join(outDir, 'ablation.json'), {
+      generatedAt: new Date().toISOString(),
+      arms: computeEmpiricalAblationArms({
+        db,
+        ledger: ledgerSummary,
+        chaosCsvPath: join(rootDir, 'results', 'chaos.csv'),
+        chaosControlCsvPath: join(rootDir, 'results', 'chaos-control.csv'),
+      }),
+      repos: readRepoAblationCsv(join(rootDir, 'results', 'bench-repos.csv')),
+    });
     atomicWriteJsonSync(
       join(outDir, 'telemetry-spans.json'),
       await computeOtelAndScaleTelemetry(rootDir, runsDir, db),

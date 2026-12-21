@@ -91,15 +91,26 @@ export class FairCveQueue {
  * opens at most one verified Draft PR per upgraded package while recording all
  * sibling CVEs fixed by that same upgrade.
  */
-export function deduplicateBatchByRepoPackage(jobs: ReadonlyArray<CveJobRow>): {
+export function deduplicateBatchByRepoPackage(
+  jobs: ReadonlyArray<CveJobRow>,
+  existingJobs: ReadonlyArray<CveJobRow> = [],
+): {
   primaryJobs: CveJobRow[];
   siblingCvesByJob: Map<string, string[]>;
 } {
+  const parkedKeys = new Set<string>();
+  for (const prev of existingJobs) {
+    if (prev.stage === 'STAGE_5A_PR_WAITING' || prev.stage === 'STAGE_5B_QUARANTINED') {
+      parkedKeys.add(`${prev.repo}::${prev.package}`);
+    }
+  }
+
   const byKey = new Map<string, CveJobRow>();
   const siblingCvesByJob = new Map<string, string[]>();
 
   for (const job of jobs) {
     const key = `${job.repo}::${job.package}`;
+    if (parkedKeys.has(key)) continue;
     const existing = byKey.get(key);
     if (!existing) {
       byKey.set(key, job);
