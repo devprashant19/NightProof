@@ -52,6 +52,6 @@ jobs:
           node-version: ${{ matrix.node-version }}
           cache: "npm"
       - run: npm ci --ignore-scripts
-      - run: npm run build --workspace=@nightproof/core --workspace=@nightproof/reachability --workspace=@nightproof/proof-kernel
+      - run: npm run build --workspace=@nightproof/core --workspace=@nightproof/reachability --workspace=@nightproof/agents --workspace=@nightproof/proof-kernel
       - run: npx vitest run packages/core/src/db.test.ts packages/core/src/effect.kill.test.ts packages/core/src/judge-kill.test.ts packages/reachability/src/ast-tracer.test.ts packages/proof-kernel/src/proof-kernel.test.ts
       - run: bash scripts/judge-kill.sh --seed 12
