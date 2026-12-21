@@ -255,6 +255,26 @@ describe('GatekeeperVerifier', () => {
       expect(approved.sonarGateStatus).toBe('OK');
       expect(approved.independentReviewVerdict).toBe('APPROVE');
       expect(db.getJob('job-gk-pass')?.stage).toBe('STAGE_4_GATE_VERIFIED');
+
+      // Cheat-guard refusal inside runIndependentGatekeeper when a tracked test file adds .skip
+      writeFileSync(join(worktreeDir, 'smoke.test.mjs'), 'import assert from "node:assert"; assert.ok(1);\n', 'utf8');
+      execFileSync('git', ['-C', worktreeDir, 'add', 'smoke.test.mjs'], { stdio: 'pipe' });
+      execFileSync('git', ['-C', worktreeDir, 'commit', '-m', 'chore: add tracked test'], { stdio: 'pipe' });
+      writeFileSync(join(worktreeDir, 'smoke.test.mjs'), 'it.skip("bypassed", () => {});\n', 'utf8');
+      const cheatRefused = await runIndependentGatekeeper({
+        db,
+        fsm,
+        router,
+        job,
+        worktreePath: worktreeDir,
+        porTestRelPath: porRel,
+        reproHash,
+        surgeonLineage: 'gemini-tirion',
+        gatekeeperLineage: 'groq-gatekeeper',
+        sonarProjectKey: 'gk-pass-test',
+      });
+      expect(cheatRefused.passed).toBe(false);
+      expect(cheatRefused.reason).toContain('cheat-guard-refused');
     } finally {
       vi.unstubAllGlobals();
       vi.restoreAllMocks();

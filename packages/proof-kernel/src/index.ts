@@ -5,3 +5,4 @@ export * from './replay.js';
 export * from './sarif.js';
 export * from './compliance.js';
 export * from './ci-watcher.js';
+export * from './cheat-guards.js';
