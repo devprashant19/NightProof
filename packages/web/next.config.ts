@@ -2,7 +2,9 @@ import type { NextConfig } from 'next';
 
 const DEFAULT_API_PROXY_ORIGIN = 'https://34.67.249.73.sslip.io';
 
-export function resolveApiProxyOrigin(env: NodeJS.ProcessEnv = process.env): string {
+export function resolveApiProxyOrigin(
+  env: Record<string, string | undefined> = process.env,
+): string {
   return (
     env.NIGHTPROOF_API_PROXY_ORIGIN ??
     env.NEXT_PUBLIC_API_URL ??

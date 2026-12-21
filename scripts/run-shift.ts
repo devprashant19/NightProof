@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
-import { join, relative, resolve } from 'node:path';
-import { atomicWriteJsonSync, executeSagaQuarantine } from '@nightproof/core';
+import { join, resolve } from 'node:path';
+import { atomicWriteJsonSync, executeSagaQuarantine, toRepoRelativePosix } from '@nightproof/core';
 import {
   ShiftCommander,
   TIRION_41_STRATEGIES,
@@ -79,10 +79,11 @@ async function main(): Promise<void> {
         maxJobsPerRepo: 20,
       });
       const rawVexPath = typeof scanRes.vexPath === 'string' ? scanRes.vexPath : '';
-      const normalizedVexPath = rawVexPath
-        ? relative(rootDir, rawVexPath).replace(/\\/g, '/')
-        : rawVexPath;
-      targetSummaries.push({ repo: target.slug, ...scanRes, vexPath: normalizedVexPath });
+      targetSummaries.push({
+        repo: target.slug,
+        ...scanRes,
+        vexPath: toRepoRelativePosix(rootDir, rawVexPath),
+      });
     }
 
     const allJobs = commander.db.listJobs(shiftId);

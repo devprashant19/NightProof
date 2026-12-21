@@ -1,5 +1,5 @@
 import { existsSync } from 'node:fs';
-import { delimiter, dirname, join, resolve } from 'node:path';
+import { delimiter, dirname, join, relative, resolve } from 'node:path';
 
 const FIXED_BINARY_PATHS: Record<'git' | 'gh', string[]> = {
   git: [
@@ -70,4 +70,14 @@ export function resolveSafeNpm(): {
     prefixArgs: [],
     env: base.env,
   };
+}
+
+/**
+ * Normalize a filesystem artifact path to a POSIX repo-relative path for cross-platform provenance.
+ */
+export function toRepoRelativePosix(rootDir: string, targetPath: string): string {
+  if (!targetPath) return '';
+  const posixRoot = rootDir.replace(/\\/g, '/');
+  const posixTarget = targetPath.replace(/\\/g, '/');
+  return relative(posixRoot, posixTarget).replace(/\\/g, '/');
 }
