@@ -338,66 +338,14 @@ export async function runTirionSurgeon(params: {
     maxTokens: 350,
   });
 
-  const pkgPath = join(params.worktreePath, 'package.json');
-  const lockPath = join(params.worktreePath, 'package-lock.json');
   const resolvedVersion = targetVer !== 'latest' ? targetVer : params.job.installed_version;
-  let lockUpdateReason = '';
-
   const offlineLockMode = Boolean(process.env.VITEST) || process.env.NIGHTPROOF_OFFLINE_LOCKFILE === '1';
-
-  if (offlineLockMode) {
-    if (existsSync(pkgPath)) {
-      const pkg = JSON.parse(readFileSync(pkgPath, 'utf8')) as {
-        dependencies?: Record<string, string>;
-        devDependencies?: Record<string, string>;
-      };
-      if (pkg.dependencies?.[params.job.package]) {
-        pkg.dependencies[params.job.package] = `^${resolvedVersion}`;
-      }
-      if (pkg.devDependencies?.[params.job.package]) {
-        pkg.devDependencies[params.job.package] = `^${resolvedVersion}`;
-      }
-      writeFileSync(pkgPath, JSON.stringify(pkg, null, 2) + '\n', 'utf8');
-    }
-
-    if (existsSync(lockPath)) {
-      const lock = JSON.parse(readFileSync(lockPath, 'utf8')) as {
-        packages?: Record<string, { version?: string }>;
-        dependencies?: Record<string, { version?: string }>;
-      };
-      const pkgEntry = lock.packages?.[`node_modules/${params.job.package}`];
-      if (pkgEntry) pkgEntry.version = resolvedVersion;
-      const depEntry = lock.dependencies?.[params.job.package];
-      if (depEntry) depEntry.version = resolvedVersion;
-      writeFileSync(lockPath, JSON.stringify(lock, null, 2) + '\n', 'utf8');
-    }
-  } else if (existsSync(pkgPath)) {
-    const npmExec = resolveSafeNpm();
-    const pkg = JSON.parse(readFileSync(pkgPath, 'utf8')) as {
-      dependencies?: Record<string, string>;
-      devDependencies?: Record<string, string>;
-    };
-    const isDevOnly = !pkg.dependencies?.[params.job.package] && Boolean(pkg.devDependencies?.[params.job.package]);
-    const installArgs = [
-      ...npmExec.prefixArgs,
-      'install',
-      '--package-lock-only',
-      '--ignore-scripts',
-      '--no-audit',
-      '--no-fund',
-      ...(isDevOnly ? ['--save-dev'] : []),
-      `${params.job.package}@${resolvedVersion}`,
-    ];
-    const installRes = spawnSync(npmExec.command, installArgs, {
-      cwd: params.worktreePath,
-      encoding: 'utf8',
-      timeout: 60_000,
-      env: buildSanitizedChildEnv(npmExec.env),
-    });
-    if (installRes.status !== 0) {
-      lockUpdateReason = `npm --package-lock-only failed (${installRes.status}): ${(installRes.stderr ?? '').slice(0, 260)}`;
-    }
-  }
+  const lockUpdateReason = applyWorktreePackageUpgrade({
+    worktreePath: params.worktreePath,
+    packageName: params.job.package,
+    resolvedVersion,
+    offline: offlineLockMode,
+  });
 
   params.spendLedger.record({
     shiftId: params.job.shift_id,
@@ -469,4 +417,78 @@ export async function runTirionSurgeon(params: {
       ? `Vortex findings=0, PoR Green exit 0, diff=${integrity.changedFiles.join(', ')}`
       : lockUpdateReason || `Surgeon failed: porExit=${porExit}, integrity=${integrity.reason}, vortexFindings=${tirionVortexFindings}`,
   };
+}
+
+/**
+ * Upgrade a dependency in package.json + package-lock.json inside a worktree.
+ * Uses real `npm install --package-lock-only --ignore-scripts` in production shifts
+ * so resolved tarball URLs and SHA-512 integrity hashes stay valid.
+ */
+export function applyWorktreePackageUpgrade(params: {
+  worktreePath: string;
+  packageName: string;
+  resolvedVersion: string;
+  offline: boolean;
+  extraNpmFlags?: string[];
+}): string {
+  const pkgPath = join(params.worktreePath, 'package.json');
+  const lockPath = join(params.worktreePath, 'package-lock.json');
+
+  if (params.offline) {
+    if (existsSync(pkgPath)) {
+      const pkg = JSON.parse(readFileSync(pkgPath, 'utf8')) as {
+        dependencies?: Record<string, string>;
+        devDependencies?: Record<string, string>;
+      };
+      if (pkg.dependencies?.[params.packageName]) {
+        pkg.dependencies[params.packageName] = `^${params.resolvedVersion}`;
+      }
+      if (pkg.devDependencies?.[params.packageName]) {
+        pkg.devDependencies[params.packageName] = `^${params.resolvedVersion}`;
+      }
+      writeFileSync(pkgPath, JSON.stringify(pkg, null, 2) + '\n', 'utf8');
+    }
+
+    if (existsSync(lockPath)) {
+      const lock = JSON.parse(readFileSync(lockPath, 'utf8')) as {
+        packages?: Record<string, { version?: string }>;
+        dependencies?: Record<string, { version?: string }>;
+      };
+      const pkgEntry = lock.packages?.[`node_modules/${params.packageName}`];
+      if (pkgEntry) pkgEntry.version = params.resolvedVersion;
+      const depEntry = lock.dependencies?.[params.packageName];
+      if (depEntry) depEntry.version = params.resolvedVersion;
+      writeFileSync(lockPath, JSON.stringify(lock, null, 2) + '\n', 'utf8');
+    }
+    return '';
+  }
+
+  if (!existsSync(pkgPath)) return '';
+  const npmExec = resolveSafeNpm();
+  const pkg = JSON.parse(readFileSync(pkgPath, 'utf8')) as {
+    dependencies?: Record<string, string>;
+    devDependencies?: Record<string, string>;
+  };
+  const isDevOnly = !pkg.dependencies?.[params.packageName] && Boolean(pkg.devDependencies?.[params.packageName]);
+  const installArgs = [
+    ...npmExec.prefixArgs,
+    'install',
+    '--package-lock-only',
+    '--ignore-scripts',
+    '--no-audit',
+    '--no-fund',
+    ...(params.extraNpmFlags ?? []),
+    ...(isDevOnly ? ['--save-dev'] : []),
+    `${params.packageName}@${params.resolvedVersion}`,
+  ];
+  const installRes = spawnSync(npmExec.command, installArgs, {
+    cwd: params.worktreePath,
+    encoding: 'utf8',
+    timeout: 60_000,
+    env: buildSanitizedChildEnv(npmExec.env),
+  });
+  if (installRes.status !== 0) {
+    return `npm --package-lock-only failed (${installRes.status}): ${(installRes.stderr ?? '').slice(0, 260)}`;
+  }
+  return '';
 }

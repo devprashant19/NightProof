@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -229,7 +229,7 @@ describe('GatekeeperVerifier', () => {
       expect(rejected.passed).toBe(false);
       expect(rejected.independentReviewVerdict).toBe('REJECT');
 
-      completeSpy.mockResolvedValueOnce({
+      completeSpy.mockResolvedValue({
         text: 'Lockfile upgrade and PoR verified. VERDICT: APPROVE',
         provider: 'groq',
         model: 'llama-3.3-70b-versatile',
@@ -275,6 +275,47 @@ describe('GatekeeperVerifier', () => {
       });
       expect(cheatRefused.passed).toBe(false);
       expect(cheatRefused.reason).toContain('cheat-guard-refused');
+
+      // Reset smoke.test.mjs and verify Gatekeeper catches failing tsc & failing npm test cleanly
+      execFileSync('git', ['-C', worktreeDir, 'checkout', '--', 'smoke.test.mjs'], { stdio: 'pipe' });
+      mkdirSync(join(worktreeDir, 'node_modules', 'typescript', 'bin'), { recursive: true });
+      writeFileSync(join(worktreeDir, 'tsconfig.json'), '{"compilerOptions":{"strict":true}}\n', 'utf8');
+      writeFileSync(join(worktreeDir, 'node_modules', 'typescript', 'bin', 'tsc'), 'process.exit(2);\n', 'utf8');
+      const tscFail = await runIndependentGatekeeper({
+        db,
+        fsm,
+        router,
+        job,
+        worktreePath: worktreeDir,
+        porTestRelPath: porRel,
+        reproHash,
+        surgeonLineage: 'gemini-tirion',
+        gatekeeperLineage: 'groq-gatekeeper',
+        sonarProjectKey: 'gk-pass-test',
+      });
+      expect(tscFail.passed).toBe(false);
+      expect(tscFail.reason).toContain('tsc --noEmit failed');
+
+      writeFileSync(join(worktreeDir, 'node_modules', 'typescript', 'bin', 'tsc'), 'process.exit(0);\n', 'utf8');
+      writeFileSync(
+        join(worktreeDir, 'package.json'),
+        '{"name":"demo","scripts":{"test":"node -e \\"process.exit(1)\\""},"dependencies":{"ws":"^8.18.0"}}\n',
+        'utf8',
+      );
+      const testFail = await runIndependentGatekeeper({
+        db,
+        fsm,
+        router,
+        job,
+        worktreePath: worktreeDir,
+        porTestRelPath: porRel,
+        reproHash,
+        surgeonLineage: 'gemini-tirion',
+        gatekeeperLineage: 'groq-gatekeeper',
+        sonarProjectKey: 'gk-pass-test',
+      });
+      expect(testFail.passed).toBe(false);
+      expect(testFail.reason).toContain('npm test failed');
     } finally {
       vi.unstubAllGlobals();
       vi.restoreAllMocks();

@@ -119,5 +119,8 @@ describe('parseNpmDependencies', () => {
     expect(selectBestFixedVersion('1.19.0', ['2.2.0', '1.20.3'])).toBe('1.20.3');
     expect(selectBestFixedVersion('0.13.1', ['0.14.0'])).toBe('0.14.0');
     expect(selectBestFixedVersion('1.6.8', ['0.31.1'])).toBeNull();
+    expect(selectBestFixedVersion('invalid', ['2.0.0', '1.0'])).toBe('1.0');
+    expect(selectBestFixedVersion('1.0.0', ['bad-ver'])).toBeNull();
+    expect(selectBestFixedVersion('1.0.0', [])).toBeNull();
   });
 });

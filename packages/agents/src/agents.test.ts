@@ -1,9 +1,15 @@
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { NightProofDb, type CveJobRow } from '@nightproof/core';
-import { CuriosityOrgan, FairCveQueue, NightProofMailbox, forgeAndAdmitCodemod } from './index.js';
+import {
+  CuriosityOrgan,
+  FairCveQueue,
+  NightProofMailbox,
+  applyWorktreePackageUpgrade,
+  forgeAndAdmitCodemod,
+} from './index.js';
 
 const tempDirs: string[] = [];
 
@@ -91,5 +97,40 @@ describe('NightProof Agents Runtime', () => {
     } finally {
       db.close();
     }
+  });
+
+  it('upgrades dependencies/devDependencies in offline mode and reports non-offline npm errors cleanly', () => {
+    const dir = makeTempDir();
+    writeFileSync(
+      join(dir, 'package.json'),
+      JSON.stringify({ name: 'demo', devDependencies: { typescript: '^4.9.0' } }, null, 2),
+      'utf8',
+    );
+    writeFileSync(
+      join(dir, 'package-lock.json'),
+      JSON.stringify({ name: 'demo', dependencies: { typescript: { version: '4.9.0' } } }, null, 2),
+      'utf8',
+    );
+
+    const offlineErr = applyWorktreePackageUpgrade({
+      worktreePath: dir,
+      packageName: 'typescript',
+      resolvedVersion: '5.5.3',
+      offline: true,
+    });
+    expect(offlineErr).toBe('');
+    const pkgAfter = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')) as {
+      devDependencies: Record<string, string>;
+    };
+    expect(pkgAfter.devDependencies.typescript).toBe('^5.5.3');
+
+    const failMsg = applyWorktreePackageUpgrade({
+      worktreePath: dir,
+      packageName: '@nightproof-nonexistent/pkg-404',
+      resolvedVersion: '9.9.9',
+      offline: false,
+      extraNpmFlags: ['--offline'],
+    });
+    expect(failMsg).toContain('npm --package-lock-only failed');
   });
 });

@@ -41,8 +41,9 @@ export interface SemverTuple {
 
 function parseSemverTuple(raw: string): SemverTuple | null {
   const cleaned = raw.trim().replace(/^[^\d]*/, '');
+  if (!cleaned) return null;
   const parts = cleaned.split('-')[0]?.split('+')[0]?.split('.') ?? [];
-  if (parts.length === 0) return null;
+  if (parts.length === 0 || !parts[0]) return null;
   const major = Number(parts[0]);
   const minor = parts[1] !== undefined ? Number(parts[1]) : 0;
   const patch = parts[2] !== undefined ? Number(parts[2]) : 0;
@@ -71,7 +72,7 @@ export function selectBestFixedVersion(
     .map((c) => parseSemverTuple(c))
     .filter((t): t is SemverTuple => t !== null);
 
-  if (parsed.length === 0) return candidates[0] ?? null;
+  if (parsed.length === 0) return null;
   if (!installed) {
     parsed.sort(compareSemverTuples);
     return parsed[0]?.raw ?? null;
