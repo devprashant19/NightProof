@@ -105,6 +105,54 @@ describe('Approval Wait Nodes', () => {
       });
       expect(idempotentLocal.effectSource).toBe('local-only');
       expect(findExistingRemoteDraftPr('devprashant19/nonexistent-repo-nightproof', 'missing-branch')).toBeNull();
+
+      // Bare local git remote exercises pushRemote:true idempotent SideEffectGateway run + ledger replay
+      const bareDir = join(dir, 'bare-origin.git');
+      execFileSync(git.command, ['init', '--bare', bareDir], { stdio: 'pipe', env: git.env });
+      execFileSync(git.command, ['-C', worktreeDir, 'checkout', '-b', 'nightproof/cve-2025-2222'], {
+        stdio: 'pipe',
+        env: git.env,
+      });
+      execFileSync(git.command, ['-C', worktreeDir, 'remote', 'add', 'origin', bareDir], {
+        stdio: 'pipe',
+        env: git.env,
+      });
+      const remoteJob = {
+        ...job,
+        job_id: 'job-apr-remote-1',
+        pr_url: 'https://github.com/devprashant19/demo/pull/99',
+      };
+      db.upsertJob(remoteJob);
+      const effectsDb = join(dir, 'remote-effects.db');
+
+      const firstPush = await publishDraftPrIdempotent({
+        db,
+        fsm,
+        effectDbPath: effectsDb,
+        job: remoteJob,
+        worktreePath: worktreeDir,
+        branchName: 'nightproof/cve-2025-2222',
+        executionReceiptId: 'opr-exec-r1',
+        strongReceiptId: 'opr-strong-r1',
+        pushRemote: true,
+      });
+      expect(firstPush.effectSource).toBe('performed');
+      expect(firstPush.pushedBranch).toBe(true);
+      expect(firstPush.prUrl).toBe('https://github.com/devprashant19/demo/pull/99');
+
+      const replayPush = await publishDraftPrIdempotent({
+        db,
+        fsm,
+        effectDbPath: effectsDb,
+        job: remoteJob,
+        worktreePath: worktreeDir,
+        branchName: 'nightproof/cve-2025-2222',
+        executionReceiptId: 'opr-exec-r1',
+        strongReceiptId: 'opr-strong-r1',
+        pushRemote: true,
+      });
+      expect(replayPush.effectSource).toBe('ledger');
+      expect(replayPush.prUrl).toBe('https://github.com/devprashant19/demo/pull/99');
     } finally {
       db.close();
     }
