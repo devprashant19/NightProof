@@ -116,7 +116,7 @@ Measured output from `npm run judge:verify` and `npm run verify:ledger` on this 
 
 Screenshots captured directly from the live Vercel deployment (`https://night-proof.vercel.app`) backed by `https://34.67.249.73.sslip.io` telemetry:
 
-[![NightProof WebGL story hero showing Sonar Tirion, Future AGI Omega, 6/6 Sonar checks OK, 661 events, and 387,557 CVEs scored](docs/evidence/ui/overview.jpg)](https://night-proof.vercel.app)
+[![NightProof WebGL story hero showing Sonar Tirion, Future AGI Omega, 6/6 Sonar checks OK, 894 events, and 387,557 CVEs scored](docs/evidence/ui/overview.jpg)](https://night-proof.vercel.app)
 
 | View & Live Link | Visual Evidence |
 | :--- | :--- |
