@@ -1,9 +1,10 @@
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { NightProofDb } from '@nightproof/core';
 import { computeMetricsSummary } from './metrics.js';
+import { createNightProofApiServer } from './server.js';
 
 const tempDirs: string[] = [];
 
@@ -65,6 +66,37 @@ describe('computeMetricsSummary', () => {
       expect(m.byRepo[0]?.patched).toBe(1);
     } finally {
       db.close();
+    }
+  });
+
+  it('serves /api/ablation from Fastify API server with arms and repos CSV', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'nightproof-api-abl-'));
+    tempDirs.push(dir);
+    mkdirSync(join(dir, 'results'), { recursive: true });
+    mkdirSync(join(dir, 'runs', 'evidence'), { recursive: true });
+    writeFileSync(
+      join(dir, 'results', 'bench-repos.csv'),
+      'repo,deps_count,advisories_scanned,vex_silenced,noise_reduction_pct,reachable_cves,downgrades_prevented,cheat_blocks,arm_c_pass,duration_ms\ndevprashant19/demo,10,2,1,50,1,2,11,true,12\n',
+      'utf8',
+    );
+    writeFileSync(
+      join(dir, 'runs', 'evidence', 'ledger.json'),
+      JSON.stringify({ protocol: 'nightproof-proof-ledger/v1', entries: [] }),
+      'utf8',
+    );
+    const app = await createNightProofApiServer({
+      rootDir: dir,
+      runsDir: join(dir, 'runs'),
+      judgeToken: 'test-token',
+    });
+    try {
+      const res = await app.inject({ method: 'GET', url: '/api/ablation' });
+      expect(res.statusCode).toBe(200);
+      const body = res.json() as { arms: unknown[]; repos: Array<{ repo: string }> };
+      expect(body.arms).toHaveLength(3);
+      expect(body.repos[0]?.repo).toBe('devprashant19/demo');
+    } finally {
+      await app.close();
     }
   });
 });
