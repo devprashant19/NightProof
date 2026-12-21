@@ -85,3 +85,31 @@ export class FairCveQueue {
     return { active, deadLettered };
   }
 }
+
+/**
+ * Coalesce multiple active CVEs touching the same (repo, package) so NightProof
+ * opens at most one verified Draft PR per upgraded package while recording all
+ * sibling CVEs fixed by that same upgrade.
+ */
+export function deduplicateBatchByRepoPackage(jobs: ReadonlyArray<CveJobRow>): {
+  primaryJobs: CveJobRow[];
+  siblingCvesByJob: Map<string, string[]>;
+} {
+  const byKey = new Map<string, CveJobRow>();
+  const siblingCvesByJob = new Map<string, string[]>();
+
+  for (const job of jobs) {
+    const key = `${job.repo}::${job.package}`;
+    const existing = byKey.get(key);
+    if (!existing) {
+      byKey.set(key, job);
+      siblingCvesByJob.set(job.job_id, []);
+    } else {
+      const siblings = siblingCvesByJob.get(existing.job_id) ?? [];
+      if (!siblings.includes(job.cve_id)) siblings.push(job.cve_id);
+      siblingCvesByJob.set(existing.job_id, siblings);
+    }
+  }
+
+  return { primaryJobs: [...byKey.values()], siblingCvesByJob };
+}

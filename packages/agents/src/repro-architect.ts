@@ -81,6 +81,7 @@ const currentVersion = entry?.version ?? 'unknown';
 // Locked assertions (SHA-256 verified by GatekeeperVerifier)
 assert.ok(currentVersion !== 'unknown', 'Target package ${job.package} must resolve in lockfile');
 assert.notEqual(currentVersion, '${job.installed_version}', 'Vulnerable ${job.package}@${job.installed_version} (${job.cve_id}) is still installed and reachable at ${firstChain ? `${firstChain.file}:${firstChain.line}` : 'entrypoint'}');
+assert.ok(!String(entry?.resolved ?? '').includes('-${job.installed_version}.tgz'), 'Lockfile resolved tarball URL must not remain pinned on vulnerable ${job.installed_version}');
 ${fixedTarget ? `assert.ok(currentVersion !== '${job.installed_version}', 'Expected upgrade toward ${fixedTarget}');` : ''}
 console.log('POR_GREEN', { package: '${job.package}', version: currentVersion, cve: '${job.cve_id}' });
 `;

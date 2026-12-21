@@ -1,5 +1,5 @@
 import { existsSync } from 'node:fs';
-import { delimiter } from 'node:path';
+import { delimiter, dirname, join, resolve } from 'node:path';
 
 const FIXED_BINARY_PATHS: Record<'git' | 'gh', string[]> = {
   git: [
@@ -17,6 +17,7 @@ const FIXED_BINARY_PATHS: Record<'git' | 'gh', string[]> = {
 
 const SAFE_UNIX_PATH = '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin';
 const SAFE_WIN_PATH = [
+  'C:\\Program Files\\nodejs',
   'C:\\Program Files\\Git\\cmd',
   'C:\\Program Files\\GitHub CLI',
   'C:\\Windows\\System32',
@@ -38,5 +39,35 @@ export function resolveSafeExecutable(tool: 'git' | 'gh'): {
       ...process.env,
       PATH: process.platform === 'win32' ? SAFE_WIN_PATH : SAFE_UNIX_PATH,
     },
+  };
+}
+
+/**
+ * Resolve `node <npm-cli.js>` safely without invoking cmd.exe / shell: true across Windows and Linux.
+ */
+export function resolveSafeNpm(): {
+  command: string;
+  prefixArgs: string[];
+  env: NodeJS.ProcessEnv;
+} {
+  const nodeBin = process.execPath;
+  const nodeDir = dirname(nodeBin);
+  const candidates = [
+    join(nodeDir, 'node_modules', 'npm', 'bin', 'npm-cli.js'),
+    resolve(nodeDir, '..', 'lib', 'node_modules', 'npm', 'bin', 'npm-cli.js'),
+    'C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js',
+    '/usr/local/lib/node_modules/npm/bin/npm-cli.js',
+    '/usr/lib/node_modules/npm/bin/npm-cli.js',
+    '/usr/share/nodejs/npm/bin/npm-cli.js',
+  ];
+  const npmCli = candidates.find((p) => existsSync(p));
+  const base = resolveSafeExecutable('git');
+  if (npmCli) {
+    return { command: nodeBin, prefixArgs: [npmCli], env: base.env };
+  }
+  return {
+    command: process.platform === 'win32' ? 'C:\\Program Files\\nodejs\\npm.cmd' : '/usr/bin/npm',
+    prefixArgs: [],
+    env: base.env,
   };
 }

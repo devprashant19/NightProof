@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { CveJobRow } from '@nightproof/core';
-import { FairCveQueue } from './queue.js';
+import { deduplicateBatchByRepoPackage, FairCveQueue } from './queue.js';
 
 function makeJob(overrides: Partial<CveJobRow>): CveJobRow {
   return {
@@ -46,5 +46,11 @@ describe('FairCveQueue', () => {
     const batch = queue.scheduleFairly([a2, b1, a1, vex, dlq]);
     expect(batch.active.map((j) => j.job_id)).toEqual(['a1', 'b1', 'a2']);
     expect(batch.deadLettered.map((j) => j.job_id)).toEqual(['dlq']);
+
+    const c1 = makeJob({ job_id: 'c1', repo: 'devprashant19/a', package: 'axios', cve_id: 'CVE-2026-1' });
+    const c2 = makeJob({ job_id: 'c2', repo: 'devprashant19/a', package: 'axios', cve_id: 'CVE-2026-2' });
+    const dedup = deduplicateBatchByRepoPackage([c1, c2]);
+    expect(dedup.primaryJobs.map((j) => j.job_id)).toEqual(['c1']);
+    expect(dedup.siblingCvesByJob.get('c1')).toEqual(['CVE-2026-2']);
   });
 });

@@ -32,6 +32,60 @@ interface LockfileV1Dep {
   dependencies?: Record<string, LockfileV1Dep>;
 }
 
+export interface SemverTuple {
+  major: number;
+  minor: number;
+  patch: number;
+  raw: string;
+}
+
+function parseSemverTuple(raw: string): SemverTuple | null {
+  const cleaned = raw.trim().replace(/^[^\d]*/, '');
+  if (!cleaned) return null;
+  const parts = cleaned.split('-')[0]?.split('+')[0]?.split('.') ?? [];
+  if (parts.length === 0 || !parts[0]) return null;
+  const major = Number(parts[0]);
+  const minor = parts[1] !== undefined ? Number(parts[1]) : 0;
+  const patch = parts[2] !== undefined ? Number(parts[2]) : 0;
+  if (!Number.isInteger(major) || !Number.isInteger(minor) || !Number.isInteger(patch)) {
+    return null;
+  }
+  return { major, minor, patch, raw };
+}
+
+function compareSemverTuples(a: SemverTuple, b: SemverTuple): number {
+  if (a.major !== b.major) return a.major - b.major;
+  if (a.minor !== b.minor) return a.minor - b.minor;
+  return a.patch - b.patch;
+}
+
+/**
+ * Select the minimal safe fixed version >= installedVersion (never downgrading across branches).
+ * Prefers the smallest fix within the same major version when one exists.
+ */
+export function selectBestFixedVersion(
+  installedVersion: string,
+  candidates: ReadonlyArray<string>,
+): string | null {
+  const installed = parseSemverTuple(installedVersion);
+  const parsed = candidates
+    .map((c) => parseSemverTuple(c))
+    .filter((t): t is SemverTuple => t !== null);
+
+  if (parsed.length === 0) return null;
+  if (!installed) {
+    parsed.sort(compareSemverTuples);
+    return parsed[0]?.raw ?? null;
+  }
+
+  const upgrades = parsed.filter((c) => compareSemverTuples(c, installed) > 0);
+  if (upgrades.length === 0) return null;
+
+  upgrades.sort(compareSemverTuples);
+  const sameMajor = upgrades.filter((c) => c.major === installed.major);
+  return (sameMajor[0] ?? upgrades[0])?.raw ?? null;
+}
+
 /**
  * Parse package.json and package-lock.json to extract exact installed npm dependency versions.
  */
@@ -186,15 +240,16 @@ export async function queryLiveOsvAdvisories(
     if (seen.has(key)) continue;
     seen.add(key);
 
-    let fixedVersion: string | null = null;
+    const fixedCandidates: string[] = [];
     for (const aff of detail?.affected ?? []) {
       if (aff.package?.name && aff.package.name !== dep.name) continue;
       for (const range of aff.ranges ?? []) {
         for (const ev of range.events ?? []) {
-          if (ev.fixed) fixedVersion = ev.fixed;
+          if (ev.fixed) fixedCandidates.push(ev.fixed);
         }
       }
     }
+    const fixedVersion = selectBestFixedVersion(dep.version, fixedCandidates);
 
     const cvssVec = detail?.severity?.find((s) => s.type.startsWith('CVSS'))?.score ?? null;
     const explicitScore = detail?.database_specific?.cvss_score;

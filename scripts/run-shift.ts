@@ -4,6 +4,7 @@ import { atomicWriteJsonSync, executeSagaQuarantine } from '@nightproof/core';
 import {
   ShiftCommander,
   TIRION_41_STRATEGIES,
+  deduplicateBatchByRepoPackage,
   forgeAndAdmitCodemod,
   runBreakingUpgradeTaskTree,
   type ShiftTargetRepo,
@@ -82,12 +83,24 @@ async function main(): Promise<void> {
 
     const allJobs = commander.db.listJobs(shiftId);
     const { active } = commander.queue.scheduleFairly(allJobs);
+    const { primaryJobs, siblingCvesByJob } = deduplicateBatchByRepoPackage(active);
     const ledgerPath = join(runsDir, 'evidence', 'ledger.json');
 
     let patchedCount = 0;
     let quarantinedCount = 0;
 
-    for (const job of active.slice(0, maxJobsToPatch)) {
+    for (const job of primaryJobs.slice(0, maxJobsToPatch)) {
+      const siblingCves = siblingCvesByJob.get(job.job_id) ?? [];
+      if (siblingCves.length > 0) {
+        commander.logger.log({
+          shiftId,
+          jobId: job.job_id,
+          level: 'INFO',
+          stage: job.stage,
+          actor: 'ShiftCommander',
+          message: `Coalesced ${siblingCves.length} sibling CVEs into single ${job.package} upgrade: ${siblingCves.join(', ')}`,
+        });
+      }
       const repoDir = targetMap.get(job.repo);
       if (!repoDir) continue;
 
