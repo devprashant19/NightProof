@@ -16,7 +16,10 @@ interface PartialStatePayload {
       totalAlerts?: number;
       unreachableSilenced?: number;
       draftPrsReady?: number;
+      quarantinedCount?: number;
     };
+    greenPrs?: Array<{ repo?: string; packageName?: string; cveId?: string }>;
+    hallOfShame?: Array<{ repo?: string; packageName?: string; cveId?: string }>;
     receiptCount?: number;
   };
 }
@@ -51,11 +54,22 @@ export function StoryHome() {
             ? `${spanHours.toFixed(1)}h`
             : DEFAULT_STORY_METRICS.unattendedSpanLabel;
 
+        const firstPr = st?.handover?.greenPrs?.[0];
+        const firstQuar = st?.handover?.hallOfShame?.[0];
+        const sampleGreenPrLabel = firstPr?.repo && firstPr?.packageName
+          ? `${firstPr.repo.split('/').pop()} · ${firstPr.packageName} (${firstPr.cveId ?? 'CVE'})`
+          : DEFAULT_STORY_METRICS.sampleGreenPrLabel;
+        const sampleQuarantineLabel = firstQuar?.packageName
+          ? `${firstQuar.packageName} · quarantined (${firstQuar.cveId ?? 'TS2769'})`
+          : DEFAULT_STORY_METRICS.sampleQuarantineLabel;
+
         setMetrics({
           totalAlerts: st?.handover?.funnel?.totalAlerts ?? DEFAULT_STORY_METRICS.totalAlerts,
           unreachableSilenced:
             st?.handover?.funnel?.unreachableSilenced ?? DEFAULT_STORY_METRICS.unreachableSilenced,
           draftPrsReady: st?.handover?.funnel?.draftPrsReady ?? DEFAULT_STORY_METRICS.draftPrsReady,
+          quarantinedCount:
+            st?.handover?.funnel?.quarantinedCount ?? DEFAULT_STORY_METRICS.quarantinedCount,
           receiptCount:
             jv?.receiptCount ?? st?.handover?.receiptCount ?? DEFAULT_STORY_METRICS.receiptCount,
           savingsPct: st?.handover?.shift?.token_savings_pct ?? DEFAULT_STORY_METRICS.savingsPct,
@@ -64,6 +78,8 @@ export function StoryHome() {
           mlRecordsCount:
             jv?.mlMetrics?.totalPriorityRecords ?? DEFAULT_STORY_METRICS.mlRecordsCount,
           unattendedSpanLabel: spanLabel,
+          sampleGreenPrLabel,
+          sampleQuarantineLabel,
         });
       })
       .catch(() => {

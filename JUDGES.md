@@ -9,10 +9,10 @@ Verify NightProof end-to-end in under 2 minutes without guessing: every claim be
 - **WebGL Story & Mission Control Console:** [https://night-proof.vercel.app](https://night-proof.vercel.app)
 - **Live GCP Worker Judge Endpoint:** [https://34.67.249.73.sslip.io/api/judge/verify](https://34.67.249.73.sslip.io/api/judge/verify)
 - **Unmodified SonarCloud Quality Gate (`OK`, `0` open issues):** [https://sonarcloud.io/summary/new_code?id=devprashant19_NightProof](https://sonarcloud.io/summary/new_code?id=devprashant19_NightProof)
-- **Live Open GitHub Draft PRs (`6/6` real targets):**
-  - `express-typescript-starter` [#1](https://github.com/devprashant19/express-typescript-starter/pull/1), [#2](https://github.com/devprashant19/express-typescript-starter/pull/2), [#3](https://github.com/devprashant19/express-typescript-starter/pull/3), [#4](https://github.com/devprashant19/express-typescript-starter/pull/4)
-  - `fastify-typescript` [#1](https://github.com/devprashant19/fastify-typescript/pull/1)
-  - `lyricstify` [#2](https://github.com/devprashant19/lyricstify/pull/2)
+- **Live Verified Open Draft PRs (`3` real coalesced lockfile-verified PRs) + `1` Honest Quarantine (`fastify@4->5 TS2769`):**
+  - `express-typescript-starter` [#5 (`class-validator@0.13.1 -> 0.14.0`)](https://github.com/devprashant19/express-typescript-starter/pull/5), [#6 (`body-parser@1.19.0 -> 1.20.6` coalescing 3 CVEs)](https://github.com/devprashant19/express-typescript-starter/pull/6)
+  - `lyricstify` [#3 (`axios@1.6.8 -> 1.15.2` coalescing 12 CVEs)](https://github.com/devprashant19/lyricstify/pull/3)
+  - `fastify-typescript` (`CVE-2026-84504`, `fastify@4.28.1 -> 5.12.5`): **Honestly quarantined** by `GatekeeperVerifier` (`tsc --noEmit` failed with `src/main.ts(18,5): error TS2769`) -> visible in `/handover` Honest Hall of Shame.
 
 ---
 
@@ -49,9 +49,9 @@ npm run test:chaos-control  # Negative control (--without-reconcile -> proves du
 
 ```bash
 npm run judge:verify     # Validates .tirion/skills, .tirion/hooks.json, run logs, & 12-entry opr-* hash ledger
-npm run night:verify     # Verifies monotonic timestamps & SHA256SUMS over all 993 committed JSONL events
+npm run night:verify     # Verifies monotonic timestamps & SHA256SUMS over all 1,026 committed JSONL events
 npm run test:cheat-guards # Proves 12/12 adversarial cheat-patch fixtures (skip/only/tautology/sonar-edit) behave deterministically
-npm run bench:real       # Recomputes 3-arm empirical ablation (Arm-A vs B vs C) -> results/bench-ablation.csv
+npm run bench:real       # Recomputes 3-arm ablation (results/bench-ablation.csv) & 5-repo corpus (results/bench-repos.csv)
 npm run verify:ledger    # Recomputes SHA-256 chain across runs/evidence/ledger.json
 npm run check:run-logs   # Asserts 0 OMEGA_WORKFLOW_TOOL_JOURNAL_ABSENT violations
 npm run test:redteam     # Prompt-injection & sandbox guard suite

@@ -6,24 +6,30 @@ export interface StoryLiveMetrics {
   totalAlerts: number;
   unreachableSilenced: number;
   draftPrsReady: number;
+  quarantinedCount: number;
   receiptCount: number;
   savingsPct: number;
   totalEvents: number;
   sonarConditionsOk: number;
   mlRecordsCount: number;
   unattendedSpanLabel: string;
+  sampleGreenPrLabel: string;
+  sampleQuarantineLabel: string;
 }
 
 export const DEFAULT_STORY_METRICS: StoryLiveMetrics = {
   totalAlerts: 60,
-  unreachableSilenced: 25,
-  draftPrsReady: 6,
+  unreachableSilenced: 41,
+  draftPrsReady: 3,
+  quarantinedCount: 1,
   receiptCount: 12,
-  savingsPct: 30.63,
-  totalEvents: 993,
+  savingsPct: 23.56,
+  totalEvents: 1026,
   sonarConditionsOk: 6,
   mlRecordsCount: 387557,
-  unattendedSpanLabel: '23.8h',
+  unattendedSpanLabel: '31.5h',
+  sampleGreenPrLabel: 'lyricstify · axios -> 1.15.2',
+  sampleQuarantineLabel: 'fastify@5 · blocked tsc TS2769',
 };
 
 const StoryMetricsCtx = createContext<StoryLiveMetrics>(DEFAULT_STORY_METRICS);

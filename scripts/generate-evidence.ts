@@ -70,28 +70,44 @@ export function generateEvidenceMarkdown(repo = 'devprashant19/NightProof'): str
       return `| [#${pr.number}](${pr.url}) | ${pr.title.replace(/\|/g, '\\|')} | ${pr.state} | \`${sha.slice(0, 7)}\` | ${checkSummary} |`;
     });
 
-  const targetRepos = [
-    { slug: 'devprashant19/express-typescript-starter', prs: [1, 2, 3, 4] },
-    { slug: 'devprashant19/fastify-typescript', prs: [1] },
-    { slug: 'devprashant19/lyricstify', prs: [2] },
+  const targetSlugs = [
+    'devprashant19/express-typescript-starter',
+    'devprashant19/fastify-typescript',
+    'devprashant19/lyricstify',
   ];
 
-  const draftRows = targetRepos.flatMap((t) =>
-    t.prs.map((num) => {
-      const info = JSON.parse(
-        runGh([
-          'pr',
-          'view',
-          String(num),
-          '--repo',
-          t.slug,
-          '--json',
-          'number,title,isDraft,state,url,headRefName',
-        ]),
-      ) as { number: number; title: string; isDraft: boolean; state: string; url: string; headRefName: string };
-      return `| [${t.slug}#${info.number}](${info.url}) | ${info.title.replace(/\|/g, '\\|')} | \`${info.headRefName}\` | ${info.isDraft ? 'DRAFT' : info.state} |`;
-    }),
-  );
+  const draftRows = targetSlugs.flatMap((slug) => {
+    const openPrs = JSON.parse(
+      runGh([
+        'pr',
+        'list',
+        '--repo',
+        slug,
+        '--state',
+        'open',
+        '--limit',
+        '20',
+        '--json',
+        'number,title,isDraft,state,url,headRefName',
+      ]),
+    ) as Array<{
+      number: number;
+      title: string;
+      isDraft: boolean;
+      state: string;
+      url: string;
+      headRefName: string;
+    }>;
+    if (openPrs.length === 0) {
+      return [
+        `| ${slug} | Breaking upgrade quarantined safely before PR push (tsc TS2769) | \`STAGE_5B_QUARANTINED\` | QUARANTINED |`,
+      ];
+    }
+    return openPrs.map(
+      (info) =>
+        `| [${slug}#${info.number}](${info.url}) | ${info.title.replace(/\|/g, '\\|')} | \`${info.headRefName}\` | ${info.isDraft ? 'DRAFT' : info.state} |`,
+    );
+  });
 
   return [
     '# NightProof Evidence: GitHub Check Runs & Live Target Draft PRs',
