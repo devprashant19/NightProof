@@ -6,6 +6,7 @@ import {
   fetchGhsaAdvisoryMeta,
   parseNpmDependencies,
   queryLiveOsvAdvisories,
+  selectBestFixedVersion,
 } from './advisories.js';
 
 const tempDirs: string[] = [];
@@ -111,5 +112,12 @@ describe('parseNpmDependencies', () => {
     } finally {
       globalThis.fetch = prevFetch;
     }
+  });
+
+  it('selectBestFixedVersion never downgrades across SemVer branches and prefers minimal same-major fix', () => {
+    expect(selectBestFixedVersion('1.6.8', ['0.31.1', '1.15.2'])).toBe('1.15.2');
+    expect(selectBestFixedVersion('1.19.0', ['2.2.0', '1.20.3'])).toBe('1.20.3');
+    expect(selectBestFixedVersion('0.13.1', ['0.14.0'])).toBe('0.14.0');
+    expect(selectBestFixedVersion('1.6.8', ['0.31.1'])).toBeNull();
   });
 });

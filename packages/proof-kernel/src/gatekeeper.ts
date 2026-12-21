@@ -1,9 +1,11 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import {
   assertCapability,
+  buildSanitizedChildEnv,
   resolveSafeExecutable,
+  resolveSafeNpm,
   type CveJobRow,
   type DurableFsmCheckpointer,
   type NightProofDb,
@@ -161,21 +163,53 @@ export async function runIndependentGatekeeper(params: {
   });
   const porExitCode = porRun.status ?? 1;
 
-  // Execute target repo test suite if node_modules exists in repo/worktree
+  // Execute target repo TypeScript check & test suite if node_modules exists in worktree or parent repo
   let repoTestsExitCode = 0;
+  let buildTestErrorDetail = '';
   const pkgJsonPath = join(params.worktreePath, 'package.json');
-  if (existsSync(pkgJsonPath) && existsSync(join(params.worktreePath, 'node_modules'))) {
+  const parentRepoDir = dirname(dirname(params.worktreePath));
+  const localModules = join(params.worktreePath, 'node_modules');
+  const parentModules = join(parentRepoDir, 'node_modules');
+  const resolvedModulesDir = existsSync(localModules)
+    ? localModules
+    : existsSync(parentModules)
+      ? parentModules
+      : null;
+
+  if (existsSync(pkgJsonPath) && resolvedModulesDir) {
     const pkg = JSON.parse(readFileSync(pkgJsonPath, 'utf8')) as {
       scripts?: Record<string, string>;
     };
-    if (pkg.scripts?.test && !pkg.scripts.test.includes('no test specified')) {
-      const npmCmd = process.platform === 'win32' ? 'npm.cmd' : 'npm';
-      const testRun = spawnSync(npmCmd, ['test', '--', '--passWithNoTests'], {
+    const childEnv = buildSanitizedChildEnv(process.env, { NODE_PATH: resolvedModulesDir });
+    const tscScript = join(resolvedModulesDir, 'typescript', 'bin', 'tsc');
+    if (existsSync(join(params.worktreePath, 'tsconfig.json')) && existsSync(tscScript)) {
+      const tscRun = spawnSync(process.execPath, [tscScript, '--noEmit', '-p', join(params.worktreePath, 'tsconfig.json')], {
         cwd: params.worktreePath,
         encoding: 'utf8',
         timeout: 60_000,
+        env: childEnv,
       });
+      if ((tscRun.status ?? 1) !== 0) {
+        repoTestsExitCode = tscRun.status ?? 1;
+        buildTestErrorDetail = `tsc --noEmit failed: ${(tscRun.stdout ?? tscRun.stderr ?? '').slice(0, 240)}`;
+      }
+    }
+    if (repoTestsExitCode === 0 && pkg.scripts?.test && !pkg.scripts.test.includes('no test specified')) {
+      const npmExec = resolveSafeNpm();
+      const testRun = spawnSync(
+        npmExec.command,
+        [...npmExec.prefixArgs, 'test', '--', '--passWithNoTests'],
+        {
+          cwd: params.worktreePath,
+          encoding: 'utf8',
+          timeout: 60_000,
+          env: buildSanitizedChildEnv(npmExec.env, { NODE_PATH: resolvedModulesDir }),
+        },
+      );
       repoTestsExitCode = testRun.status ?? 1;
+      if (repoTestsExitCode !== 0) {
+        buildTestErrorDetail = `npm test failed: ${(testRun.stderr ?? testRun.stdout ?? '').slice(0, 240)}`;
+      }
     }
   }
 
@@ -227,6 +261,6 @@ export async function runIndependentGatekeeper(params: {
     changedFiles: integrity.changedFiles,
     reason: passed
       ? `PoR exit 0, repo tests exit 0, ${sonar.details}, independent review APPROVE`
-      : `Gate failed: porExit=${porExitCode}, repoExit=${repoTestsExitCode}, ${sonar.details}, review=${independentReviewVerdict}`,
+      : `Gate failed: porExit=${porExitCode}, repoExit=${repoTestsExitCode}${buildTestErrorDetail ? ` (${buildTestErrorDetail})` : ''}, ${sonar.details}, review=${independentReviewVerdict}`,
   };
 }
