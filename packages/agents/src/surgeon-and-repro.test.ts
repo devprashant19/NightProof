@@ -14,7 +14,9 @@ import type { AstReachabilityReport } from '@nightproof/reachability';
 import { prepareWorktreeAndRedRepro } from './repro-architect.js';
 import {
   checkVortexHealth,
+  executeHeadlessTirionSession,
   resolveTirionBinary,
+  resolveTirionProviderConfig,
   runTirionSurgeon,
 } from './tirion-surgeon.js';
 
@@ -263,6 +265,76 @@ describe('ReproArchitect & TirionSurgeon Pipeline', () => {
       const vortex = checkVortexHealth();
       expect(typeof vortex.ok).toBe('boolean');
       expect(typeof vortex.output).toBe('string');
+
+      const prevEnv = {
+        GEMINI_API_KEY: process.env.GEMINI_API_KEY,
+        GROQ_API_KEY: process.env.GROQ_API_KEY,
+        OPENROUTER_API_KEY: process.env.OPENROUTER_API_KEY,
+      };
+      try {
+        delete process.env.GEMINI_API_KEY;
+        delete process.env.GROQ_API_KEY;
+        delete process.env.OPENROUTER_API_KEY;
+        expect(resolveTirionProviderConfig()).toBeNull();
+        process.env.OPENROUTER_API_KEY = 'or-test';
+        expect(resolveTirionProviderConfig()?.profile).toBe('openrouter');
+        process.env.GROQ_API_KEY = 'gq-test';
+        expect(resolveTirionProviderConfig()?.profile).toBe('groq');
+        process.env.GEMINI_API_KEY = 'gm-test';
+        expect(resolveTirionProviderConfig()?.profile).toBe('google');
+      } finally {
+        for (const [k, v] of Object.entries(prevEnv)) {
+          if (v === undefined) delete process.env[k];
+          else process.env[k] = v;
+        }
+      }
+
+      const mockSupervisor = {
+        start: vi.fn().mockResolvedValue({ id: 'sub-run-1' }),
+        wait: vi.fn().mockResolvedValueOnce({
+          id: 'sub-run-1',
+          result: {
+            stdout: JSON.stringify({
+              session_id: 'sess-headless-1',
+              vortex: { analysis: { findings: 2 } },
+              cost_savings: { saved_tokens: 910 },
+            }),
+          },
+        }).mockResolvedValueOnce({
+          id: 'sub-run-1',
+          result: { stdout: 'non-json-fallback' },
+        }),
+      };
+
+      const headlessOk = await executeHeadlessTirionSession({
+        tirionBin: 'tirion',
+        providerConfig: { profile: 'google', model: 'gemini-2.5-flash', envKey: 'GEMINI_API_KEY', envVal: 'test' },
+        supervisor: mockSupervisor as unknown as Parameters<typeof executeHeadlessTirionSession>[0]['supervisor'],
+        worktreePath: stateDir,
+        briefPath: join(stateDir, 'brief.md'),
+        porTestRelPath: 'nightproof.por.test.mjs',
+        job,
+        resumeSessionId: 'sess-prev-1',
+        fallbackSessionId: 'sess-fallback',
+        defaultSavedTokens: 420,
+      });
+      expect(headlessOk.sessionId).toBe('sess-headless-1');
+      expect(headlessOk.vortexFindings).toBe(2);
+      expect(headlessOk.savedTokens).toBe(910);
+
+      const headlessFallback = await executeHeadlessTirionSession({
+        tirionBin: 'tirion',
+        providerConfig: { profile: 'groq', model: 'llama-3.3-70b-versatile', envKey: 'GROQ_API_KEY', envVal: 'test' },
+        supervisor: mockSupervisor as unknown as Parameters<typeof executeHeadlessTirionSession>[0]['supervisor'],
+        worktreePath: stateDir,
+        briefPath: join(stateDir, 'brief.md'),
+        porTestRelPath: 'nightproof.por.test.mjs',
+        job,
+        fallbackSessionId: 'sess-fallback',
+        defaultSavedTokens: 420,
+      });
+      expect(headlessFallback.sessionId).toBe('sess-fallback');
+      expect(headlessFallback.savedTokens).toBe(420);
     } finally {
       db.close();
     }

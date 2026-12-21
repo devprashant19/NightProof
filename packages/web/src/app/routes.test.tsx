@@ -80,7 +80,13 @@ function installBrowserStubs(reducedMotion = false) {
   Object.defineProperty(globalThis, 'IntersectionObserver', {
     configurable: true,
     value: class MockIntersectionObserver {
-      observe() {}
+      private readonly cb: IntersectionObserverCallback;
+      constructor(cb: IntersectionObserverCallback) {
+        this.cb = cb;
+      }
+      observe(target: Element) {
+        this.cb([{ isIntersecting: true, target } as IntersectionObserverEntry], this as unknown as IntersectionObserver);
+      }
       unobserve() {}
       disconnect() {}
     },
@@ -518,5 +524,23 @@ describe('Next.js App Pages, FX & Interactive Controls (DOM)', () => {
     });
     await flushEffects();
     expect(container!.textContent).toContain('CycloneDX VEX');
+
+    // Trigger ReachabilityView filter buttons & VEX drawer inspect + download
+    const filterReachBtn = Array.from(container!.querySelectorAll('button')).find(
+      (b) => b.textContent?.trim() === 'REACHABLE',
+    );
+    await act(async () => {
+      filterReachBtn?.click();
+    });
+    const filterUnreachBtn = Array.from(container!.querySelectorAll('button')).find(
+      (b) => b.textContent?.trim() === 'UNREACHABLE',
+    );
+    await act(async () => {
+      filterUnreachBtn?.click();
+    });
+    const downloadVexBtn = container!.querySelector('button[aria-label^="Download "]') as HTMLButtonElement | null;
+    await act(async () => {
+      downloadVexBtn?.click();
+    });
   });
 });

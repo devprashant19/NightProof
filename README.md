@@ -5,7 +5,7 @@
 *Built with **Sonar Tirion** + **SonarQube Cloud** · Run on **Future AGI Omega***
 
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=devprashant19_NightProof&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=devprashant19_NightProof)
-[![Coverage](https://img.shields.io/badge/Sonar_new_coverage-83.1%25-16a34a)](https://sonarcloud.io/summary/new_code?id=devprashant19_NightProof)
+[![Coverage](https://img.shields.io/badge/Sonar_coverage-89.4%25_overall_/_90.8%25_new-16a34a)](https://sonarcloud.io/summary/new_code?id=devprashant19_NightProof)
 [![ONNX Corpus](https://img.shields.io/badge/ONNX_holdout_AUC-0.9699-0ea5e9)](#what-is-verified-and-what-is-not)
 [![Unattended Shift](https://img.shields.io/badge/unattended_log-15.5h_/_661_events-16a34a)](runs/night-shift-2026-12-17.jsonl)
 [![License: MIT](https://img.shields.io/badge/license-MIT-64748b)](LICENSE)
@@ -41,7 +41,7 @@
 | **0 repeated Stage 1 scans** across `kill -9` termination | SQLite WAL (`PRAGMA synchronous=FULL`) + POSIX atomic snapshots + exact `tirion --resume` session IDs | [`/resilience`](https://night-proof.vercel.app/resilience) or `npm run test:pull-the-plug` |
 | **661 overnight events** across **15.5h log span** (9h 47m daemon) | `nightproof-worker.service` on Ubuntu Linux executing continuous cycles under `$8` hard cap | [`runs/night-shift-2026-12-17.jsonl`](runs/night-shift-2026-12-17.jsonl) |
 | **0.969918 ROC-AUC** (`0.00134` ECE) on real held-out CVEs | LightGBM + Isotonic calibration trained on `387,557` records (EPSS + OSV + CISA KEV + `deps.dev`) via `onnxruntime-node` | [`/ml`](https://night-proof.vercel.app/ml) or `ml/eval_report.json` |
-| **6 of 6** SonarCloud new-code conditions **OK** (`83.1%` coverage) | Unmodified Quality Gate enforced on CI (`S4036`, `S9383`, `S6843` resolved without rule edits) | [SonarCloud Project](https://sonarcloud.io/summary/new_code?id=devprashant19_NightProof) |
+| **6 of 6** SonarCloud new-code conditions **OK** (`89.4%` overall / `90.8%` new-code coverage) | Unmodified Quality Gate enforced on CI across Node 22 & 24 LTS (`S4036`, `S9383`, `S6843` resolved without suppressions) | [SonarCloud Project](https://sonarcloud.io/summary/new_code?id=devprashant19_NightProof) |
 
 ---
 
@@ -76,13 +76,14 @@ npm run judge:verify
 **Everyday commands** (with `.env` keys copied from `.env.example` where remote feeds or LLMs are queried):
 
 ```bash
-npm run test:pull-the-plug   # Fires real SIGKILL mid-Stage-3 and verifies WAL recovery
-npm run test:chaos-soak      # Seeded 20-kill SIGKILL matrix across before/during/after windows
-npm run test:chaos-control   # Negative control (--without-reconcile) proving duplicate detection
-npm run scan:targets         # Scans repos against live OSV.dev + ts-morph AST
-npm run shift:run            # Executes one full overnight cycle + handover generation
-npm run dev:api              # Starts Fastify API (:4000)
-npm run dev:web              # Starts Next.js Mission Control (:3000)
+npm run test:pull-the-plug            # Fires real SIGKILL mid-Stage-3 and verifies WAL recovery
+bash scripts/judge-kill.sh --seed 12  # Seeded offline pull-the-plug (--live --repo <owner/name> supported)
+npm run test:chaos-soak               # Seeded 20-kill SIGKILL matrix across before/during/after windows
+npm run test:chaos-control            # Negative control (--without-reconcile) proving duplicate detection
+npm run scan:targets                  # Scans repos against live OSV.dev + ts-morph AST
+npm run shift:run                     # Executes one full overnight cycle + handover generation
+npm run dev:api                       # Starts Fastify API (:4000)
+npm run dev:web                       # Starts Next.js Mission Control (:3000)
 ```
 
 ---
@@ -171,10 +172,10 @@ flowchart TD
 | Check | Measured Outcome | Command or Link |
 | :--- | :--- | :--- |
 | TypeScript strict compilation | Passed across all 7 packages (`exit 0`) | `npm run typecheck` |
-| Automated unit & view suite | `52` test files passed, `83` tests passed (`84.21%` overall statement coverage) | `npm test` |
+| Automated unit & view suite | `54` test files passed, `92` tests passed (`94.48%` V8 statement coverage) | `npm test` |
 | Production Next.js build | 16/16 routes built with bundled `@fontsource/*` fonts | `npm run build` |
 | GitHub Actions CI (`main`) | Build, run-logs, native `omega validate`, V8 coverage, and SonarCloud scan | [`sonar.yml`](.github/workflows/sonar.yml) |
-| SonarCloud Quality Gate (Public) | `OK` (Reliability `1`, Security `1`, Coverage `83.1%`, Duplication `0.2%`, HTTP `200` public) | [SonarCloud Project](https://sonarcloud.io/summary/new_code?id=devprashant19_NightProof) |
+| SonarCloud Quality Gate (Public) | `OK` (Reliability `1`, Security `1`, Coverage `89.4%` overall / `90.8%` new-code, Duplication `0.0%`, `0` open issues) | [SonarCloud Project](https://sonarcloud.io/summary/new_code?id=devprashant19_NightProof) |
 | Unattended overnight run | `661` JSONL events (`15.5h` log span, 9h 47m daemon) | [`runs/night-shift-2026-12-17.jsonl`](runs/night-shift-2026-12-17.jsonl) |
 | `SIGKILL` recovery & chaos soak | `0` repeated Stage 1 scans; `20`-kill chaos matrix (`0` repeated, `0` lost) vs `--without-reconcile` (`4` duplicates) | [`JUDGES.md`](JUDGES.md), [`results/chaos.csv`](results/chaos.csv) |
 | Future AGI OTLP cloud tracing | `FutureAgiTraceExporter` (`X-Api-Key` + `X-Secret-Key`) exported live spans with HTTP `200` | `packages/core/src/otel.ts` |
@@ -204,6 +205,7 @@ NightProof/
 │   ├── api/           # Fastify REST + SSE server (/api/judge/verify, /api/ml, /api/telemetry/spans)
 │   └── web/           # Next.js 15 WebGL Story (/) + 11-route Mission Control + static /snapshot/
 ├── .tirion/           # config.toml, hooks.json (exit 2 locks), 4 skills, pre-filtered automations
+├── .gitar/            # Automated PR review crew & invariant rules (no gate weakening, no test edits)
 ├── ml/                # Datasets manifest + train_priority_model.py + train_breakage_model.py + ONNX weights
 ├── deploy/            # Caddyfile, non-root Dockerfile.api, nightproof-worker.service (systemd + bwrap)
 ├── runs/              # 661-event overnight log, signed CycloneDX VEX files, 12-entry proof ledger

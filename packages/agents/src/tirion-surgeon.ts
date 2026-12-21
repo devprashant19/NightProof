@@ -113,14 +113,14 @@ async function verifyCandidateCleanOsv(
   }
 }
 
-interface TirionProviderConfig {
+export interface TirionProviderConfig {
   profile: string;
   model: string;
   envKey: string;
   envVal: string;
 }
 
-function resolveTirionProviderConfig(): TirionProviderConfig | null {
+export function resolveTirionProviderConfig(): TirionProviderConfig | null {
   if (process.env.GEMINI_API_KEY) {
     return { profile: 'google', model: 'gemini-2.5-flash', envKey: 'GEMINI_API_KEY', envVal: process.env.GEMINI_API_KEY };
   }
@@ -133,7 +133,7 @@ function resolveTirionProviderConfig(): TirionProviderConfig | null {
   return null;
 }
 
-async function executeHeadlessTirionSession(params: {
+export async function executeHeadlessTirionSession(params: {
   tirionBin: string;
   providerConfig: TirionProviderConfig;
   supervisor: SubagentSupervisor;

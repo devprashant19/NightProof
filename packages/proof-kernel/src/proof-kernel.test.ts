@@ -206,6 +206,56 @@ describe('NightProof Proof Kernel & Hash-Chained Ledger', () => {
       expect(promoted.promoted).toBe(true);
       expect(promoted.lessonId).toBeTruthy();
       expect(promoted.skillCandidatePath && existsSync(promoted.skillCandidatePath)).toBe(true);
+
+      // Ledger corruption, missing file, and broken link assertions
+      expect(verifyProofLedgerFile(join(dir, 'missing-ledger.json')).valid).toBe(false);
+      const corruptPath = join(dir, 'corrupt.json');
+      writeFileSync(corruptPath, '{bad json', 'utf8');
+      expect(verifyProofLedgerFile(corruptPath).reason).toContain('Corrupt JSON');
+
+      const brokenPrevPath = join(dir, 'broken-prev.json');
+      writeFileSync(
+        brokenPrevPath,
+        JSON.stringify({
+          entries: [
+            {
+              receiptId: 'opr-1',
+              jobId: 'j-1',
+              trustTier: 'strong',
+              oracleKind: 'sonarqube-gate',
+              passed: true,
+              receipt: {},
+              prevHash: 'wrong-hash',
+              entryHash: '0'.repeat(64),
+              createdAt: new Date().toISOString(),
+            },
+          ],
+        }),
+        'utf8',
+      );
+      expect(verifyProofLedgerFile(brokenPrevPath).reason).toContain('Broken prevHash link');
+
+      const badDigestPath = join(dir, 'bad-digest.json');
+      writeFileSync(
+        badDigestPath,
+        JSON.stringify({
+          entries: [
+            {
+              receiptId: 'opr-1',
+              jobId: 'j-1',
+              trustTier: 'strong',
+              oracleKind: 'sonarqube-gate',
+              passed: true,
+              receipt: {},
+              prevHash: '0'.repeat(64),
+              entryHash: 'f'.repeat(64),
+              createdAt: new Date().toISOString(),
+            },
+          ],
+        }),
+        'utf8',
+      );
+      expect(verifyProofLedgerFile(badDigestPath).reason).toContain('Tampered payload/hash mismatch');
     } finally {
       // Temp directory cleanup happens in afterEach
     }
