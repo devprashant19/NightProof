@@ -201,6 +201,38 @@ describe('NightProof API Validation & Telemetry Routes', () => {
       expect(spansBody.cluster.duplicateGrants).toBe(0);
       expect(spansBody.ciWatch.length).toBe(1);
       expect(spansBody.automations.length).toBeGreaterThanOrEqual(2);
+
+      // Seed an active Wait Node and test POST approval auth + decision mutation
+      const seededDb = new NightProofDb(join(runsDir, 'nightproof.db'));
+      seededDb.upsertApprovalGate({
+        workflow_run_id: 'wfr-srv-1',
+        job_id: 'job-ml-1',
+        repo: 'devprashant19/alpha',
+        cve_id: 'CVE-2024-39338',
+        pr_url: 'https://github.com/devprashant19/alpha/pull/12',
+        status: 'waiting',
+        approver: null,
+        reason: null,
+        decided_at: null,
+        created_at: nowIso,
+      });
+      seededDb.close();
+
+      const unauthDecide = await app.inject({
+        method: 'POST',
+        url: '/api/approvals/wfr-srv-1/decide',
+        payload: { decision: 'approved', approver: 'judge', reason: 'ok' },
+      });
+      expect(unauthDecide.statusCode).toBe(401);
+
+      const okDecide = await app.inject({
+        method: 'POST',
+        url: '/api/approvals/wfr-srv-1/decide',
+        headers: { Authorization: 'Bearer test-token' },
+        payload: { decision: 'approved', approver: 'judge', reason: 'verified OPR receipt' },
+      });
+      expect(okDecide.statusCode).toBe(200);
+      expect(JSON.parse(okDecide.body).gate.status).toBe('approved');
     } finally {
       await app.close();
     }

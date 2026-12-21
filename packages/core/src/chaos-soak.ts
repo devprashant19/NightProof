@@ -134,7 +134,7 @@ async function runSingleKillTrial(params: {
         writeFileSync(remoteLog, JSON.stringify(entries), 'utf8');
         if (moment === 'during') {
           writeFileSync(readyFlag, 'during', 'utf8');
-          await new Promise((r) => setTimeout(r, 15000));
+          await new Promise((r) => setTimeout(r, 30000));
         }
         return item;
       },
@@ -148,7 +148,7 @@ async function runSingleKillTrial(params: {
     gw.close();
     if (moment === 'after') {
       writeFileSync(readyFlag, 'after', 'utf8');
-      await new Promise((r) => setTimeout(r, 15000));
+      await new Promise((r) => setTimeout(r, 30000));
     }
   `;
 
@@ -156,7 +156,7 @@ async function runSingleKillTrial(params: {
     stdio: 'ignore',
   });
 
-  const readyDeadline = Date.now() + 10_000;
+  const readyDeadline = Date.now() + 25_000;
   while (!existsSync(readyFlag) && Date.now() < readyDeadline) {
     await new Promise((r) => setTimeout(r, 20));
   }

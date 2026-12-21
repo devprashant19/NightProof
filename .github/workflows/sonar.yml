@@ -37,3 +37,21 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+
+  target-matrix:
+    name: Runtime Matrix (Node ${{ matrix.node-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: ["22", "24"]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: "npm"
+      - run: npm ci --ignore-scripts
+      - run: npm run build --workspace=@nightproof/core --workspace=@nightproof/reachability --workspace=@nightproof/agents --workspace=@nightproof/proof-kernel
+      - run: npx vitest run packages/core/src/db.test.ts packages/core/src/effect.kill.test.ts packages/core/src/judge-kill.test.ts packages/reachability/src/ast-tracer.test.ts packages/proof-kernel/src/proof-kernel.test.ts
+      - run: bash scripts/judge-kill.sh --seed 12
