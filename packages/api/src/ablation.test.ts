@@ -1,9 +1,15 @@
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { NightProofDb } from '@nightproof/core';
-import { computeEmpiricalAblationArms, writeAblationCsv } from './ablation.js';
+import {
+  computeEmpiricalAblationArms,
+  evaluateRepoPortfolio,
+  readRepoAblationCsv,
+  writeAblationCsv,
+  writeRepoAblationCsv,
+} from './ablation.js';
 
 const tempDirs: string[] = [];
 
@@ -15,7 +21,7 @@ afterEach(() => {
 });
 
 describe('Empirical 3-Arm Ablation Benchmark', () => {
-  it('computes Arm-A vs Arm-B vs Arm-C metrics and writes bench-ablation.csv', () => {
+  it('computes Arm-A vs Arm-B vs Arm-C metrics and writes bench-ablation.csv', async () => {
     const dir = mkdtempSync(join(tmpdir(), 'nightproof-ablation-'));
     tempDirs.push(dir);
     const db = new NightProofDb(join(dir, 'ablation.db'));
@@ -77,6 +83,66 @@ describe('Empirical 3-Arm Ablation Benchmark', () => {
       const csv = readFileSync(csvPath, 'utf8');
       expect(csv).toContain('Arm-C:nightproof-full-crew');
       expect(csv).toContain(',11,11,');
+
+      // Per-repo portfolio benchmark + CSV round-trip
+      const repoDir = join(dir, 'sample-pkg');
+      mkdirSync(repoDir, { recursive: true });
+      writeFileSync(
+        join(repoDir, 'package.json'),
+        JSON.stringify({ name: 'sample-pkg', dependencies: { axios: '^1.6.0', lodash: '^4.17.20' } }),
+      );
+      writeFileSync(
+        join(repoDir, 'package-lock.json'),
+        JSON.stringify({
+          lockfileVersion: 3,
+          packages: {
+            'node_modules/axios': { version: '1.6.0' },
+            'node_modules/lodash': { version: '4.17.20' },
+          },
+        }),
+      );
+      writeFileSync(join(repoDir, 'index.ts'), "import axios from 'axios'; export { axios };\n");
+
+      const repoRows = await evaluateRepoPortfolio({
+        targets: [{ repo: 'devprashant19/sample-pkg', dir: repoDir }],
+        queryAdvisories: async () => [
+          {
+            cveId: 'CVE-2026-1',
+            osvId: 'GHSA-1',
+            aliases: [],
+            packageName: 'axios',
+            installedVersion: '1.6.0',
+            fixedVersion: '1.15.2',
+            cvssScore: 8.5,
+            cvssVector: null,
+            severity: 'HIGH',
+            summary: 'axios flaw',
+            references: [],
+            source: 'osv.dev',
+          },
+          {
+            cveId: 'CVE-2021-23337',
+            osvId: 'GHSA-2',
+            aliases: [],
+            packageName: 'lodash',
+            installedVersion: '4.17.20',
+            fixedVersion: '4.17.21',
+            cvssScore: 7.2,
+            cvssVector: null,
+            severity: 'HIGH',
+            summary: 'lodash unreachable',
+            references: [],
+            source: 'osv.dev',
+          },
+        ],
+      });
+      expect(repoRows).toHaveLength(1);
+      expect(repoRows[0]?.vexSilenced).toBe(1);
+      expect(repoRows[0]?.reachableCves).toBe(1);
+      expect(repoRows[0]?.downgradesPrevented).toBe(2);
+
+      const repoCsv = writeRepoAblationCsv(repoRows, join(dir, 'bench-repos.csv'));
+      expect(readRepoAblationCsv(repoCsv)).toHaveLength(1);
     } finally {
       db.close();
     }

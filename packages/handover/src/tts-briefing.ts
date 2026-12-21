@@ -14,7 +14,7 @@ export interface TtsBriefingResult {
  */
 export function buildBriefingScript(handover: NightWatchHandover): string {
   const { funnel, shift, receiptCount } = handover;
-  const usd = (shift?.total_usd ?? 0).toFixed(2);
+  const usd = (shift?.total_usd ?? 0).toFixed(4);
   const savings = (shift?.token_savings_pct ?? 0).toFixed(0);
   const recovered = shift?.recovered_count ?? 0;
 

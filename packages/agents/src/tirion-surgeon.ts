@@ -340,11 +340,14 @@ export async function runTirionSurgeon(params: {
 
   const resolvedVersion = targetVer !== 'latest' ? targetVer : params.job.installed_version;
   const offlineLockMode = Boolean(process.env.VITEST) || process.env.NIGHTPROOF_OFFLINE_LOCKFILE === '1';
+  const fromMajor = params.job.installed_version.replace(/^[^\d]*/, '').split('.')[0];
+  const toMajor = resolvedVersion.replace(/^[^\d]*/, '').split('.')[0];
   const lockUpdateReason = applyWorktreePackageUpgrade({
     worktreePath: params.worktreePath,
     packageName: params.job.package,
     resolvedVersion,
     offline: offlineLockMode,
+    materializeModules: !offlineLockMode && Boolean(fromMajor && toMajor && fromMajor !== toMajor),
   });
 
   params.spendLedger.record({
@@ -353,10 +356,10 @@ export async function runTirionSurgeon(params: {
     agentRole: 'TirionSurgeon',
     provider: migrationPlan.provider,
     model: migrationPlan.model,
-    promptTokens: 0,
-    completionTokens: 0,
+    promptTokens: migrationPlan.promptTokens,
+    completionTokens: migrationPlan.completionTokens,
     savedTokens,
-    usdCost: 0,
+    usdCost: migrationPlan.usdCost,
     strategiesUsed: [...TIRION_41_STRATEGIES],
   });
 
@@ -430,6 +433,7 @@ export function applyWorktreePackageUpgrade(params: {
   resolvedVersion: string;
   offline: boolean;
   extraNpmFlags?: string[];
+  materializeModules?: boolean;
 }): string {
   const pkgPath = join(params.worktreePath, 'package.json');
   const lockPath = join(params.worktreePath, 'package-lock.json');
@@ -489,6 +493,33 @@ export function applyWorktreePackageUpgrade(params: {
   });
   if (installRes.status !== 0) {
     return `npm --package-lock-only failed (${installRes.status}): ${(installRes.stderr ?? '').slice(0, 260)}`;
+  }
+
+  if (params.materializeModules) {
+    const ciRes = spawnSync(
+      npmExec.command,
+      [...npmExec.prefixArgs, 'ci', '--ignore-scripts', '--no-audit', '--no-fund'],
+      {
+        cwd: params.worktreePath,
+        encoding: 'utf8',
+        timeout: 120_000,
+        env: buildSanitizedChildEnv(npmExec.env),
+      },
+    );
+    if (ciRes.status !== 0) {
+      return `npm ci failed after major upgrade: ${(ciRes.stderr ?? '').slice(0, 260)}`;
+    }
+    if (existsSync(join(params.worktreePath, 'prisma', 'schema.prisma'))) {
+      const prismaCli = join(params.worktreePath, 'node_modules', 'prisma', 'build', 'index.js');
+      if (existsSync(prismaCli)) {
+        spawnSync(process.execPath, [prismaCli, 'generate'], {
+          cwd: params.worktreePath,
+          encoding: 'utf8',
+          timeout: 60_000,
+          env: buildSanitizedChildEnv(npmExec.env),
+        });
+      }
+    }
   }
   return '';
 }

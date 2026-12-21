@@ -1,2058 +1,12 @@
 {
   "otel": {
     "protocol": "nightproof-otel/v1",
-    "generatedAt": "2026-12-21T15:36:41.813Z",
+    "generatedAt": "2026-12-21T19:20:08.910Z",
     "spanCount": 120,
     "spans": [
       {
         "traceId": "nightproof-trace-0001",
         "spanId": "span_b2c6a304",
-        "parentSpanId": "span_0234d3b1",
-        "name": "nightproof.STAGE_1_MAPPED",
-        "kind": 1,
-        "startTimeUnixNano": "1797817435750000000",
-        "endTimeUnixNano": "1797817435762000000",
-        "attributes": [
-          {
-            "key": "nightproof.actor",
-            "value": {
-              "stringValue": "ReachabilityScout"
-            }
-          },
-          {
-            "key": "nightproof.worker_id",
-            "value": {
-              "stringValue": "ReachabilityScout"
-            }
-          },
-          {
-            "key": "nightproof.session_id",
-            "value": {
-              "stringValue": "sess-shift-2026-12-20"
-            }
-          },
-          {
-            "key": "nightproof.level",
-            "value": {
-              "stringValue": "INFO"
-            }
-          },
-          {
-            "key": "gen_ai.operation.name",
-            "value": {
-              "stringValue": "custom"
-            }
-          },
-          {
-            "key": "omega.run.id",
-            "value": {
-              "stringValue": "shift-2026-12-20"
-            }
-          },
-          {
-            "key": "omega.event.kind",
-            "value": {
-              "stringValue": "span.custom"
-            }
-          },
-          {
-            "key": "omega.span.duration_ms",
-            "value": {
-              "intValue": "12"
-            }
-          }
-        ],
-        "status": {
-          "code": 1
-        }
-      },
-      {
-        "traceId": "nightproof-trace-0001",
-        "spanId": "span_b5c6a7bd",
-        "parentSpanId": "span_0234d3b1",
-        "name": "nightproof.STAGE_1_MAPPED",
-        "kind": 1,
-        "startTimeUnixNano": "1797817435750000000",
-        "endTimeUnixNano": "1797817436768000000",
-        "attributes": [
-          {
-            "key": "nightproof.actor",
-            "value": {
-              "stringValue": "ReachabilityScout"
-            }
-          },
-          {
-            "key": "nightproof.worker_id",
-            "value": {
-              "stringValue": "ReachabilityScout"
-            }
-          },
-          {
-            "key": "nightproof.session_id",
-            "value": {
-              "stringValue": "sess-shift-2026-12-20"
-            }
-          },
-          {
-            "key": "nightproof.level",
-            "value": {
-              "stringValue": "INFO"
-            }
-          },
-          {
-            "key": "gen_ai.operation.name",
-            "value": {
-              "stringValue": "custom"
-            }
-          },
-          {
-            "key": "omega.run.id",
-            "value": {
-              "stringValue": "shift-2026-12-20"
-            }
-          },
-          {
-            "key": "omega.event.kind",
-            "value": {
-              "stringValue": "span.custom"
-            }
-          },
-          {
-            "key": "omega.span.duration_ms",
-            "value": {
-              "intValue": "1018"
-            }
-          }
-        ],
-        "status": {
-          "code": 1
-        }
-      },
-      {
-        "traceId": "nightproof-trace-0001",
-        "spanId": "span_b4c6a62a",
-        "parentSpanId": "span_0234d3b1",
-        "name": "nightproof.STAGE_1_MAPPED",
-        "kind": 1,
-        "startTimeUnixNano": "1797817436768000000",
-        "endTimeUnixNano": "1797817436814000000",
-        "attributes": [
-          {
-            "key": "nightproof.actor",
-            "value": {
-              "stringValue": "ReachabilityScout"
-            }
-          },
-          {
-            "key": "nightproof.worker_id",
-            "value": {
-              "stringValue": "ReachabilityScout"
-            }
-          },
-          {
-            "key": "nightproof.session_id",
-            "value": {
-              "stringValue": "sess-shift-2026-12-20"
-            }
-          },
-          {
-            "key": "nightproof.level",
-            "value": {
-              "stringValue": "INFO"
-            }
-          },
-          {
-            "key": "gen_ai.operation.name",
-            "value": {
-              "stringValue": "custom"
-            }
-          },
-          {
-            "key": "omega.run.id",
-            "value": {
-              "stringValue": "shift-2026-12-20"
-            }
-          },
-          {
-            "key": "omega.event.kind",
-            "value": {
-              "stringValue": "span.custom"
-            }
-          },
-          {
-            "key": "omega.span.duration_ms",
-            "value": {
-              "intValue": "46"
-            }
-          }
-        ],
-        "status": {
-          "code": 1
-        }
-      },
-      {
-        "traceId": "nightproof-trace-0001",
-        "spanId": "span_afc69e4b",
-        "parentSpanId": "span_0234d3b1",
-        "name": "nightproof.ShiftAudit",
-        "kind": 1,
-        "startTimeUnixNano": "1797817436814000000",
-        "endTimeUnixNano": "1797817736814000000",
-        "attributes": [
-          {
-            "key": "nightproof.actor",
-            "value": {
-              "stringValue": "ShiftAudit"
-            }
-          },
-          {
-            "key": "nightproof.worker_id",
-            "value": {
-              "stringValue": "ShiftAudit"
-            }
-          },
-          {
-            "key": "nightproof.session_id",
-            "value": {
-              "stringValue": "sess-shift-2026-12-20"
-            }
-          },
-          {
-            "key": "nightproof.level",
-            "value": {
-              "stringValue": "INFO"
-            }
-          },
-          {
-            "key": "gen_ai.operation.name",
-            "value": {
-              "stringValue": "custom"
-            }
-          },
-          {
-            "key": "omega.run.id",
-            "value": {
-              "stringValue": "shift-2026-12-20"
-            }
-          },
-          {
-            "key": "omega.event.kind",
-            "value": {
-              "stringValue": "span.custom"
-            }
-          },
-          {
-            "key": "omega.span.duration_ms",
-            "value": {
-              "intValue": "300000"
-            }
-          }
-        ],
-        "status": {
-          "code": 1
-        }
-      },
-      {
-        "traceId": "nightproof-trace-0001",
-        "spanId": "span_aec69cb8",
-        "parentSpanId": "span_0234d3b1",
-        "name": "nightproof.ShiftCommander",
-        "kind": 1,
-        "startTimeUnixNano": "1797818637021000000",
-        "endTimeUnixNano": "1797818637033000000",
-        "attributes": [
-          {
-            "key": "nightproof.actor",
-            "value": {
-              "stringValue": "ShiftCommander"
-            }
-          },
-          {
-            "key": "nightproof.worker_id",
-            "value": {
-              "stringValue": "ShiftCommander"
-            }
-          },
-          {
-            "key": "nightproof.session_id",
-            "value": {
-              "stringValue": "sess-shift-2026-12-20"
-            }
-          },
-          {
-            "key": "nightproof.level",
-            "value": {
-              "stringValue": "WARN"
-            }
-          },
-          {
-            "key": "gen_ai.operation.name",
-            "value": {
-              "stringValue": "custom"
-            }
-          },
-          {
-            "key": "omega.run.id",
-            "value": {
-              "stringValue": "shift-2026-12-20"
-            }
-          },
-          {
-            "key": "omega.event.kind",
-            "value": {
-              "stringValue": "span.custom"
-            }
-          },
-          {
-            "key": "omega.span.duration_ms",
-            "value": {
-              "intValue": "12"
-            }
-          }
-        ],
-        "status": {
-          "code": 1
-        }
-      },
-      {
-        "traceId": "nightproof-trace-0001",
-        "spanId": "span_b1c6a171",
-        "parentSpanId": "span_0234d3b1",
-        "name": "nightproof.ShiftScheduler",
-        "kind": 1,
-        "startTimeUnixNano": "1797818637021000000",
-        "endTimeUnixNano": "1797818637033000000",
-        "attributes": [
-          {
-            "key": "nightproof.actor",
-            "value": {
-              "stringValue": "ShiftScheduler"
-            }
-          },
-          {
-            "key": "nightproof.worker_id",
-            "value": {
-              "stringValue": "ShiftScheduler"
-            }
-          },
-          {
-            "key": "nightproof.session_id",
-            "value": {
-              "stringValue": "sess-shift-2026-12-20"
-            }
-          },
-          {
-            "key": "nightproof.level",
-            "value": {
-              "stringValue": "INFO"
-            }
-          },
-          {
-            "key": "gen_ai.operation.name",
-            "value": {
-              "stringValue": "custom"
-            }
-          },
-          {
-            "key": "omega.run.id",
-            "value": {
-              "stringValue": "shift-2026-12-20"
-            }
-          },
-          {
-            "key": "omega.event.kind",
-            "value": {
-              "stringValue": "span.custom"
-            }
-          },
-          {
-            "key": "omega.span.duration_ms",
-            "value": {
-              "intValue": "12"
-            }
-          }
-        ],
-        "status": {
-          "code": 1
-        }
-      },
-      {
-        "traceId": "nightproof-trace-0001",
-        "spanId": "span_b0c69fde",
-        "parentSpanId": "span_0234d3b1",
-        "name": "nightproof.STAGE_1_MAPPED",
-        "kind": 1,
-        "startTimeUnixNano": "1797818637021000000",
-        "endTimeUnixNano": "1797818638208000000",
-        "attributes": [
-          {
-            "key": "nightproof.actor",
-            "value": {
-              "stringValue": "ReachabilityScout"
-            }
-          },
-          {
-            "key": "nightproof.worker_id",
-            "value": {
-              "stringValue": "ReachabilityScout"
-            }
-          },
-          {
-            "key": "nightproof.session_id",
-            "value": {
-              "stringValue": "sess-shift-2026-12-20"
-            }
-          },
-          {
-            "key": "nightproof.level",
-            "value": {
-              "stringValue": "INFO"
-            }
-          },
-          {
-            "key": "gen_ai.operation.name",
-            "value": {
-              "stringValue": "custom"
-            }
-          },
-          {
-            "key": "omega.run.id",
-            "value": {
-              "stringValue": "shift-2026-12-20"
-            }
-          },
-          {
-            "key": "omega.event.kind",
-            "value": {
-              "stringValue": "span.custom"
-            }
-          },
-          {
-            "key": "omega.span.duration_ms",
-            "value": {
-              "intValue": "1187"
-            }
-          }
-        ],
-        "status": {
-          "code": 1
-        }
-      },
-      {
-        "traceId": "nightproof-trace-0001",
-        "spanId": "span_abc697ff",
-        "parentSpanId": "span_0234d3b1",
-        "name": "nightproof.STAGE_1_MAPPED",
-        "kind": 1,
-        "startTimeUnixNano": "1797818638208000000",
-        "endTimeUnixNano": "1797818638220000000",
-        "attributes": [
-          {
-            "key": "nightproof.actor",
-            "value": {
-              "stringValue": "ReachabilityScout"
-            }
-          },
-          {
-            "key": "nightproof.worker_id",
-            "value": {
-              "stringValue": "ReachabilityScout"
-            }
-          },
-          {
-            "key": "nightproof.session_id",
-            "value": {
-              "stringValue": "sess-shift-2026-12-20"
-            }
-          },
-          {
-            "key": "nightproof.level",
-            "value": {
-              "stringValue": "INFO"
-            }
-          },
-          {
-            "key": "gen_ai.operation.name",
-            "value": {
-              "stringValue": "custom"
-            }
-          },
-          {
-            "key": "omega.run.id",
-            "value": {
-              "stringValue": "shift-2026-12-20"
-            }
-          },
-          {
-            "key": "omega.event.kind",
-            "value": {
-              "stringValue": "span.custom"
-            }
-          },
-          {
-            "key": "omega.span.duration_ms",
-            "value": {
-              "intValue": "12"
-            }
-          }
-        ],
-        "status": {
-          "code": 1
-        }
-      },
-      {
-        "traceId": "nightproof-trace-0001",
-        "spanId": "span_aac6966c",
-        "parentSpanId": "span_0234d3b1",
-        "name": "nightproof.STAGE_1_MAPPED",
-        "kind": 1,
-        "startTimeUnixNano": "1797818638208000000",
-        "endTimeUnixNano": "1797818639831000000",
-        "attributes": [
-          {
-            "key": "nightproof.actor",
-            "value": {
-              "stringValue": "ReachabilityScout"
-            }
-          },
-          {
-            "key": "nightproof.worker_id",
-            "value": {
-              "stringValue": "ReachabilityScout"
-            }
-          },
-          {
-            "key": "nightproof.session_id",
-            "value": {
-              "stringValue": "sess-shift-2026-12-20"
-            }
-          },
-          {
-            "key": "nightproof.level",
-            "value": {
-              "stringValue": "INFO"
-            }
-          },
-          {
-            "key": "gen_ai.operation.name",
-            "value": {
-              "stringValue": "custom"
-            }
-          },
-          {
-            "key": "omega.run.id",
-            "value": {
-              "stringValue": "shift-2026-12-20"
-            }
-          },
-          {
-            "key": "omega.event.kind",
-            "value": {
-              "stringValue": "span.custom"
-            }
-          },
-          {
-            "key": "omega.span.duration_ms",
-            "value": {
-              "intValue": "1623"
-            }
-          }
-        ],
-        "status": {
-          "code": 1
-        }
-      },
-      {
-        "traceId": "nightproof-trace-0001",
-        "spanId": "span_a2b2eadc",
-        "parentSpanId": "span_0234d3b1",
-        "name": "nightproof.STAGE_1_MAPPED",
-        "kind": 1,
-        "startTimeUnixNano": "1797818639831000000",
-        "endTimeUnixNano": "1797818639843000000",
-        "attributes": [
-          {
-            "key": "nightproof.actor",
-            "value": {
-              "stringValue": "ReachabilityScout"
-            }
-          },
-          {
-            "key": "nightproof.worker_id",
-            "value": {
-              "stringValue": "ReachabilityScout"
-            }
-          },
-          {
-            "key": "nightproof.session_id",
-            "value": {
-              "stringValue": "sess-shift-2026-12-20"
-            }
-          },
-          {
-            "key": "nightproof.level",
-            "value": {
-              "stringValue": "INFO"
-            }
-          },
-          {
-            "key": "gen_ai.operation.name",
-            "value": {
-              "stringValue": "custom"
-            }
-          },
-          {
-            "key": "omega.run.id",
-            "value": {
-              "stringValue": "shift-2026-12-20"
-            }
-          },
-          {
-            "key": "omega.event.kind",
-            "value": {
-              "stringValue": "span.custom"
-            }
-          },
-          {
-            "key": "omega.span.duration_ms",
-            "value": {
-              "intValue": "12"
-            }
-          }
-        ],
-        "status": {
-          "code": 1
-        }
-      },
-      {
-        "traceId": "nightproof-trace-0001",
-        "spanId": "span_a3b2ec6f",
-        "parentSpanId": "span_0234d3b1",
-        "name": "nightproof.STAGE_1_MAPPED",
-        "kind": 1,
-        "startTimeUnixNano": "1797818639831000000",
-        "endTimeUnixNano": "1797818640662000000",
-        "attributes": [
-          {
-            "key": "nightproof.actor",
-            "value": {
-              "stringValue": "ReachabilityScout"
-            }
-          },
-          {
-            "key": "nightproof.worker_id",
-            "value": {
-              "stringValue": "ReachabilityScout"
-            }
-          },
-          {
-            "key": "nightproof.session_id",
-            "value": {
-              "stringValue": "sess-shift-2026-12-20"
-            }
-          },
-          {
-            "key": "nightproof.level",
-            "value": {
-              "stringValue": "INFO"
-            }
-          },
-          {
-            "key": "gen_ai.operation.name",
-            "value": {
-              "stringValue": "custom"
-            }
-          },
-          {
-            "key": "omega.run.id",
-            "value": {
-              "stringValue": "shift-2026-12-20"
-            }
-          },
-          {
-            "key": "omega.event.kind",
-            "value": {
-              "stringValue": "span.custom"
-            }
-          },
-          {
-            "key": "omega.span.duration_ms",
-            "value": {
-              "intValue": "831"
-            }
-          }
-        ],
-        "status": {
-          "code": 1
-        }
-      },
-      {
-        "traceId": "nightproof-trace-0001",
-        "spanId": "span_a4b2ee02",
-        "parentSpanId": "span_0234d3b1",
-        "name": "nightproof.STAGE_1_MAPPED",
-        "kind": 1,
-        "startTimeUnixNano": "1797818640662000000",
-        "endTimeUnixNano": "1797818640711000000",
-        "attributes": [
-          {
-            "key": "nightproof.actor",
-            "value": {
-              "stringValue": "ReachabilityScout"
-            }
-          },
-          {
-            "key": "nightproof.worker_id",
-            "value": {
-              "stringValue": "ReachabilityScout"
-            }
-          },
-          {
-            "key": "nightproof.session_id",
-            "value": {
-              "stringValue": "sess-shift-2026-12-20"
-            }
-          },
-          {
-            "key": "nightproof.level",
-            "value": {
-              "stringValue": "INFO"
-            }
-          },
-          {
-            "key": "gen_ai.operation.name",
-            "value": {
-              "stringValue": "custom"
-            }
-          },
-          {
-            "key": "omega.run.id",
-            "value": {
-              "stringValue": "shift-2026-12-20"
-            }
-          },
-          {
-            "key": "omega.event.kind",
-            "value": {
-              "stringValue": "span.custom"
-            }
-          },
-          {
-            "key": "omega.span.duration_ms",
-            "value": {
-              "intValue": "49"
-            }
-          }
-        ],
-        "status": {
-          "code": 1
-        }
-      },
-      {
-        "traceId": "nightproof-trace-0001",
-        "spanId": "span_a5b2ef95",
-        "parentSpanId": "span_0234d3b1",
-        "name": "nightproof.ShiftAudit",
-        "kind": 1,
-        "startTimeUnixNano": "1797818640711000000",
-        "endTimeUnixNano": "1797818940711000000",
-        "attributes": [
-          {
-            "key": "nightproof.actor",
-            "value": {
-              "stringValue": "ShiftAudit"
-            }
-          },
-          {
-            "key": "nightproof.worker_id",
-            "value": {
-              "stringValue": "ShiftAudit"
-            }
-          },
-          {
-            "key": "nightproof.session_id",
-            "value": {
-              "stringValue": "sess-shift-2026-12-20"
-            }
-          },
-          {
-            "key": "nightproof.level",
-            "value": {
-              "stringValue": "INFO"
-            }
-          },
-          {
-            "key": "gen_ai.operation.name",
-            "value": {
-              "stringValue": "custom"
-            }
-          },
-          {
-            "key": "omega.run.id",
-            "value": {
-              "stringValue": "shift-2026-12-20"
-            }
-          },
-          {
-            "key": "omega.event.kind",
-            "value": {
-              "stringValue": "span.custom"
-            }
-          },
-          {
-            "key": "omega.span.duration_ms",
-            "value": {
-              "intValue": "300000"
-            }
-          }
-        ],
-        "status": {
-          "code": 1
-        }
-      },
-      {
-        "traceId": "nightproof-trace-0001",
-        "spanId": "span_9eb2e490",
-        "parentSpanId": "span_0134d21e",
-        "name": "nightproof.ShiftScheduler",
-        "kind": 1,
-        "startTimeUnixNano": "1797852236604000000",
-        "endTimeUnixNano": "1797852236641000000",
-        "attributes": [
-          {
-            "key": "nightproof.actor",
-            "value": {
-              "stringValue": "ShiftScheduler"
-            }
-          },
-          {
-            "key": "nightproof.worker_id",
-            "value": {
-              "stringValue": "ShiftScheduler"
-            }
-          },
-          {
-            "key": "nightproof.session_id",
-            "value": {
-              "stringValue": "sess-shift-2026-12-21"
-            }
-          },
-          {
-            "key": "nightproof.level",
-            "value": {
-              "stringValue": "INFO"
-            }
-          },
-          {
-            "key": "gen_ai.operation.name",
-            "value": {
-              "stringValue": "custom"
-            }
-          },
-          {
-            "key": "omega.run.id",
-            "value": {
-              "stringValue": "shift-2026-12-21"
-            }
-          },
-          {
-            "key": "omega.event.kind",
-            "value": {
-              "stringValue": "span.custom"
-            }
-          },
-          {
-            "key": "omega.span.duration_ms",
-            "value": {
-              "intValue": "37"
-            }
-          }
-        ],
-        "status": {
-          "code": 1
-        }
-      },
-      {
-        "traceId": "nightproof-trace-0001",
-        "spanId": "span_9fb2e623",
-        "parentSpanId": "span_0134d21e",
-        "name": "nightproof.STAGE_1_MAPPED",
-        "kind": 1,
-        "startTimeUnixNano": "1797852236641000000",
-        "endTimeUnixNano": "1797852239630000000",
-        "attributes": [
-          {
-            "key": "nightproof.actor",
-            "value": {
-              "stringValue": "ReachabilityScout"
-            }
-          },
-          {
-            "key": "nightproof.worker_id",
-            "value": {
-              "stringValue": "ReachabilityScout"
-            }
-          },
-          {
-            "key": "nightproof.session_id",
-            "value": {
-              "stringValue": "sess-shift-2026-12-21"
-            }
-          },
-          {
-            "key": "nightproof.level",
-            "value": {
-              "stringValue": "INFO"
-            }
-          },
-          {
-            "key": "gen_ai.operation.name",
-            "value": {
-              "stringValue": "custom"
-            }
-          },
-          {
-            "key": "omega.run.id",
-            "value": {
-              "stringValue": "shift-2026-12-21"
-            }
-          },
-          {
-            "key": "omega.event.kind",
-            "value": {
-              "stringValue": "span.custom"
-            }
-          },
-          {
-            "key": "omega.span.duration_ms",
-            "value": {
-              "intValue": "2989"
-            }
-          }
-        ],
-        "status": {
-          "code": 1
-        }
-      },
-      {
-        "traceId": "nightproof-trace-0001",
-        "spanId": "span_a0b2e7b6",
-        "parentSpanId": "span_0134d21e",
-        "name": "nightproof.STAGE_1_MAPPED",
-        "kind": 1,
-        "startTimeUnixNano": "1797852239630000000",
-        "endTimeUnixNano": "1797852239632000000",
-        "attributes": [
-          {
-            "key": "nightproof.actor",
-            "value": {
-              "stringValue": "ReachabilityScout"
-            }
-          },
-          {
-            "key": "nightproof.worker_id",
-            "value": {
-              "stringValue": "ReachabilityScout"
-            }
-          },
-          {
-            "key": "nightproof.session_id",
-            "value": {
-              "stringValue": "sess-shift-2026-12-21"
-            }
-          },
-          {
-            "key": "nightproof.level",
-            "value": {
-              "stringValue": "INFO"
-            }
-          },
-          {
-            "key": "gen_ai.operation.name",
-            "value": {
-              "stringValue": "custom"
-            }
-          },
-          {
-            "key": "omega.run.id",
-            "value": {
-              "stringValue": "shift-2026-12-21"
-            }
-          },
-          {
-            "key": "omega.event.kind",
-            "value": {
-              "stringValue": "span.custom"
-            }
-          },
-          {
-            "key": "omega.span.duration_ms",
-            "value": {
-              "intValue": "2"
-            }
-          }
-        ],
-        "status": {
-          "code": 1
-        }
-      },
-      {
-        "traceId": "nightproof-trace-0001",
-        "spanId": "span_a1b2e949",
-        "parentSpanId": "span_0134d21e",
-        "name": "nightproof.STAGE_1_MAPPED",
-        "kind": 1,
-        "startTimeUnixNano": "1797852239632000000",
-        "endTimeUnixNano": "1797852240783000000",
-        "attributes": [
-          {
-            "key": "nightproof.actor",
-            "value": {
-              "stringValue": "ReachabilityScout"
-            }
-          },
-          {
-            "key": "nightproof.worker_id",
-            "value": {
-              "stringValue": "ReachabilityScout"
-            }
-          },
-          {
-            "key": "nightproof.session_id",
-            "value": {
-              "stringValue": "sess-shift-2026-12-21"
-            }
-          },
-          {
-            "key": "nightproof.level",
-            "value": {
-              "stringValue": "INFO"
-            }
-          },
-          {
-            "key": "gen_ai.operation.name",
-            "value": {
-              "stringValue": "custom"
-            }
-          },
-          {
-            "key": "omega.run.id",
-            "value": {
-              "stringValue": "shift-2026-12-21"
-            }
-          },
-          {
-            "key": "omega.event.kind",
-            "value": {
-              "stringValue": "span.custom"
-            }
-          },
-          {
-            "key": "omega.span.duration_ms",
-            "value": {
-              "intValue": "1151"
-            }
-          }
-        ],
-        "status": {
-          "code": 1
-        }
-      },
-      {
-        "traceId": "nightproof-trace-0001",
-        "spanId": "span_aab2f774",
-        "parentSpanId": "span_0134d21e",
-        "name": "nightproof.STAGE_1_MAPPED",
-        "kind": 1,
-        "startTimeUnixNano": "1797852240783000000",
-        "endTimeUnixNano": "1797852240795000000",
-        "attributes": [
-          {
-            "key": "nightproof.actor",
-            "value": {
-              "stringValue": "ReachabilityScout"
-            }
-          },
-          {
-            "key": "nightproof.worker_id",
-            "value": {
-              "stringValue": "ReachabilityScout"
-            }
-          },
-          {
-            "key": "nightproof.session_id",
-            "value": {
-              "stringValue": "sess-shift-2026-12-21"
-            }
-          },
-          {
-            "key": "nightproof.level",
-            "value": {
-              "stringValue": "INFO"
-            }
-          },
-          {
-            "key": "gen_ai.operation.name",
-            "value": {
-              "stringValue": "custom"
-            }
-          },
-          {
-            "key": "omega.run.id",
-            "value": {
-              "stringValue": "shift-2026-12-21"
-            }
-          },
-          {
-            "key": "omega.event.kind",
-            "value": {
-              "stringValue": "span.custom"
-            }
-          },
-          {
-            "key": "omega.span.duration_ms",
-            "value": {
-              "intValue": "12"
-            }
-          }
-        ],
-        "status": {
-          "code": 1
-        }
-      },
-      {
-        "traceId": "nightproof-trace-0001",
-        "spanId": "span_abb2f907",
-        "parentSpanId": "span_0134d21e",
-        "name": "nightproof.STAGE_1_MAPPED",
-        "kind": 1,
-        "startTimeUnixNano": "1797852240783000000",
-        "endTimeUnixNano": "1797852242411000000",
-        "attributes": [
-          {
-            "key": "nightproof.actor",
-            "value": {
-              "stringValue": "ReachabilityScout"
-            }
-          },
-          {
-            "key": "nightproof.worker_id",
-            "value": {
-              "stringValue": "ReachabilityScout"
-            }
-          },
-          {
-            "key": "nightproof.session_id",
-            "value": {
-              "stringValue": "sess-shift-2026-12-21"
-            }
-          },
-          {
-            "key": "nightproof.level",
-            "value": {
-              "stringValue": "INFO"
-            }
-          },
-          {
-            "key": "gen_ai.operation.name",
-            "value": {
-              "stringValue": "custom"
-            }
-          },
-          {
-            "key": "omega.run.id",
-            "value": {
-              "stringValue": "shift-2026-12-21"
-            }
-          },
-          {
-            "key": "omega.event.kind",
-            "value": {
-              "stringValue": "span.custom"
-            }
-          },
-          {
-            "key": "omega.span.duration_ms",
-            "value": {
-              "intValue": "1628"
-            }
-          }
-        ],
-        "status": {
-          "code": 1
-        }
-      },
-      {
-        "traceId": "nightproof-trace-0001",
-        "spanId": "span_b4b9c2f7",
-        "parentSpanId": "span_0134d21e",
-        "name": "nightproof.STAGE_1_MAPPED",
-        "kind": 1,
-        "startTimeUnixNano": "1797852242411000000",
-        "endTimeUnixNano": "1797852242946000000",
-        "attributes": [
-          {
-            "key": "nightproof.actor",
-            "value": {
-              "stringValue": "ReachabilityScout"
-            }
-          },
-          {
-            "key": "nightproof.worker_id",
-            "value": {
-              "stringValue": "ReachabilityScout"
-            }
-          },
-          {
-            "key": "nightproof.session_id",
-            "value": {
-              "stringValue": "sess-shift-2026-12-21"
-            }
-          },
-          {
-            "key": "nightproof.level",
-            "value": {
-              "stringValue": "INFO"
-            }
-          },
-          {
-            "key": "gen_ai.operation.name",
-            "value": {
-              "stringValue": "custom"
-            }
-          },
-          {
-            "key": "omega.run.id",
-            "value": {
-              "stringValue": "shift-2026-12-21"
-            }
-          },
-          {
-            "key": "omega.event.kind",
-            "value": {
-              "stringValue": "span.custom"
-            }
-          },
-          {
-            "key": "omega.span.duration_ms",
-            "value": {
-              "intValue": "535"
-            }
-          }
-        ],
-        "status": {
-          "code": 1
-        }
-      },
-      {
-        "traceId": "nightproof-trace-0001",
-        "spanId": "span_b3b9c164",
-        "parentSpanId": "span_0134d21e",
-        "name": "nightproof.ShiftAudit",
-        "kind": 1,
-        "startTimeUnixNano": "1797852242946000000",
-        "endTimeUnixNano": "1797852542946000000",
-        "attributes": [
-          {
-            "key": "nightproof.actor",
-            "value": {
-              "stringValue": "ShiftAudit"
-            }
-          },
-          {
-            "key": "nightproof.worker_id",
-            "value": {
-              "stringValue": "ShiftAudit"
-            }
-          },
-          {
-            "key": "nightproof.session_id",
-            "value": {
-              "stringValue": "sess-shift-2026-12-21"
-            }
-          },
-          {
-            "key": "nightproof.level",
-            "value": {
-              "stringValue": "INFO"
-            }
-          },
-          {
-            "key": "gen_ai.operation.name",
-            "value": {
-              "stringValue": "custom"
-            }
-          },
-          {
-            "key": "omega.run.id",
-            "value": {
-              "stringValue": "shift-2026-12-21"
-            }
-          },
-          {
-            "key": "omega.event.kind",
-            "value": {
-              "stringValue": "span.custom"
-            }
-          },
-          {
-            "key": "omega.span.duration_ms",
-            "value": {
-              "intValue": "300000"
-            }
-          }
-        ],
-        "status": {
-          "code": 1
-        }
-      },
-      {
-        "traceId": "nightproof-trace-0001",
-        "spanId": "span_b6b9c61d",
-        "parentSpanId": "span_0134d21e",
-        "name": "nightproof.ShiftCommander",
-        "kind": 1,
-        "startTimeUnixNano": "1797853444400000000",
-        "endTimeUnixNano": "1797853444401000000",
-        "attributes": [
-          {
-            "key": "nightproof.actor",
-            "value": {
-              "stringValue": "ShiftCommander"
-            }
-          },
-          {
-            "key": "nightproof.worker_id",
-            "value": {
-              "stringValue": "ShiftCommander"
-            }
-          },
-          {
-            "key": "nightproof.session_id",
-            "value": {
-              "stringValue": "sess-shift-2026-12-21"
-            }
-          },
-          {
-            "key": "nightproof.level",
-            "value": {
-              "stringValue": "WARN"
-            }
-          },
-          {
-            "key": "gen_ai.operation.name",
-            "value": {
-              "stringValue": "custom"
-            }
-          },
-          {
-            "key": "omega.run.id",
-            "value": {
-              "stringValue": "shift-2026-12-21"
-            }
-          },
-          {
-            "key": "omega.event.kind",
-            "value": {
-              "stringValue": "span.custom"
-            }
-          },
-          {
-            "key": "omega.span.duration_ms",
-            "value": {
-              "intValue": "1"
-            }
-          }
-        ],
-        "status": {
-          "code": 1
-        }
-      },
-      {
-        "traceId": "nightproof-trace-0001",
-        "spanId": "span_b5b9c48a",
-        "parentSpanId": "span_0134d21e",
-        "name": "nightproof.ShiftScheduler",
-        "kind": 1,
-        "startTimeUnixNano": "1797853444401000000",
-        "endTimeUnixNano": "1797853444402000000",
-        "attributes": [
-          {
-            "key": "nightproof.actor",
-            "value": {
-              "stringValue": "ShiftScheduler"
-            }
-          },
-          {
-            "key": "nightproof.worker_id",
-            "value": {
-              "stringValue": "ShiftScheduler"
-            }
-          },
-          {
-            "key": "nightproof.session_id",
-            "value": {
-              "stringValue": "sess-shift-2026-12-21"
-            }
-          },
-          {
-            "key": "nightproof.level",
-            "value": {
-              "stringValue": "INFO"
-            }
-          },
-          {
-            "key": "gen_ai.operation.name",
-            "value": {
-              "stringValue": "custom"
-            }
-          },
-          {
-            "key": "omega.run.id",
-            "value": {
-              "stringValue": "shift-2026-12-21"
-            }
-          },
-          {
-            "key": "omega.event.kind",
-            "value": {
-              "stringValue": "span.custom"
-            }
-          },
-          {
-            "key": "omega.span.duration_ms",
-            "value": {
-              "intValue": "1"
-            }
-          }
-        ],
-        "status": {
-          "code": 1
-        }
-      },
-      {
-        "traceId": "nightproof-trace-0001",
-        "spanId": "span_b0b9bcab",
-        "parentSpanId": "span_0134d21e",
-        "name": "nightproof.STAGE_1_MAPPED",
-        "kind": 1,
-        "startTimeUnixNano": "1797853444402000000",
-        "endTimeUnixNano": "1797853450142000000",
-        "attributes": [
-          {
-            "key": "nightproof.actor",
-            "value": {
-              "stringValue": "ReachabilityScout"
-            }
-          },
-          {
-            "key": "nightproof.worker_id",
-            "value": {
-              "stringValue": "ReachabilityScout"
-            }
-          },
-          {
-            "key": "nightproof.session_id",
-            "value": {
-              "stringValue": "sess-shift-2026-12-21"
-            }
-          },
-          {
-            "key": "nightproof.level",
-            "value": {
-              "stringValue": "INFO"
-            }
-          },
-          {
-            "key": "gen_ai.operation.name",
-            "value": {
-              "stringValue": "custom"
-            }
-          },
-          {
-            "key": "omega.run.id",
-            "value": {
-              "stringValue": "shift-2026-12-21"
-            }
-          },
-          {
-            "key": "omega.event.kind",
-            "value": {
-              "stringValue": "span.custom"
-            }
-          },
-          {
-            "key": "omega.span.duration_ms",
-            "value": {
-              "intValue": "5740"
-            }
-          }
-        ],
-        "status": {
-          "code": 1
-        }
-      },
-      {
-        "traceId": "nightproof-trace-0001",
-        "spanId": "span_afb9bb18",
-        "parentSpanId": "span_0134d21e",
-        "name": "nightproof.STAGE_1_MAPPED",
-        "kind": 1,
-        "startTimeUnixNano": "1797853450142000000",
-        "endTimeUnixNano": "1797853450143000000",
-        "attributes": [
-          {
-            "key": "nightproof.actor",
-            "value": {
-              "stringValue": "ReachabilityScout"
-            }
-          },
-          {
-            "key": "nightproof.worker_id",
-            "value": {
-              "stringValue": "ReachabilityScout"
-            }
-          },
-          {
-            "key": "nightproof.session_id",
-            "value": {
-              "stringValue": "sess-shift-2026-12-21"
-            }
-          },
-          {
-            "key": "nightproof.level",
-            "value": {
-              "stringValue": "INFO"
-            }
-          },
-          {
-            "key": "gen_ai.operation.name",
-            "value": {
-              "stringValue": "custom"
-            }
-          },
-          {
-            "key": "omega.run.id",
-            "value": {
-              "stringValue": "shift-2026-12-21"
-            }
-          },
-          {
-            "key": "omega.event.kind",
-            "value": {
-              "stringValue": "span.custom"
-            }
-          },
-          {
-            "key": "omega.span.duration_ms",
-            "value": {
-              "intValue": "1"
-            }
-          }
-        ],
-        "status": {
-          "code": 1
-        }
-      },
-      {
-        "traceId": "nightproof-trace-0001",
-        "spanId": "span_b2b9bfd1",
-        "parentSpanId": "span_0134d21e",
-        "name": "nightproof.STAGE_1_MAPPED",
-        "kind": 1,
-        "startTimeUnixNano": "1797853450143000000",
-        "endTimeUnixNano": "1797853451237000000",
-        "attributes": [
-          {
-            "key": "nightproof.actor",
-            "value": {
-              "stringValue": "ReachabilityScout"
-            }
-          },
-          {
-            "key": "nightproof.worker_id",
-            "value": {
-              "stringValue": "ReachabilityScout"
-            }
-          },
-          {
-            "key": "nightproof.session_id",
-            "value": {
-              "stringValue": "sess-shift-2026-12-21"
-            }
-          },
-          {
-            "key": "nightproof.level",
-            "value": {
-              "stringValue": "INFO"
-            }
-          },
-          {
-            "key": "gen_ai.operation.name",
-            "value": {
-              "stringValue": "custom"
-            }
-          },
-          {
-            "key": "omega.run.id",
-            "value": {
-              "stringValue": "shift-2026-12-21"
-            }
-          },
-          {
-            "key": "omega.event.kind",
-            "value": {
-              "stringValue": "span.custom"
-            }
-          },
-          {
-            "key": "omega.span.duration_ms",
-            "value": {
-              "intValue": "1094"
-            }
-          }
-        ],
-        "status": {
-          "code": 1
-        }
-      },
-      {
-        "traceId": "nightproof-trace-0001",
-        "spanId": "span_b1b9be3e",
-        "parentSpanId": "span_0134d21e",
-        "name": "nightproof.STAGE_1_MAPPED",
-        "kind": 1,
-        "startTimeUnixNano": "1797853451237000000",
-        "endTimeUnixNano": "1797853451238000000",
-        "attributes": [
-          {
-            "key": "nightproof.actor",
-            "value": {
-              "stringValue": "ReachabilityScout"
-            }
-          },
-          {
-            "key": "nightproof.worker_id",
-            "value": {
-              "stringValue": "ReachabilityScout"
-            }
-          },
-          {
-            "key": "nightproof.session_id",
-            "value": {
-              "stringValue": "sess-shift-2026-12-21"
-            }
-          },
-          {
-            "key": "nightproof.level",
-            "value": {
-              "stringValue": "INFO"
-            }
-          },
-          {
-            "key": "gen_ai.operation.name",
-            "value": {
-              "stringValue": "custom"
-            }
-          },
-          {
-            "key": "omega.run.id",
-            "value": {
-              "stringValue": "shift-2026-12-21"
-            }
-          },
-          {
-            "key": "omega.event.kind",
-            "value": {
-              "stringValue": "span.custom"
-            }
-          },
-          {
-            "key": "omega.span.duration_ms",
-            "value": {
-              "intValue": "1"
-            }
-          }
-        ],
-        "status": {
-          "code": 1
-        }
-      },
-      {
-        "traceId": "nightproof-trace-0001",
-        "spanId": "span_acb9b65f",
-        "parentSpanId": "span_0134d21e",
-        "name": "nightproof.STAGE_1_MAPPED",
-        "kind": 1,
-        "startTimeUnixNano": "1797853451238000000",
-        "endTimeUnixNano": "1797853452535000000",
-        "attributes": [
-          {
-            "key": "nightproof.actor",
-            "value": {
-              "stringValue": "ReachabilityScout"
-            }
-          },
-          {
-            "key": "nightproof.worker_id",
-            "value": {
-              "stringValue": "ReachabilityScout"
-            }
-          },
-          {
-            "key": "nightproof.session_id",
-            "value": {
-              "stringValue": "sess-shift-2026-12-21"
-            }
-          },
-          {
-            "key": "nightproof.level",
-            "value": {
-              "stringValue": "INFO"
-            }
-          },
-          {
-            "key": "gen_ai.operation.name",
-            "value": {
-              "stringValue": "custom"
-            }
-          },
-          {
-            "key": "omega.run.id",
-            "value": {
-              "stringValue": "shift-2026-12-21"
-            }
-          },
-          {
-            "key": "omega.event.kind",
-            "value": {
-              "stringValue": "span.custom"
-            }
-          },
-          {
-            "key": "omega.span.duration_ms",
-            "value": {
-              "intValue": "1297"
-            }
-          }
-        ],
-        "status": {
-          "code": 1
-        }
-      },
-      {
-        "traceId": "nightproof-trace-0001",
-        "spanId": "span_abb9b4cc",
-        "parentSpanId": "span_0134d21e",
-        "name": "nightproof.STAGE_1_MAPPED",
-        "kind": 1,
-        "startTimeUnixNano": "1797853452535000000",
-        "endTimeUnixNano": "1797853452938000000",
-        "attributes": [
-          {
-            "key": "nightproof.actor",
-            "value": {
-              "stringValue": "ReachabilityScout"
-            }
-          },
-          {
-            "key": "nightproof.worker_id",
-            "value": {
-              "stringValue": "ReachabilityScout"
-            }
-          },
-          {
-            "key": "nightproof.session_id",
-            "value": {
-              "stringValue": "sess-shift-2026-12-21"
-            }
-          },
-          {
-            "key": "nightproof.level",
-            "value": {
-              "stringValue": "INFO"
-            }
-          },
-          {
-            "key": "gen_ai.operation.name",
-            "value": {
-              "stringValue": "custom"
-            }
-          },
-          {
-            "key": "omega.run.id",
-            "value": {
-              "stringValue": "shift-2026-12-21"
-            }
-          },
-          {
-            "key": "omega.event.kind",
-            "value": {
-              "stringValue": "span.custom"
-            }
-          },
-          {
-            "key": "omega.span.duration_ms",
-            "value": {
-              "intValue": "403"
-            }
-          }
-        ],
-        "status": {
-          "code": 1
-        }
-      },
-      {
-        "traceId": "nightproof-trace-0001",
-        "spanId": "span_aeb77aee",
-        "parentSpanId": "span_0134d21e",
-        "name": "nightproof.ShiftAudit",
-        "kind": 1,
-        "startTimeUnixNano": "1797853452938000000",
-        "endTimeUnixNano": "1797853752938000000",
-        "attributes": [
-          {
-            "key": "nightproof.actor",
-            "value": {
-              "stringValue": "ShiftAudit"
-            }
-          },
-          {
-            "key": "nightproof.worker_id",
-            "value": {
-              "stringValue": "ShiftAudit"
-            }
-          },
-          {
-            "key": "nightproof.session_id",
-            "value": {
-              "stringValue": "sess-shift-2026-12-21"
-            }
-          },
-          {
-            "key": "nightproof.level",
-            "value": {
-              "stringValue": "INFO"
-            }
-          },
-          {
-            "key": "gen_ai.operation.name",
-            "value": {
-              "stringValue": "custom"
-            }
-          },
-          {
-            "key": "omega.run.id",
-            "value": {
-              "stringValue": "shift-2026-12-21"
-            }
-          },
-          {
-            "key": "omega.event.kind",
-            "value": {
-              "stringValue": "span.custom"
-            }
-          },
-          {
-            "key": "omega.span.duration_ms",
-            "value": {
-              "intValue": "300000"
-            }
-          }
-        ],
-        "status": {
-          "code": 1
-        }
-      },
-      {
-        "traceId": "nightproof-trace-0001",
-        "spanId": "span_afb77c81",
-        "parentSpanId": "span_0134d21e",
-        "name": "nightproof.ShiftCommander",
-        "kind": 1,
-        "startTimeUnixNano": "1797854653522000000",
-        "endTimeUnixNano": "1797854653534000000",
-        "attributes": [
-          {
-            "key": "nightproof.actor",
-            "value": {
-              "stringValue": "ShiftCommander"
-            }
-          },
-          {
-            "key": "nightproof.worker_id",
-            "value": {
-              "stringValue": "ShiftCommander"
-            }
-          },
-          {
-            "key": "nightproof.session_id",
-            "value": {
-              "stringValue": "sess-shift-2026-12-21"
-            }
-          },
-          {
-            "key": "nightproof.level",
-            "value": {
-              "stringValue": "WARN"
-            }
-          },
-          {
-            "key": "gen_ai.operation.name",
-            "value": {
-              "stringValue": "custom"
-            }
-          },
-          {
-            "key": "omega.run.id",
-            "value": {
-              "stringValue": "shift-2026-12-21"
-            }
-          },
-          {
-            "key": "omega.event.kind",
-            "value": {
-              "stringValue": "span.custom"
-            }
-          },
-          {
-            "key": "omega.span.duration_ms",
-            "value": {
-              "intValue": "12"
-            }
-          }
-        ],
-        "status": {
-          "code": 1
-        }
-      },
-      {
-        "traceId": "nightproof-trace-0001",
-        "spanId": "span_acb777c8",
-        "parentSpanId": "span_0134d21e",
-        "name": "nightproof.ShiftScheduler",
-        "kind": 1,
-        "startTimeUnixNano": "1797854653522000000",
-        "endTimeUnixNano": "1797854653534000000",
-        "attributes": [
-          {
-            "key": "nightproof.actor",
-            "value": {
-              "stringValue": "ShiftScheduler"
-            }
-          },
-          {
-            "key": "nightproof.worker_id",
-            "value": {
-              "stringValue": "ShiftScheduler"
-            }
-          },
-          {
-            "key": "nightproof.session_id",
-            "value": {
-              "stringValue": "sess-shift-2026-12-21"
-            }
-          },
-          {
-            "key": "nightproof.level",
-            "value": {
-              "stringValue": "INFO"
-            }
-          },
-          {
-            "key": "gen_ai.operation.name",
-            "value": {
-              "stringValue": "custom"
-            }
-          },
-          {
-            "key": "omega.run.id",
-            "value": {
-              "stringValue": "shift-2026-12-21"
-            }
-          },
-          {
-            "key": "omega.event.kind",
-            "value": {
-              "stringValue": "span.custom"
-            }
-          },
-          {
-            "key": "omega.span.duration_ms",
-            "value": {
-              "intValue": "12"
-            }
-          }
-        ],
-        "status": {
-          "code": 1
-        }
-      },
-      {
-        "traceId": "nightproof-trace-0001",
-        "spanId": "span_adb7795b",
-        "parentSpanId": "span_0134d21e",
-        "name": "nightproof.STAGE_1_MAPPED",
-        "kind": 1,
-        "startTimeUnixNano": "1797854653522000000",
-        "endTimeUnixNano": "1797854654656000000",
-        "attributes": [
-          {
-            "key": "nightproof.actor",
-            "value": {
-              "stringValue": "ReachabilityScout"
-            }
-          },
-          {
-            "key": "nightproof.worker_id",
-            "value": {
-              "stringValue": "ReachabilityScout"
-            }
-          },
-          {
-            "key": "nightproof.session_id",
-            "value": {
-              "stringValue": "sess-shift-2026-12-21"
-            }
-          },
-          {
-            "key": "nightproof.level",
-            "value": {
-              "stringValue": "INFO"
-            }
-          },
-          {
-            "key": "gen_ai.operation.name",
-            "value": {
-              "stringValue": "custom"
-            }
-          },
-          {
-            "key": "omega.run.id",
-            "value": {
-              "stringValue": "shift-2026-12-21"
-            }
-          },
-          {
-            "key": "omega.event.kind",
-            "value": {
-              "stringValue": "span.custom"
-            }
-          },
-          {
-            "key": "omega.span.duration_ms",
-            "value": {
-              "intValue": "1134"
-            }
-          }
-        ],
-        "status": {
-          "code": 1
-        }
-      },
-      {
-        "traceId": "nightproof-trace-0001",
-        "spanId": "span_b2b7813a",
         "parentSpanId": "span_0134d21e",
         "name": "nightproof.STAGE_1_MAPPED",
         "kind": 1,
@@ -2114,7 +68,7 @@
       },
       {
         "traceId": "nightproof-trace-0001",
-        "spanId": "span_b3b782cd",
+        "spanId": "span_b5c6a7bd",
         "parentSpanId": "span_0134d21e",
         "name": "nightproof.STAGE_1_MAPPED",
         "kind": 1,
@@ -2176,7 +130,7 @@
       },
       {
         "traceId": "nightproof-trace-0001",
-        "spanId": "span_b0b77e14",
+        "spanId": "span_b4c6a62a",
         "parentSpanId": "span_0134d21e",
         "name": "nightproof.STAGE_1_MAPPED",
         "kind": 1,
@@ -2238,7 +192,7 @@
       },
       {
         "traceId": "nightproof-trace-0001",
-        "spanId": "span_b1b77fa7",
+        "spanId": "span_afc69e4b",
         "parentSpanId": "span_0134d21e",
         "name": "nightproof.STAGE_1_MAPPED",
         "kind": 1,
@@ -2300,7 +254,7 @@
       },
       {
         "traceId": "nightproof-trace-0001",
-        "spanId": "span_a6b76e56",
+        "spanId": "span_aec69cb8",
         "parentSpanId": "span_0134d21e",
         "name": "nightproof.STAGE_1_MAPPED",
         "kind": 1,
@@ -2362,7 +316,7 @@
       },
       {
         "traceId": "nightproof-trace-0001",
-        "spanId": "span_a7b76fe9",
+        "spanId": "span_b1c6a171",
         "parentSpanId": "span_0134d21e",
         "name": "nightproof.ShiftAudit",
         "kind": 1,
@@ -2424,7 +378,7 @@
       },
       {
         "traceId": "nightproof-trace-0001",
-        "spanId": "span_30ab7ba1",
+        "spanId": "span_b0c69fde",
         "parentSpanId": "span_0134d21e",
         "name": "nightproof.ShiftCommander",
         "kind": 1,
@@ -2483,36 +437,2089 @@
         "status": {
           "code": 1
         }
+      },
+      {
+        "traceId": "nightproof-trace-0001",
+        "spanId": "span_abc697ff",
+        "parentSpanId": "span_0134d21e",
+        "name": "nightproof.ShiftScheduler",
+        "kind": 1,
+        "startTimeUnixNano": "1797855865865000000",
+        "endTimeUnixNano": "1797855865866000000",
+        "attributes": [
+          {
+            "key": "nightproof.actor",
+            "value": {
+              "stringValue": "ShiftScheduler"
+            }
+          },
+          {
+            "key": "nightproof.worker_id",
+            "value": {
+              "stringValue": "ShiftScheduler"
+            }
+          },
+          {
+            "key": "nightproof.session_id",
+            "value": {
+              "stringValue": "sess-shift-2026-12-21"
+            }
+          },
+          {
+            "key": "nightproof.level",
+            "value": {
+              "stringValue": "INFO"
+            }
+          },
+          {
+            "key": "gen_ai.operation.name",
+            "value": {
+              "stringValue": "custom"
+            }
+          },
+          {
+            "key": "omega.run.id",
+            "value": {
+              "stringValue": "shift-2026-12-21"
+            }
+          },
+          {
+            "key": "omega.event.kind",
+            "value": {
+              "stringValue": "span.custom"
+            }
+          },
+          {
+            "key": "omega.span.duration_ms",
+            "value": {
+              "intValue": "1"
+            }
+          }
+        ],
+        "status": {
+          "code": 1
+        }
+      },
+      {
+        "traceId": "nightproof-trace-0001",
+        "spanId": "span_aac6966c",
+        "parentSpanId": "span_0134d21e",
+        "name": "nightproof.STAGE_1_MAPPED",
+        "kind": 1,
+        "startTimeUnixNano": "1797855865866000000",
+        "endTimeUnixNano": "1797855871333000000",
+        "attributes": [
+          {
+            "key": "nightproof.actor",
+            "value": {
+              "stringValue": "ReachabilityScout"
+            }
+          },
+          {
+            "key": "nightproof.worker_id",
+            "value": {
+              "stringValue": "ReachabilityScout"
+            }
+          },
+          {
+            "key": "nightproof.session_id",
+            "value": {
+              "stringValue": "sess-shift-2026-12-21"
+            }
+          },
+          {
+            "key": "nightproof.level",
+            "value": {
+              "stringValue": "INFO"
+            }
+          },
+          {
+            "key": "gen_ai.operation.name",
+            "value": {
+              "stringValue": "custom"
+            }
+          },
+          {
+            "key": "omega.run.id",
+            "value": {
+              "stringValue": "shift-2026-12-21"
+            }
+          },
+          {
+            "key": "omega.event.kind",
+            "value": {
+              "stringValue": "span.custom"
+            }
+          },
+          {
+            "key": "omega.span.duration_ms",
+            "value": {
+              "intValue": "5467"
+            }
+          }
+        ],
+        "status": {
+          "code": 1
+        }
+      },
+      {
+        "traceId": "nightproof-trace-0001",
+        "spanId": "span_a2b2eadc",
+        "parentSpanId": "span_0134d21e",
+        "name": "nightproof.STAGE_1_MAPPED",
+        "kind": 1,
+        "startTimeUnixNano": "1797855871333000000",
+        "endTimeUnixNano": "1797855871345000000",
+        "attributes": [
+          {
+            "key": "nightproof.actor",
+            "value": {
+              "stringValue": "ReachabilityScout"
+            }
+          },
+          {
+            "key": "nightproof.worker_id",
+            "value": {
+              "stringValue": "ReachabilityScout"
+            }
+          },
+          {
+            "key": "nightproof.session_id",
+            "value": {
+              "stringValue": "sess-shift-2026-12-21"
+            }
+          },
+          {
+            "key": "nightproof.level",
+            "value": {
+              "stringValue": "INFO"
+            }
+          },
+          {
+            "key": "gen_ai.operation.name",
+            "value": {
+              "stringValue": "custom"
+            }
+          },
+          {
+            "key": "omega.run.id",
+            "value": {
+              "stringValue": "shift-2026-12-21"
+            }
+          },
+          {
+            "key": "omega.event.kind",
+            "value": {
+              "stringValue": "span.custom"
+            }
+          },
+          {
+            "key": "omega.span.duration_ms",
+            "value": {
+              "intValue": "12"
+            }
+          }
+        ],
+        "status": {
+          "code": 1
+        }
+      },
+      {
+        "traceId": "nightproof-trace-0001",
+        "spanId": "span_a3b2ec6f",
+        "parentSpanId": "span_0134d21e",
+        "name": "nightproof.STAGE_1_MAPPED",
+        "kind": 1,
+        "startTimeUnixNano": "1797855871333000000",
+        "endTimeUnixNano": "1797855872705000000",
+        "attributes": [
+          {
+            "key": "nightproof.actor",
+            "value": {
+              "stringValue": "ReachabilityScout"
+            }
+          },
+          {
+            "key": "nightproof.worker_id",
+            "value": {
+              "stringValue": "ReachabilityScout"
+            }
+          },
+          {
+            "key": "nightproof.session_id",
+            "value": {
+              "stringValue": "sess-shift-2026-12-21"
+            }
+          },
+          {
+            "key": "nightproof.level",
+            "value": {
+              "stringValue": "INFO"
+            }
+          },
+          {
+            "key": "gen_ai.operation.name",
+            "value": {
+              "stringValue": "custom"
+            }
+          },
+          {
+            "key": "omega.run.id",
+            "value": {
+              "stringValue": "shift-2026-12-21"
+            }
+          },
+          {
+            "key": "omega.event.kind",
+            "value": {
+              "stringValue": "span.custom"
+            }
+          },
+          {
+            "key": "omega.span.duration_ms",
+            "value": {
+              "intValue": "1372"
+            }
+          }
+        ],
+        "status": {
+          "code": 1
+        }
+      },
+      {
+        "traceId": "nightproof-trace-0001",
+        "spanId": "span_a4b2ee02",
+        "parentSpanId": "span_0134d21e",
+        "name": "nightproof.STAGE_1_MAPPED",
+        "kind": 1,
+        "startTimeUnixNano": "1797855872705000000",
+        "endTimeUnixNano": "1797855872706000000",
+        "attributes": [
+          {
+            "key": "nightproof.actor",
+            "value": {
+              "stringValue": "ReachabilityScout"
+            }
+          },
+          {
+            "key": "nightproof.worker_id",
+            "value": {
+              "stringValue": "ReachabilityScout"
+            }
+          },
+          {
+            "key": "nightproof.session_id",
+            "value": {
+              "stringValue": "sess-shift-2026-12-21"
+            }
+          },
+          {
+            "key": "nightproof.level",
+            "value": {
+              "stringValue": "INFO"
+            }
+          },
+          {
+            "key": "gen_ai.operation.name",
+            "value": {
+              "stringValue": "custom"
+            }
+          },
+          {
+            "key": "omega.run.id",
+            "value": {
+              "stringValue": "shift-2026-12-21"
+            }
+          },
+          {
+            "key": "omega.event.kind",
+            "value": {
+              "stringValue": "span.custom"
+            }
+          },
+          {
+            "key": "omega.span.duration_ms",
+            "value": {
+              "intValue": "1"
+            }
+          }
+        ],
+        "status": {
+          "code": 1
+        }
+      },
+      {
+        "traceId": "nightproof-trace-0001",
+        "spanId": "span_a5b2ef95",
+        "parentSpanId": "span_0134d21e",
+        "name": "nightproof.STAGE_1_MAPPED",
+        "kind": 1,
+        "startTimeUnixNano": "1797855872706000000",
+        "endTimeUnixNano": "1797855877320000000",
+        "attributes": [
+          {
+            "key": "nightproof.actor",
+            "value": {
+              "stringValue": "ReachabilityScout"
+            }
+          },
+          {
+            "key": "nightproof.worker_id",
+            "value": {
+              "stringValue": "ReachabilityScout"
+            }
+          },
+          {
+            "key": "nightproof.session_id",
+            "value": {
+              "stringValue": "sess-shift-2026-12-21"
+            }
+          },
+          {
+            "key": "nightproof.level",
+            "value": {
+              "stringValue": "INFO"
+            }
+          },
+          {
+            "key": "gen_ai.operation.name",
+            "value": {
+              "stringValue": "custom"
+            }
+          },
+          {
+            "key": "omega.run.id",
+            "value": {
+              "stringValue": "shift-2026-12-21"
+            }
+          },
+          {
+            "key": "omega.event.kind",
+            "value": {
+              "stringValue": "span.custom"
+            }
+          },
+          {
+            "key": "omega.span.duration_ms",
+            "value": {
+              "intValue": "4614"
+            }
+          }
+        ],
+        "status": {
+          "code": 1
+        }
+      },
+      {
+        "traceId": "nightproof-trace-0001",
+        "spanId": "span_9eb2e490",
+        "parentSpanId": "span_0134d21e",
+        "name": "nightproof.STAGE_1_MAPPED",
+        "kind": 1,
+        "startTimeUnixNano": "1797855877320000000",
+        "endTimeUnixNano": "1797855877789000000",
+        "attributes": [
+          {
+            "key": "nightproof.actor",
+            "value": {
+              "stringValue": "ReachabilityScout"
+            }
+          },
+          {
+            "key": "nightproof.worker_id",
+            "value": {
+              "stringValue": "ReachabilityScout"
+            }
+          },
+          {
+            "key": "nightproof.session_id",
+            "value": {
+              "stringValue": "sess-shift-2026-12-21"
+            }
+          },
+          {
+            "key": "nightproof.level",
+            "value": {
+              "stringValue": "INFO"
+            }
+          },
+          {
+            "key": "gen_ai.operation.name",
+            "value": {
+              "stringValue": "custom"
+            }
+          },
+          {
+            "key": "omega.run.id",
+            "value": {
+              "stringValue": "shift-2026-12-21"
+            }
+          },
+          {
+            "key": "omega.event.kind",
+            "value": {
+              "stringValue": "span.custom"
+            }
+          },
+          {
+            "key": "omega.span.duration_ms",
+            "value": {
+              "intValue": "469"
+            }
+          }
+        ],
+        "status": {
+          "code": 1
+        }
+      },
+      {
+        "traceId": "nightproof-trace-0001",
+        "spanId": "span_9fb2e623",
+        "parentSpanId": "span_0134d21e",
+        "name": "nightproof.ShiftAudit",
+        "kind": 1,
+        "startTimeUnixNano": "1797855877789000000",
+        "endTimeUnixNano": "1797856177789000000",
+        "attributes": [
+          {
+            "key": "nightproof.actor",
+            "value": {
+              "stringValue": "ShiftAudit"
+            }
+          },
+          {
+            "key": "nightproof.worker_id",
+            "value": {
+              "stringValue": "ShiftAudit"
+            }
+          },
+          {
+            "key": "nightproof.session_id",
+            "value": {
+              "stringValue": "sess-shift-2026-12-21"
+            }
+          },
+          {
+            "key": "nightproof.level",
+            "value": {
+              "stringValue": "INFO"
+            }
+          },
+          {
+            "key": "gen_ai.operation.name",
+            "value": {
+              "stringValue": "custom"
+            }
+          },
+          {
+            "key": "omega.run.id",
+            "value": {
+              "stringValue": "shift-2026-12-21"
+            }
+          },
+          {
+            "key": "omega.event.kind",
+            "value": {
+              "stringValue": "span.custom"
+            }
+          },
+          {
+            "key": "omega.span.duration_ms",
+            "value": {
+              "intValue": "300000"
+            }
+          }
+        ],
+        "status": {
+          "code": 1
+        }
+      },
+      {
+        "traceId": "nightproof-trace-0001",
+        "spanId": "span_a0b2e7b6",
+        "parentSpanId": "span_0134d21e",
+        "name": "nightproof.ShiftCommander",
+        "kind": 1,
+        "startTimeUnixNano": "1797857082277000000",
+        "endTimeUnixNano": "1797857082350000000",
+        "attributes": [
+          {
+            "key": "nightproof.actor",
+            "value": {
+              "stringValue": "ShiftCommander"
+            }
+          },
+          {
+            "key": "nightproof.worker_id",
+            "value": {
+              "stringValue": "ShiftCommander"
+            }
+          },
+          {
+            "key": "nightproof.session_id",
+            "value": {
+              "stringValue": "sess-shift-2026-12-21"
+            }
+          },
+          {
+            "key": "nightproof.level",
+            "value": {
+              "stringValue": "WARN"
+            }
+          },
+          {
+            "key": "gen_ai.operation.name",
+            "value": {
+              "stringValue": "custom"
+            }
+          },
+          {
+            "key": "omega.run.id",
+            "value": {
+              "stringValue": "shift-2026-12-21"
+            }
+          },
+          {
+            "key": "omega.event.kind",
+            "value": {
+              "stringValue": "span.custom"
+            }
+          },
+          {
+            "key": "omega.span.duration_ms",
+            "value": {
+              "intValue": "73"
+            }
+          }
+        ],
+        "status": {
+          "code": 1
+        }
+      },
+      {
+        "traceId": "nightproof-trace-0001",
+        "spanId": "span_a1b2e949",
+        "parentSpanId": "span_0134d21e",
+        "name": "nightproof.ShiftScheduler",
+        "kind": 1,
+        "startTimeUnixNano": "1797857082350000000",
+        "endTimeUnixNano": "1797857082362000000",
+        "attributes": [
+          {
+            "key": "nightproof.actor",
+            "value": {
+              "stringValue": "ShiftScheduler"
+            }
+          },
+          {
+            "key": "nightproof.worker_id",
+            "value": {
+              "stringValue": "ShiftScheduler"
+            }
+          },
+          {
+            "key": "nightproof.session_id",
+            "value": {
+              "stringValue": "sess-shift-2026-12-21"
+            }
+          },
+          {
+            "key": "nightproof.level",
+            "value": {
+              "stringValue": "INFO"
+            }
+          },
+          {
+            "key": "gen_ai.operation.name",
+            "value": {
+              "stringValue": "custom"
+            }
+          },
+          {
+            "key": "omega.run.id",
+            "value": {
+              "stringValue": "shift-2026-12-21"
+            }
+          },
+          {
+            "key": "omega.event.kind",
+            "value": {
+              "stringValue": "span.custom"
+            }
+          },
+          {
+            "key": "omega.span.duration_ms",
+            "value": {
+              "intValue": "12"
+            }
+          }
+        ],
+        "status": {
+          "code": 1
+        }
+      },
+      {
+        "traceId": "nightproof-trace-0001",
+        "spanId": "span_aab2f774",
+        "parentSpanId": "span_0134d21e",
+        "name": "nightproof.STAGE_1_MAPPED",
+        "kind": 1,
+        "startTimeUnixNano": "1797857082350000000",
+        "endTimeUnixNano": "1797857084000000000",
+        "attributes": [
+          {
+            "key": "nightproof.actor",
+            "value": {
+              "stringValue": "ReachabilityScout"
+            }
+          },
+          {
+            "key": "nightproof.worker_id",
+            "value": {
+              "stringValue": "ReachabilityScout"
+            }
+          },
+          {
+            "key": "nightproof.session_id",
+            "value": {
+              "stringValue": "sess-shift-2026-12-21"
+            }
+          },
+          {
+            "key": "nightproof.level",
+            "value": {
+              "stringValue": "INFO"
+            }
+          },
+          {
+            "key": "gen_ai.operation.name",
+            "value": {
+              "stringValue": "custom"
+            }
+          },
+          {
+            "key": "omega.run.id",
+            "value": {
+              "stringValue": "shift-2026-12-21"
+            }
+          },
+          {
+            "key": "omega.event.kind",
+            "value": {
+              "stringValue": "span.custom"
+            }
+          },
+          {
+            "key": "omega.span.duration_ms",
+            "value": {
+              "intValue": "1650"
+            }
+          }
+        ],
+        "status": {
+          "code": 1
+        }
+      },
+      {
+        "traceId": "nightproof-trace-0001",
+        "spanId": "span_abb2f907",
+        "parentSpanId": "span_0134d21e",
+        "name": "nightproof.STAGE_1_MAPPED",
+        "kind": 1,
+        "startTimeUnixNano": "1797857084000000000",
+        "endTimeUnixNano": "1797857084012000000",
+        "attributes": [
+          {
+            "key": "nightproof.actor",
+            "value": {
+              "stringValue": "ReachabilityScout"
+            }
+          },
+          {
+            "key": "nightproof.worker_id",
+            "value": {
+              "stringValue": "ReachabilityScout"
+            }
+          },
+          {
+            "key": "nightproof.session_id",
+            "value": {
+              "stringValue": "sess-shift-2026-12-21"
+            }
+          },
+          {
+            "key": "nightproof.level",
+            "value": {
+              "stringValue": "INFO"
+            }
+          },
+          {
+            "key": "gen_ai.operation.name",
+            "value": {
+              "stringValue": "custom"
+            }
+          },
+          {
+            "key": "omega.run.id",
+            "value": {
+              "stringValue": "shift-2026-12-21"
+            }
+          },
+          {
+            "key": "omega.event.kind",
+            "value": {
+              "stringValue": "span.custom"
+            }
+          },
+          {
+            "key": "omega.span.duration_ms",
+            "value": {
+              "intValue": "12"
+            }
+          }
+        ],
+        "status": {
+          "code": 1
+        }
+      },
+      {
+        "traceId": "nightproof-trace-0001",
+        "spanId": "span_b4b9c2f7",
+        "parentSpanId": "span_0134d21e",
+        "name": "nightproof.STAGE_1_MAPPED",
+        "kind": 1,
+        "startTimeUnixNano": "1797857084000000000",
+        "endTimeUnixNano": "1797857084820000000",
+        "attributes": [
+          {
+            "key": "nightproof.actor",
+            "value": {
+              "stringValue": "ReachabilityScout"
+            }
+          },
+          {
+            "key": "nightproof.worker_id",
+            "value": {
+              "stringValue": "ReachabilityScout"
+            }
+          },
+          {
+            "key": "nightproof.session_id",
+            "value": {
+              "stringValue": "sess-shift-2026-12-21"
+            }
+          },
+          {
+            "key": "nightproof.level",
+            "value": {
+              "stringValue": "INFO"
+            }
+          },
+          {
+            "key": "gen_ai.operation.name",
+            "value": {
+              "stringValue": "custom"
+            }
+          },
+          {
+            "key": "omega.run.id",
+            "value": {
+              "stringValue": "shift-2026-12-21"
+            }
+          },
+          {
+            "key": "omega.event.kind",
+            "value": {
+              "stringValue": "span.custom"
+            }
+          },
+          {
+            "key": "omega.span.duration_ms",
+            "value": {
+              "intValue": "820"
+            }
+          }
+        ],
+        "status": {
+          "code": 1
+        }
+      },
+      {
+        "traceId": "nightproof-trace-0001",
+        "spanId": "span_b3b9c164",
+        "parentSpanId": "span_0134d21e",
+        "name": "nightproof.STAGE_1_MAPPED",
+        "kind": 1,
+        "startTimeUnixNano": "1797857084820000000",
+        "endTimeUnixNano": "1797857084832000000",
+        "attributes": [
+          {
+            "key": "nightproof.actor",
+            "value": {
+              "stringValue": "ReachabilityScout"
+            }
+          },
+          {
+            "key": "nightproof.worker_id",
+            "value": {
+              "stringValue": "ReachabilityScout"
+            }
+          },
+          {
+            "key": "nightproof.session_id",
+            "value": {
+              "stringValue": "sess-shift-2026-12-21"
+            }
+          },
+          {
+            "key": "nightproof.level",
+            "value": {
+              "stringValue": "INFO"
+            }
+          },
+          {
+            "key": "gen_ai.operation.name",
+            "value": {
+              "stringValue": "custom"
+            }
+          },
+          {
+            "key": "omega.run.id",
+            "value": {
+              "stringValue": "shift-2026-12-21"
+            }
+          },
+          {
+            "key": "omega.event.kind",
+            "value": {
+              "stringValue": "span.custom"
+            }
+          },
+          {
+            "key": "omega.span.duration_ms",
+            "value": {
+              "intValue": "12"
+            }
+          }
+        ],
+        "status": {
+          "code": 1
+        }
+      },
+      {
+        "traceId": "nightproof-trace-0001",
+        "spanId": "span_b6b9c61d",
+        "parentSpanId": "span_0134d21e",
+        "name": "nightproof.STAGE_1_MAPPED",
+        "kind": 1,
+        "startTimeUnixNano": "1797857084820000000",
+        "endTimeUnixNano": "1797857087169000000",
+        "attributes": [
+          {
+            "key": "nightproof.actor",
+            "value": {
+              "stringValue": "ReachabilityScout"
+            }
+          },
+          {
+            "key": "nightproof.worker_id",
+            "value": {
+              "stringValue": "ReachabilityScout"
+            }
+          },
+          {
+            "key": "nightproof.session_id",
+            "value": {
+              "stringValue": "sess-shift-2026-12-21"
+            }
+          },
+          {
+            "key": "nightproof.level",
+            "value": {
+              "stringValue": "INFO"
+            }
+          },
+          {
+            "key": "gen_ai.operation.name",
+            "value": {
+              "stringValue": "custom"
+            }
+          },
+          {
+            "key": "omega.run.id",
+            "value": {
+              "stringValue": "shift-2026-12-21"
+            }
+          },
+          {
+            "key": "omega.event.kind",
+            "value": {
+              "stringValue": "span.custom"
+            }
+          },
+          {
+            "key": "omega.span.duration_ms",
+            "value": {
+              "intValue": "2349"
+            }
+          }
+        ],
+        "status": {
+          "code": 1
+        }
+      },
+      {
+        "traceId": "nightproof-trace-0001",
+        "spanId": "span_b5b9c48a",
+        "parentSpanId": "span_0134d21e",
+        "name": "nightproof.STAGE_1_MAPPED",
+        "kind": 1,
+        "startTimeUnixNano": "1797857087169000000",
+        "endTimeUnixNano": "1797857087764000000",
+        "attributes": [
+          {
+            "key": "nightproof.actor",
+            "value": {
+              "stringValue": "ReachabilityScout"
+            }
+          },
+          {
+            "key": "nightproof.worker_id",
+            "value": {
+              "stringValue": "ReachabilityScout"
+            }
+          },
+          {
+            "key": "nightproof.session_id",
+            "value": {
+              "stringValue": "sess-shift-2026-12-21"
+            }
+          },
+          {
+            "key": "nightproof.level",
+            "value": {
+              "stringValue": "INFO"
+            }
+          },
+          {
+            "key": "gen_ai.operation.name",
+            "value": {
+              "stringValue": "custom"
+            }
+          },
+          {
+            "key": "omega.run.id",
+            "value": {
+              "stringValue": "shift-2026-12-21"
+            }
+          },
+          {
+            "key": "omega.event.kind",
+            "value": {
+              "stringValue": "span.custom"
+            }
+          },
+          {
+            "key": "omega.span.duration_ms",
+            "value": {
+              "intValue": "595"
+            }
+          }
+        ],
+        "status": {
+          "code": 1
+        }
+      },
+      {
+        "traceId": "nightproof-trace-0001",
+        "spanId": "span_b0b9bcab",
+        "parentSpanId": "span_0134d21e",
+        "name": "nightproof.ShiftAudit",
+        "kind": 1,
+        "startTimeUnixNano": "1797857087764000000",
+        "endTimeUnixNano": "1797857387764000000",
+        "attributes": [
+          {
+            "key": "nightproof.actor",
+            "value": {
+              "stringValue": "ShiftAudit"
+            }
+          },
+          {
+            "key": "nightproof.worker_id",
+            "value": {
+              "stringValue": "ShiftAudit"
+            }
+          },
+          {
+            "key": "nightproof.session_id",
+            "value": {
+              "stringValue": "sess-shift-2026-12-21"
+            }
+          },
+          {
+            "key": "nightproof.level",
+            "value": {
+              "stringValue": "INFO"
+            }
+          },
+          {
+            "key": "gen_ai.operation.name",
+            "value": {
+              "stringValue": "custom"
+            }
+          },
+          {
+            "key": "omega.run.id",
+            "value": {
+              "stringValue": "shift-2026-12-21"
+            }
+          },
+          {
+            "key": "omega.event.kind",
+            "value": {
+              "stringValue": "span.custom"
+            }
+          },
+          {
+            "key": "omega.span.duration_ms",
+            "value": {
+              "intValue": "300000"
+            }
+          }
+        ],
+        "status": {
+          "code": 1
+        }
+      },
+      {
+        "traceId": "nightproof-trace-0001",
+        "spanId": "span_afb9bb18",
+        "parentSpanId": "span_0134d21e",
+        "name": "nightproof.ShiftCommander",
+        "kind": 1,
+        "startTimeUnixNano": "1797858288138000000",
+        "endTimeUnixNano": "1797858288139000000",
+        "attributes": [
+          {
+            "key": "nightproof.actor",
+            "value": {
+              "stringValue": "ShiftCommander"
+            }
+          },
+          {
+            "key": "nightproof.worker_id",
+            "value": {
+              "stringValue": "ShiftCommander"
+            }
+          },
+          {
+            "key": "nightproof.session_id",
+            "value": {
+              "stringValue": "sess-shift-2026-12-21"
+            }
+          },
+          {
+            "key": "nightproof.level",
+            "value": {
+              "stringValue": "WARN"
+            }
+          },
+          {
+            "key": "gen_ai.operation.name",
+            "value": {
+              "stringValue": "custom"
+            }
+          },
+          {
+            "key": "omega.run.id",
+            "value": {
+              "stringValue": "shift-2026-12-21"
+            }
+          },
+          {
+            "key": "omega.event.kind",
+            "value": {
+              "stringValue": "span.custom"
+            }
+          },
+          {
+            "key": "omega.span.duration_ms",
+            "value": {
+              "intValue": "1"
+            }
+          }
+        ],
+        "status": {
+          "code": 1
+        }
+      },
+      {
+        "traceId": "nightproof-trace-0001",
+        "spanId": "span_b2b9bfd1",
+        "parentSpanId": "span_0134d21e",
+        "name": "nightproof.ShiftScheduler",
+        "kind": 1,
+        "startTimeUnixNano": "1797858288139000000",
+        "endTimeUnixNano": "1797858288140000000",
+        "attributes": [
+          {
+            "key": "nightproof.actor",
+            "value": {
+              "stringValue": "ShiftScheduler"
+            }
+          },
+          {
+            "key": "nightproof.worker_id",
+            "value": {
+              "stringValue": "ShiftScheduler"
+            }
+          },
+          {
+            "key": "nightproof.session_id",
+            "value": {
+              "stringValue": "sess-shift-2026-12-21"
+            }
+          },
+          {
+            "key": "nightproof.level",
+            "value": {
+              "stringValue": "INFO"
+            }
+          },
+          {
+            "key": "gen_ai.operation.name",
+            "value": {
+              "stringValue": "custom"
+            }
+          },
+          {
+            "key": "omega.run.id",
+            "value": {
+              "stringValue": "shift-2026-12-21"
+            }
+          },
+          {
+            "key": "omega.event.kind",
+            "value": {
+              "stringValue": "span.custom"
+            }
+          },
+          {
+            "key": "omega.span.duration_ms",
+            "value": {
+              "intValue": "1"
+            }
+          }
+        ],
+        "status": {
+          "code": 1
+        }
+      },
+      {
+        "traceId": "nightproof-trace-0001",
+        "spanId": "span_b1b9be3e",
+        "parentSpanId": "span_0134d21e",
+        "name": "nightproof.STAGE_1_MAPPED",
+        "kind": 1,
+        "startTimeUnixNano": "1797858288140000000",
+        "endTimeUnixNano": "1797858295192000000",
+        "attributes": [
+          {
+            "key": "nightproof.actor",
+            "value": {
+              "stringValue": "ReachabilityScout"
+            }
+          },
+          {
+            "key": "nightproof.worker_id",
+            "value": {
+              "stringValue": "ReachabilityScout"
+            }
+          },
+          {
+            "key": "nightproof.session_id",
+            "value": {
+              "stringValue": "sess-shift-2026-12-21"
+            }
+          },
+          {
+            "key": "nightproof.level",
+            "value": {
+              "stringValue": "INFO"
+            }
+          },
+          {
+            "key": "gen_ai.operation.name",
+            "value": {
+              "stringValue": "custom"
+            }
+          },
+          {
+            "key": "omega.run.id",
+            "value": {
+              "stringValue": "shift-2026-12-21"
+            }
+          },
+          {
+            "key": "omega.event.kind",
+            "value": {
+              "stringValue": "span.custom"
+            }
+          },
+          {
+            "key": "omega.span.duration_ms",
+            "value": {
+              "intValue": "7052"
+            }
+          }
+        ],
+        "status": {
+          "code": 1
+        }
+      },
+      {
+        "traceId": "nightproof-trace-0001",
+        "spanId": "span_acb9b65f",
+        "parentSpanId": "span_0134d21e",
+        "name": "nightproof.STAGE_1_MAPPED",
+        "kind": 1,
+        "startTimeUnixNano": "1797858295192000000",
+        "endTimeUnixNano": "1797858295193000000",
+        "attributes": [
+          {
+            "key": "nightproof.actor",
+            "value": {
+              "stringValue": "ReachabilityScout"
+            }
+          },
+          {
+            "key": "nightproof.worker_id",
+            "value": {
+              "stringValue": "ReachabilityScout"
+            }
+          },
+          {
+            "key": "nightproof.session_id",
+            "value": {
+              "stringValue": "sess-shift-2026-12-21"
+            }
+          },
+          {
+            "key": "nightproof.level",
+            "value": {
+              "stringValue": "INFO"
+            }
+          },
+          {
+            "key": "gen_ai.operation.name",
+            "value": {
+              "stringValue": "custom"
+            }
+          },
+          {
+            "key": "omega.run.id",
+            "value": {
+              "stringValue": "shift-2026-12-21"
+            }
+          },
+          {
+            "key": "omega.event.kind",
+            "value": {
+              "stringValue": "span.custom"
+            }
+          },
+          {
+            "key": "omega.span.duration_ms",
+            "value": {
+              "intValue": "1"
+            }
+          }
+        ],
+        "status": {
+          "code": 1
+        }
+      },
+      {
+        "traceId": "nightproof-trace-0001",
+        "spanId": "span_abb9b4cc",
+        "parentSpanId": "span_0134d21e",
+        "name": "nightproof.STAGE_1_MAPPED",
+        "kind": 1,
+        "startTimeUnixNano": "1797858295193000000",
+        "endTimeUnixNano": "1797858296556000000",
+        "attributes": [
+          {
+            "key": "nightproof.actor",
+            "value": {
+              "stringValue": "ReachabilityScout"
+            }
+          },
+          {
+            "key": "nightproof.worker_id",
+            "value": {
+              "stringValue": "ReachabilityScout"
+            }
+          },
+          {
+            "key": "nightproof.session_id",
+            "value": {
+              "stringValue": "sess-shift-2026-12-21"
+            }
+          },
+          {
+            "key": "nightproof.level",
+            "value": {
+              "stringValue": "INFO"
+            }
+          },
+          {
+            "key": "gen_ai.operation.name",
+            "value": {
+              "stringValue": "custom"
+            }
+          },
+          {
+            "key": "omega.run.id",
+            "value": {
+              "stringValue": "shift-2026-12-21"
+            }
+          },
+          {
+            "key": "omega.event.kind",
+            "value": {
+              "stringValue": "span.custom"
+            }
+          },
+          {
+            "key": "omega.span.duration_ms",
+            "value": {
+              "intValue": "1363"
+            }
+          }
+        ],
+        "status": {
+          "code": 1
+        }
+      },
+      {
+        "traceId": "nightproof-trace-0001",
+        "spanId": "span_aeb77aee",
+        "parentSpanId": "span_0134d21e",
+        "name": "nightproof.STAGE_1_MAPPED",
+        "kind": 1,
+        "startTimeUnixNano": "1797858296556000000",
+        "endTimeUnixNano": "1797858296568000000",
+        "attributes": [
+          {
+            "key": "nightproof.actor",
+            "value": {
+              "stringValue": "ReachabilityScout"
+            }
+          },
+          {
+            "key": "nightproof.worker_id",
+            "value": {
+              "stringValue": "ReachabilityScout"
+            }
+          },
+          {
+            "key": "nightproof.session_id",
+            "value": {
+              "stringValue": "sess-shift-2026-12-21"
+            }
+          },
+          {
+            "key": "nightproof.level",
+            "value": {
+              "stringValue": "INFO"
+            }
+          },
+          {
+            "key": "gen_ai.operation.name",
+            "value": {
+              "stringValue": "custom"
+            }
+          },
+          {
+            "key": "omega.run.id",
+            "value": {
+              "stringValue": "shift-2026-12-21"
+            }
+          },
+          {
+            "key": "omega.event.kind",
+            "value": {
+              "stringValue": "span.custom"
+            }
+          },
+          {
+            "key": "omega.span.duration_ms",
+            "value": {
+              "intValue": "12"
+            }
+          }
+        ],
+        "status": {
+          "code": 1
+        }
+      },
+      {
+        "traceId": "nightproof-trace-0001",
+        "spanId": "span_afb77c81",
+        "parentSpanId": "span_0134d21e",
+        "name": "nightproof.STAGE_1_MAPPED",
+        "kind": 1,
+        "startTimeUnixNano": "1797858296556000000",
+        "endTimeUnixNano": "1797858302194000000",
+        "attributes": [
+          {
+            "key": "nightproof.actor",
+            "value": {
+              "stringValue": "ReachabilityScout"
+            }
+          },
+          {
+            "key": "nightproof.worker_id",
+            "value": {
+              "stringValue": "ReachabilityScout"
+            }
+          },
+          {
+            "key": "nightproof.session_id",
+            "value": {
+              "stringValue": "sess-shift-2026-12-21"
+            }
+          },
+          {
+            "key": "nightproof.level",
+            "value": {
+              "stringValue": "INFO"
+            }
+          },
+          {
+            "key": "gen_ai.operation.name",
+            "value": {
+              "stringValue": "custom"
+            }
+          },
+          {
+            "key": "omega.run.id",
+            "value": {
+              "stringValue": "shift-2026-12-21"
+            }
+          },
+          {
+            "key": "omega.event.kind",
+            "value": {
+              "stringValue": "span.custom"
+            }
+          },
+          {
+            "key": "omega.span.duration_ms",
+            "value": {
+              "intValue": "5638"
+            }
+          }
+        ],
+        "status": {
+          "code": 1
+        }
+      },
+      {
+        "traceId": "nightproof-trace-0001",
+        "spanId": "span_acb777c8",
+        "parentSpanId": "span_0134d21e",
+        "name": "nightproof.STAGE_1_MAPPED",
+        "kind": 1,
+        "startTimeUnixNano": "1797858302194000000",
+        "endTimeUnixNano": "1797858302635000000",
+        "attributes": [
+          {
+            "key": "nightproof.actor",
+            "value": {
+              "stringValue": "ReachabilityScout"
+            }
+          },
+          {
+            "key": "nightproof.worker_id",
+            "value": {
+              "stringValue": "ReachabilityScout"
+            }
+          },
+          {
+            "key": "nightproof.session_id",
+            "value": {
+              "stringValue": "sess-shift-2026-12-21"
+            }
+          },
+          {
+            "key": "nightproof.level",
+            "value": {
+              "stringValue": "INFO"
+            }
+          },
+          {
+            "key": "gen_ai.operation.name",
+            "value": {
+              "stringValue": "custom"
+            }
+          },
+          {
+            "key": "omega.run.id",
+            "value": {
+              "stringValue": "shift-2026-12-21"
+            }
+          },
+          {
+            "key": "omega.event.kind",
+            "value": {
+              "stringValue": "span.custom"
+            }
+          },
+          {
+            "key": "omega.span.duration_ms",
+            "value": {
+              "intValue": "441"
+            }
+          }
+        ],
+        "status": {
+          "code": 1
+        }
+      },
+      {
+        "traceId": "nightproof-trace-0001",
+        "spanId": "span_adb7795b",
+        "parentSpanId": "span_0134d21e",
+        "name": "nightproof.ShiftAudit",
+        "kind": 1,
+        "startTimeUnixNano": "1797858302635000000",
+        "endTimeUnixNano": "1797858602635000000",
+        "attributes": [
+          {
+            "key": "nightproof.actor",
+            "value": {
+              "stringValue": "ShiftAudit"
+            }
+          },
+          {
+            "key": "nightproof.worker_id",
+            "value": {
+              "stringValue": "ShiftAudit"
+            }
+          },
+          {
+            "key": "nightproof.session_id",
+            "value": {
+              "stringValue": "sess-shift-2026-12-21"
+            }
+          },
+          {
+            "key": "nightproof.level",
+            "value": {
+              "stringValue": "INFO"
+            }
+          },
+          {
+            "key": "gen_ai.operation.name",
+            "value": {
+              "stringValue": "custom"
+            }
+          },
+          {
+            "key": "omega.run.id",
+            "value": {
+              "stringValue": "shift-2026-12-21"
+            }
+          },
+          {
+            "key": "omega.event.kind",
+            "value": {
+              "stringValue": "span.custom"
+            }
+          },
+          {
+            "key": "omega.span.duration_ms",
+            "value": {
+              "intValue": "300000"
+            }
+          }
+        ],
+        "status": {
+          "code": 1
+        }
+      },
+      {
+        "traceId": "nightproof-trace-0001",
+        "spanId": "span_b2b7813a",
+        "parentSpanId": "span_0134d21e",
+        "name": "nightproof.ShiftCommander",
+        "kind": 1,
+        "startTimeUnixNano": "1797859502934000000",
+        "endTimeUnixNano": "1797859502935000000",
+        "attributes": [
+          {
+            "key": "nightproof.actor",
+            "value": {
+              "stringValue": "ShiftCommander"
+            }
+          },
+          {
+            "key": "nightproof.worker_id",
+            "value": {
+              "stringValue": "ShiftCommander"
+            }
+          },
+          {
+            "key": "nightproof.session_id",
+            "value": {
+              "stringValue": "sess-shift-2026-12-21"
+            }
+          },
+          {
+            "key": "nightproof.level",
+            "value": {
+              "stringValue": "WARN"
+            }
+          },
+          {
+            "key": "gen_ai.operation.name",
+            "value": {
+              "stringValue": "custom"
+            }
+          },
+          {
+            "key": "omega.run.id",
+            "value": {
+              "stringValue": "shift-2026-12-21"
+            }
+          },
+          {
+            "key": "omega.event.kind",
+            "value": {
+              "stringValue": "span.custom"
+            }
+          },
+          {
+            "key": "omega.span.duration_ms",
+            "value": {
+              "intValue": "1"
+            }
+          }
+        ],
+        "status": {
+          "code": 1
+        }
+      },
+      {
+        "traceId": "nightproof-trace-0001",
+        "spanId": "span_b3b782cd",
+        "parentSpanId": "span_0134d21e",
+        "name": "nightproof.ShiftScheduler",
+        "kind": 1,
+        "startTimeUnixNano": "1797859502935000000",
+        "endTimeUnixNano": "1797859502947000000",
+        "attributes": [
+          {
+            "key": "nightproof.actor",
+            "value": {
+              "stringValue": "ShiftScheduler"
+            }
+          },
+          {
+            "key": "nightproof.worker_id",
+            "value": {
+              "stringValue": "ShiftScheduler"
+            }
+          },
+          {
+            "key": "nightproof.session_id",
+            "value": {
+              "stringValue": "sess-shift-2026-12-21"
+            }
+          },
+          {
+            "key": "nightproof.level",
+            "value": {
+              "stringValue": "INFO"
+            }
+          },
+          {
+            "key": "gen_ai.operation.name",
+            "value": {
+              "stringValue": "custom"
+            }
+          },
+          {
+            "key": "omega.run.id",
+            "value": {
+              "stringValue": "shift-2026-12-21"
+            }
+          },
+          {
+            "key": "omega.event.kind",
+            "value": {
+              "stringValue": "span.custom"
+            }
+          },
+          {
+            "key": "omega.span.duration_ms",
+            "value": {
+              "intValue": "12"
+            }
+          }
+        ],
+        "status": {
+          "code": 1
+        }
+      },
+      {
+        "traceId": "nightproof-trace-0001",
+        "spanId": "span_b0b77e14",
+        "parentSpanId": "span_0134d21e",
+        "name": "nightproof.STAGE_1_MAPPED",
+        "kind": 1,
+        "startTimeUnixNano": "1797859502935000000",
+        "endTimeUnixNano": "1797859504995000000",
+        "attributes": [
+          {
+            "key": "nightproof.actor",
+            "value": {
+              "stringValue": "ReachabilityScout"
+            }
+          },
+          {
+            "key": "nightproof.worker_id",
+            "value": {
+              "stringValue": "ReachabilityScout"
+            }
+          },
+          {
+            "key": "nightproof.session_id",
+            "value": {
+              "stringValue": "sess-shift-2026-12-21"
+            }
+          },
+          {
+            "key": "nightproof.level",
+            "value": {
+              "stringValue": "INFO"
+            }
+          },
+          {
+            "key": "gen_ai.operation.name",
+            "value": {
+              "stringValue": "custom"
+            }
+          },
+          {
+            "key": "omega.run.id",
+            "value": {
+              "stringValue": "shift-2026-12-21"
+            }
+          },
+          {
+            "key": "omega.event.kind",
+            "value": {
+              "stringValue": "span.custom"
+            }
+          },
+          {
+            "key": "omega.span.duration_ms",
+            "value": {
+              "intValue": "2060"
+            }
+          }
+        ],
+        "status": {
+          "code": 1
+        }
+      },
+      {
+        "traceId": "nightproof-trace-0001",
+        "spanId": "span_b1b77fa7",
+        "parentSpanId": "span_0134d21e",
+        "name": "nightproof.STAGE_1_MAPPED",
+        "kind": 1,
+        "startTimeUnixNano": "1797859504995000000",
+        "endTimeUnixNano": "1797859505007000000",
+        "attributes": [
+          {
+            "key": "nightproof.actor",
+            "value": {
+              "stringValue": "ReachabilityScout"
+            }
+          },
+          {
+            "key": "nightproof.worker_id",
+            "value": {
+              "stringValue": "ReachabilityScout"
+            }
+          },
+          {
+            "key": "nightproof.session_id",
+            "value": {
+              "stringValue": "sess-shift-2026-12-21"
+            }
+          },
+          {
+            "key": "nightproof.level",
+            "value": {
+              "stringValue": "INFO"
+            }
+          },
+          {
+            "key": "gen_ai.operation.name",
+            "value": {
+              "stringValue": "custom"
+            }
+          },
+          {
+            "key": "omega.run.id",
+            "value": {
+              "stringValue": "shift-2026-12-21"
+            }
+          },
+          {
+            "key": "omega.event.kind",
+            "value": {
+              "stringValue": "span.custom"
+            }
+          },
+          {
+            "key": "omega.span.duration_ms",
+            "value": {
+              "intValue": "12"
+            }
+          }
+        ],
+        "status": {
+          "code": 1
+        }
+      },
+      {
+        "traceId": "nightproof-trace-0001",
+        "spanId": "span_a6b76e56",
+        "parentSpanId": "span_0134d21e",
+        "name": "nightproof.STAGE_1_MAPPED",
+        "kind": 1,
+        "startTimeUnixNano": "1797859504995000000",
+        "endTimeUnixNano": "1797859506806000000",
+        "attributes": [
+          {
+            "key": "nightproof.actor",
+            "value": {
+              "stringValue": "ReachabilityScout"
+            }
+          },
+          {
+            "key": "nightproof.worker_id",
+            "value": {
+              "stringValue": "ReachabilityScout"
+            }
+          },
+          {
+            "key": "nightproof.session_id",
+            "value": {
+              "stringValue": "sess-shift-2026-12-21"
+            }
+          },
+          {
+            "key": "nightproof.level",
+            "value": {
+              "stringValue": "INFO"
+            }
+          },
+          {
+            "key": "gen_ai.operation.name",
+            "value": {
+              "stringValue": "custom"
+            }
+          },
+          {
+            "key": "omega.run.id",
+            "value": {
+              "stringValue": "shift-2026-12-21"
+            }
+          },
+          {
+            "key": "omega.event.kind",
+            "value": {
+              "stringValue": "span.custom"
+            }
+          },
+          {
+            "key": "omega.span.duration_ms",
+            "value": {
+              "intValue": "1811"
+            }
+          }
+        ],
+        "status": {
+          "code": 1
+        }
+      },
+      {
+        "traceId": "nightproof-trace-0001",
+        "spanId": "span_a7b76fe9",
+        "parentSpanId": "span_0134d21e",
+        "name": "nightproof.STAGE_1_MAPPED",
+        "kind": 1,
+        "startTimeUnixNano": "1797859506806000000",
+        "endTimeUnixNano": "1797859506807000000",
+        "attributes": [
+          {
+            "key": "nightproof.actor",
+            "value": {
+              "stringValue": "ReachabilityScout"
+            }
+          },
+          {
+            "key": "nightproof.worker_id",
+            "value": {
+              "stringValue": "ReachabilityScout"
+            }
+          },
+          {
+            "key": "nightproof.session_id",
+            "value": {
+              "stringValue": "sess-shift-2026-12-21"
+            }
+          },
+          {
+            "key": "nightproof.level",
+            "value": {
+              "stringValue": "INFO"
+            }
+          },
+          {
+            "key": "gen_ai.operation.name",
+            "value": {
+              "stringValue": "custom"
+            }
+          },
+          {
+            "key": "omega.run.id",
+            "value": {
+              "stringValue": "shift-2026-12-21"
+            }
+          },
+          {
+            "key": "omega.event.kind",
+            "value": {
+              "stringValue": "span.custom"
+            }
+          },
+          {
+            "key": "omega.span.duration_ms",
+            "value": {
+              "intValue": "1"
+            }
+          }
+        ],
+        "status": {
+          "code": 1
+        }
+      },
+      {
+        "traceId": "nightproof-trace-0001",
+        "spanId": "span_30ab7ba1",
+        "parentSpanId": "span_0134d21e",
+        "name": "nightproof.STAGE_1_MAPPED",
+        "kind": 1,
+        "startTimeUnixNano": "1797859506807000000",
+        "endTimeUnixNano": "1797859508257000000",
+        "attributes": [
+          {
+            "key": "nightproof.actor",
+            "value": {
+              "stringValue": "ReachabilityScout"
+            }
+          },
+          {
+            "key": "nightproof.worker_id",
+            "value": {
+              "stringValue": "ReachabilityScout"
+            }
+          },
+          {
+            "key": "nightproof.session_id",
+            "value": {
+              "stringValue": "sess-shift-2026-12-21"
+            }
+          },
+          {
+            "key": "nightproof.level",
+            "value": {
+              "stringValue": "INFO"
+            }
+          },
+          {
+            "key": "gen_ai.operation.name",
+            "value": {
+              "stringValue": "custom"
+            }
+          },
+          {
+            "key": "omega.run.id",
+            "value": {
+              "stringValue": "shift-2026-12-21"
+            }
+          },
+          {
+            "key": "omega.event.kind",
+            "value": {
+              "stringValue": "span.custom"
+            }
+          },
+          {
+            "key": "omega.span.duration_ms",
+            "value": {
+              "intValue": "1450"
+            }
+          }
+        ],
+        "status": {
+          "code": 1
+        }
       }
     ],
     "stageLatencies": [
       {
         "stage": "ShiftAudit",
-        "count": 14,
+        "count": 10,
         "p50Ms": 300000,
         "p95Ms": 300000,
         "maxMs": 300000
       },
       {
         "stage": "ShiftCommander",
-        "count": 12,
+        "count": 10,
         "p50Ms": 3,
         "p95Ms": 109,
         "maxMs": 109
       },
       {
         "stage": "ShiftScheduler",
-        "count": 13,
+        "count": 9,
         "p50Ms": 12,
-        "p95Ms": 37,
-        "maxMs": 37
+        "p95Ms": 12,
+        "maxMs": 12
       },
       {
         "stage": "STAGE_1_MAPPED",
-        "count": 81,
+        "count": 90,
         "p50Ms": 820,
-        "p95Ms": 5638,
-        "maxMs": 7052
+        "p95Ms": 53583,
+        "maxMs": 279297
+      },
+      {
+        "stage": "STAGE_5B_QUARANTINED",
+        "count": 1,
+        "p50Ms": 202,
+        "p95Ms": 202,
+        "maxMs": 202
       }
     ]
   },
@@ -2527,8 +2534,8 @@
         "workerId": "node-1",
         "acquiredRepos": [
           "devprashant19/express-typescript-starter",
-          "devprashant19/lyricstify",
-          "devprashant19/fastify-typescript"
+          "devprashant19/fastify-typescript",
+          "devprashant19/lyricstify"
         ],
         "deniedRepos": [],
         "processedJobs": 3,
@@ -2538,8 +2545,8 @@
         "workerId": "node-2",
         "acquiredRepos": [],
         "deniedRepos": [
-          "devprashant19/lyricstify",
           "devprashant19/fastify-typescript",
+          "devprashant19/lyricstify",
           "devprashant19/express-typescript-starter"
         ],
         "processedJobs": 0,
@@ -2549,9 +2556,9 @@
         "workerId": "node-3",
         "acquiredRepos": [],
         "deniedRepos": [
-          "devprashant19/fastify-typescript",
+          "devprashant19/lyricstify",
           "devprashant19/express-typescript-starter",
-          "devprashant19/lyricstify"
+          "devprashant19/fastify-typescript"
         ],
         "processedJobs": 0,
         "released": true
@@ -2563,61 +2570,31 @@
       "jobId": "job-cve-2026-12590-08ef679da2405dd5",
       "cveId": "CVE-2026-12590",
       "repo": "devprashant19/express-typescript-starter",
-      "prUrl": "https://github.com/devprashant19/express-typescript-starter/pull/4",
-      "tirionSessionId": "tirion-job-cve-2026-12590-08ef679da2405dd5-1797525409186",
+      "prUrl": "https://github.com/devprashant19/express-typescript-starter/pull/6",
+      "tirionSessionId": "tirion-job-cve-2026-12590-08ef679da2405dd5-1797879860848",
       "stage": "STAGE_5A_PR_WAITING",
       "gateStatus": "waiting",
-      "watchCommand": "tirion pr watch https://github.com/devprashant19/express-typescript-starter/pull/4 --once --json"
-    },
-    {
-      "jobId": "job-cve-2026-111181-f2c5f6cedab806b0",
-      "cveId": "CVE-2026-111181",
-      "repo": "devprashant19/express-typescript-starter",
-      "prUrl": "https://github.com/devprashant19/express-typescript-starter/pull/3",
-      "tirionSessionId": "tirion-job-cve-2026-111181-f2c5f6cedab806b0-1797534991835",
-      "stage": "STAGE_5A_PR_WAITING",
-      "gateStatus": "waiting",
-      "watchCommand": "tirion pr watch https://github.com/devprashant19/express-typescript-starter/pull/3 --once --json"
-    },
-    {
-      "jobId": "job-cve-2024-45590-f52358bf397d8de0",
-      "cveId": "CVE-2024-45590",
-      "repo": "devprashant19/express-typescript-starter",
-      "prUrl": "https://github.com/devprashant19/express-typescript-starter/pull/2",
-      "tirionSessionId": "tirion-job-cve-2024-45590-f52358bf397d8de0-1797534935078",
-      "stage": "STAGE_5A_PR_WAITING",
-      "gateStatus": "waiting",
-      "watchCommand": "tirion pr watch https://github.com/devprashant19/express-typescript-starter/pull/2 --once --json"
+      "watchCommand": "tirion pr watch https://github.com/devprashant19/express-typescript-starter/pull/6 --once --json"
     },
     {
       "jobId": "job-cve-2026-42264-016e144604153a14",
       "cveId": "CVE-2026-42264",
       "repo": "devprashant19/lyricstify",
-      "prUrl": "https://github.com/devprashant19/lyricstify/pull/2",
-      "tirionSessionId": "tirion-job-cve-2026-42264-016e144604153a14-1797534950544",
+      "prUrl": "https://github.com/devprashant19/lyricstify/pull/3",
+      "tirionSessionId": "tirion-job-cve-2026-42264-016e144604153a14-1797879753387",
       "stage": "STAGE_5A_PR_WAITING",
       "gateStatus": "waiting",
-      "watchCommand": "tirion pr watch https://github.com/devprashant19/lyricstify/pull/2 --once --json"
-    },
-    {
-      "jobId": "job-cve-2026-92081-aced341901a1b718",
-      "cveId": "CVE-2026-92081",
-      "repo": "devprashant19/fastify-typescript",
-      "prUrl": "https://github.com/devprashant19/fastify-typescript/pull/1",
-      "tirionSessionId": "tirion-job-cve-2026-92081-aced341901a1b718-1797534976461",
-      "stage": "STAGE_5A_PR_WAITING",
-      "gateStatus": "waiting",
-      "watchCommand": "tirion pr watch https://github.com/devprashant19/fastify-typescript/pull/1 --once --json"
+      "watchCommand": "tirion pr watch https://github.com/devprashant19/lyricstify/pull/3 --once --json"
     },
     {
       "jobId": "job-cve-2019-18413-ee002eea1d857345",
       "cveId": "CVE-2019-18413",
       "repo": "devprashant19/express-typescript-starter",
-      "prUrl": "https://github.com/devprashant19/express-typescript-starter/pull/1",
-      "tirionSessionId": "tirion-job-cve-2019-18413-ee002eea1d857345-1797521769137",
+      "prUrl": "https://github.com/devprashant19/express-typescript-starter/pull/5",
+      "tirionSessionId": "tirion-job-cve-2019-18413-ee002eea1d857345-1797879685493",
       "stage": "STAGE_5A_PR_WAITING",
       "gateStatus": "waiting",
-      "watchCommand": "tirion pr watch https://github.com/devprashant19/express-typescript-starter/pull/1 --once --json"
+      "watchCommand": "tirion pr watch https://github.com/devprashant19/express-typescript-starter/pull/5 --once --json"
     }
   ],
   "automations": [
@@ -2625,6 +2602,6 @@
     "sonar-gate-watch.toml"
   ],
   "latestShiftLogFile": "night-shift-2026-12-21.jsonl",
-  "totalShiftEvents": 993,
-  "logSpanHours": 27.45
+  "totalShiftEvents": 1026,
+  "logSpanHours": 31.55
 }

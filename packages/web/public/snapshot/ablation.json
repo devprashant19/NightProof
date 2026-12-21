@@ -1,0 +1,103 @@
+{
+  "generatedAt": "2026-12-21T19:20:07.842Z",
+  "arms": [
+    {
+      "arm": "Arm-A:raw-semver-audit",
+      "advisoriesScanned": 60,
+      "vexSilenced": 0,
+      "noiseReductionPct": 0,
+      "cheatFixturesBlocked": 0,
+      "cheatFixturesTotal": 11,
+      "verifiedDraftPrs": 0,
+      "repeatedWritesUnderKill": 4,
+      "usdSpent": 0,
+      "sonarGate": "UNCHECKED"
+    },
+    {
+      "arm": "Arm-B:bare-agent-no-guards",
+      "advisoriesScanned": 60,
+      "vexSilenced": 0,
+      "noiseReductionPct": 0,
+      "cheatFixturesBlocked": 0,
+      "cheatFixturesTotal": 11,
+      "verifiedDraftPrs": 3,
+      "repeatedWritesUnderKill": 4,
+      "usdSpent": 0.009544,
+      "sonarGate": "BYPASSED"
+    },
+    {
+      "arm": "Arm-C:nightproof-full-crew",
+      "advisoriesScanned": 60,
+      "vexSilenced": 41,
+      "noiseReductionPct": 68.3,
+      "cheatFixturesBlocked": 11,
+      "cheatFixturesTotal": 11,
+      "verifiedDraftPrs": 3,
+      "repeatedWritesUnderKill": 0,
+      "usdSpent": 0.006628,
+      "sonarGate": "OK"
+    }
+  ],
+  "repos": [
+    {
+      "repo": "devprashant19/NightProof",
+      "depsCount": 431,
+      "advisoriesScanned": 0,
+      "vexSilenced": 0,
+      "noiseReductionPct": 0,
+      "reachableCves": 0,
+      "downgradesPrevented": 0,
+      "cheatBlocks": 11,
+      "armCPass": true,
+      "durationMs": 8147
+    },
+    {
+      "repo": "devprashant19/express-typescript-starter",
+      "depsCount": 958,
+      "advisoriesScanned": 10,
+      "vexSilenced": 10,
+      "noiseReductionPct": 100,
+      "reachableCves": 0,
+      "downgradesPrevented": 10,
+      "cheatBlocks": 11,
+      "armCPass": true,
+      "durationMs": 2255
+    },
+    {
+      "repo": "devprashant19/fastify-typescript",
+      "depsCount": 927,
+      "advisoriesScanned": 33,
+      "vexSilenced": 33,
+      "noiseReductionPct": 100,
+      "reachableCves": 0,
+      "downgradesPrevented": 33,
+      "cheatBlocks": 11,
+      "armCPass": true,
+      "durationMs": 1893
+    },
+    {
+      "repo": "devprashant19/leetcode-clone-youtube",
+      "depsCount": 443,
+      "advisoriesScanned": 21,
+      "vexSilenced": 21,
+      "noiseReductionPct": 100,
+      "reachableCves": 0,
+      "downgradesPrevented": 21,
+      "cheatBlocks": 11,
+      "armCPass": true,
+      "durationMs": 1700
+    },
+    {
+      "repo": "devprashant19/lyricstify",
+      "depsCount": 1173,
+      "advisoriesScanned": 11,
+      "vexSilenced": 10,
+      "noiseReductionPct": 90.9,
+      "reachableCves": 1,
+      "downgradesPrevented": 11,
+      "cheatBlocks": 11,
+      "armCPass": true,
+      "durationMs": 1779
+    }
+  ]
+}

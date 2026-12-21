@@ -83,7 +83,7 @@ async function main(): Promise<void> {
 
     const allJobs = commander.db.listJobs(shiftId);
     const { active } = commander.queue.scheduleFairly(allJobs);
-    const { primaryJobs, siblingCvesByJob } = deduplicateBatchByRepoPackage(active);
+    const { primaryJobs, siblingCvesByJob } = deduplicateBatchByRepoPackage(active, allJobs);
     const ledgerPath = join(runsDir, 'evidence', 'ledger.json');
 
     let patchedCount = 0;

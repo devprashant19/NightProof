@@ -23,6 +23,7 @@ import {
   renderNightWatchComicSvg,
 } from '@nightproof/handover';
 import { computeBenchmarkScorecard, renderPrometheusMetrics } from './benchmark.js';
+import { computeEmpiricalAblationArms, readRepoAblationCsv } from './ablation.js';
 import { computeMetricsSummary } from './metrics.js';
 import {
   buildJudgeVerifyPayload,
@@ -176,6 +177,27 @@ export async function createNightProofApiServer(
     const db = getDb();
     try {
       return await computeMlTelemetry(opts.rootDir, db);
+    } finally {
+      db.close();
+    }
+  });
+
+  app.get('/api/ablation', async () => {
+    const db = getDb();
+    try {
+      const ledger = verifyProofLedgerFile(ledgerPath);
+      const arms = computeEmpiricalAblationArms({
+        db,
+        ledger,
+        chaosCsvPath: join(opts.rootDir, 'results', 'chaos.csv'),
+        chaosControlCsvPath: join(opts.rootDir, 'results', 'chaos-control.csv'),
+      });
+      const repos = readRepoAblationCsv(join(opts.rootDir, 'results', 'bench-repos.csv'));
+      return {
+        generatedAt: new Date().toISOString(),
+        arms,
+        repos,
+      };
     } finally {
       db.close();
     }

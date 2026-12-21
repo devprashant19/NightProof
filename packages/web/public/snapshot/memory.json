@@ -19,9 +19,9 @@
           "timestamp": "2026-12-17T09:51:28.343Z"
         }
       },
-      "id": "mem_06346408-eaa8-4f18-8bf5-da46de6f0c25",
-      "createdAt": "2026-12-21T15:36:39.758Z",
-      "updatedAt": "2026-12-21T15:36:39.758Z"
+      "id": "mem_8ed6987a-ee4f-45b4-8d1d-448542b31736",
+      "createdAt": "2026-12-21T19:20:06.222Z",
+      "updatedAt": "2026-12-21T19:20:06.222Z"
     },
     {
       "scope": "global",
@@ -41,9 +41,9 @@
           "timestamp": "2026-12-17T09:51:48.415Z"
         }
       },
-      "id": "mem_6071ff14-61c8-426f-8151-5b940ad283ed",
-      "createdAt": "2026-12-21T15:36:39.910Z",
-      "updatedAt": "2026-12-21T15:36:39.910Z"
+      "id": "mem_4b084df1-74b3-461b-97b3-d74d009fe9d7",
+      "createdAt": "2026-12-21T19:20:06.389Z",
+      "updatedAt": "2026-12-21T19:20:06.389Z"
     },
     {
       "scope": "global",
@@ -63,9 +63,9 @@
           "timestamp": "2026-12-17T09:52:01.871Z"
         }
       },
-      "id": "mem_b6354242-35c1-476a-b31d-85c99d997ffd",
-      "createdAt": "2026-12-21T15:36:40.041Z",
-      "updatedAt": "2026-12-21T15:36:40.041Z"
+      "id": "mem_631ec1d3-8889-473f-8ebc-c75f28406da4",
+      "createdAt": "2026-12-21T19:20:06.540Z",
+      "updatedAt": "2026-12-21T19:20:06.540Z"
     },
     {
       "scope": "global",
@@ -85,9 +85,9 @@
           "timestamp": "2026-12-17T09:52:17.133Z"
         }
       },
-      "id": "mem_4d53c490-202d-4cc8-8991-e926671010d9",
-      "createdAt": "2026-12-21T15:36:40.042Z",
-      "updatedAt": "2026-12-21T15:36:40.042Z"
+      "id": "mem_cb961d79-c74f-43e9-a9af-fe76b8da0290",
+      "createdAt": "2026-12-21T19:20:06.542Z",
+      "updatedAt": "2026-12-21T19:20:06.542Z"
     },
     {
       "scope": "global",
@@ -107,9 +107,9 @@
           "timestamp": "2026-12-17T10:35:22.740Z"
         }
       },
-      "id": "mem_8478cfeb-64c3-453d-a2c4-721ef80e7532",
-      "createdAt": "2026-12-21T15:36:40.043Z",
-      "updatedAt": "2026-12-21T15:36:40.043Z"
+      "id": "mem_812f9231-729f-463c-8c55-9b4167277f82",
+      "createdAt": "2026-12-21T19:20:06.543Z",
+      "updatedAt": "2026-12-21T19:20:06.543Z"
     },
     {
       "scope": "global",
@@ -129,12 +129,332 @@
           "timestamp": "2026-12-17T10:35:34.249Z"
         }
       },
-      "id": "mem_4d410989-b0ab-48e3-b62a-6e7202542c81",
-      "createdAt": "2026-12-21T15:36:40.044Z",
-      "updatedAt": "2026-12-21T15:36:40.044Z"
+      "id": "mem_9a8d25a7-20d6-4d58-a79b-a51db83dbc6c",
+      "createdAt": "2026-12-21T19:20:06.543Z",
+      "updatedAt": "2026-12-21T19:20:06.543Z"
+    },
+    {
+      "scope": "global",
+      "kind": "procedural",
+      "content": "Verified upgrade class-validator@0.13.1->0.14.0 with receipts opr-a2138b2bf873abc6, opr-457cb745f9b12bf1",
+      "importance": 0.9,
+      "tags": [
+        "nightproof",
+        "devprashant19/express-typescript-starter",
+        "CVE-2019-18413"
+      ],
+      "metadata": {
+        "repo": "devprashant19/express-typescript-starter",
+        "cveId": "CVE-2019-18413",
+        "expiresAt": "2027-01-20T19:02:30.186Z",
+        "source": {
+          "timestamp": "2026-12-21T19:02:30.186Z"
+        }
+      },
+      "id": "mem_8469832e-4fd2-4cdb-9621-c9276a93ad44",
+      "createdAt": "2026-12-21T19:20:06.544Z",
+      "updatedAt": "2026-12-21T19:20:06.544Z"
+    },
+    {
+      "scope": "global",
+      "kind": "procedural",
+      "content": "Verified upgrade axios@1.6.8->1.15.2 with receipts opr-a443e495e00d6d16, opr-21d713a192d4f095",
+      "importance": 0.9,
+      "tags": [
+        "nightproof",
+        "devprashant19/lyricstify",
+        "CVE-2026-42264"
+      ],
+      "metadata": {
+        "repo": "devprashant19/lyricstify",
+        "cveId": "CVE-2026-42264",
+        "expiresAt": "2027-01-20T19:03:33.288Z",
+        "source": {
+          "timestamp": "2026-12-21T19:03:33.288Z"
+        }
+      },
+      "id": "mem_5eda22a9-e034-439c-a20b-7acec35dd56f",
+      "createdAt": "2026-12-21T19:20:06.545Z",
+      "updatedAt": "2026-12-21T19:20:06.545Z"
+    },
+    {
+      "scope": "global",
+      "kind": "procedural",
+      "content": "Verified upgrade fastify@4.28.1->5.12.5 with receipts opr-8838ffb0e0d85afd, opr-1c068f614daf2657",
+      "importance": 0.9,
+      "tags": [
+        "nightproof",
+        "devprashant19/fastify-typescript",
+        "CVE-2026-92081"
+      ],
+      "metadata": {
+        "repo": "devprashant19/fastify-typescript",
+        "cveId": "CVE-2026-92081",
+        "expiresAt": "2027-01-20T19:04:18.949Z",
+        "source": {
+          "timestamp": "2026-12-21T19:04:18.949Z"
+        }
+      },
+      "id": "mem_55cf0222-bd14-49fc-bfbe-357492250177",
+      "createdAt": "2026-12-21T19:20:06.546Z",
+      "updatedAt": "2026-12-21T19:20:06.546Z"
+    },
+    {
+      "scope": "global",
+      "kind": "procedural",
+      "content": "Verified upgrade body-parser@1.19.0->1.20.6 with receipts opr-661f38da55edd68c, opr-3be8a0214fb27d7e",
+      "importance": 0.9,
+      "tags": [
+        "nightproof",
+        "devprashant19/express-typescript-starter",
+        "CVE-2026-12590"
+      ],
+      "metadata": {
+        "repo": "devprashant19/express-typescript-starter",
+        "cveId": "CVE-2026-12590",
+        "expiresAt": "2027-01-20T19:05:11.175Z",
+        "source": {
+          "timestamp": "2026-12-21T19:05:11.175Z"
+        }
+      },
+      "id": "mem_442ca86b-387d-44cf-a6c3-d1165d2d539b",
+      "createdAt": "2026-12-21T19:20:06.547Z",
+      "updatedAt": "2026-12-21T19:20:06.547Z"
+    },
+    {
+      "scope": "global",
+      "kind": "procedural",
+      "content": "Verified upgrade axios@1.6.8->1.15.1 with receipts opr-6985baf929abec42, opr-9c5961198b91e025",
+      "importance": 0.9,
+      "tags": [
+        "nightproof",
+        "devprashant19/lyricstify",
+        "CVE-2026-42033"
+      ],
+      "metadata": {
+        "repo": "devprashant19/lyricstify",
+        "cveId": "CVE-2026-42033",
+        "expiresAt": "2027-01-20T19:09:59.730Z",
+        "source": {
+          "timestamp": "2026-12-21T19:09:59.730Z"
+        }
+      },
+      "id": "mem_10a46987-3d4d-44a7-89ff-7dca43b93bf9",
+      "createdAt": "2026-12-21T19:20:06.548Z",
+      "updatedAt": "2026-12-21T19:20:06.548Z"
+    },
+    {
+      "scope": "global",
+      "kind": "procedural",
+      "content": "Verified upgrade body-parser@1.19.0->1.20.3 with receipts opr-aa1e96463e4cb0db, opr-396dca791b89d393",
+      "importance": 0.9,
+      "tags": [
+        "nightproof",
+        "devprashant19/express-typescript-starter",
+        "CVE-2024-45590"
+      ],
+      "metadata": {
+        "repo": "devprashant19/express-typescript-starter",
+        "cveId": "CVE-2024-45590",
+        "expiresAt": "2027-01-20T19:13:18.212Z",
+        "source": {
+          "timestamp": "2026-12-21T19:13:18.212Z"
+        }
+      },
+      "id": "mem_779373eb-8690-430e-8d8d-cdda17a7c148",
+      "createdAt": "2026-12-21T19:20:06.549Z",
+      "updatedAt": "2026-12-21T19:20:06.549Z"
     }
   ],
   "dreams": [
+    {
+      "protocol": "omega-memory-dreaming/v1",
+      "dreamId": "dream_6baaa2dc-550b-48a7-8037-837c728532fa",
+      "status": "applied",
+      "dryRun": false,
+      "applied": true,
+      "reversible": true,
+      "trigger": "manual",
+      "actorId": "nightproof-dream-daemon",
+      "startedAt": "2026-12-21T19:13:18.386Z",
+      "finishedAt": "2026-12-21T19:13:18.409Z",
+      "durationMs": 23,
+      "budget": {
+        "maxCostUsd": 0.25,
+        "maxTokens": 64000,
+        "exhausted": false
+      },
+      "metrics": {
+        "beforeRecordCount": 12,
+        "afterRecordCount": 12,
+        "beforeTokenEstimate": 478,
+        "afterTokenEstimate": 478,
+        "episodesMerged": 0,
+        "abstractionsCreated": 0,
+        "conflictsDetected": 0,
+        "conflictsResolved": 0,
+        "conflictsFlagged": 0,
+        "echoesDemoted": 0,
+        "reweightedRecords": 0,
+        "lessonsSynthesized": 0,
+        "recordsPruned": 0,
+        "decayedEvicted": 0,
+        "expiredPurged": 0,
+        "duplicatesPruned": 0,
+        "eventLogCompacted": 0,
+        "tokensReclaimed": 0,
+        "tokensUsed": 0,
+        "costUsd": 0,
+        "estimatedTokens": 0,
+        "estimatedCostUsd": 0
+      },
+      "phases": [
+        {
+          "phase": 1,
+          "name": "Slow-Wave Replay & Abstraction",
+          "status": "completed",
+          "durationMs": 0,
+          "tokensUsed": 0,
+          "costUsd": 0,
+          "estimatedTokens": 0,
+          "estimatedCostUsd": 0,
+          "detail": "Merged 0 episodic record(s) into 0 semantic summary record(s)."
+        },
+        {
+          "phase": 2,
+          "name": "REM Contradiction & Echo Reconciliation",
+          "status": "completed",
+          "durationMs": 9,
+          "tokensUsed": 0,
+          "costUsd": 0,
+          "estimatedTokens": 0,
+          "estimatedCostUsd": 0,
+          "detail": "Resolved 0 conflict(s), flagged 0, demoted 0 echo(es), reweighted 0 record(s)."
+        },
+        {
+          "phase": 3,
+          "name": "Cross-Session Pattern & Lesson Synthesis",
+          "status": "completed",
+          "durationMs": 1,
+          "tokensUsed": 0,
+          "costUsd": 0,
+          "estimatedTokens": 0,
+          "estimatedCostUsd": 0,
+          "detail": "Synthesized 0 cross-session lesson(s) across recurring patterns."
+        },
+        {
+          "phase": 4,
+          "name": "Synaptic Pruning, Compaction & Reversible Receipt",
+          "status": "completed",
+          "durationMs": 2,
+          "tokensUsed": 0,
+          "costUsd": 0,
+          "estimatedTokens": 0,
+          "estimatedCostUsd": 0,
+          "detail": "Pruned 0 record(s) (decay=0, expired=0, duplicates=0, compacted=0)."
+        }
+      ],
+      "abstractions": [],
+      "resolvedConflicts": [],
+      "flaggedConflicts": [],
+      "demotedEchoes": [],
+      "lessons": [],
+      "diff": []
+    },
+    {
+      "protocol": "omega-memory-dreaming/v1",
+      "dreamId": "dream_ea18e0dd-c42d-41a1-ac02-ebf60462b915",
+      "status": "applied",
+      "dryRun": false,
+      "applied": true,
+      "reversible": true,
+      "trigger": "manual",
+      "actorId": "nightproof-dream-daemon",
+      "startedAt": "2026-12-21T19:05:11.407Z",
+      "finishedAt": "2026-12-21T19:05:11.429Z",
+      "durationMs": 22,
+      "budget": {
+        "maxCostUsd": 0.25,
+        "maxTokens": 64000,
+        "exhausted": false
+      },
+      "metrics": {
+        "beforeRecordCount": 10,
+        "afterRecordCount": 10,
+        "beforeTokenEstimate": 399,
+        "afterTokenEstimate": 399,
+        "episodesMerged": 0,
+        "abstractionsCreated": 0,
+        "conflictsDetected": 0,
+        "conflictsResolved": 0,
+        "conflictsFlagged": 0,
+        "echoesDemoted": 0,
+        "reweightedRecords": 0,
+        "lessonsSynthesized": 0,
+        "recordsPruned": 0,
+        "decayedEvicted": 0,
+        "expiredPurged": 0,
+        "duplicatesPruned": 0,
+        "eventLogCompacted": 0,
+        "tokensReclaimed": 0,
+        "tokensUsed": 0,
+        "costUsd": 0,
+        "estimatedTokens": 0,
+        "estimatedCostUsd": 0
+      },
+      "phases": [
+        {
+          "phase": 1,
+          "name": "Slow-Wave Replay & Abstraction",
+          "status": "completed",
+          "durationMs": 0,
+          "tokensUsed": 0,
+          "costUsd": 0,
+          "estimatedTokens": 0,
+          "estimatedCostUsd": 0,
+          "detail": "Merged 0 episodic record(s) into 0 semantic summary record(s)."
+        },
+        {
+          "phase": 2,
+          "name": "REM Contradiction & Echo Reconciliation",
+          "status": "completed",
+          "durationMs": 11,
+          "tokensUsed": 0,
+          "costUsd": 0,
+          "estimatedTokens": 0,
+          "estimatedCostUsd": 0,
+          "detail": "Resolved 0 conflict(s), flagged 0, demoted 0 echo(es), reweighted 0 record(s)."
+        },
+        {
+          "phase": 3,
+          "name": "Cross-Session Pattern & Lesson Synthesis",
+          "status": "completed",
+          "durationMs": 1,
+          "tokensUsed": 0,
+          "costUsd": 0,
+          "estimatedTokens": 0,
+          "estimatedCostUsd": 0,
+          "detail": "Synthesized 0 cross-session lesson(s) across recurring patterns."
+        },
+        {
+          "phase": 4,
+          "name": "Synaptic Pruning, Compaction & Reversible Receipt",
+          "status": "completed",
+          "durationMs": 1,
+          "tokensUsed": 0,
+          "costUsd": 0,
+          "estimatedTokens": 0,
+          "estimatedCostUsd": 0,
+          "detail": "Pruned 0 record(s) (decay=0, expired=0, duplicates=0, compacted=0)."
+        }
+      ],
+      "abstractions": [],
+      "resolvedConflicts": [],
+      "flaggedConflicts": [],
+      "demotedEchoes": [],
+      "lessons": [],
+      "diff": []
+    },
     {
       "protocol": "omega-memory-dreaming/v1",
       "dreamId": "dream_198a7aa3-d42f-453b-aa64-354cd7a7252b",

@@ -37,7 +37,7 @@ targets/
 *.wav
 runs/snapshots/
 runs/mailbox.json
-runs/subagent-sessions.json
+runs/subagent-sessions.json*
 runs/*.records.json
 .omega/
 .tirion/sessions/
