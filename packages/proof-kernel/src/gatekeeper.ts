@@ -10,6 +10,7 @@ import {
   type ResilientModelRouter,
 } from '@nightproof/core';
 import { verifyWorktreeIntegrity } from '@nightproof/agents';
+import { inspectPatchForCheatPatterns } from './cheat-guards.js';
 
 export class ProducerLineageConflictError extends Error {
   constructor(surgeonLineage: string, gatekeeperLineage: string) {
@@ -125,6 +126,33 @@ export async function runIndependentGatekeeper(params: {
     };
   }
 
+  const gitExec = resolveSafeExecutable('git');
+  const fullDiffRes = spawnSync(gitExec.command, ['-C', params.worktreePath, 'diff', 'HEAD'], {
+    encoding: 'utf8',
+    env: gitExec.env,
+  });
+  const deletedRes = spawnSync(
+    gitExec.command,
+    ['-C', params.worktreePath, 'diff', '--name-only', '--diff-filter=D'],
+    { encoding: 'utf8', env: gitExec.env },
+  );
+  const cheatScan = inspectPatchForCheatPatterns({
+    unifiedDiff: fullDiffRes.stdout ?? '',
+    deletedFiles: (deletedRes.stdout ?? '').split(/\r?\n/).filter(Boolean),
+    porIntegrityOk: true,
+  });
+  if (!cheatScan.clean) {
+    return {
+      passed: false,
+      porExitCode: 1,
+      repoTestsExitCode: 1,
+      sonarGateStatus: 'ERROR',
+      independentReviewVerdict: 'REJECT',
+      changedFiles: integrity.changedFiles,
+      reason: `cheat-guard-refused (${cheatScan.refusalCode}): ${cheatScan.violations[0]?.detail ?? ''}`,
+    };
+  }
+
   // Execute locked PoR test in worktree
   const porRun = spawnSync(process.execPath, [join(params.worktreePath, params.porTestRelPath)], {
     cwd: params.worktreePath,
@@ -156,7 +184,6 @@ export async function runIndependentGatekeeper(params: {
   const sonar = await fetchSonarQualityGateStatus(sonarKey);
 
   // Independent-lineage LLM code review (uses Groq/OpenRouter chain vs Surgeon Gemini)
-  const gitExec = resolveSafeExecutable('git');
   const diffRes = spawnSync(
     gitExec.command,
     ['-C', params.worktreePath, 'diff', '--', 'package.json', 'package-lock.json'],

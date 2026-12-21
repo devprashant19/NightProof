@@ -16,3 +16,4 @@ export * from './omega-cli.js';
 export * from './injection-guard.js';
 export * from './chaos-soak.js';
 export * from './judge-kill.js';
+export * from './night-stats.js';
