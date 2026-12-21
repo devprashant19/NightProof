@@ -1,6 +1,6 @@
 # NightProof Evidence: GitHub Check Runs & Live Target Draft PRs
 
-Generated automatically on `2026-12-21T15:33:59.867Z` directly from the GitHub Check Runs API for [`devprashant19/NightProof`](https://github.com/devprashant19/NightProof) and its target repositories.
+Generated automatically on `2026-12-21T15:50:39.164Z` directly from the GitHub Check Runs API for [`devprashant19/NightProof`](https://github.com/devprashant19/NightProof) and its target repositories.
 
 ## 1. Repository Pull Requests & Quality Gate Checks
 
@@ -11,6 +11,7 @@ Generated automatically on `2026-12-21T15:33:59.867Z` directly from the GitHub C
 | [#3](https://github.com/devprashant19/NightProof/pull/3) | test(coverage): lift suite coverage to 93.73% across Next routes, DB, approvals, and saga paths | MERGED | `a6fbfa2` | SonarCloud Code Analysis: success; SonarCloud Analysis: success |
 | [#4](https://github.com/devprashant19/NightProof/pull/4) | chore(ci,review): add .gitar PR rules, Node 22/24 matrix, and 94.48% V8 coverage | MERGED | `06461e9` | SonarCloud Code Analysis: success; Runtime Matrix (Node 22): success; SonarCloud Analysis: success; Runtime Matrix (Node 24): success |
 | [#5](https://github.com/devprashant19/NightProof/pull/5) | feat(verify,security): sealed VM runs (SHA256SUMS) + 12-case cheat-patch guards | MERGED | `5025b47` | SonarCloud Code Analysis: success; Runtime Matrix (Node 22): success; SonarCloud Analysis: success; Runtime Matrix (Node 24): success |
+| [#6](https://github.com/devprashant19/NightProof/pull/6) | feat(eval,docs,ui): 3-arm CVE ablation CSV, GitHub API EVIDENCE.md, Omega map & live UI sync | OPEN | `571f7e6` | SonarCloud Code Analysis: failure; Vercel Preview Comments: success; SonarCloud Analysis: success; Runtime Matrix (Node 22): success; Runtime Matrix (Node 24): success |
 
 ## 2. Live Autonomous Remediation Draft PRs (Stopped at Recipe 35 Wait Nodes)
 

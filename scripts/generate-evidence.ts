@@ -2,6 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { resolveSafeExecutable } from '@nightproof/core';
 
 interface GhPrSummary {
   number: number;
@@ -21,7 +22,12 @@ interface GhCheckRun {
 }
 
 function runGh(args: string[]): string {
-  const res = spawnSync('gh', args, { encoding: 'utf8', timeout: 25_000 });
+  const ghExec = resolveSafeExecutable('gh');
+  const res = spawnSync(ghExec.command, args, {
+    encoding: 'utf8',
+    timeout: 25_000,
+    env: ghExec.env,
+  });
   if (res.status !== 0) {
     throw new Error(`gh ${args.join(' ')} failed: ${res.stderr}`);
   }
