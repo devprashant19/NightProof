@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "checkedAt": "2026-12-20T17:11:06.625Z",
+  "checkedAt": "2026-12-21T15:36:43.309Z",
   "ledger": {
     "valid": true,
     "totalEntries": 12,
@@ -60,22 +60,36 @@
     "spanCount": 120,
     "stageLatencies": [
       {
+        "stage": "ShiftAudit",
+        "count": 14,
+        "p50Ms": 300000,
+        "p95Ms": 300000,
+        "maxMs": 300000
+      },
+      {
+        "stage": "ShiftCommander",
+        "count": 12,
+        "p50Ms": 3,
+        "p95Ms": 109,
+        "maxMs": 109
+      },
+      {
         "stage": "ShiftScheduler",
-        "count": 48,
-        "p50Ms": 60194,
-        "p95Ms": 60410,
-        "maxMs": 162714
+        "count": 13,
+        "p50Ms": 12,
+        "p95Ms": 37,
+        "maxMs": 37
       },
       {
         "stage": "STAGE_1_MAPPED",
-        "count": 72,
-        "p50Ms": 1068,
-        "p95Ms": 300000,
-        "maxMs": 300000
+        "count": 81,
+        "p50Ms": 820,
+        "p95Ms": 5638,
+        "maxMs": 7052
       }
     ],
-    "totalShiftEvents": 661,
-    "logSpanHours": 15.53
+    "totalShiftEvents": 993,
+    "logSpanHours": 27.45
   },
   "verificationLayers": [
     "npm run test:unit",

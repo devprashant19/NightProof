@@ -43,6 +43,7 @@ async function sha256Client(text: string): Promise<string> {
 
 export default function ProofsPage() {
   const [data, setData] = useState<LedgerPayload | null>(null);
+  const [liveEvents, setLiveEvents] = useState<number>(993);
   const [tamperedIdx, setTamperedIdx] = useState<number | null>(null);
   const [simResult, setSimResult] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -51,6 +52,15 @@ export default function ProofsPage() {
     fetchApi<LedgerPayload>('/api/ledger')
       .then(setData)
       .catch((err: Error) => setError(err.message));
+    fetchApi<{ telemetry?: { totalShiftEvents?: number } }>('/api/judge/verify')
+      .then((jv) => {
+        if (typeof jv.telemetry?.totalShiftEvents === 'number' && jv.telemetry.totalShiftEvents > 0) {
+          setLiveEvents(jv.telemetry.totalShiftEvents);
+        }
+      })
+      .catch(() => {
+        // Keep sealed baseline event count on offline fallback
+      });
   }, []);
 
   const runTamperSimulation = async (idx: number) => {
@@ -110,7 +120,7 @@ export default function ProofsPage() {
 
       {data ? (
         <div className="mt-8 space-y-8">
-          <HackathonProofsGallery />
+          <HackathonProofsGallery totalEvents={liveEvents} />
           <ComplianceExportBar />
           {data.ledger.entries.length === 0 ? (
             <EmptyBanner title="No opr-* proof receipts emitted yet" command="npm run shift:run" />
