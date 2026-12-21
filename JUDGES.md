@@ -25,8 +25,11 @@ git clone https://github.com/devprashant19/NightProof.git
 cd NightProof
 npm install
 npm run build
+bash scripts/judge-kill.sh --seed 12
 npm run test:pull-the-plug
 ```
+
+`scripts/judge-kill.sh` supports both deterministic offline stand-in runs (`--seed 12`, zero network/keys) and live target verification (`bash scripts/judge-kill.sh --live --repo <owner/name> [--cap 2.0] [--yes]`, requiring explicit confirmation when run interactively).
 
 ### Seeded 20-Kill Chaos Soak + Negative Control
 
