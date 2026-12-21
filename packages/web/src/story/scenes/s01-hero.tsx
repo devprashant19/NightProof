@@ -20,10 +20,14 @@ function HeroTile({ children, tone }: { children: string; tone: 'cyan' | 'emeral
 
 function HeroLayer() {
   const m = useStoryMetrics();
+  const vexPct = m.totalAlerts > 0 ? Math.round((m.unreachableSilenced / m.totalAlerts) * 100) : 0;
 
   return (
     <div className="hero-root">
       <div className="hero-head hero-out">
+        <p className="s-label hero-fade mb-2">
+          Overnight CVE Security &amp; Proof Engine · Built with Sonar Tirion × Future AGI Omega
+        </p>
         <h1 className="hero-title">
           <span className="mask">
             <span className="l1 hero-reveal">Sleep on it.</span>
@@ -32,18 +36,37 @@ function HeroLayer() {
             <span className="l2 hero-reveal">Patches are claims —</span>
           </span>
           <span className="mask">
-            <span className="l3 hero-reveal text-[#38bdf8]">we prove them.</span>
+            <span className="l3 hero-reveal text-[#38bdf8]">Tirion × Omega prove them.</span>
           </span>
         </h1>
       </div>
 
       <div className="hero-side hero-out">
         <p className="hero-lede hero-fade">
-          Impossible without <b>Sonar Tirion</b> &amp; <b>Future AGI Omega</b>: Omega orchestrates
-          crash-proof shifts while Tirion patches isolated git worktrees under{' '}
-          <span className="s-code">SonarQube</span> Quality Gate locks and{' '}
-          <span className="s-code">VEX 1.6</span>.
+          Unattended SRE watch powered by <b>Future AGI Omega</b> &amp; <b>Sonar Tirion</b>:
+          silencing unreachable CVEs with <span className="s-code">VEX 1.6</span>, patching in git
+          worktrees, and blocking unverified upgrades behind <span className="s-code">SonarQube</span>.
         </p>
+
+        <div className="s-glass hero-product-strip hero-fade">
+          <div className="hero-strip-row">
+            <span className="hero-strip-k">01 OSV + AST</span>
+            <span className="hero-strip-v text-[#34f5a5]">
+              {m.unreachableSilenced}/{m.totalAlerts} VEX silenced ({vexPct}%)
+            </span>
+          </div>
+          <div className="hero-strip-row">
+            <span className="hero-strip-k">02 TIRION CLI</span>
+            <span className="hero-strip-v text-[#7dd3fc]">{m.sampleGreenPrLabel}</span>
+          </div>
+          <div className="hero-strip-row">
+            <span className="hero-strip-k">03 GATEKEEPER</span>
+            <span className="hero-strip-v text-[#fda4af]">
+              {m.quarantinedCount} honest halt · {m.sampleQuarantineLabel}
+            </span>
+          </div>
+        </div>
+
         <div className="flex flex-wrap gap-2.5 hero-fade">
           <Link href="/command" className="s-btn">
             <span>Enter Console</span>
@@ -66,26 +89,27 @@ function HeroLayer() {
         </span>
         <p>
           Remove <b>Tirion</b>, <b>SonarQube</b>, or <b>Omega</b> and every Draft PR fails closed —
-          zero self-grading, <b>{m.draftPrsReady} PRs verified</b> by dawn.
+          zero self-grading, <b>{m.draftPrsReady} PRs verified</b> +{' '}
+          <b>{m.quarantinedCount} honest quarantine</b>.
         </p>
       </div>
 
       <div className="hero-cards hero-out">
-        <Link className="s-glass hero-card hero-fade" href="/proofs">
-          <span className="hero-card-k">SonarQube + Tirion Gate</span>
+        <Link className="s-glass hero-card hero-fade" href="/handover">
+          <span className="hero-card-k">07:00 Morning Handover</span>
           <ArrowIcon />
           <span className="hero-tiles">
-            <HeroTile tone="cyan">OPR</HeroTile>
-            <HeroTile tone="emerald">VEX</HeroTile>
-            <HeroTile tone="emerald">GATE</HeroTile>
+            <HeroTile tone="emerald">{`${m.draftPrsReady} PRs`}</HeroTile>
+            <HeroTile tone="cyan">VEX</HeroTile>
+            <HeroTile tone="rose">{`${m.quarantinedCount} HALT`}</HeroTile>
           </span>
           <span className="hero-card-big">
-            {m.sonarConditionsOk} of 6 Sonar checks OK, {m.receiptCount} OPR proofs
+            {m.draftPrsReady} verified Draft PRs, {m.quarantinedCount} quarantine, {m.unreachableSilenced} silenced
           </span>
         </Link>
 
-        <Link className="s-glass hero-card hero-fade" href="/resilience">
-          <span className="hero-card-k">Future AGI Omega Shift</span>
+        <Link className="s-glass hero-card hero-fade" href="/proofs">
+          <span className="hero-card-k">Sonar + Omega Proof Kernel</span>
           <ArrowIcon />
           <span className="hero-tiles">
             <HeroTile tone="ink">{m.unattendedSpanLabel}</HeroTile>
@@ -94,7 +118,7 @@ function HeroLayer() {
             <HeroTile tone="rose">-9</HeroTile>
           </span>
           <span className="hero-card-big">
-            {m.totalEvents} live events, {m.mlRecordsCount.toLocaleString()} CVEs scored
+            {m.sonarConditionsOk} of 6 Sonar OK · {m.receiptCount} OPR · {m.totalEvents} events
           </span>
         </Link>
       </div>
