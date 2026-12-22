@@ -26,8 +26,10 @@ export interface NightStatsReport {
   sumsVerification: {
     present: boolean;
     valid: boolean;
+    rawValid: boolean;
     verifiedFiles: number;
     mismatches: string[];
+    rawMismatches: string[];
     missing: string[];
   };
 }
@@ -127,7 +129,15 @@ export function verifyRunsSha256Sums(runsDirInput: string): NightStatsReport['su
   const runsDir = resolve(runsDirInput);
   const sumsPath = join(runsDir, SHASUMS_FILENAME);
   if (!existsSync(sumsPath)) {
-    return { present: false, valid: false, verifiedFiles: 0, mismatches: [], missing: [] };
+    return {
+      present: false,
+      valid: false,
+      rawValid: false,
+      verifiedFiles: 0,
+      mismatches: [],
+      rawMismatches: [],
+      missing: [],
+    };
   }
 
   const rawLines = readFileSync(sumsPath, 'utf8')
@@ -136,6 +146,7 @@ export function verifyRunsSha256Sums(runsDirInput: string): NightStatsReport['su
     .filter(Boolean);
 
   const mismatches: string[] = [];
+  const rawMismatches: string[] = [];
   const missing: string[] = [];
   let verifiedFiles = 0;
 
@@ -152,6 +163,10 @@ export function verifyRunsSha256Sums(runsDirInput: string): NightStatsReport['su
       missing.push(relPath);
       continue;
     }
+    const rawDigest = sha256Hex(readFileSync(absPath));
+    if (rawDigest !== expectedHash) {
+      rawMismatches.push(relPath);
+    }
     const actualHash = hashSealedFile(absPath);
     if (actualHash !== expectedHash) {
       mismatches.push(relPath);
@@ -163,8 +178,10 @@ export function verifyRunsSha256Sums(runsDirInput: string): NightStatsReport['su
   return {
     present: true,
     valid: mismatches.length === 0 && missing.length === 0 && verifiedFiles > 0,
+    rawValid: rawMismatches.length === 0 && missing.length === 0 && verifiedFiles > 0,
     verifiedFiles,
     mismatches,
+    rawMismatches,
     missing,
   };
 }

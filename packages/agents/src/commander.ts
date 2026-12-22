@@ -322,7 +322,18 @@ export class ShiftCommander {
   async processReachableJob(
     job: CveJobRow,
     repoDir: string,
-  ): Promise<{ patched: boolean; worktreePath: string; porTestRelPath: string }> {
+    options?: { requireCompletedTirion?: boolean },
+  ): Promise<{
+    patched: boolean;
+    worktreePath: string;
+    porTestRelPath: string;
+    tirionSessionId: string;
+    tirionCompleted: boolean;
+    tirionProvider: string | null;
+    tirionModel: string | null;
+    baseCommitSha?: string;
+    diffHash?: string;
+  }> {
     const astReport = tracePackageReachability(repoDir, job.package, true);
     let worktreePath = job.worktree_path;
     let branchName = job.branch_name;
@@ -339,7 +350,15 @@ export class ShiftCommander {
 
     const updatedJob = this.db.getJob(job.job_id) ?? job;
     if (this.fsm.isStageCompleted(updatedJob, 'STAGE_3_TIRION_PATCHED')) {
-      return { patched: true, worktreePath, porTestRelPath };
+      return {
+        patched: true,
+        worktreePath,
+        porTestRelPath,
+        tirionSessionId: updatedJob.tirion_session_id ?? `resumed-${updatedJob.job_id}`,
+        tirionCompleted: true,
+        tirionProvider: null,
+        tirionModel: null,
+      };
     }
 
     const delivery = await this.mailbox.enqueueRepairOrder({
@@ -363,11 +382,22 @@ export class ShiftCommander {
       supervisorId: this.supervisorId,
       supervisor: this.supervisor,
       resumeSessionId: updatedJob.tirion_session_id,
+      requireCompletedTirion: options?.requireCompletedTirion,
     });
 
     if (surgeon.succeeded) {
       await this.mailbox.acknowledgeRepair(delivery.id, 'tirion-surgeon', surgeon.reason);
-      return { patched: true, worktreePath, porTestRelPath };
+      return {
+        patched: true,
+        worktreePath,
+        porTestRelPath,
+        tirionSessionId: surgeon.tirionSessionId,
+        tirionCompleted: surgeon.tirionCompleted,
+        tirionProvider: surgeon.tirionProvider,
+        tirionModel: surgeon.tirionModel,
+        baseCommitSha: surgeon.baseCommitSha,
+        diffHash: surgeon.diffHash,
+      };
     }
 
     const curiositySignal = this.curiosity.recordFailure(job.job_id, surgeon.reason);
@@ -400,7 +430,17 @@ export class ShiftCommander {
       actor: 'TirionSurgeon',
     });
 
-    return { patched: false, worktreePath, porTestRelPath };
+    return {
+      patched: false,
+      worktreePath,
+      porTestRelPath,
+      tirionSessionId: surgeon.tirionSessionId,
+      tirionCompleted: surgeon.tirionCompleted,
+      tirionProvider: surgeon.tirionProvider,
+      tirionModel: surgeon.tirionModel,
+      baseCommitSha: surgeon.baseCommitSha,
+      diffHash: surgeon.diffHash,
+    };
   }
 }
 

@@ -161,6 +161,14 @@ async function main(): Promise<void> {
         reproHash: refreshed.repro_hash ?? '',
         surgeonLineage: 'gemini-tirion-surgeon',
         gatekeeperLineage: 'groq-independent-gatekeeper',
+        surgeonMeta: {
+          tirionSessionId: surge.tirionSessionId,
+          tirionCompleted: surge.tirionCompleted,
+          tirionProvider: surge.tirionProvider,
+          tirionModel: surge.tirionModel,
+          baseCommitSha: surge.baseCommitSha,
+          diffHash: surge.diffHash,
+        },
       });
 
       if (!audit.passed) {

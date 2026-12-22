@@ -39,6 +39,15 @@ describe('NightProof Proof Kernel & Hash-Chained Ledger', () => {
         porExitCode: 0,
         repoTestsExitCode: 0,
         sonarGateStatus: 'OK' as const,
+        sonarProjectKey: 'devprashant19_express-typescript-starter',
+        sonarAnalysisId: 'AX_analysis_01',
+        sonarCommitSha: 'abc1234567890',
+        worktreeHeadSha: 'abc1234567890',
+        diffHash: 'sha256-diff-test',
+        tirionSessionId: 'sess_real_01',
+        tirionCompleted: true,
+        tirionProvider: 'google',
+        tirionModel: 'gemini-2.5-flash',
         independentReviewVerdict: 'APPROVE' as const,
         changedFiles: ['package.json', 'package-lock.json'],
         reason: 'All checks passed',
@@ -54,6 +63,45 @@ describe('NightProof Proof Kernel & Hash-Chained Ledger', () => {
           audit,
           surgeonId: 'tirion-surgeon',
           gatekeeperId: 'tirion-surgeon',
+        }),
+      ).toThrow(SelfGradingRejectedError);
+
+      expect(() =>
+        issueAndRecordProofReceipts({
+          db,
+          ledgerPath,
+          jobId: 'job-1',
+          repo: 'devprashant19/demo',
+          cveId: 'CVE-2024-0001',
+          audit: { ...audit, sonarGateStatus: 'NONE' },
+          surgeonId: 'tirion-surgeon',
+          gatekeeperId: 'gatekeeper-verifier-groq',
+        }),
+      ).toThrow(SelfGradingRejectedError);
+
+      expect(() =>
+        issueAndRecordProofReceipts({
+          db,
+          ledgerPath,
+          jobId: 'job-1',
+          repo: 'devprashant19/demo',
+          cveId: 'CVE-2024-0001',
+          audit: { ...audit, independentReviewVerdict: 'UNRESOLVED' },
+          surgeonId: 'tirion-surgeon',
+          gatekeeperId: 'gatekeeper-verifier-groq',
+        }),
+      ).toThrow(SelfGradingRejectedError);
+
+      expect(() =>
+        issueAndRecordProofReceipts({
+          db,
+          ledgerPath,
+          jobId: 'job-1',
+          repo: 'devprashant19/demo',
+          cveId: 'CVE-2024-0001',
+          audit: { ...audit, tirionCompleted: false },
+          surgeonId: 'tirion-surgeon',
+          gatekeeperId: 'gatekeeper-verifier-groq',
         }),
       ).toThrow(SelfGradingRejectedError);
 

@@ -176,6 +176,9 @@ describe('ReproArchitect & TirionSurgeon Pipeline', () => {
       expect(surgeonResult.succeeded).toBe(true);
       expect(surgeonResult.porGreenExitCode).toBe(0);
       expect(surgeonResult.tirionSessionId).toBe('tirion-resume-001');
+      expect(surgeonResult.baseCommitSha).toMatch(/^[0-9a-f]{7,40}$/);
+      expect(surgeonResult.diffHash).toMatch(/^[0-9a-f]{64}$/);
+      expect(surgeonResult.verificationOutcome).toBe('PASSED');
       expect(surgeonResult.vortexPhases.map((p) => p.phase)).toEqual(['guide', 'verify']);
 
       const upgradedPkg = JSON.parse(readFileSync(join(repro.worktreePath, 'package.json'), 'utf8')) as {
@@ -193,6 +196,25 @@ describe('ReproArchitect & TirionSurgeon Pipeline', () => {
       expect(finalJob.stage).toBe('STAGE_3_TIRION_PATCHED');
       expect(finalJob.tirion_session_id).toBe('tirion-resume-001');
       expect(db.listVortexAudits(initialJob.job_id).length).toBeGreaterThanOrEqual(2);
+
+      // Fail-closed: strict production requireCompletedTirion blocks when headless Tirion did not complete
+      const strictMissing = await runTirionSurgeon({
+        db,
+        fsm,
+        spendLedger,
+        router: mockRouter,
+        job: stage2Job,
+        worktreePath: repro.worktreePath,
+        porTestRelPath: repro.porTestRelPath,
+        reproHash: repro.reproHash,
+        sessionStorePath: join(stateDir, 'subagents.json'),
+        supervisorId: 'sup-test',
+        requireCompletedTirion: true,
+      });
+      expect(strictMissing.succeeded).toBe(false);
+      expect(strictMissing.tirionCompleted).toBe(false);
+      expect(strictMissing.verificationOutcome).toBe('FAILED');
+      expect(strictMissing.reason).toContain('completed headless Tirion session required');
     } finally {
       db.close();
     }

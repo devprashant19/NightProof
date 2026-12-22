@@ -64,13 +64,26 @@ export function issueAndRecordProofReceipts(params: {
     );
   }
 
+  if (params.audit.tirionCompleted === false) {
+    throw new SelfGradingRejectedError('Completed headless Tirion session required before issuing proof receipt');
+  }
+
   const execOmega = createOmegaEvidenceProofReceipt({
     surface: 'nightproof-execution-gate',
     subject: {
       kind: 'cve-job',
       id: params.jobId,
       ref: params.cveId,
-      metadata: { repo: params.repo, issuer: params.gatekeeperId },
+      metadata: {
+        repo: params.repo,
+        issuer: params.gatekeeperId,
+        worktreeHeadSha: params.audit.worktreeHeadSha ?? null,
+        diffHash: params.audit.diffHash ?? null,
+        tirionSessionId: params.audit.tirionSessionId ?? null,
+        tirionCompleted: params.audit.tirionCompleted ?? null,
+        tirionProvider: params.audit.tirionProvider ?? null,
+        tirionModel: params.audit.tirionModel ?? null,
+      },
     },
     checks: [
       {
@@ -97,13 +110,26 @@ export function issueAndRecordProofReceipts(params: {
       kind: 'cve-job',
       id: params.jobId,
       ref: params.cveId,
-      metadata: { repo: params.repo, issuer: params.gatekeeperId },
+      metadata: {
+        repo: params.repo,
+        issuer: params.gatekeeperId,
+        sonarProjectKey: params.audit.sonarProjectKey ?? null,
+        sonarAnalysisId: params.audit.sonarAnalysisId ?? null,
+        sonarCommitSha: params.audit.sonarCommitSha ?? null,
+        worktreeHeadSha: params.audit.worktreeHeadSha ?? null,
+        diffHash: params.audit.diffHash ?? null,
+        tirionSessionId: params.audit.tirionSessionId ?? null,
+        tirionProvider: params.audit.tirionProvider ?? null,
+        tirionModel: params.audit.tirionModel ?? null,
+      },
     },
     checks: [
       {
         id: 'sonarqube-quality-gate',
-        status: params.audit.sonarGateStatus === 'ERROR' ? 'failed' : 'passed',
-        assertions: [`SonarQube Cloud quality gate status=${params.audit.sonarGateStatus}`],
+        status: params.audit.sonarGateStatus === 'OK' ? 'passed' : 'failed',
+        assertions: [
+          `SonarQube Cloud quality gate status=${params.audit.sonarGateStatus} project=${params.audit.sonarProjectKey ?? 'unbound'} analysis=${params.audit.sonarAnalysisId ?? 'none'} commit=${params.audit.sonarCommitSha ?? params.audit.worktreeHeadSha ?? 'none'}`,
+        ],
       },
       {
         id: 'independent-lineage-review',
