@@ -16,7 +16,7 @@ import { ReceiptInspector } from './ReceiptInspector.js';
 import { SponsorSymbiosisBar } from './SponsorSymbiosisBar.js';
 import { SurgeryView, type SurgeryPayload } from './SurgeryView.js';
 import { VexInspectorDrawer } from './VexInspectorDrawer.js';
-import nextConfig, { resolveApiProxyOrigin } from '../../next.config.js';
+import { buildApiProxyRewrites, resolveApiProxyOrigin } from '../lib/api.js';
 import ProofsPage from '../app/proofs/page.js';
 import ApprovalsPage from '../app/approvals/page.js';
 import GovernancePage from '../app/governance/page.js';
@@ -178,7 +178,7 @@ describe('NightProof Extracted Page Views & Interactive Controls', () => {
       }),
     ).toBe('https://proxy.example.com');
 
-    const rules = await nextConfig.rewrites?.();
+    const rules = buildApiProxyRewrites({});
     expect(rules).toEqual([
       { source: '/api/:path*', destination: 'https://34.67.249.73.sslip.io/api/:path*' },
       { source: '/metrics', destination: 'https://34.67.249.73.sslip.io/metrics' },

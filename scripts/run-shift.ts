@@ -79,11 +79,7 @@ async function main(): Promise<void> {
         maxJobsPerRepo: 20,
       });
       const rawVexPath = typeof scanRes.vexPath === 'string' ? scanRes.vexPath : '';
-      targetSummaries.push({
-        repo: target.slug,
-        ...scanRes,
-        vexPath: toRepoRelativePosix(rootDir, rawVexPath),
-      });
+      targetSummaries.push({ repo: target.slug, ...scanRes, vexPath: toRepoRelativePosix(rootDir, rawVexPath) });
     }
 
     const allJobs = commander.db.listJobs(shiftId);
