@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "checkedAt": "2026-12-21T21:04:56.233Z",
+  "checkedAt": "2026-12-22T12:47:52.469Z",
   "ledger": {
     "valid": true,
     "totalEntries": 12,
@@ -9,7 +9,10 @@
   },
   "sonarGate": {
     "status": "OK",
-    "details": "SonarCloud gate=OK conditions=6"
+    "details": "SonarCloud gate=OK project=devprashant19_NightProof conditions=6 analysis=264b714e-3086-4983-adb5-23fe9a02ca72",
+    "projectKey": "devprashant19_NightProof",
+    "analysisId": "264b714e-3086-4983-adb5-23fe9a02ca72",
+    "commitSha": "0eade4e2e5a957b7fad22a8ddb592a0fd3b7575b"
   },
   "shift": {
     "shift_id": "shift-2026-12-21",

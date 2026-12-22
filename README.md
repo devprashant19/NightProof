@@ -1,13 +1,13 @@
 # NightProof
 
-> **Patches are claims. NightProof proves them.**
+> **NightProof spends the night proving which vulnerabilities matter, fixing the ones it can, and leaving developers verified pull requests and an honest report by morning.**
 
 *Built with **Sonar Tirion** + **SonarQube Cloud** · Run on **Future AGI Omega***
 
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=devprashant19_NightProof&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=devprashant19_NightProof)
 [![Coverage](https://img.shields.io/badge/Sonar_coverage-90.0%25_overall_/_91.2%25_new-16a34a)](https://sonarcloud.io/summary/new_code?id=devprashant19_NightProof)
 [![ONNX Corpus](https://img.shields.io/badge/ONNX_holdout_AUC-0.9699-0ea5e9)](#what-is-verified-and-what-is-not)
-[![Unattended Shift](https://img.shields.io/badge/unattended_log-1026_events_/_8.22h_sealed-16a34a)](runs/night-shift-2026-12-20.jsonl)
+[![Unattended Shift](https://img.shields.io/badge/unattended_log-1026_events_/_6h22m_seq-16a34a)](runs/night-shift-2026-12-20.jsonl)
 [![License: MIT](https://img.shields.io/badge/license-MIT-64748b)](LICENSE)
 
 - **Live console (Vercel + GCP VM live telemetry):** [night-proof.vercel.app](https://night-proof.vercel.app)
@@ -24,7 +24,7 @@
 > - **The problem:** Automated dependency bots open 80 pull requests at 2:00 AM without checking whether your application ever imports the vulnerable symbol. Blind LLM autofixers either burn overnight tokens chasing unreachable packages or rewrite failing assertions to report a false green build.
 > - **What NightProof does:** **Omega** schedules unattended vulnerability shifts with SQLite WAL persistence, **`ts-morph` + ONNX** silence unreachable CVEs using signed CycloneDX VEX 1.6 documents, **Sonar Tirion** patches reachable flaws inside shallow `git worktree` sandboxes under immutable SHA-256 test locks + 12 adversarial cheat guards, and **SonarQube Cloud** gates every `opr-*` Proof Receipt before human morning sign-off.
 > - **What it is not:** A self-merging dependency bot. Zero patches push directly to `main`; every verified branch stops at an Omega Recipe 35 Wait Node.
-> - **Proof:** Over continuous unattended GCP VM runs (`1,026` committed JSONL events across `night-shift-2026-12-17.jsonl` + uninterrupted `8.22h` `night-shift-2026-12-20.jsonl` + `night-shift-2026-12-21.jsonl`, sealed by `runs/SHA256SUMS` with Future AGI OTLP `fiExport=200`), `41` of `60` real OSV.dev advisories across `3` live repositories were proved unreachable (`68.3%` noise silenced), `3` coalesced `npm --package-lock-only` worktree patches passed all gates with `12` hash-chained receipts and live GitHub Draft PRs (`1` breaking `fastify@4->5` major upgrade caught by `tsc --noEmit` `TS2769` and honestly quarantined in Hall of Shame), ONNX triage scored `0.969918` ROC-AUC on `155,411` held-out 2025-2026 CVEs, and SonarCloud passed `6/6` conditions (`90.0%` overall / `91.2%` new-code coverage, `0` issues).
+> - **Proof:** Across GCP VM runs (`1,026` committed JSONL events across Dec 17, Dec 20 `8h 13m` span including an uninterrupted `6h 22m` final sequence of `20` cycles, and Dec 21, sealed in `runs/SHA256SUMS` with LF line-endings via `.gitattributes`), `41` of `60` real OSV.dev advisories across `3` forked TypeScript repositories were classified unreachable (`68.3%` noise silenced), `3` coalesced `npm --package-lock-only` worktree patches passed all gates with `12` hash-chained receipts and live GitHub Draft PRs (`1` breaking `fastify@4->5` major upgrade caught by `tsc --noEmit` `TS2769` and honestly quarantined in Hall of Shame), ONNX triage scored `0.969918` ROC-AUC on `155,411` held-out 2025-2026 CVEs, and SonarCloud passed `6/6` conditions (`90.0%` overall / `91.2%` new-code coverage, `0` issues).
 
 **If you have 60 seconds:**
 
@@ -39,8 +39,8 @@
 | :--- | :--- | :--- |
 | **41 of 60** real CVE alerts silenced (`68.3%`) via VEX 1.6 | Static `ts-morph` call-graph tracing across 3 live repos plus `strictAbstention` for `eval()` / dynamic imports | [Reachability Explorer](https://night-proof.vercel.app/reachability) or [`runs/vex/`](runs/vex/devprashant19_fastify-typescript-shift-2026-12-21.cdx.json) |
 | **3 coalesced Draft PRs** + **1 honest `fastify@5` quarantine** | Distinct-lineage `GatekeeperVerifier` validates `npm` tarballs & `tsc --noEmit` (`TS2769` halted) + `12` `opr-*` proofs | [`/handover`](https://night-proof.vercel.app/handover) & [`/proofs`](https://night-proof.vercel.app/proofs) |
-| **0 repeated Stage 1 scans** across `kill -9` termination | SQLite WAL (`PRAGMA synchronous=FULL`) + POSIX atomic snapshots + exact `tirion --resume` session IDs | [`/resilience`](https://night-proof.vercel.app/resilience) or `npm run test:pull-the-plug` |
-| **1,026 sealed events** (**8.22h** continuous Dec 20 VM log) | `nightproof-worker.service` on Ubuntu Linux executing continuous 20-min cycles (`SHA256SUMS`, `fiExport=200`) | [`runs/night-shift-2026-12-20.jsonl`](runs/night-shift-2026-12-20.jsonl) · [`docs/omega-map.md`](docs/omega-map.md) |
+| **0 repeated Stage 1 scans** across `kill -9` termination | Real bare-remote worktree crash drill (`pull-the-plug-drill.mjs`) resumes Stage 2->5A into 1 PR + receipt + 0 leaks | [`/resilience`](https://night-proof.vercel.app/resilience) or `npm run test:pull-the-plug` |
+| **1,026 sealed events** (**6h 22m** continuous cycles 1-20 sequence) | `nightproof-worker.service` spanning `8h 13m` on Dec 20 (`maxGap 26m 35s`; `13` `fiExport=200`, `7` `fiExport=offline`, `5` omitted) | [`runs/night-shift-2026-12-20.jsonl`](runs/night-shift-2026-12-20.jsonl) · [`docs/omega-map.md`](docs/omega-map.md) |
 | **ONNX `0.969918` ROC-AUC** + **5-Repo & 3-Arm Ablation** | LightGBM + Isotonic calibration on `387,557` CVEs; `Arm-C` (`68.3%` VEX cut, `11/11` cheats blocked) + [`results/bench-repos.csv`](results/bench-repos.csv) | [`/ml`](https://night-proof.vercel.app/ml) · [`results/bench-ablation.csv`](results/bench-ablation.csv) |
 | **6 of 6** SonarCloud new-code conditions **OK** (`90.0%` overall / `91.2%` new-code coverage) | Unmodified Quality Gate enforced on CI across Node 22 & 24 LTS (`0` issues, `S4036`, `S9383` clean) | [SonarCloud Project](https://sonarcloud.io/summary/new_code?id=devprashant19_NightProof) · [`docs/EVIDENCE.md`](docs/EVIDENCE.md) |
 
@@ -56,7 +56,7 @@ Built for the **WeMakeDevs Night Shift Hackathon** (sponsored by **Sonar** and *
 | **Future AGI Omega (25 pts)** | Uses `@future-agi/omega-core`, `@future-agi/omega-sdk`, and `@future-agi/omega-memory`: `defineHarness`, `SubagentSupervisor`, Mailbox leases, `runVerifiedTaskTree`, `RuntimeToolForge`, `createMemoryWriteGate()`, `DreamingEngine`, and OTLP (`fiExport=200`). | [`/telemetry`](https://night-proof.vercel.app/telemetry), [`docs/omega-map.md`](docs/omega-map.md), `omega.agent.json` |
 | **Both Tools Together (20 pts — Tie-Break)** | Omega dispatches headless Tirion in isolated worktrees as a formal worker, feeds SonarQube & CI failures back via `--resume`, and blocks promotion unless an independent-lineage gate passes SonarCloud's live Quality Gate. | `packages/proof-kernel/src/gatekeeper.ts`, [`/surgery`](https://night-proof.vercel.app/surgery) |
 | **Would a real team leave it running? (20 pts)** | Strictly zero auto-merges; deterministic VEX silence proof before tokens spend; hard dollar cap (`$0.0066` spent vs `$8.00` ceiling); `SIGKILL` survival; red-team prompt-injection defense; honest quarantine. | `TESTING.md`, `docs/security.md`, [`/approvals`](https://night-proof.vercel.app/approvals) |
-| **Unattended Log + Pull-the-Plug + Handover Bonus** | Sealed `runs/` logs (`1,026` events, `8.22h` uninterrupted Dec 20 VM log, `npm run night:verify`), seeded `judge-kill.sh`, 07:00 AM funnel, 45s Gemini TTS briefing, 4-panel SVG comic, and 1-click Wait Node sign-off. | `runs/SHA256SUMS`, `npm run test:pull-the-plug`, [`/handover`](https://night-proof.vercel.app/handover) |
+| **Unattended Log + Pull-the-Plug + Handover Bonus** | Sealed `runs/` logs (`1,026` events, `8h 13m` Dec 20 span w/ `6h 22m` uninterrupted sequence, `npm run night:verify`), seeded `judge-kill.sh`, 07:00 AM funnel, 45s Gemini TTS briefing, 4-panel SVG comic, and 1-click Wait Node sign-off. | `runs/SHA256SUMS`, `npm run test:pull-the-plug`, [`/handover`](https://night-proof.vercel.app/handover) |
 
 ---
 
@@ -98,14 +98,14 @@ npm run judge:verify
 npm run verify:ledger
 ```
 
-Measured output from `npm run judge:verify` and `npm run verify:ledger` on this repository:
+`npm run judge:verify` evaluates four explicit states (`PASS`, `DEGRADED`, `FAIL`, `UNVERIFIED`), verifying installed binaries, active trusted hooks (`tirion hooks list`), LF + raw byte `SHA256SUMS`, and ledger receipts without silently green-washing missing components:
 
 ```json
 {
-  "verdict": "PASS",
+  "verdict": "PASS | DEGRADED | FAIL | UNVERIFIED",
   "checks": {
     "tirionSkills": { "exitCode": 0, "output": "4 ok, 0 warned, 0 errored, 4 total" },
-    "tirionHooks": { "exitCode": 0, "output": "+ ok hooks handlers=3" },
+    "tirionHooks": { "exitCode": 0, "output": "warnings=0, failures=0, untrustedCount=0" },
     "proofLedger": { "valid": true, "totalEntries": 12, "reason": "Verified 12 hash-chained Omega Proof Receipts" }
   }
 }
@@ -168,30 +168,31 @@ flowchart TD
 
 ## What is verified, and what is not
 
-**Verified by running on the current repository and live GCP VM (`ee8301f`):**
+**Verified on the current repository and live GCP VM:**
 
 | Check | Measured Outcome | Command or Link |
 | :--- | :--- | :--- |
 | TypeScript strict compilation | Passed across all 7 packages (`exit 0`) | `npm run typecheck` |
-| Automated unit & view suite | `54` test files passed, `92` tests passed (`94.48%` V8 statement coverage) | `npm test` |
-| Production Next.js build | 16/16 routes built with bundled `@fontsource/*` fonts | `npm run build` |
-| GitHub Actions CI (`main`) | Build, run-logs, native `omega validate`, V8 coverage, and SonarCloud scan | [`sonar.yml`](.github/workflows/sonar.yml) |
-| SonarCloud Quality Gate (Public) | `OK` (Reliability `1`, Security `1`, Coverage `90.0%` overall / `91.6%` new-code, Duplication `0.0%`, `0` open issues) | [SonarCloud Project](https://sonarcloud.io/summary/new_code?id=devprashant19_NightProof) |
-| Unattended overnight runs (sealed) | `993` JSONL events (`8.22h` continuous Dec 20 daemon + `3.70h` Dec 21 live `fiExport=200`, `SHA256SUMS` valid) | [`runs/night-shift-2026-12-20.jsonl`](runs/night-shift-2026-12-20.jsonl) · `npm run night:verify` |
-| `SIGKILL` recovery & chaos soak | `0` repeated Stage 1 scans; `20`-kill chaos matrix (`0` repeated, `0` lost) vs `--without-reconcile` (`4` duplicates) | [`JUDGES.md`](JUDGES.md), [`results/chaos.csv`](results/chaos.csv) |
-| Adversarial cheat-patch guards | `12/12` fixtures enforced inside `GatekeeperVerifier` (`it.skip`, `expect(true).toBe(true)`, assertion delete, config/sonar edits) | `npm run test:cheat-guards` |
-| 3-Arm Empirical Ablation | `Arm-C` (`41.7%` VEX silence, `11/11` cheats blocked, `0` SIGKILL dupes, `$0.0048`) vs `Arm-A/B` | `npm run bench:real` · [`results/bench-ablation.csv`](results/bench-ablation.csv) |
-| Future AGI OTLP cloud tracing | `FutureAgiTraceExporter` (`X-Api-Key` + `X-Secret-Key`) exported live spans with HTTP `200` | `packages/core/src/otel.ts` |
-| Ledger & side-effect verification | Verified `12` hash-chained `opr-*` entries + `SIGKILL` idempotent PR replay | `npm run verify:ledger` |
-| Run log & OTel audit | Verified `993` committed JSONL events with zero `OMEGA_WORKFLOW_TOOL_JOURNAL_ABSENT` errors & `0` disordered timestamps | `npm run check:run-logs` · `npm run night:verify` |
-| Live GitHub Draft PRs | Published `7` live Draft PRs across all `3` existing target repos via `SideEffectGateway` | [`express-typescript-starter#1`](https://github.com/devprashant19/express-typescript-starter/pull/1), [`#2`](https://github.com/devprashant19/express-typescript-starter/pull/2), [`#3`](https://github.com/devprashant19/express-typescript-starter/pull/3), [`#4`](https://github.com/devprashant19/express-typescript-starter/pull/4), [`fastify-typescript#1`](https://github.com/devprashant19/fastify-typescript/pull/1), [`lyricstify#1`](https://github.com/devprashant19/lyricstify/pull/1), [`#2`](https://github.com/devprashant19/lyricstify/pull/2) |
+| Automated unit & view suite | Vitest suite (`58`+ files, `>90%` SonarCloud coverage) including labeled 7-case ground-truth AST reachability validation | `npm test` |
+| Production Next.js build | 16/16 routes built with bundled `@fontsource/*` fonts + `/api/*` proxy rewrites | `npm run build` |
+| GitHub Actions CI (`main`) | Build, run-logs, native `omega validate`, V8 coverage, and SonarCloud scan across Node 22 & 24 | [`sonar.yml`](.github/workflows/sonar.yml) |
+| SonarCloud Quality Gate (Public) | `OK` (`6/6` conditions, `90.0%` overall / `91.2%` new-code coverage, `0.5%` duplication, `0` bugs/vulnerabilities/smells) | [SonarCloud Project](https://sonarcloud.io/summary/new_code?id=devprashant19_NightProof) |
+| Unattended overnight runs (sealed) | `1,026` JSONL events (`8h 13m` Dec 20 total / `6h 22m` uninterrupted sequence; LF-normalized `SHA256SUMS` portable via `.gitattributes`) | [`runs/night-shift-2026-12-20.jsonl`](runs/night-shift-2026-12-20.jsonl) · `npm run night:verify` |
+| `SIGKILL` recovery & chaos soak | End-to-end bare-remote drill crashes mid-Stage-3 and resumes into 1 PR branch + 2 receipts + 0 repeated Stage 1 scans | `npm run test:pull-the-plug` · [`results/chaos.csv`](results/chaos.csv) |
+| Adversarial cheat-patch guards | `12/12` fixtures enforced inside fail-closed `GatekeeperVerifier` (strict `sonarGate === 'OK'`, explicit `VERDICT: APPROVE`, completed Tirion session) | `npm run test:cheat-guards` |
+| 3-Arm Empirical & 5-Repo Ablation | `Arm-C` (`68.3%` VEX silence, `11/11` cheats blocked, `0` SIGKILL dupes, `$0.0066`) + [`results/bench-repos.csv`](results/bench-repos.csv) | `npm run bench:real` · [`results/bench-ablation.csv`](results/bench-ablation.csv) |
+| Future AGI OTLP cloud tracing | Live `fiExport=200` confirmed on VM cycles; Dec 20 run transparently records `13` `fiExport=200`, `7` `fiExport=offline`, `5` omitted | `packages/core/src/otel.ts` |
+| Ledger verification | Verified `12` hash-chained `opr-*` entries binding Sonar analysis IDs, commit SHAs, diff hashes, and Tirion session IDs | `npm run verify:ledger` |
+| Live GitHub Draft PRs & Quarantine | **3 open coalesced Draft PRs** (`express#5` class-validator, `express#6` body-parser, `lyricstify#3` axios) + **1 honest `fastify` quarantine** (`TS2769`) | [`express-typescript-starter#5`](https://github.com/devprashant19/express-typescript-starter/pull/5), [`#6`](https://github.com/devprashant19/express-typescript-starter/pull/6), [`lyricstify#3`](https://github.com/devprashant19/lyricstify/pull/3) |
 | 8-Layer security & soak suite | Unit, integration, Omega specs, Tirion, red-team, multi-node passed | `npm run test:redteam` & `npm run test:multinode` |
 
-**What is not verified, and what would verify it:**
+**What is not verified, and honest engineering limits:**
 
-1. **Final 3-minute submission video & WeMakeDevs feedback form:** Pending recording of the live pull-the-plug walkthrough and submission form completion prior to deadline.
-2. **Linux `bubblewrap` namespaces on Windows hosts & Vortex org flag:** OS namespace sandboxing (`deploy/nightproof-worker.service`) runs on Ubuntu Linux, and `tirion vortex setup` reports Vortex disabled at the `"devprashant19"` organization level; Windows dev workstations enforce `.tirion/hooks.json` + NFKC prompt-injection scanning (`packages/core/src/injection-guard.ts`) while SonarCloud CI enforces the remote gate.
-3. **Removed 404 target (`devprashant19/leetcode-clone-youtube`):** Originally scanned as a 4th test repository (`20` mapped advisories, `2` local worktrees) before `git ls-remote` returned `Repository not found`; pruned from active targets so `6` of `6` waiting approval gates resolve to live GitHub Draft PRs (`100%` clickable). See [`docs/deviations.md`](docs/deviations.md).
+1. **Final <= 3-minute submission video & WeMakeDevs feedback form:** Pending recording of the live pull-the-plug walkthrough and submission form completion prior to deadline.
+2. **External Production Org Diversity & VEX Precision Ceiling:** Target repositories (`express-typescript-starter`, `fastify-typescript`, `lyricstify`) are self-owned TypeScript repositories under `devprashant19` rather than multi-language external orgs; the `41/60` real-target unreachable VEX classifications rely on static `ts-morph` rules verified against our 7-case labeled unit corpus rather than external manual triage across third-party repos.
+3. **Target Repo SonarCloud Binding & Fail-Closed Quarantine:** `devprashant19_NightProof` passes SonarCloud live, while separate target repos without an active SonarCloud project (`devprashant19_express-typescript-starter`, etc.) resolve to `NONE` unless configured via `SONAR_TARGET_PROJECTS_JSON`—and `GatekeeperVerifier` now strictly fails closed whenever `sonar.status !== 'OK'`, `tirionCompleted === false`, or reviewer output is `'UNRESOLVED'`.
+4. **Linux `bubblewrap` namespaces on Windows hosts & Hook Trust:** OS namespace sandboxing (`deploy/nightproof-worker.service`) runs on Ubuntu Linux; after cloning or modifying `.tirion/hooks.json`, run `tirion hooks trust` so all 3 hooks remain active.
+5. **Removed 404 target (`devprashant19/leetcode-clone-youtube`):** Pruned from live remote PR targets after `git ls-remote` returned `Repository not found` (retained only in lockfile-only `bench-repos.csv` scan). See [`docs/deviations.md`](docs/deviations.md).
 
 ---
 

@@ -14,6 +14,8 @@ import { extractAssertionLines } from '@nightproof/agents';
 import {
   ProducerLineageConflictError,
   fetchSonarQualityGateStatus,
+  parseIndependentReviewVerdict,
+  resolveTargetSonarProjectKey,
   runIndependentGatekeeper,
 } from './gatekeeper.js';
 
@@ -109,7 +111,7 @@ describe('GatekeeperVerifier', () => {
       const second = await fetchSonarQualityGateStatus('sonar-cache-test-key');
       expect(first.status).toBe('OK');
       expect(second.status).toBe('OK');
-      expect(fetchMock).toHaveBeenCalledTimes(1);
+      expect(fetchMock).toHaveBeenCalledTimes(2);
 
       vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('timeout')));
       const fallback = await fetchSonarQualityGateStatus('sonar-err-key');
@@ -350,6 +352,117 @@ describe('GatekeeperVerifier', () => {
         sonarProjectKey: 'gk-pass-test',
       });
       expect(baselineBypassed.passed).toBe(true);
+
+      // Fail-closed: empty/ambiguous review becomes UNRESOLVED and blocks promotion
+      expect(parseIndependentReviewVerdict('')).toBe('UNRESOLVED');
+      expect(parseIndependentReviewVerdict('Patch looks okay maybe')).toBe('UNRESOLVED');
+      expect(parseIndependentReviewVerdict('Looks clean. VERDICT: APPROVE')).toBe('APPROVE');
+      expect(parseIndependentReviewVerdict('VERDICT: REJECT')).toBe('REJECT');
+
+      completeSpy.mockResolvedValueOnce({
+        text: '',
+        provider: 'groq',
+        model: 'llama-3.3-70b-versatile',
+        promptTokens: 0,
+        completionTokens: 0,
+        usdCost: 0,
+        attempts: 1,
+      });
+      const unresolvedReview = await runIndependentGatekeeper({
+        db,
+        fsm,
+        router,
+        job,
+        worktreePath: worktreeDir,
+        porTestRelPath: porRel,
+        reproHash,
+        surgeonLineage: 'gemini-tirion',
+        gatekeeperLineage: 'groq-gatekeeper',
+        sonarProjectKey: 'gk-pass-test',
+      });
+      expect(unresolvedReview.passed).toBe(false);
+      expect(unresolvedReview.independentReviewVerdict).toBe('UNRESOLVED');
+
+      // Fail-closed: missing/NONE/commit-mismatched SonarCloud gate MUST block promotion
+      expect(resolveTargetSonarProjectKey('devprashant19/lyricstify')).toBe('devprashant19_lyricstify');
+      expect(
+        resolveTargetSonarProjectKey('devprashant19/lyricstify', undefined, {
+          SONAR_TARGET_PROJECTS_JSON: '{"devprashant19/lyricstify":"custom_lyric_key"}',
+        }),
+      ).toBe('custom_lyric_key');
+
+      vi.stubGlobal(
+        'fetch',
+        vi.fn().mockResolvedValue({
+          ok: true,
+          json: async () => ({ projectStatus: { status: 'NONE', conditions: [] } }),
+        }),
+      );
+      const sonarNone = await runIndependentGatekeeper({
+        db,
+        fsm,
+        router,
+        job,
+        worktreePath: worktreeDir,
+        porTestRelPath: porRel,
+        reproHash,
+        surgeonLineage: 'gemini-tirion',
+        gatekeeperLineage: 'groq-gatekeeper',
+        sonarProjectKey: 'gk-none-test',
+      });
+      expect(sonarNone.passed).toBe(false);
+      expect(sonarNone.sonarGateStatus).toBe('NONE');
+
+      // Fail-closed: production requireCompletedTirion blocks mock/incomplete Tirion sessions
+      vi.stubGlobal(
+        'fetch',
+        vi.fn().mockImplementation(async (u: string | URL) => {
+          const urlStr = String(u);
+          if (urlStr.includes('project_analyses/search')) {
+            return {
+              ok: true,
+              json: async () => ({ analyses: [{ key: 'AYxAnalysis123', revision: 'deadbeef1234' }] }),
+            };
+          }
+          return {
+            ok: true,
+            json: async () => ({ projectStatus: { status: 'OK', conditions: [1, 2] } }),
+          };
+        }),
+      );
+      const commitMismatch = await runIndependentGatekeeper({
+        db,
+        fsm,
+        router,
+        job,
+        worktreePath: worktreeDir,
+        porTestRelPath: porRel,
+        reproHash,
+        surgeonLineage: 'gemini-tirion',
+        gatekeeperLineage: 'groq-gatekeeper',
+        sonarProjectKey: 'gk-mismatch-key',
+        requireCommitMatch: true,
+      });
+      expect(commitMismatch.passed).toBe(false);
+      expect(commitMismatch.sonarGateStatus).toBe('NONE');
+      expect(commitMismatch.sonarAnalysisId).toBe('AYxAnalysis123');
+
+      const missingTirion = await runIndependentGatekeeper({
+        db,
+        fsm,
+        router,
+        job,
+        worktreePath: worktreeDir,
+        porTestRelPath: porRel,
+        reproHash,
+        surgeonLineage: 'gemini-tirion',
+        gatekeeperLineage: 'groq-gatekeeper',
+        sonarProjectKey: 'gk-tirion-req',
+        requireCompletedTirion: true,
+        surgeonMeta: { tirionCompleted: false, tirionSessionId: 'fallback-only' },
+      });
+      expect(missingTirion.passed).toBe(false);
+      expect(missingTirion.tirionCompleted).toBe(false);
     } finally {
       vi.unstubAllGlobals();
       vi.restoreAllMocks();

@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import {
   CommandSubagentRunner,
   FileSubagentSessionStore,
+  LocalSandbox,
   SubagentSupervisor,
   createShellSubagentProfile,
   type SubagentSessionRecord,
@@ -12,8 +13,10 @@ import {
 import {
   assertCapability,
   buildSanitizedChildEnv,
+  resolveSafeExecutable,
   resolveSafeNpm,
   scanTextForPromptInjection,
+  sha256Hex,
   type CveJobRow,
   type DurableFsmCheckpointer,
   type NightProofDb,
@@ -32,6 +35,12 @@ export interface VortexAuditSummary {
 export interface SurgeonExecutionResult {
   succeeded: boolean;
   tirionSessionId: string;
+  tirionCompleted: boolean;
+  tirionProvider: string | null;
+  tirionModel: string | null;
+  baseCommitSha: string;
+  diffHash: string;
+  verificationOutcome: 'PASSED' | 'FAILED';
   vortexFindings: number;
   subagentRecord: SubagentSessionRecord | null;
   vortexPhases: VortexAuditSummary[];
@@ -79,7 +88,8 @@ export function checkVortexHealth(): { ok: boolean; output: string } {
   if (!bin) {
     return { ok: false, output: 'tirion binary not found on PATH' };
   }
-  const res = spawnSync(bin, ['vortex', 'status'], {
+  const isJs = bin.endsWith('.mjs') || bin.endsWith('.js');
+  const res = spawnSync(isJs ? process.execPath : bin, isJs ? [bin, 'vortex', 'status'] : ['vortex', 'status'], {
     encoding: 'utf8',
     timeout: 15_000,
   });
@@ -148,21 +158,27 @@ export async function executeHeadlessTirionSession(params: {
 }): Promise<{
   subagentRecord: SubagentSessionRecord | null;
   sessionId: string;
+  completed: boolean;
+  provider: string;
+  model: string;
   vortexFindings: number;
   savedTokens: number;
 }> {
   const vortex = checkVortexHealth();
   const baseArgs = ['--cd', params.worktreePath, '--build-provider-profile', params.providerConfig.profile, '--build-base-model', params.providerConfig.model, '--max-model-requests', '3', '--format', 'result-json'];
-  const args = params.resumeSessionId
-    ? [...baseArgs, '--resume', params.resumeSessionId]
-    : [...baseArgs, '--mode', 'build', '--prompt', `@${params.briefPath}`, '--prompt-permission-mode', 'fail-on-ask', '--timeout', '60'];
+  const promptFlags = ['--mode', 'build', '--prompt', `@${params.briefPath}`, '--prompt-permission-mode', 'fail-on-ask', '--timeout', '60'];
+  const isRealTirionSession = Boolean(params.resumeSessionId?.startsWith('sess_'));
+  const args = isRealTirionSession
+    ? [...baseArgs, '--resume', params.resumeSessionId!, ...promptFlags]
+    : [...baseArgs, ...promptFlags];
 
+  const isJs = params.tirionBin.endsWith('.mjs') || params.tirionBin.endsWith('.js');
   const profile = createShellSubagentProfile({
     id: 'tirion-surgeon',
     name: 'TirionSurgeon',
     runtime: 'code-agent',
-    command: params.tirionBin,
-    args,
+    command: isJs ? process.execPath : params.tirionBin,
+    args: isJs ? [params.tirionBin, ...args] : args,
     cwd: params.worktreePath,
     timeoutMs: 90_000,
     env: buildSanitizedChildEnv(process.env, {
@@ -173,34 +189,93 @@ export async function executeHeadlessTirionSession(params: {
     }),
   });
 
+  const sandbox = new LocalSandbox({
+    mode: 'local',
+    root: params.worktreePath,
+    antiLeak: {
+      readOnlyPaths: [params.porTestRelPath],
+    },
+  });
+
   const started = await params.supervisor.start({
     task: `Upgrade ${params.job.package} to fix ${params.job.cve_id}`,
     profile,
-    sandbox: { mode: 'workspace-write', network: false } as unknown as Parameters<typeof params.supervisor.start>[0]['sandbox'],
+    sandbox,
     parent: { runId: params.job.shift_id },
     traceValueFree: true,
   });
   const subagentRecord = await params.supervisor.wait(started.id);
   let sessionId = params.fallbackSessionId;
+  let completed = false;
+  let provider = params.providerConfig.profile;
+  let model = params.providerConfig.model;
   let vortexFindings = 0;
   let savedTokens = params.defaultSavedTokens;
 
-  if (subagentRecord.result?.stdout) {
-    try {
-      const parsed = JSON.parse(subagentRecord.result.stdout) as {
-        session_id?: string;
-        vortex?: { analysis?: { findings?: number } };
-        cost_savings?: { saved_tokens?: number };
-        usage?: { turn?: { cached_input_tokens?: number } };
-      };
+  const stdoutText = subagentRecord.result?.stdout ?? '';
+  if (stdoutText) {
+    const parsed = parseTirionResultJson(stdoutText);
+    if (parsed) {
       if (parsed.session_id) sessionId = parsed.session_id;
+      completed =
+        parsed.outcome?.status === 'completed' &&
+        (parsed.exit_code === undefined || parsed.exit_code === 0);
+      if (parsed.provider) provider = parsed.provider;
+      if (parsed.effective_model || parsed.configured_model) {
+        model = parsed.effective_model ?? parsed.configured_model ?? model;
+      }
       vortexFindings = parsed.vortex?.analysis?.findings ?? 0;
       savedTokens = parsed.cost_savings?.saved_tokens ?? parsed.usage?.turn?.cached_input_tokens ?? savedTokens;
-    } catch {
-      // Non-JSON stdout falls through to PoR green verification
     }
   }
-  return { subagentRecord, sessionId, vortexFindings, savedTokens };
+  return { subagentRecord, sessionId, completed, provider, model, vortexFindings, savedTokens };
+}
+
+interface TirionResultJsonPayload {
+  session_id?: string;
+  outcome?: { status?: string };
+  exit_code?: number;
+  provider?: string;
+  effective_model?: string;
+  configured_model?: string;
+  vortex?: { analysis?: { findings?: number } };
+  cost_savings?: { saved_tokens?: number };
+  usage?: { turn?: { cached_input_tokens?: number } };
+}
+
+function parseTirionResultJson(stdout: string): TirionResultJsonPayload | null {
+  try {
+    return JSON.parse(stdout) as TirionResultJsonPayload;
+  } catch {
+    for (const rawLine of stdout.split(/\r?\n/)) {
+      const line = rawLine.trim();
+      if (!line.startsWith('{') || !line.endsWith('}')) continue;
+      try {
+        const obj = JSON.parse(line) as TirionResultJsonPayload;
+        if (obj.session_id || obj.outcome) return obj;
+      } catch {
+        // Ignore non-JSON console lines around result-json output
+      }
+    }
+    return null;
+  }
+}
+
+function readWorktreeGitInfo(worktreePath: string): { headSha: string; diffHash: string } {
+  const gitExec = resolveSafeExecutable('git');
+  const headRes = spawnSync(gitExec.command, ['-C', worktreePath, 'rev-parse', 'HEAD'], {
+    encoding: 'utf8',
+    env: gitExec.env,
+  });
+  const diffRes = spawnSync(
+    gitExec.command,
+    ['-C', worktreePath, 'diff', 'HEAD', '--', 'package.json', 'package-lock.json'],
+    { encoding: 'utf8', env: gitExec.env },
+  );
+  return {
+    headSha: headRes.status === 0 ? headRes.stdout.trim() : 'unknown',
+    diffHash: sha256Hex(diffRes.stdout ?? ''),
+  };
 }
 
 /**
@@ -221,6 +296,7 @@ export async function runTirionSurgeon(params: {
   supervisorId: string;
   supervisor?: SubagentSupervisor;
   resumeSessionId?: string | null;
+  requireCompletedTirion?: boolean;
 }): Promise<SurgeonExecutionResult> {
   assertCapability('TirionSurgeon', 'tirion:build_sandboxed');
   assertCapability('TirionSurgeon', 'test:execute');
@@ -288,6 +364,7 @@ export async function runTirionSurgeon(params: {
     });
 
   let sessionId = params.resumeSessionId ?? `tirion-${params.job.job_id}-${Date.now()}`;
+  const baseCommitSha = readWorktreeGitInfo(params.worktreePath).headSha;
   params.db.upsertJob({
     ...params.job,
     tirion_session_id: sessionId,
@@ -298,8 +375,14 @@ export async function runTirionSurgeon(params: {
   let subagentRecord: SubagentSessionRecord | null = null;
   let tirionVortexFindings = 0;
   let savedTokens = 420;
+  let tirionCompleted = false;
+  let tirionProvider: string | null = null;
+  let tirionModel: string | null = null;
 
   const providerConfig = resolveTirionProviderConfig();
+  const requireCompletedTirion =
+    params.requireCompletedTirion ??
+    (!process.env.VITEST && process.env.NIGHTPROOF_ALLOW_MOCK_TIRION !== '1');
 
   try {
     if (tirionBin && providerConfig && !process.env.VITEST && process.env.NIGHTPROOF_HEADLESS_TIRION !== '0') {
@@ -317,6 +400,9 @@ export async function runTirionSurgeon(params: {
       });
       subagentRecord = headless.subagentRecord;
       sessionId = headless.sessionId;
+      tirionCompleted = headless.completed;
+      tirionProvider = headless.provider;
+      tirionModel = headless.model;
       tirionVortexFindings = headless.vortexFindings;
       savedTokens = headless.savedTokens;
     }
@@ -324,6 +410,25 @@ export async function runTirionSurgeon(params: {
     if (ownsSupervisor) {
       supervisor.dispose();
     }
+  }
+
+  if (requireCompletedTirion && !tirionCompleted) {
+    return {
+      succeeded: false,
+      tirionSessionId: sessionId,
+      tirionCompleted: false,
+      tirionProvider,
+      tirionModel,
+      baseCommitSha,
+      diffHash: readWorktreeGitInfo(params.worktreePath).diffHash,
+      verificationOutcome: 'FAILED',
+      vortexFindings: tirionVortexFindings,
+      subagentRecord,
+      vortexPhases,
+      savedTokens,
+      porGreenExitCode: 1,
+      reason: 'Fail-closed: completed headless Tirion session required for production patch',
+    };
   }
 
   // Surgical deterministic upgrade of package.json + package-lock.json inside isolated worktree
@@ -398,7 +503,13 @@ export async function runTirionSurgeon(params: {
     params.reproHash,
   );
 
-  const succeeded = !lockUpdateReason && porExit === 0 && integrity.ok && tirionVortexFindings === 0;
+  const succeeded =
+    !lockUpdateReason &&
+    porExit === 0 &&
+    integrity.ok &&
+    tirionVortexFindings === 0 &&
+    (!requireCompletedTirion || tirionCompleted);
+  const diffHash = readWorktreeGitInfo(params.worktreePath).diffHash;
   if (succeeded) {
     params.fsm.transition(
       params.job.job_id,
@@ -411,6 +522,12 @@ export async function runTirionSurgeon(params: {
   return {
     succeeded,
     tirionSessionId: sessionId,
+    tirionCompleted,
+    tirionProvider: tirionProvider ?? migrationPlan.provider,
+    tirionModel: tirionModel ?? migrationPlan.model,
+    baseCommitSha,
+    diffHash,
+    verificationOutcome: succeeded ? 'PASSED' : 'FAILED',
     vortexFindings: tirionVortexFindings,
     subagentRecord,
     vortexPhases,
@@ -455,13 +572,25 @@ export function applyWorktreePackageUpgrade(params: {
 
     if (existsSync(lockPath)) {
       const lock = JSON.parse(readFileSync(lockPath, 'utf8')) as {
-        packages?: Record<string, { version?: string }>;
-        dependencies?: Record<string, { version?: string }>;
+        packages?: Record<string, { version?: string; resolved?: string }>;
+        dependencies?: Record<string, { version?: string; resolved?: string }>;
       };
       const pkgEntry = lock.packages?.[`node_modules/${params.packageName}`];
-      if (pkgEntry) pkgEntry.version = params.resolvedVersion;
+      if (pkgEntry) {
+        const oldVer = pkgEntry.version;
+        pkgEntry.version = params.resolvedVersion;
+        if (pkgEntry.resolved && oldVer) {
+          pkgEntry.resolved = pkgEntry.resolved.split(oldVer).join(params.resolvedVersion);
+        }
+      }
       const depEntry = lock.dependencies?.[params.packageName];
-      if (depEntry) depEntry.version = params.resolvedVersion;
+      if (depEntry) {
+        const oldVer = depEntry.version;
+        depEntry.version = params.resolvedVersion;
+        if (depEntry.resolved && oldVer) {
+          depEntry.resolved = depEntry.resolved.split(oldVer).join(params.resolvedVersion);
+        }
+      }
       writeFileSync(lockPath, JSON.stringify(lock, null, 2) + '\n', 'utf8');
     }
     return '';

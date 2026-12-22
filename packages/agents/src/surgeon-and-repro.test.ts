@@ -176,6 +176,9 @@ describe('ReproArchitect & TirionSurgeon Pipeline', () => {
       expect(surgeonResult.succeeded).toBe(true);
       expect(surgeonResult.porGreenExitCode).toBe(0);
       expect(surgeonResult.tirionSessionId).toBe('tirion-resume-001');
+      expect(surgeonResult.baseCommitSha).toMatch(/^[0-9a-f]{7,40}$/);
+      expect(surgeonResult.diffHash).toMatch(/^[0-9a-f]{64}$/);
+      expect(surgeonResult.verificationOutcome).toBe('PASSED');
       expect(surgeonResult.vortexPhases.map((p) => p.phase)).toEqual(['guide', 'verify']);
 
       const upgradedPkg = JSON.parse(readFileSync(join(repro.worktreePath, 'package.json'), 'utf8')) as {
@@ -193,6 +196,25 @@ describe('ReproArchitect & TirionSurgeon Pipeline', () => {
       expect(finalJob.stage).toBe('STAGE_3_TIRION_PATCHED');
       expect(finalJob.tirion_session_id).toBe('tirion-resume-001');
       expect(db.listVortexAudits(initialJob.job_id).length).toBeGreaterThanOrEqual(2);
+
+      // Fail-closed: strict production requireCompletedTirion blocks when headless Tirion did not complete
+      const strictMissing = await runTirionSurgeon({
+        db,
+        fsm,
+        spendLedger,
+        router: mockRouter,
+        job: stage2Job,
+        worktreePath: repro.worktreePath,
+        porTestRelPath: repro.porTestRelPath,
+        reproHash: repro.reproHash,
+        sessionStorePath: join(stateDir, 'subagents.json'),
+        supervisorId: 'sup-test',
+        requireCompletedTirion: true,
+      });
+      expect(strictMissing.succeeded).toBe(false);
+      expect(strictMissing.tirionCompleted).toBe(false);
+      expect(strictMissing.verificationOutcome).toBe('FAILED');
+      expect(strictMissing.reason).toContain('completed headless Tirion session required');
     } finally {
       db.close();
     }
@@ -291,34 +313,49 @@ describe('ReproArchitect & TirionSurgeon Pipeline', () => {
 
       const mockSupervisor = {
         start: vi.fn().mockResolvedValue({ id: 'sub-run-1' }),
-        wait: vi.fn().mockResolvedValueOnce({
-          id: 'sub-run-1',
-          result: {
-            stdout: JSON.stringify({
-              session_id: 'sess-headless-1',
-              vortex: { analysis: { findings: 2 } },
-              cost_savings: { saved_tokens: 910 },
-            }),
-          },
-        }).mockResolvedValueOnce({
-          id: 'sub-run-1',
-          result: { stdout: 'non-json-fallback' },
-        }),
+        wait: vi
+          .fn()
+          .mockResolvedValueOnce({
+            id: 'sub-run-1',
+            result: {
+              stdout: [
+                'tirion: session sess-headless-1',
+                'tool: read_slice package.json',
+                JSON.stringify({
+                  session_id: 'sess-headless-1',
+                  outcome: { status: 'completed' },
+                  exit_code: 0,
+                  provider: 'google',
+                  effective_model: 'gemini-2.5-flash',
+                  vortex: { analysis: { findings: 2 } },
+                  cost_savings: { saved_tokens: 910 },
+                }),
+                'tirion: completed in 4s',
+              ].join('\n'),
+            },
+          })
+          .mockResolvedValueOnce({
+            id: 'sub-run-1',
+            result: { stdout: 'non-json-fallback' },
+          }),
       };
 
       const headlessOk = await executeHeadlessTirionSession({
-        tirionBin: 'tirion',
+        tirionBin: 'mock-tirion.mjs',
         providerConfig: { profile: 'google', model: 'gemini-2.5-flash', envKey: 'GEMINI_API_KEY', envVal: 'test' },
         supervisor: mockSupervisor as unknown as Parameters<typeof executeHeadlessTirionSession>[0]['supervisor'],
         worktreePath: stateDir,
         briefPath: join(stateDir, 'brief.md'),
         porTestRelPath: 'nightproof.por.test.mjs',
         job,
-        resumeSessionId: 'sess-prev-1',
+        resumeSessionId: 'sess_prev_real_1',
         fallbackSessionId: 'sess-fallback',
         defaultSavedTokens: 420,
       });
       expect(headlessOk.sessionId).toBe('sess-headless-1');
+      expect(headlessOk.completed).toBe(true);
+      expect(headlessOk.provider).toBe('google');
+      expect(headlessOk.model).toBe('gemini-2.5-flash');
       expect(headlessOk.vortexFindings).toBe(2);
       expect(headlessOk.savedTokens).toBe(910);
 

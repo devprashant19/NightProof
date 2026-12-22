@@ -109,4 +109,75 @@ describe('NightProof AST Reachability & CycloneDX VEX', () => {
     const raw = JSON.parse(readFileSync(vexPath, 'utf8'));
     expect(raw.signature.algorithm).toBe('SHA-256');
   });
+
+  it('validates labeled ground-truth reachability corpus with zero false positives or false negatives', () => {
+    const cases: Array<{
+      name: string;
+      pkg: string;
+      code: string;
+      extraFile?: { name: string; code: string };
+      expected: 'REACHABLE' | 'UNREACHABLE' | 'INDETERMINATE_ESCALATE';
+    }> = [
+      {
+        name: 'direct-named-import',
+        pkg: 'axios',
+        code: `import { get } from 'axios';\nexport const fetchItem = () => get('https://example.test');\n`,
+        expected: 'REACHABLE',
+      },
+      {
+        name: 'namespace-import',
+        pkg: 'lodash',
+        code: `import * as _ from 'lodash';\nexport const merged = (a: object, b: object) => _.merge(a, b);\n`,
+        expected: 'REACHABLE',
+      },
+      {
+        name: 'transitive-local-wrapper',
+        pkg: 'ws',
+        code: `import { openWs } from './socket-helper';\nexport const init = () => openWs();\n`,
+        extraFile: {
+          name: 'socket-helper.ts',
+          code: `import WebSocket from 'ws';\nexport const openWs = () => WebSocket;\n`,
+        },
+        expected: 'REACHABLE',
+      },
+      {
+        name: 'unused-transitive-dep',
+        pkg: 'minimist',
+        code: `export function health() { return { ok: true }; }\n`,
+        expected: 'UNREACHABLE',
+      },
+      {
+        name: 'commented-out-import-not-executed',
+        pkg: 'yaml',
+        code: `// import yaml from 'yaml';\nexport const noop = () => 'safe';\n`,
+        expected: 'UNREACHABLE',
+      },
+      {
+        name: 'dynamic-computed-require-escalates',
+        pkg: 'ms',
+        code: `export const dyn = (mod: string) => require(mod);\n`,
+        expected: 'INDETERMINATE_ESCALATE',
+      },
+      {
+        name: 'eval-reflection-escalates',
+        pkg: 'qs',
+        code: `export const unsafe = (expr: string) => eval(expr);\n`,
+        expected: 'INDETERMINATE_ESCALATE',
+      },
+    ];
+
+    for (const tc of cases) {
+      const dir = makeTempDir();
+      writeFileSync(
+        join(dir, 'package.json'),
+        JSON.stringify({ name: `gt-${tc.name}`, dependencies: { [tc.pkg]: '1.0.0' } }),
+      );
+      writeFileSync(join(dir, 'index.ts'), tc.code);
+      if (tc.extraFile) {
+        writeFileSync(join(dir, tc.extraFile.name), tc.extraFile.code);
+      }
+      const res = tracePackageReachability(dir, tc.pkg, true);
+      expect(res.verdict, tc.name).toBe(tc.expected);
+    }
+  });
 });
