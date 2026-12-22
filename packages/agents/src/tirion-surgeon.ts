@@ -683,10 +683,11 @@ export function applyWorktreePackageUpgrade(params: {
     pkg.dependencies?.[params.packageName] || pkg.devDependencies?.[params.packageName],
   );
   let hasOverride = Boolean(pkg.overrides?.[params.packageName]);
+  const lockRaw = !hasDirectDep && existsSync(lockPath) ? readFileSync(lockPath, 'utf8') : '';
   const isTransitiveInLock =
     !hasDirectDep &&
-    existsSync(lockPath) &&
-    readFileSync(lockPath, 'utf8').includes(`"node_modules/${params.packageName}"`);
+    (lockRaw.includes(`"node_modules/${params.packageName}"`) ||
+      lockRaw.includes(`/node_modules/${params.packageName}"`));
   const isDevOnly = !pkg.dependencies?.[params.packageName] && Boolean(pkg.devDependencies?.[params.packageName]);
   if (!hasDirectDep && !hasOverride && isTransitiveInLock) {
     pkg.overrides = { ...(pkg.overrides ?? {}), [params.packageName]: `^${params.resolvedVersion}` };
