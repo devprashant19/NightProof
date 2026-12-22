@@ -517,7 +517,17 @@ describe('GatekeeperVerifier', () => {
       expect(regressed.detail).toContain('"main"');
 
       expect(parseIndependentReviewVerdict('**VERDICT:** **APPROVE**')).toBe('APPROVE');
+      expect(parseIndependentReviewVerdict('VERDICT: APPROVE\nVERDICT: REJECT')).toBe('REJECT');
       expect(parseIndependentReviewVerdict('')).toBe('UNRESOLVED');
+
+      // HTTP timeout in fetchSonarQualityGateStatus fails closed to NONE without throwing
+      vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new DOMException('timed out', 'AbortError')));
+      const timedOut = await fetchSonarQualityGateStatus('gk-timeout-check', {
+        expectedCommitSha: 'deadbeef0001',
+        pollAttempts: 1,
+      });
+      expect(timedOut.status).toBe('NONE');
+      expect(timedOut.details).toContain('timed out');
     } finally {
       vi.unstubAllGlobals();
       vi.restoreAllMocks();

@@ -26,6 +26,7 @@ import { computeBenchmarkScorecard, renderPrometheusMetrics } from './benchmark.
 import { computeEmpiricalAblationArms, readRepoAblationCsv } from './ablation.js';
 import { computeMetricsSummary } from './metrics.js';
 import {
+  buildBackendContractMetadata,
   buildJudgeVerifyPayload,
   computeMlTelemetry,
   computeOtelAndScaleTelemetry,
@@ -158,12 +159,21 @@ export async function createNightProofApiServer(
   });
 
   app.get('/api/provenance.json', async () => {
-    return readJsonSafe(provenancePath, {
-      project: 'NightProof',
-      builtWith: ['Sonar Tirion', 'SonarQube Cloud', 'Future AGI Omega'],
-      generatedAt: new Date().toISOString(),
-      runsDir: opts.runsDir,
-    });
+    const db = getDb();
+    try {
+      const payload = readJsonSafe(provenancePath, {
+        project: 'NightProof',
+        builtWith: ['Sonar Tirion', 'SonarQube Cloud', 'Future AGI Omega'],
+        generatedAt: new Date().toISOString(),
+        runsDir: opts.runsDir,
+      });
+      return {
+        ...payload,
+        contract: buildBackendContractMetadata({ rootDir: opts.rootDir, runsDir: opts.runsDir, db }),
+      };
+    } finally {
+      db.close();
+    }
   });
 
   app.get('/api/judge/verify', async () => {
@@ -178,7 +188,11 @@ export async function createNightProofApiServer(
   app.get('/api/ml', async () => {
     const db = getDb();
     try {
-      return await computeMlTelemetry(opts.rootDir, db);
+      const ml = await computeMlTelemetry(opts.rootDir, db);
+      return {
+        ...ml,
+        contract: buildBackendContractMetadata({ rootDir: opts.rootDir, runsDir: opts.runsDir, db }),
+      };
     } finally {
       db.close();
     }
@@ -199,6 +213,7 @@ export async function createNightProofApiServer(
         generatedAt: new Date().toISOString(),
         arms,
         repos,
+        contract: buildBackendContractMetadata({ rootDir: opts.rootDir, runsDir: opts.runsDir, db, ledger }),
       };
     } finally {
       db.close();
@@ -232,6 +247,7 @@ export async function createNightProofApiServer(
         events,
         costEntries: costRows,
         capabilities: getCapabilityMatrix(),
+        contract: buildBackendContractMetadata({ rootDir: opts.rootDir, runsDir: opts.runsDir, db, ledger }),
       };
     } finally {
       db.close();
@@ -278,6 +294,7 @@ export async function createNightProofApiServer(
         briefingScript: buildBriefingScript(handover),
         comicUrl: '/api/handover/comic.svg',
         audioUrl: '/api/handover/audio.wav',
+        contract: buildBackendContractMetadata({ rootDir: opts.rootDir, runsDir: opts.runsDir, db }),
       };
     } finally {
       db.close();
@@ -339,18 +356,36 @@ export async function createNightProofApiServer(
   });
 
   app.get('/api/ledger', async () => {
-    const ledgerData = readJsonSafe(ledgerPath, {
-      protocol: 'nightproof-proof-ledger/v1',
-      entries: [],
-    });
-    const verification = verifyProofLedgerFile(ledgerPath);
-    return { verification, ledger: ledgerData };
+    const db = getDb();
+    try {
+      const ledgerData = readJsonSafe(ledgerPath, {
+        protocol: 'nightproof-proof-ledger/v1',
+        entries: [],
+      });
+      const verification = verifyProofLedgerFile(ledgerPath);
+      return {
+        verification,
+        ledger: ledgerData,
+        contract: buildBackendContractMetadata({ rootDir: opts.rootDir, runsDir: opts.runsDir, db, ledger: verification }),
+      };
+    } finally {
+      db.close();
+    }
   });
 
   app.get('/api/ledger/verify', async () => {
-    const verification = verifyProofLedgerFile(ledgerPath);
-    const merkle = computeProofLedgerMerkleRoot(ledgerPath);
-    return { verification, merkle };
+    const db = getDb();
+    try {
+      const verification = verifyProofLedgerFile(ledgerPath);
+      const merkle = computeProofLedgerMerkleRoot(ledgerPath);
+      return {
+        verification,
+        merkle,
+        contract: buildBackendContractMetadata({ rootDir: opts.rootDir, runsDir: opts.runsDir, db, ledger: verification }),
+      };
+    } finally {
+      db.close();
+    }
   });
 
   app.get('/api/sarif', async () => {

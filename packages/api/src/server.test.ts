@@ -1,9 +1,13 @@
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { NightProofDb, ShiftLogger } from '@nightproof/core';
-import { createNightProofApiServer } from './index.js';
+import {
+  buildBackendContractMetadata,
+  createNightProofApiServer,
+  resolveDeployedRevision,
+} from './index.js';
 
 const tempDirs: string[] = [];
 
@@ -61,6 +65,10 @@ describe('NightProof API Validation & Telemetry Routes', () => {
       expect(judgeBody.verificationLayers.length).toBe(8);
       expect(judgeBody.omegaSpecs).toBeDefined();
       expect(judgeBody.telemetry).toBeDefined();
+      expect(judgeBody.contract).toBeDefined();
+      expect(judgeBody.contract.dataState).toBe('UNAVAILABLE');
+      expect(judgeBody.contract.environment).toBe('fixture');
+      expect(judgeBody.contract.proofReceipts.totalEntries).toBe(0);
 
       const invalid = await app.inject({
         method: 'POST',
@@ -204,6 +212,11 @@ describe('NightProof API Validation & Telemetry Routes', () => {
       expect(spansBody.otel.spanCount).toBe(2);
       expect(spansBody.logSpanHours).toBeGreaterThanOrEqual(0);
       expect(spansBody.cluster.duplicateGrants).toBe(0);
+      expect(['SIMULATED', 'RECORDED']).toContain(spansBody.clusterDataState);
+      expect(spansBody.contract).toBeDefined();
+      expect(spansBody.contract.runId).toBe('shift-ml-test');
+      expect(spansBody.contract.dataState).toBe('DEGRADED');
+      expect(spansBody.contract.failureInfo?.code).toBe('LEDGER_UNINITIALIZED');
       expect(spansBody.ciWatch.length).toBe(1);
       expect(spansBody.automations.length).toBeGreaterThanOrEqual(2);
 
@@ -238,6 +251,83 @@ describe('NightProof API Validation & Telemetry Routes', () => {
       });
       expect(okDecide.statusCode).toBe(200);
       expect(JSON.parse(okDecide.body).gate.status).toBe('approved');
+
+      // Direct BackendContractMetadata state machine & revision coverage
+      const revRepo = resolveDeployedRevision(repoRoot);
+      expect(revRepo).toBeTruthy();
+      expect(resolveDeployedRevision(repoRoot)).toBe(revRepo); // cache hit
+
+      const prevGitSha = process.env.NIGHTPROOF_GIT_SHA;
+      process.env.NIGHTPROOF_GIT_SHA = 'deadbeef12345678';
+      expect(resolveDeployedRevision(runsDir)).toBe('deadbeef1234');
+      if (prevGitSha === undefined) delete process.env.NIGHTPROOF_GIT_SHA;
+      else process.env.NIGHTPROOF_GIT_SHA = prevGitSha;
+
+      const simDb = new NightProofDb(join(runsDir, 'nightproof.db'));
+      try {
+        expect(
+          buildBackendContractMetadata({
+            rootDir: repoRoot,
+            runsDir,
+            db: simDb,
+            simulated: true,
+          }).dataState,
+        ).toBe('SIMULATED');
+
+        mkdirSync(join(runsDir, 'evidence'), { recursive: true });
+        writeFileSync(
+          join(runsDir, 'evidence', 'ledger.json'),
+          JSON.stringify({ entries: [{ receiptId: 'opr-fake', entryHash: 'bad-hash', prevHash: '0', receipt: { a: 1 } }] }),
+          'utf8',
+        );
+        const badLedgerMeta = buildBackendContractMetadata({
+          rootDir: repoRoot,
+          runsDir,
+          db: simDb,
+        });
+        expect(badLedgerMeta.dataState).toBe('DEGRADED');
+        expect(badLedgerMeta.failureInfo?.code).toBe('LEDGER_VERIFICATION_FAILED');
+
+        const realLedgerDir = resolve(repoRoot, 'runs');
+        const liveMeta = buildBackendContractMetadata({
+          rootDir: repoRoot,
+          runsDir: realLedgerDir,
+          db: simDb,
+          sonarGate: { status: 'OK' },
+        });
+        expect(liveMeta.dataState).toBe('LIVE');
+
+        const errSonarMeta = buildBackendContractMetadata({
+          rootDir: repoRoot,
+          runsDir: realLedgerDir,
+          db: simDb,
+          sonarGate: { status: 'ERROR', details: 'gate-failed' },
+        });
+        expect(errSonarMeta.dataState).toBe('DEGRADED');
+        expect(errSonarMeta.failureInfo?.code).toBe('SONAR_GATE_ERROR');
+      } finally {
+        simDb.close();
+      }
+
+      const emptyRecRuns = mkdtempSync(join(tmpdir(), 'np-rec-runs-'));
+      tempDirs.push(emptyRecRuns);
+      const recDb = new NightProofDb(join(emptyRecRuns, 'nightproof.db'));
+      try {
+        new ShiftLogger(join(emptyRecRuns, 'night-shift-2026-12-22.jsonl'), join(emptyRecRuns, 'shift.log')).log({
+          shiftId: 'rec-only',
+          level: 'INFO',
+          actor: 'ShiftAudit',
+          message: 'recorded line',
+        });
+        const recordedMeta = buildBackendContractMetadata({
+          rootDir: emptyRecRuns,
+          runsDir: emptyRecRuns,
+          db: recDb,
+        });
+        expect(recordedMeta.dataState).toBe('RECORDED');
+      } finally {
+        recDb.close();
+      }
     } finally {
       await app.close();
     }

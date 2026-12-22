@@ -1,5 +1,6 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import {
   assertCapability,
@@ -298,6 +299,7 @@ export function runWorktreeSonarScan(params: {
       '-Dsonar.sources=.',
       '-Dsonar.exclusions=**/node_modules/**,**/dist/**,**/coverage/**,**/.worktrees/**,nightproof.por.*.mjs,.nightproof-brief.md',
       `-Dsonar.projectBaseDir=${params.worktreePath}`,
+      `-Dsonar.working.directory=${join(tmpdir(), 'nightproof-sonarwork', params.projectKey.replace(/[^a-zA-Z0-9._-]/g, '_'))}`,
       `-Dsonar.scm.revision=${params.commitSha}`,
       `-Dsonar.projectVersion=${params.commitSha.slice(0, 8)}`,
     ],
