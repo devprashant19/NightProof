@@ -61,6 +61,10 @@ describe('NightProof API Validation & Telemetry Routes', () => {
       expect(judgeBody.verificationLayers.length).toBe(8);
       expect(judgeBody.omegaSpecs).toBeDefined();
       expect(judgeBody.telemetry).toBeDefined();
+      expect(judgeBody.contract).toBeDefined();
+      expect(judgeBody.contract.dataState).toBe('UNAVAILABLE');
+      expect(judgeBody.contract.environment).toBe('fixture');
+      expect(judgeBody.contract.proofReceipts.totalEntries).toBe(0);
 
       const invalid = await app.inject({
         method: 'POST',
@@ -204,6 +208,11 @@ describe('NightProof API Validation & Telemetry Routes', () => {
       expect(spansBody.otel.spanCount).toBe(2);
       expect(spansBody.logSpanHours).toBeGreaterThanOrEqual(0);
       expect(spansBody.cluster.duplicateGrants).toBe(0);
+      expect(['SIMULATED', 'RECORDED']).toContain(spansBody.clusterDataState);
+      expect(spansBody.contract).toBeDefined();
+      expect(spansBody.contract.runId).toBe('shift-ml-test');
+      expect(spansBody.contract.dataState).toBe('DEGRADED');
+      expect(spansBody.contract.failureInfo?.code).toBe('LEDGER_UNINITIALIZED');
       expect(spansBody.ciWatch.length).toBe(1);
       expect(spansBody.automations.length).toBeGreaterThanOrEqual(2);
 

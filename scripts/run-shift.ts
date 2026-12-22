@@ -161,6 +161,7 @@ async function main(): Promise<void> {
         reproHash: refreshed.repro_hash ?? '',
         surgeonLineage: 'gemini-tirion-surgeon',
         gatekeeperLineage: 'groq-independent-gatekeeper',
+        scanWorktreeWithSonar: Boolean(process.env.SONAR_TOKEN) && process.env.NIGHTPROOF_RUN_SONAR_SCANNER !== '0',
         surgeonMeta: {
           tirionSessionId: surge.tirionSessionId,
           tirionCompleted: surge.tirionCompleted,

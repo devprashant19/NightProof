@@ -1,9 +1,11 @@
+import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   NightProofDb,
   NightProofMlEngine,
   buildOtelSpanReport,
+  resolveSafeExecutable,
   type BreakagePrediction,
   type CveJobRow,
   type EvalReportShape,
@@ -46,6 +48,136 @@ export interface JobMlPredictionRow {
   breakage: BreakagePrediction;
 }
 
+export type DataStateKind = 'LIVE' | 'RECORDED' | 'SIMULATED' | 'DEGRADED' | 'UNAVAILABLE';
+
+export interface BackendContractMetadata {
+  dataState: DataStateKind;
+  deployedRevision: string | null;
+  evidenceRevision: string | null;
+  sourceTimestamp: string | null;
+  lastSuccessfulRefresh: string;
+  runId: string | null;
+  environment: 'production' | 'fixture' | 'local-runtime';
+  verifiedGateStatus: 'OK' | 'ERROR' | 'NONE' | 'UNKNOWN';
+  proofReceipts: {
+    valid: boolean;
+    totalEntries: number;
+    latestReceiptId: string | null;
+  };
+  failureInfo: {
+    code: string;
+    message: string;
+  } | null;
+}
+
+const deployedRevCache = new Map<string, string | null>();
+
+export function resolveDeployedRevision(rootDir: string): string | null {
+  const envRev =
+    process.env.NIGHTPROOF_GIT_SHA ??
+    process.env.VERCEL_GIT_COMMIT_SHA ??
+    process.env.GITHUB_SHA;
+  if (envRev?.trim()) return envRev.trim().slice(0, 12);
+  if (deployedRevCache.has(rootDir)) {
+    return deployedRevCache.get(rootDir) ?? null;
+  }
+  let resolved: string | null = null;
+  try {
+    const gitExec = resolveSafeExecutable('git');
+    const res = spawnSync(gitExec.command, ['-C', rootDir, 'rev-parse', '--short=12', 'HEAD'], {
+      encoding: 'utf8',
+      timeout: 3000,
+      env: gitExec.env,
+    });
+    if (res.status === 0 && res.stdout.trim()) {
+      resolved = res.stdout.trim();
+    }
+  } catch {
+    resolved = null;
+  }
+  deployedRevCache.set(rootDir, resolved);
+  return resolved;
+}
+
+export function buildBackendContractMetadata(params: {
+  rootDir: string;
+  runsDir: string;
+  db: NightProofDb;
+  sonarGate?: { status: 'OK' | 'ERROR' | 'NONE'; details?: string };
+  ledger?: LedgerVerificationResult;
+  simulated?: boolean;
+}): BackendContractMetadata {
+  const ledger = params.ledger ?? verifyProofLedgerFile(join(params.runsDir, 'evidence', 'ledger.json'));
+  const provenance = readJsonSafe<{ gitCommit?: string; generatedAt?: string } | null>(
+    join(params.runsDir, 'provenance.json'),
+    null,
+  );
+  const ledgerJson = readJsonSafe<{ entries?: Array<{ receiptId?: string; createdAt?: string }> } | null>(
+    join(params.runsDir, 'evidence', 'ledger.json'),
+    null,
+  );
+  const latestEntry = ledgerJson?.entries?.[ledgerJson.entries.length - 1];
+  const handover = buildNightWatchHandover(params.db);
+  const shiftLog = readLatestShiftLogEntries(params.runsDir, 5);
+  const latestLogTs = shiftLog.entries[shiftLog.entries.length - 1]?.ts ?? null;
+  const hasShift = Boolean(handover.shift?.shift_id) || params.db.listJobs().length > 0;
+  const gateStatus = params.sonarGate?.status ?? 'UNKNOWN';
+
+  let dataState: DataStateKind;
+  if (params.simulated) {
+    dataState = 'SIMULATED';
+  } else if (!hasShift && ledger.totalEntries === 0 && shiftLog.totalEvents === 0) {
+    dataState = 'UNAVAILABLE';
+  } else if (!hasShift && (ledger.totalEntries > 0 || shiftLog.totalEvents > 0)) {
+    dataState = 'RECORDED';
+  } else if (!ledger.valid || gateStatus === 'ERROR' || gateStatus === 'NONE') {
+    dataState = 'DEGRADED';
+  } else {
+    dataState = 'LIVE';
+  }
+
+  let failureInfo: BackendContractMetadata['failureInfo'] = null;
+  if (!ledger.valid && (ledger.totalEntries > 0 || hasShift)) {
+    failureInfo = {
+      code: ledger.totalEntries > 0 ? 'LEDGER_VERIFICATION_FAILED' : 'LEDGER_UNINITIALIZED',
+      message: ledger.reason,
+    };
+  } else if (gateStatus === 'ERROR' || gateStatus === 'NONE') {
+    failureInfo = {
+      code: gateStatus === 'ERROR' ? 'SONAR_GATE_ERROR' : 'SONAR_GATE_UNVERIFIED',
+      message: params.sonarGate?.details ?? `Sonar gate=${gateStatus}`,
+    };
+  }
+
+  const environment: BackendContractMetadata['environment'] = process.env.VITEST
+    ? 'fixture'
+    : params.runsDir.includes('/var/lib/nightproof') || process.env.NODE_ENV === 'production'
+      ? 'production'
+      : 'local-runtime';
+
+  return {
+    dataState,
+    deployedRevision: resolveDeployedRevision(params.rootDir),
+    evidenceRevision: provenance?.gitCommit ?? null,
+    sourceTimestamp:
+      latestLogTs ??
+      latestEntry?.createdAt ??
+      handover.shift?.started_at ??
+      provenance?.generatedAt ??
+      null,
+    lastSuccessfulRefresh: new Date().toISOString(),
+    runId: handover.shift?.shift_id ?? shiftLog.file,
+    environment,
+    verifiedGateStatus: gateStatus,
+    proofReceipts: {
+      valid: ledger.valid,
+      totalEntries: ledger.totalEntries,
+      latestReceiptId: latestEntry?.receiptId ?? null,
+    },
+    failureInfo,
+  };
+}
+
 export interface MlTelemetryPayload {
   available: boolean;
   manifestGeneratedAt: string | null;
@@ -68,11 +200,13 @@ export interface DraftPrWatchEntry {
 export interface TelemetrySpansPayload {
   otel: NightProofOtelReport;
   cluster: Omit<MultiNodeScaleReport, 'dbPath'>;
+  clusterDataState: DataStateKind;
   ciWatch: DraftPrWatchEntry[];
   automations: string[];
   latestShiftLogFile: string | null;
   totalShiftEvents: number;
   logSpanHours: number;
+  contract: BackendContractMetadata;
 }
 
 interface RealSignalsCorpus {
@@ -338,17 +472,20 @@ export async function computeOtelAndScaleTelemetry(
   return {
     otel: { ...otel, spans: otel.spans.slice(0, 40) },
     cluster,
+    clusterDataState: persistedCluster && persistedCluster.totalTenants === distinctRepos.length ? 'RECORDED' : 'SIMULATED',
     ciWatch,
     automations,
     latestShiftLogFile: shiftLog.file,
     totalShiftEvents: shiftLog.totalEvents,
     logSpanHours: shiftLog.logSpanHours,
+    contract: buildBackendContractMetadata({ rootDir, runsDir, db }),
   };
 }
 
 export interface JudgeVerifyPayload {
   ok: boolean;
   checkedAt: string;
+  contract: BackendContractMetadata;
   ledger: LedgerVerificationResult;
   sonarGate: Awaited<ReturnType<typeof fetchSonarQualityGateStatus>>;
   shift: ReturnType<typeof buildNightWatchHandover>['shift'];
@@ -394,6 +531,7 @@ export async function buildJudgeVerifyPayload(
   return {
     ok: ledger.valid,
     checkedAt: new Date().toISOString(),
+    contract: buildBackendContractMetadata({ rootDir, runsDir, db, sonarGate, ledger }),
     ledger,
     sonarGate,
     shift: handover.shift,
