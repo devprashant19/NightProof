@@ -16,6 +16,7 @@ import { ReceiptInspector } from './ReceiptInspector.js';
 import { SponsorSymbiosisBar } from './SponsorSymbiosisBar.js';
 import { SurgeryView, type SurgeryPayload } from './SurgeryView.js';
 import { VexInspectorDrawer } from './VexInspectorDrawer.js';
+import { buildApiProxyRewrites, resolveApiProxyOrigin } from '../lib/api.js';
 import ProofsPage from '../app/proofs/page.js';
 import ApprovalsPage from '../app/approvals/page.js';
 import GovernancePage from '../app/governance/page.js';
@@ -163,5 +164,24 @@ describe('NightProof Extracted Page Views & Interactive Controls', () => {
     const mlHtml = renderToStaticMarkup(<MlDashboardView data={mlData} ablation={ablationData} error={null} />);
     expect(mlHtml).toContain('3-Arm Empirical Ablation');
     expect(mlHtml).toContain('Arm-C:nightproof-full-crew');
+  });
+
+  it('resolves Next.js API proxy rewrites cleanly without trailing slashes', async () => {
+    expect(resolveApiProxyOrigin({})).toBe('https://34.67.249.73.sslip.io');
+    expect(resolveApiProxyOrigin({ NEXT_PUBLIC_API_URL: 'https://api.example.com/' })).toBe(
+      'https://api.example.com',
+    );
+    expect(
+      resolveApiProxyOrigin({
+        NIGHTPROOF_API_PROXY_ORIGIN: 'https://proxy.example.com/',
+        NEXT_PUBLIC_API_URL: 'https://api.example.com/',
+      }),
+    ).toBe('https://proxy.example.com');
+
+    const rules = buildApiProxyRewrites({});
+    expect(rules).toEqual([
+      { source: '/api/:path*', destination: 'https://34.67.249.73.sslip.io/api/:path*' },
+      { source: '/metrics', destination: 'https://34.67.249.73.sslip.io/metrics' },
+    ]);
   });
 });

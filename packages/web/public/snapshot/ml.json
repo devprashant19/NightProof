@@ -220,7 +220,7 @@
         "rawScore": 0.020214,
         "calibratedProb": 0.000639,
         "priorityScore": 0.06,
-        "latencyMs": 3,
+        "latencyMs": 1.866,
         "topDrivers": [
           {
             "feature": "cve_age_years",
@@ -243,7 +243,7 @@
         "breakingProbability": 0.247998,
         "recommendTaskTree": false,
         "estimatedLocDelta": 57,
-        "latencyMs": 1.05,
+        "latencyMs": 0.632,
         "topDrivers": [
           {
             "feature": "summary_log_len",
@@ -276,7 +276,7 @@
         "rawScore": 0.002395,
         "calibratedProb": 0,
         "priorityScore": 0,
-        "latencyMs": 0.508,
+        "latencyMs": 0.369,
         "topDrivers": [
           {
             "feature": "cve_age_years",
@@ -299,7 +299,7 @@
         "breakingProbability": 0.310863,
         "recommendTaskTree": false,
         "estimatedLocDelta": 66,
-        "latencyMs": 0.362,
+        "latencyMs": 0.284,
         "topDrivers": [
           {
             "feature": "summary_log_len",
@@ -332,7 +332,7 @@
         "rawScore": 0.065856,
         "calibratedProb": 0.000639,
         "priorityScore": 0.06,
-        "latencyMs": 0.263,
+        "latencyMs": 0.187,
         "topDrivers": [
           {
             "feature": "cve_age_years",
@@ -355,7 +355,7 @@
         "breakingProbability": 0.546093,
         "recommendTaskTree": true,
         "estimatedLocDelta": 108,
-        "latencyMs": 0.222,
+        "latencyMs": 0.15,
         "topDrivers": [
           {
             "feature": "summary_log_len",
@@ -388,7 +388,7 @@
         "rawScore": 0.009859,
         "calibratedProb": 0.000639,
         "priorityScore": 0.06,
-        "latencyMs": 1.051,
+        "latencyMs": 0.354,
         "topDrivers": [
           {
             "feature": "cve_age_years",
@@ -411,7 +411,7 @@
         "breakingProbability": 0.435989,
         "recommendTaskTree": true,
         "estimatedLocDelta": 93,
-        "latencyMs": 0.534,
+        "latencyMs": 0.231,
         "topDrivers": [
           {
             "feature": "summary_log_len",
@@ -444,7 +444,7 @@
         "rawScore": 0.042561,
         "calibratedProb": 0.000639,
         "priorityScore": 0.06,
-        "latencyMs": 0.281,
+        "latencyMs": 0.155,
         "topDrivers": [
           {
             "feature": "cve_age_years",
@@ -467,7 +467,7 @@
         "breakingProbability": 0.247109,
         "recommendTaskTree": false,
         "estimatedLocDelta": 57,
-        "latencyMs": 0.55,
+        "latencyMs": 0.242,
         "topDrivers": [
           {
             "feature": "summary_log_len",
@@ -500,7 +500,7 @@
         "rawScore": 0.059404,
         "calibratedProb": 0.000639,
         "priorityScore": 0.06,
-        "latencyMs": 0.233,
+        "latencyMs": 0.147,
         "topDrivers": [
           {
             "feature": "cve_age_years",
@@ -523,7 +523,7 @@
         "breakingProbability": 0.293889,
         "recommendTaskTree": false,
         "estimatedLocDelta": 63,
-        "latencyMs": 0.208,
+        "latencyMs": 0.134,
         "topDrivers": [
           {
             "feature": "summary_log_len",
@@ -556,7 +556,7 @@
         "rawScore": 0.005999,
         "calibratedProb": 0.000639,
         "priorityScore": 0.06,
-        "latencyMs": 0.178,
+        "latencyMs": 0.146,
         "topDrivers": [
           {
             "feature": "cve_age_years",
@@ -579,7 +579,7 @@
         "breakingProbability": 0.814411,
         "recommendTaskTree": true,
         "estimatedLocDelta": 136,
-        "latencyMs": 0.178,
+        "latencyMs": 0.119,
         "topDrivers": [
           {
             "feature": "summary_log_len",
@@ -612,7 +612,7 @@
         "rawScore": 0.009142,
         "calibratedProb": 0.000639,
         "priorityScore": 0.06,
-        "latencyMs": 0.211,
+        "latencyMs": 0.122,
         "topDrivers": [
           {
             "feature": "cve_age_years",
@@ -635,7 +635,7 @@
         "breakingProbability": 0.683232,
         "recommendTaskTree": true,
         "estimatedLocDelta": 128,
-        "latencyMs": 0.285,
+        "latencyMs": 0.121,
         "topDrivers": [
           {
             "feature": "summary_log_len",
@@ -668,7 +668,7 @@
         "rawScore": 0.006746,
         "calibratedProb": 0.000639,
         "priorityScore": 0.06,
-        "latencyMs": 0.503,
+        "latencyMs": 0.126,
         "topDrivers": [
           {
             "feature": "cve_age_years",
@@ -691,7 +691,7 @@
         "breakingProbability": 0.543139,
         "recommendTaskTree": true,
         "estimatedLocDelta": 108,
-        "latencyMs": 0.566,
+        "latencyMs": 0.131,
         "topDrivers": [
           {
             "feature": "summary_log_len",
@@ -724,7 +724,7 @@
         "rawScore": 0.003689,
         "calibratedProb": 0,
         "priorityScore": 0,
-        "latencyMs": 0.5,
+        "latencyMs": 0.171,
         "topDrivers": [
           {
             "feature": "cve_age_years",
@@ -747,7 +747,7 @@
         "breakingProbability": 0.456515,
         "recommendTaskTree": true,
         "estimatedLocDelta": 96,
-        "latencyMs": 0.231,
+        "latencyMs": 0.159,
         "topDrivers": [
           {
             "feature": "summary_log_len",
@@ -780,7 +780,7 @@
         "rawScore": 0.012333,
         "calibratedProb": 0.000639,
         "priorityScore": 0.06,
-        "latencyMs": 0.194,
+        "latencyMs": 0.126,
         "topDrivers": [
           {
             "feature": "cve_age_years",
@@ -803,7 +803,7 @@
         "breakingProbability": 0.668161,
         "recommendTaskTree": true,
         "estimatedLocDelta": 126,
-        "latencyMs": 0.155,
+        "latencyMs": 0.122,
         "topDrivers": [
           {
             "feature": "summary_log_len",
@@ -836,7 +836,7 @@
         "rawScore": 0.015383,
         "calibratedProb": 0.000639,
         "priorityScore": 0.06,
-        "latencyMs": 0.161,
+        "latencyMs": 0.115,
         "topDrivers": [
           {
             "feature": "cve_age_years",
@@ -859,7 +859,7 @@
         "breakingProbability": 0.600441,
         "recommendTaskTree": true,
         "estimatedLocDelta": 116,
-        "latencyMs": 0.141,
+        "latencyMs": 0.418,
         "topDrivers": [
           {
             "feature": "summary_log_len",
@@ -892,7 +892,7 @@
         "rawScore": 0.200604,
         "calibratedProb": 0.004673,
         "priorityScore": 0.47,
-        "latencyMs": 0.141,
+        "latencyMs": 0.118,
         "topDrivers": [
           {
             "feature": "cve_age_years",
@@ -915,7 +915,7 @@
         "breakingProbability": 0.38713,
         "recommendTaskTree": true,
         "estimatedLocDelta": 86,
-        "latencyMs": 0.134,
+        "latencyMs": 0.104,
         "topDrivers": [
           {
             "feature": "summary_log_len",
@@ -948,7 +948,7 @@
         "rawScore": 0.010722,
         "calibratedProb": 0.000639,
         "priorityScore": 0.06,
-        "latencyMs": 0.16,
+        "latencyMs": 0.115,
         "topDrivers": [
           {
             "feature": "cve_age_years",
@@ -971,7 +971,7 @@
         "breakingProbability": 0.466203,
         "recommendTaskTree": true,
         "estimatedLocDelta": 97,
-        "latencyMs": 0.217,
+        "latencyMs": 0.099,
         "topDrivers": [
           {
             "feature": "summary_log_len",
@@ -1004,7 +1004,7 @@
         "rawScore": 0.008588,
         "calibratedProb": 0.000639,
         "priorityScore": 0.06,
-        "latencyMs": 0.316,
+        "latencyMs": 0.119,
         "topDrivers": [
           {
             "feature": "cve_age_years",
@@ -1027,7 +1027,7 @@
         "breakingProbability": 0.502214,
         "recommendTaskTree": true,
         "estimatedLocDelta": 102,
-        "latencyMs": 0.282,
+        "latencyMs": 0.126,
         "topDrivers": [
           {
             "feature": "summary_log_len",

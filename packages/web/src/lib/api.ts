@@ -1,3 +1,25 @@
+export const DEFAULT_API_PROXY_ORIGIN = 'https://34.67.249.73.sslip.io';
+
+export function resolveApiProxyOrigin(
+  env: Record<string, string | undefined> = process.env,
+): string {
+  return (
+    env.NIGHTPROOF_API_PROXY_ORIGIN ??
+    env.NEXT_PUBLIC_API_URL ??
+    DEFAULT_API_PROXY_ORIGIN
+  ).replace(/\/$/, '');
+}
+
+export function buildApiProxyRewrites(
+  env: Record<string, string | undefined> = process.env,
+): Array<{ source: string; destination: string }> {
+  const proxyOrigin = resolveApiProxyOrigin(env);
+  return [
+    { source: '/api/:path*', destination: `${proxyOrigin}/api/:path*` },
+    { source: '/metrics', destination: `${proxyOrigin}/metrics` },
+  ];
+}
+
 export const API_BASE =
   process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, '') ?? 'http://localhost:4000';
 
@@ -36,6 +58,7 @@ const SNAPSHOT_MAP: Record<string, string> = {
   '/api/memory': '/snapshot/memory.json',
   '/api/ml': '/snapshot/ml.json',
   '/api/ablation': '/snapshot/ablation.json',
+  '/api/telemetry': '/snapshot/telemetry-spans.json',
   '/api/telemetry/spans': '/snapshot/telemetry-spans.json',
   '/api/judge/verify': '/snapshot/judge-verify.json',
   '/api/governance': '/snapshot/governance.json',

@@ -8,24 +8,25 @@
       "totalAdvisories": 57,
       "unreachableCount": 16,
       "reachableCount": 4,
-      "vexPath": "G:\\NightProof\\runs\\vex\\devprashant19_express-typescript-starter-shift-2026-12-21.cdx.json"
+      "vexPath": "runs/vex/devprashant19_express-typescript-starter-shift-2026-12-21.cdx.json"
     },
     {
       "repo": "devprashant19/fastify-typescript",
       "totalAdvisories": 92,
       "unreachableCount": 18,
       "reachableCount": 2,
-      "vexPath": "G:\\NightProof\\runs\\vex\\devprashant19_fastify-typescript-shift-2026-12-21.cdx.json"
+      "vexPath": "runs/vex/devprashant19_fastify-typescript-shift-2026-12-21.cdx.json"
     },
     {
       "repo": "devprashant19/lyricstify",
       "totalAdvisories": 90,
       "unreachableCount": 7,
       "reachableCount": 13,
-      "vexPath": "G:\\NightProof\\runs\\vex\\devprashant19_lyricstify-shift-2026-12-21.cdx.json"
+      "vexPath": "runs/vex/devprashant19_lyricstify-shift-2026-12-21.cdx.json"
     }
   ],
-  "patchedCount": 2,
+  "patchedCount": 3,
+  "patchedInRunCount": 2,
   "quarantinedCount": 1,
   "dreamId": "dream_6baaa2dc-550b-48a7-8037-837c728532fa",
   "ttsProvider": "gemini-tts",
