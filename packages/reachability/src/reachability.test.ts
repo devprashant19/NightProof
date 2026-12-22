@@ -25,6 +25,18 @@ afterEach(() => {
 });
 
 describe('NightProof AST Reachability & CycloneDX VEX', () => {
+  it('follows barrel exports and escalates unresolved local imports', () => {
+    const dir = makeTempDir();
+    expect(tracePackageReachability(dir,'hello').verdict).toBe('INDETERMINATE_ESCALATE');
+    writeFileSync(join(dir,'types.ts'), "import type { Greeting } from 'hello'; export type { Greeting }");
+    expect(tracePackageReachability(dir,'hello').verdict).toBe('UNREACHABLE');
+    writeFileSync(join(dir,'index.ts'), "import { greet } from './other.js'; greet()");
+    expect(tracePackageReachability(dir,'hello').verdict).toBe('INDETERMINATE_ESCALATE');
+    writeFileSync(join(dir,'other.ts'), "export { greet } from 'hello'");
+    expect(tracePackageReachability(dir,'hello').verdict).toBe('REACHABLE');
+    expect(tracePackageReachability(dir,'unused').verdict).toBe('UNREACHABLE');
+  });
+
   it('distinguishes REACHABLE, UNREACHABLE, and INDETERMINATE_ESCALATE via ts-morph AST', () => {
     const dir = makeTempDir();
     writeFileSync(

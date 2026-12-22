@@ -34,6 +34,7 @@ describe('evaluateJudgeReadiness', () => {
   it('returns FAIL when tirion binary is missing or hooks are untrusted/changed', () => {
     expect(parseUntrustedHooksCount('3 declared\ntrusted pre_tool_use hook_1\nuntrusted stop hook_2')).toBe(1);
     expect(parseUntrustedHooksCount('hook_1 changed since approval and is not running')).toBe(1);
+    expect(parseUntrustedHooksCount('modified  stop hook_1\ninactive post_tool_use hook_2')).toBe(2);
 
     const noTirion = evaluateJudgeReadiness({ ...BASE_OK, tirionBinPresent: false });
     expect(noTirion.verdict).toBe('FAIL');

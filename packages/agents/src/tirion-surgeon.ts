@@ -322,7 +322,7 @@ function readWorktreeGitInfo(worktreePath: string): { headSha: string; diffHash:
   });
   const diffRes = spawnSync(
     gitExec.command,
-    ['-C', worktreePath, 'diff', 'HEAD', '--', 'package.json', 'package-lock.json'],
+    ['-C', worktreePath, 'diff', 'HEAD'],
     { encoding: 'utf8', env: gitExec.env },
   );
   return {

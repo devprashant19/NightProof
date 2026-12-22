@@ -122,7 +122,9 @@ describe('NightProof Handover & Multi-Modal Generators', () => {
       expect(svg).toContain('1 PRs | 1 HONEST');
 
       const script = buildBriefingScript(handover);
-      expect(script).toContain('3 real CVE advisories');
+      expect(script).toContain('3 recorded alerts');
+      expect(script).toContain('2 were reachable or escalated');
+      expect(script).toContain('Inspect blocked jobs');
 
       // Test WAV fallback and Gemini inline PCM-to-WAV wrapping without hitting external network
       const origKey = process.env.GEMINI_API_KEY;

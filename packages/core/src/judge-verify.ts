@@ -36,6 +36,8 @@ export function parseUntrustedHooksCount(output: string): number {
     if (!line || line.startsWith('status') || /^\d+\s+declared/.test(line)) continue;
     if (
       line.startsWith('untrusted') ||
+      line.startsWith('modified') ||
+      line.startsWith('inactive') ||
       line.startsWith('disabled') ||
       line.startsWith('blocked') ||
       line.includes('changed since approval') ||

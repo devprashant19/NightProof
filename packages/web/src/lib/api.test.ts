@@ -22,13 +22,21 @@ describe('Mission Control API client utilities', () => {
       'fetch',
       vi.fn().mockResolvedValue({
         ok: true,
-        json: async () => ({ status: 'ok' }),
+        json: async () => ({ status: 'ok', contract: { dataState: 'LIVE' } }),
       }),
     );
 
     const okRes = await fetchApi<{ status: string }>('/healthz');
     expect(okRes.status).toBe('ok');
     expect(seen).toContain('live');
+    for (const state of ['RECORDED', 'SIMULATED', 'DEGRADED', 'UNAVAILABLE', undefined]) {
+      vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
+        ok: true, json: async () => ({contract: {dataState: state}}),
+      }));
+      const report = vi.fn();
+      await fetchApi('/api/handover', undefined, report);
+      expect(report).toHaveBeenCalledWith(state?.toLowerCase() ?? 'api');
+    }
 
     vi.stubGlobal(
       'fetch',

@@ -5,11 +5,10 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { EASE_OUT_EXPO, EASE_TRAVEL } from '@/lib/motion';
 
 export function SceneSweep() {
-  const reduce = useReducedMotion();
-  if (reduce) return null;
+  // CSS respects reduced motion without changing the tree during hydration.
   return (
     <motion.div
-      className="scene-sweep"
+      className="scene-sweep motion-reduce:hidden"
       aria-hidden
       initial={{ opacity: 1 }}
       animate={{ opacity: 0 }}

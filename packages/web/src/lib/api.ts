@@ -23,7 +23,17 @@ export function buildApiProxyRewrites(
 export const API_BASE =
   process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, '') ?? 'http://localhost:4000';
 
-export type TelemetrySource = 'connecting' | 'live' | 'snapshot';
+const apiStates = {
+  LIVE: 'live', RECORDED: 'recorded', SIMULATED: 'simulated',
+  DEGRADED: 'degraded', UNAVAILABLE: 'unavailable',
+} as const;
+export type TelemetrySource = 'connecting' | 'snapshot' | 'api' | typeof apiStates[keyof typeof apiStates];
+
+function responseSource(payload: unknown): TelemetrySource {
+  const state = (payload as {contract?: {dataState?: unknown}} | null)?.contract?.dataState;
+  return typeof state === 'string' && Object.hasOwn(apiStates, state)
+    ? apiStates[state as keyof typeof apiStates] : 'api';
+}
 
 let currentSource: TelemetrySource = 'connecting';
 const sourceListeners = new Set<(source: TelemetrySource) => void>();
@@ -65,7 +75,7 @@ const SNAPSHOT_MAP: Record<string, string> = {
   '/api/approvals': '/snapshot/approvals.json',
 };
 
-export async function fetchApi<T>(path: string, init?: RequestInit): Promise<T> {
+export async function fetchApi<T>(path: string, init?: RequestInit, onSource?: (source: TelemetrySource) => void): Promise<T> {
   try {
     const res = await fetch(`${API_BASE}${path}`, {
       cache: 'no-store',
@@ -75,16 +85,21 @@ export async function fetchApi<T>(path: string, init?: RequestInit): Promise<T> 
       const text = await res.text();
       throw new Error(`API ${path} failed (${res.status}): ${text.slice(0, 200)}`);
     }
-    setTelemetrySource('live');
-    return (await res.json()) as T;
+    const value = (await res.json()) as T;
+    const source = responseSource(value);
+    setTelemetrySource(source);
+    onSource?.(source);
+    return value;
   } catch (err) {
     const isReadGet = !init?.method || init.method.toUpperCase() === 'GET';
     const fallback = isReadGet ? SNAPSHOT_MAP[path] : undefined;
     if (fallback && typeof window !== 'undefined') {
       const snapRes = await fetch(fallback, { cache: 'no-store' });
       if (snapRes.ok) {
+        const value = (await snapRes.json()) as T;
         setTelemetrySource('snapshot');
-        return (await snapRes.json()) as T;
+        onSource?.('snapshot');
+        return value;
       }
     }
     throw err;

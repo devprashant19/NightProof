@@ -13,20 +13,15 @@ export interface TtsBriefingResult {
  * Build a crisp 45-second radio-style morning briefing script from verified shift metrics.
  */
 export function buildBriefingScript(handover: NightWatchHandover): string {
-  const { funnel, shift, receiptCount } = handover;
-  const usd = (shift?.total_usd ?? 0).toFixed(4);
-  const savings = (shift?.token_savings_pct ?? 0).toFixed(0);
-  const recovered = shift?.recovered_count ?? 0;
-
+  const { funnel, shift } = handover;
   return [
-    `Good morning. Here is your 07:00 AM NightProof security watch briefing.`,
-    `Overnight, ReachabilityScout scanned ${funnel.totalAlerts} real CVE advisories across your repositories.`,
-    `Static AST call-graph tracing proved ${funnel.unreachableSilenced} transitive alerts unreachable and sealed them with signed CycloneDX VEX documents.`,
-    `For the ${funnel.reachableOrEscalated} reachable vulnerabilities, ReproArchitect locked failing exploitability tests and TirionSurgeon ran inside sandboxed worktrees under Sonar Vortex.`,
-    `Your worker survived ${recovered} hard crash recovery drills with zero repeated steps.`,
-    `By 7 AM, ${funnel.draftPrsReady} Draft PRs passed independent Proof Kernel validation with ${receiptCount} cryptographic receipts, while ${funnel.quarantinedCount} complex upgrades were honestly quarantined for review.`,
-    `Total shift spend was $${usd} with ${savings} percent token savings. Your approval wait nodes are ready.`,
-  ].join(' ');
+    'Good morning. Here is your NightProof review queue.',
+    `Across ${funnel.totalAlerts} recorded alerts, ${funnel.unreachableSilenced} were classified as unreachable and ${funnel.reachableOrEscalated} were reachable or escalated.`,
+    `There are ${funnel.draftPrsReady} draft review jobs and ${funnel.quarantinedCount} quarantines.`,
+    shift ? `Shift ${shift.shift_id} recorded ${shift.recovered_count} recoveries and ${shift.total_usd.toFixed(6)} in spend.` : 'Shift cost is unavailable.',
+    funnel.quarantinedCount ? 'Inspect blocked jobs before retrying.' : '',
+    funnel.draftPrsReady ? 'Review the receipts and check each change before approving.' : '',
+  ].filter(Boolean).join(' ');
 }
 
 function wrapPcmAsWav(pcm: Buffer, sampleRate = 24000, channels = 1, bitsPerSample = 16): Buffer {

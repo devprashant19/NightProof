@@ -1,5 +1,5 @@
 import { existsSync, readdirSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { dirname, join, relative, resolve } from 'node:path';
 import { Project, SyntaxKind, type SourceFile } from 'ts-morph';
 import { sha256Hex } from '@nightproof/core';
 
@@ -64,7 +64,7 @@ function collectSourceFiles(rootDir: string): string[] {
       const full = join(dir, entry.name);
       if (entry.isDirectory()) {
         walk(full);
-      } else if (/\.(ts|tsx|js|jsx|mts|cts)$/i.test(entry.name) && !entry.name.endsWith('.d.ts')) {
+      } else if (/\.(ts|tsx|js|jsx|mts|cts|mjs|cjs)$/i.test(entry.name) && !entry.name.endsWith('.d.ts')) {
         results.push(full);
       }
     }
@@ -103,7 +103,8 @@ function matchesPackage(specifier: string, targetPkg: string): boolean {
  * AST import & complexity index so multi-CVE scanning scales linearly.
  */
 export function buildRepoAstIndex(repoDir: string, maxFiles = 400): RepoAstIndex {
-  const filePaths = collectSourceFiles(repoDir).slice(0, maxFiles);
+  const candidates = collectSourceFiles(repoDir);
+  const filePaths = candidates.slice(0, maxFiles);
   const project = new Project({
     skipAddingFilesFromTsConfig: true,
     compilerOptions: { allowJs: true, checkJs: false },
@@ -118,6 +119,7 @@ export function buildRepoAstIndex(repoDir: string, maxFiles = 400): RepoAstIndex
     }
   }
 
+  const loaded = new Set(sourceFiles.map(sf => resolve(sf.getFilePath())));
   const entrypoints = sourceFiles.filter((sf) => ENTRYPOINT_PATTERN.test(sf.getFilePath()));
   const indexedFiles: IndexedFile[] = [];
 
@@ -127,6 +129,7 @@ export function buildRepoAstIndex(repoDir: string, maxFiles = 400): RepoAstIndex
     const dynamicIndirections: Array<{ line: number; reason: string }> = [];
 
     for (const imp of sf.getImportDeclarations()) {
+      if (imp.isTypeOnly()) continue;
       const spec = imp.getModuleSpecifierValue();
       const importedNames = imp.getNamedImports().map((n) => n.getName());
       const defName = imp.getDefaultImport()?.getText();
@@ -137,6 +140,14 @@ export function buildRepoAstIndex(repoDir: string, maxFiles = 400): RepoAstIndex
         line: imp.getStartLineNumber(),
         symbol,
         kind: 'import',
+      });
+    }
+
+    for (const declaration of sf.getExportDeclarations()) {
+      if (declaration.isTypeOnly()) continue;
+      const specifier = declaration.getModuleSpecifierValue();
+      if (specifier) imports.push({
+        specifier, line: declaration.getStartLineNumber(), symbol: specifier, kind: 'import',
       });
     }
 
@@ -168,6 +179,17 @@ export function buildRepoAstIndex(repoDir: string, maxFiles = 400): RepoAstIndex
       }
     });
 
+    for (const {specifier, line} of imports) {
+      if (!/^\.{1,2}\//.test(specifier)) continue;
+      const target = resolve(dirname(sf.getFilePath()), specifier);
+      const stem = target.replace(/\.[cm]?jsx?$/, '');
+      const found = loaded.has(target) || ['ts','tsx','js','jsx','mjs','cjs','mts','cts'].some(ext =>
+        loaded.has(stem + '.' + ext) || loaded.has(join(target, 'index.' + ext)));
+      if (!found) dynamicIndirections.push({line, reason: `Unresolved local module in ${relPath}:${line}`});
+    }
+    if (sourceFiles.length < candidates.length) {
+      dynamicIndirections.push({line: 1, reason: 'Incomplete source index'});
+    }
     indexedFiles.push({
       relPath,
       complexity: estimateCyclomaticComplexity(sf),
@@ -196,7 +218,7 @@ export function tracePackageFromIndex(
   const callChains: CallChainHop[] = [];
   const impactedFileSet = new Set<string>();
   let totalComplexity = 0;
-  let dynamicReason: string | null = null;
+  let dynamicReason: string | null = index.scannedFiles === 0 ? 'No source files indexed' : null;
 
   for (const file of index.files) {
     let fileImpacted = false;

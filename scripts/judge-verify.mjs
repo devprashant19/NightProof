@@ -36,11 +36,13 @@ if (tirionBin) {
 
   try {
     const parsedDoctor = JSON.parse(checks.tirionHooks.output);
-    hooksWarnings = parsedDoctor?.data?.warnings ?? 0;
-    hooksFailures = parsedDoctor?.data?.failures ?? 0;
+    hooksWarnings = parsedDoctor?.data?.warnings;
+    hooksFailures = parsedDoctor?.data?.failures;
+    if (![hooksWarnings, hooksFailures].every(n => Number.isInteger(n) && n >= 0)) hooksFailures = 1;
   } catch {
-    hooksFailures = checks.tirionHooks.exitCode === 0 ? 0 : 1;
+    hooksFailures = 1;
   }
+  if (checks.tirionHooksList.exitCode !== 0 || !checks.tirionHooksList.output.includes('hook_')) hooksFailures = 1;
   untrustedHooksCount = parseUntrustedHooksCount(checks.tirionHooksList.output);
   checks.tirionHooksList.untrustedCount = untrustedHooksCount;
 } else {

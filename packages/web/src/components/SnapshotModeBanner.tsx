@@ -23,11 +23,10 @@ export function SnapshotModeBanner() {
       }`}
     >
       <span>
-        {isLive
-          ? 'TELEMETRY: LIVE FASTIFY API + SQLITE WAL + SSE'
-          : 'TELEMETRY: READ-ONLY VERIFIED SHIFT SNAPSHOT (CONNECT FASTIFY API FOR LIVE MUTATIONS)'}
+        {source === 'snapshot' ? 'RECORDED SNAPSHOT · API unavailable'
+          : source === 'api' ? 'API RESPONSE · freshness unconfirmed'
+          : 'LAST API RESPONSE · ' + source.toUpperCase()}
       </span>
-      <span className="text-slate-500">NO MOCK TELEMETRY</span>
     </div>
   );
 }
