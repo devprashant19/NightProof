@@ -6,3 +6,4 @@ export * from './sarif.js';
 export * from './compliance.js';
 export * from './ci-watcher.js';
 export * from './cheat-guards.js';
+export * from './pull-the-plug-drill.js';

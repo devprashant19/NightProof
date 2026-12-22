@@ -39,7 +39,22 @@ describe('NightStats & SHA256SUMS Seal', () => {
     expect(stats.longestContinuousHours).toBe(8.25);
     expect(stats.logs[0]?.fiExportsOk).toBe(3);
     expect(stats.sumsVerification.valid).toBe(true);
+    expect(stats.sumsVerification.rawValid).toBe(true);
     expect(stats.sumsVerification.verifiedFiles).toBe(3);
+
+    // Converting sealed log to CRLF must keep normalized valid=true while flagging rawValid=false
+    const crlfRaw = readFileSync(logPath, 'utf8').replace(/\n/g, '\r\n');
+    writeFileSync(logPath, crlfRaw, 'utf8');
+    const crlfCheck = verifyRunsSha256Sums(dir);
+    expect(crlfCheck.valid).toBe(true);
+    expect(crlfCheck.rawValid).toBe(false);
+    expect(crlfCheck.rawMismatches).toContain('night-shift-2026-12-20.jsonl');
+    writeFileSync(logPath, crlfRaw.replace(/\r\n/g, '\n'), 'utf8');
+
+    // Missing SHA256SUMS returns present=false
+    const emptyDir = mkdtempSync(join(tmpdir(), 'nightproof-empty-sums-'));
+    tempDirs.push(emptyDir);
+    expect(verifyRunsSha256Sums(emptyDir).present).toBe(false);
 
     // Modify log content -> must fail SHA256SUMS verification
     writeFileSync(logPath, readFileSync(logPath, 'utf8') + '{"ts":"2026-12-21T01:00:00.000Z"}\n', 'utf8');

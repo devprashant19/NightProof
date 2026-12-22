@@ -56,5 +56,26 @@ describe('evaluateJudgeReadiness', () => {
     const strictDegraded = evaluateJudgeReadiness({ ...BASE_OK, omegaExitCode: 1, strict: true });
     expect(strictDegraded.verdict).toBe('DEGRADED');
     expect(strictDegraded.exitCode).toBe(1);
+
+    const failBadLogsAndSums = evaluateJudgeReadiness({
+      ...BASE_OK,
+      tirionSkillsExitCode: 1,
+      tirionHooksExitCode: 1,
+      tirionHooksWarnings: 1,
+      runLogsOk: false,
+      proofLedgerValid: false,
+      sumsValid: false,
+      omegaExitCode: 1,
+      omegaPackageResolved: false,
+    });
+    expect(failBadLogsAndSums.verdict).toBe('FAIL');
+    expect(failBadLogsAndSums.reasons.length).toBeGreaterThanOrEqual(5);
+
+    const unverifiedEmptyLogs = evaluateJudgeReadiness({
+      ...BASE_OK,
+      sumsPresent: false,
+      runLogEvents: 0,
+    });
+    expect(unverifiedEmptyLogs.verdict).toBe('UNVERIFIED');
   });
 });
