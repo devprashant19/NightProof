@@ -70,6 +70,7 @@ Built for the **WeMakeDevs Night Shift Hackathon** (sponsored by **Sonar** and *
 git clone https://github.com/devprashant19/NightProof.git
 cd NightProof
 npm install
+npx tirion hooks trust --all   # Authorize .tirion/hooks.json sandbox guards on fresh clones
 npm run build
 npm run judge:verify
 ```

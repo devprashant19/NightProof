@@ -101,6 +101,7 @@ export async function runEndToEndPullThePlugDrill(): Promise<PullThePlugDrillRep
   );
   runGit(['add', '.'], repoDir);
   runGit(['commit', '-m', 'chore: seed target repo'], repoDir);
+  const repoHeadSha = runGit(['rev-parse', 'HEAD'], repoDir).trim();
   runGit(['remote', 'add', 'origin', remoteGitDir], repoDir);
   runGit(['push', '-u', 'origin', 'main'], repoDir);
 
@@ -289,7 +290,7 @@ export async function runEndToEndPullThePlugDrill(): Promise<PullThePlugDrillRep
       }
       if (u.includes('project_analyses/search')) {
         return new Response(
-          JSON.stringify({ analyses: [{ key: 'AYxDrillAnalysis01', revision: 'drill' }] }),
+          JSON.stringify({ analyses: [{ key: 'AYxDrillAnalysis01', revision: repoHeadSha }] }),
           { status: 200 },
         );
       }
@@ -352,6 +353,7 @@ export async function runEndToEndPullThePlugDrill(): Promise<PullThePlugDrillRep
       surgeonLineage: 'gemini-tirion-surgeon',
       gatekeeperLineage: 'groq-independent-gatekeeper',
       requireCompletedTirion: false,
+      requireCommitMatch: true,
       surgeonMeta: {
         tirionSessionId: surge.tirionSessionId,
         tirionCompleted: true,
@@ -372,6 +374,7 @@ export async function runEndToEndPullThePlugDrill(): Promise<PullThePlugDrillRep
           audit,
           surgeonId: 'tirion-surgeon',
           gatekeeperId: 'gatekeeper-verifier-groq',
+          requireBoundSonar: true,
         })
       : null;
 

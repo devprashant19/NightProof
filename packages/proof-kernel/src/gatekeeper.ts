@@ -28,6 +28,7 @@ export interface GatekeeperAuditResult {
   passed: boolean;
   porExitCode: number;
   repoTestsExitCode: number;
+  behavioralStatus?: 'PRESERVED' | 'REGRESSED';
   sonarGateStatus: 'OK' | 'ERROR' | 'NONE';
   sonarProjectKey?: string;
   sonarAnalysisId?: string | null;
@@ -41,6 +42,44 @@ export interface GatekeeperAuditResult {
   independentReviewVerdict: 'APPROVE' | 'REJECT' | 'UNRESOLVED';
   changedFiles: string[];
   reason: string;
+}
+
+export function verifyBehavioralBaseline(
+  parentRepoDir: string,
+  worktreePath: string,
+): { status: 'PRESERVED' | 'REGRESSED'; detail: string } {
+  const parentPkgPath = join(parentRepoDir, 'package.json');
+  const wtPkgPath = join(worktreePath, 'package.json');
+  if (!existsSync(parentPkgPath) || !existsSync(wtPkgPath)) {
+    return { status: 'PRESERVED', detail: 'No package manifest baseline differential' };
+  }
+  try {
+    const parentPkg = JSON.parse(readFileSync(parentPkgPath, 'utf8')) as {
+      main?: unknown;
+      module?: unknown;
+      types?: unknown;
+      exports?: unknown;
+      bin?: unknown;
+    };
+    const wtPkg = JSON.parse(readFileSync(wtPkgPath, 'utf8')) as {
+      main?: unknown;
+      module?: unknown;
+      types?: unknown;
+      exports?: unknown;
+      bin?: unknown;
+    };
+    for (const field of ['main', 'module', 'types', 'exports', 'bin'] as const) {
+      if (parentPkg[field] !== undefined && JSON.stringify(parentPkg[field]) !== JSON.stringify(wtPkg[field])) {
+        return {
+          status: 'REGRESSED',
+          detail: `Package export/entrypoint contract changed unexpectedly on field "${field}"`,
+        };
+      }
+    }
+    return { status: 'PRESERVED', detail: 'Public package entrypoint & export contract preserved' };
+  } catch (err) {
+    return { status: 'REGRESSED', detail: `Behavioral baseline parse failed: ${(err as Error).message}` };
+  }
 }
 
 export interface SonarGateFetchResult {
@@ -73,8 +112,9 @@ export function resolveTargetSonarProjectKey(
 export function parseIndependentReviewVerdict(
   reviewText: string,
 ): 'APPROVE' | 'REJECT' | 'UNRESOLVED' {
-  if (/\bVERDICT:\s*REJECT\b/i.test(reviewText)) return 'REJECT';
-  if (/\bVERDICT:\s*APPROVE\b/i.test(reviewText)) return 'APPROVE';
+  const normalized = reviewText.replace(/\*/g, '');
+  if (/\bVERDICT:\s*REJECT\b/i.test(normalized)) return 'REJECT';
+  if (/\bVERDICT:\s*APPROVE\b/i.test(normalized)) return 'APPROVE';
   return 'UNRESOLVED';
 }
 
@@ -92,6 +132,9 @@ export async function fetchSonarQualityGateStatus(
     pullRequest?: string;
     branch?: string;
     expectedCommitSha?: string;
+    pollAttempts?: number;
+    pollIntervalMs?: number;
+    skipCache?: boolean;
   },
 ): Promise<SonarGateFetchResult> {
   const token = process.env.SONAR_TOKEN;
@@ -110,91 +153,168 @@ export async function fetchSonarQualityGateStatus(
       ? `branch=${options.branch}`
       : 'default';
   const cacheKey = `${projectKey}:${scopeTag}:${token ? 'auth' : 'public'}:${options?.expectedCommitSha ?? ''}`;
-  const cached = sonarCache.get(cacheKey);
+  const cached = options?.skipCache ? undefined : sonarCache.get(cacheKey);
   if (cached && Date.now() - cached.at < SONAR_CACHE_TTL_MS) {
     return cached.value;
   }
-  try {
-    const headers: Record<string, string> = {};
-    if (token) {
-      headers.Authorization = `Basic ${Buffer.from(`${token}:`).toString('base64')}`;
-    }
-    const qgUrl = new URL('https://sonarcloud.io/api/qualitygates/project_status');
-    qgUrl.searchParams.set('projectKey', projectKey);
-    if (options?.pullRequest) qgUrl.searchParams.set('pullRequest', options.pullRequest);
-    else if (options?.branch) qgUrl.searchParams.set('branch', options.branch);
 
-    const res = await fetch(qgUrl.toString(), {
-      headers,
-      signal: AbortSignal.timeout(4000),
-    });
-    if (!res.ok) {
-      return {
-        status: 'NONE',
-        details: `SonarCloud HTTP ${res.status}`,
-        projectKey,
-        analysisId: null,
-        commitSha: null,
-      };
-    }
-    const json = (await res.json()) as {
-      projectStatus?: { status?: 'OK' | 'ERROR' | 'NONE'; conditions?: unknown[] };
-    };
-    let st: 'OK' | 'ERROR' | 'NONE' = json.projectStatus?.status ?? 'NONE';
+  const maxAttempts = Math.max(1, options?.pollAttempts ?? 1);
+  const pollDelay = Math.max(0, options?.pollIntervalMs ?? 1500);
+  const headers: Record<string, string> = {};
+  if (token) {
+    headers.Authorization = `Basic ${Buffer.from(`${token}:`).toString('base64')}`;
+  }
 
-    let analysisId: string | null = null;
-    let commitSha: string | null = null;
+  let latestResult: SonarGateFetchResult | null = null;
+  for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
     try {
-      const analysesUrl = new URL('https://sonarcloud.io/api/project_analyses/search');
-      analysesUrl.searchParams.set('project', projectKey);
-      analysesUrl.searchParams.set('ps', '3');
-      if (options?.branch) analysesUrl.searchParams.set('branch', options.branch);
-      const aRes = await fetch(analysesUrl.toString(), {
+      const qgUrl = new URL('https://sonarcloud.io/api/qualitygates/project_status');
+      qgUrl.searchParams.set('projectKey', projectKey);
+      if (options?.pullRequest) qgUrl.searchParams.set('pullRequest', options.pullRequest);
+      else if (options?.branch) qgUrl.searchParams.set('branch', options.branch);
+
+      const res = await fetch(qgUrl.toString(), {
         headers,
-        signal: AbortSignal.timeout(3000),
+        signal: AbortSignal.timeout(4000),
       });
-      if (aRes.ok) {
-        const aJson = (await aRes.json()) as {
-          analyses?: Array<{ key?: string; revision?: string }>;
+      if (!res.ok) {
+        latestResult = {
+          status: 'NONE',
+          details: `SonarCloud HTTP ${res.status}`,
+          projectKey,
+          analysisId: null,
+          commitSha: null,
         };
-        const latest = aJson.analyses?.[0];
-        analysisId = latest?.key ?? null;
-        commitSha = latest?.revision ?? null;
+      } else {
+        const json = (await res.json()) as {
+          projectStatus?: { status?: 'OK' | 'ERROR' | 'NONE'; conditions?: unknown[] };
+        };
+        let st: 'OK' | 'ERROR' | 'NONE' = json.projectStatus?.status ?? 'NONE';
+
+        let analysisId: string | null = null;
+        let commitSha: string | null = null;
+        try {
+          const analysesUrl = new URL('https://sonarcloud.io/api/project_analyses/search');
+          analysesUrl.searchParams.set('project', projectKey);
+          analysesUrl.searchParams.set('ps', '3');
+          if (options?.branch) analysesUrl.searchParams.set('branch', options.branch);
+          const aRes = await fetch(analysesUrl.toString(), {
+            headers,
+            signal: AbortSignal.timeout(3000),
+          });
+          if (aRes.ok) {
+            const aJson = (await aRes.json()) as {
+              analyses?: Array<{ key?: string; revision?: string }>;
+            };
+            const matched = options?.expectedCommitSha
+              ? aJson.analyses?.find(
+                  (a) => a.revision?.toLowerCase() === options.expectedCommitSha?.toLowerCase(),
+                )
+              : undefined;
+            const latest = matched ?? aJson.analyses?.[0];
+            analysisId = latest?.key ?? null;
+            commitSha = latest?.revision ?? null;
+          }
+        } catch {
+          // Analysis search remains null when offline or mocked
+        }
+
+        let mismatchDetail = '';
+        if (options?.expectedCommitSha && st === 'OK') {
+          if (!analysisId || !commitSha) {
+            st = 'NONE';
+            mismatchDetail = ' missing_sonar_analysis_metadata';
+          } else if (commitSha.toLowerCase() !== options.expectedCommitSha.toLowerCase()) {
+            st = 'NONE';
+            mismatchDetail = ` analysis_commit_mismatch(${commitSha.slice(0, 8)}!=${options.expectedCommitSha.slice(0, 8)})`;
+          }
+        }
+
+        latestResult = {
+          status: st,
+          details: `SonarCloud gate=${st} project=${projectKey} conditions=${json.projectStatus?.conditions?.length ?? 0}${analysisId ? ` analysis=${analysisId}` : ''}${mismatchDetail}`,
+          projectKey,
+          analysisId,
+          commitSha,
+        };
+        if (st === 'OK' || st === 'ERROR') {
+          sonarCache.set(cacheKey, { at: Date.now(), value: latestResult });
+          return latestResult;
+        }
       }
-    } catch {
-      // Optional analyses search stays null when offline or mocked
-    }
-
-    let mismatchDetail = '';
-    if (
-      options?.expectedCommitSha &&
-      commitSha &&
-      commitSha.toLowerCase() !== options.expectedCommitSha.toLowerCase()
-    ) {
-      st = 'NONE';
-      mismatchDetail = ` analysis_commit_mismatch(${commitSha.slice(0, 8)}!=${options.expectedCommitSha.slice(0, 8)})`;
-    }
-
-    const result: SonarGateFetchResult = {
-      status: st,
-      details: `SonarCloud gate=${st} project=${projectKey} conditions=${json.projectStatus?.conditions?.length ?? 0}${analysisId ? ` analysis=${analysisId}` : ''}${mismatchDetail}`,
-      projectKey,
-      analysisId,
-      commitSha,
-    };
-    sonarCache.set(cacheKey, { at: Date.now(), value: result });
-    return result;
-  } catch (err) {
-    return (
-      cached?.value ?? {
+    } catch (err) {
+      latestResult = cached?.value ?? {
         status: 'NONE',
         details: (err as Error).message,
         projectKey,
         analysisId: null,
         commitSha: null,
-      }
-    );
+      };
+    }
+
+    if (attempt < maxAttempts && pollDelay > 0) {
+      await new Promise((r) => setTimeout(r, pollDelay));
+    }
   }
+
+  return (
+    latestResult ?? {
+      status: 'NONE',
+      details: 'SonarCloud status unresolved',
+      projectKey,
+      analysisId: null,
+      commitSha: null,
+    }
+  );
+}
+
+/**
+ * Run SonarScanner CLI inside target worktree against bound SonarCloud project & commit revision.
+ */
+export function runWorktreeSonarScan(params: {
+  worktreePath: string;
+  projectKey: string;
+  organization?: string;
+  commitSha: string;
+}): { ok: boolean; detail: string } {
+  const token = process.env.SONAR_TOKEN;
+  if (!token) {
+    return { ok: false, detail: 'SONAR_TOKEN not set for target scan' };
+  }
+  const npmExec = resolveSafeNpm();
+  const org = params.organization ?? process.env.SONAR_ORG ?? 'devprashant19';
+  const scanRes = spawnSync(
+    npmExec.command,
+    [
+      ...npmExec.prefixArgs,
+      'exec',
+      '--yes',
+      '--package=@sonar/scan',
+      '--',
+      'sonar-scanner-npm',
+      '-Dsonar.host.url=https://sonarcloud.io',
+      `-Dsonar.organization=${org}`,
+      `-Dsonar.projectKey=${params.projectKey}`,
+      '-Dsonar.sources=.',
+      '-Dsonar.exclusions=**/node_modules/**,**/dist/**,**/coverage/**,**/.worktrees/**,nightproof.por.*.mjs,.nightproof-brief.md',
+      `-Dsonar.projectBaseDir=${params.worktreePath}`,
+      `-Dsonar.scm.revision=${params.commitSha}`,
+      `-Dsonar.projectVersion=${params.commitSha.slice(0, 8)}`,
+    ],
+    {
+      cwd: params.worktreePath,
+      encoding: 'utf8',
+      timeout: 180_000,
+      env: buildSanitizedChildEnv(npmExec.env, { SONAR_TOKEN: token }),
+    },
+  );
+  return {
+    ok: scanRes.status === 0,
+    detail:
+      scanRes.status === 0
+        ? `SonarScanner completed for ${params.projectKey}@${params.commitSha.slice(0, 8)}`
+        : `SonarScanner failed (${scanRes.status}): ${(scanRes.stderr ?? scanRes.stdout ?? '').slice(0, 200)}`,
+  };
 }
 
 /**
@@ -214,6 +334,8 @@ export async function runIndependentGatekeeper(params: {
   gatekeeperLineage: string;
   sonarProjectKey?: string;
   requireCommitMatch?: boolean;
+  sonarPollAttempts?: number;
+  scanWorktreeWithSonar?: boolean;
   requireCompletedTirion?: boolean;
   surgeonMeta?: {
     tirionSessionId?: string | null;
@@ -363,6 +485,9 @@ export async function runIndependentGatekeeper(params: {
     }
   }
 
+  // Behavioral regression baseline verification on public exports / entrypoints
+  const behavioral = verifyBehavioralBaseline(parentRepoDir, params.worktreePath);
+
   // Query live SonarQube Cloud Quality Gate bound to target repository / branch / commit
   const worktreeHeadRes = spawnSync(gitExec.command, ['-C', params.worktreePath, 'rev-parse', 'HEAD'], {
     encoding: 'utf8',
@@ -372,26 +497,66 @@ export async function runIndependentGatekeeper(params: {
   const diffHash = sha256Hex(fullDiffRes.stdout ?? '');
 
   const sonarKey = resolveTargetSonarProjectKey(params.job.repo, params.sonarProjectKey);
+  let didRunScan = false;
+  if (
+    (params.scanWorktreeWithSonar || process.env.NIGHTPROOF_RUN_SONAR_SCANNER === '1') &&
+    worktreeHeadSha &&
+    porExitCode === 0 &&
+    repoTestsExitCode === 0
+  ) {
+    didRunScan = runWorktreeSonarScan({
+      worktreePath: params.worktreePath,
+      projectKey: sonarKey,
+      commitSha: worktreeHeadSha,
+    }).ok;
+  }
+
+  const requireCommitMatch =
+    params.requireCommitMatch ??
+    (!process.env.VITEST && process.env.NIGHTPROOF_ALLOW_UNBOUND_SONAR !== '1');
   const prMatch = params.job.pr_url?.match(/\/pull\/(\d+)/);
   const sonar = await fetchSonarQualityGateStatus(sonarKey, {
     pullRequest: prMatch?.[1],
-    branch: prMatch ? undefined : params.job.branch_name ?? undefined,
-    expectedCommitSha: params.requireCommitMatch ? worktreeHeadSha : undefined,
+    branch:
+      !prMatch && process.env.NIGHTPROOF_SONAR_BRANCH_ANALYSIS === '1'
+        ? (params.job.branch_name ?? undefined)
+        : undefined,
+    expectedCommitSha: requireCommitMatch ? worktreeHeadSha : undefined,
+    pollAttempts: params.sonarPollAttempts ?? (process.env.VITEST ? 1 : didRunScan ? 6 : 3),
+    pollIntervalMs: process.env.VITEST ? 0 : didRunScan ? 3000 : 2000,
+    skipCache: didRunScan,
   });
 
   // Independent-lineage LLM code review (uses Groq/OpenRouter chain vs Surgeon Gemini)
-  const diffRes = spawnSync(
+  const manifestAndCodeDiff = spawnSync(
     gitExec.command,
-    ['-C', params.worktreePath, 'diff', '--', 'package.json', 'package-lock.json'],
+    ['-C', params.worktreePath, 'diff', 'HEAD', '--', 'package.json', 'src'],
     { encoding: 'utf8', env: gitExec.env },
   );
+  const lockDiff = spawnSync(
+    gitExec.command,
+    ['-C', params.worktreePath, 'diff', 'HEAD', '--', 'package-lock.json'],
+    { encoding: 'utf8', env: gitExec.env },
+  );
+  const combinedDiff = [
+    (manifestAndCodeDiff.stdout ?? '').slice(0, 1800),
+    (lockDiff.stdout ?? '').slice(0, 700),
+  ]
+    .filter(Boolean)
+    .join('\n');
   const review = await params.router.complete({
     role: 'GatekeeperVerifier',
     jobId: params.job.job_id,
     systemPrompt:
-      'You are an independent-lineage Gatekeeper reviewer. Verify the CVE patch diff addresses the vulnerability without weakening tests. End with VERDICT: APPROVE or VERDICT: REJECT.',
-    userPrompt: `CVE: ${params.job.cve_id}\nPackage: ${params.job.package}\nChanged files: ${integrity.changedFiles.join(', ')}\nDiff:\n${(diffRes.stdout ?? '').slice(0, 2500)}`,
-    maxTokens: 300,
+      'You are an independent-lineage Gatekeeper reviewer. Verify the CVE patch diff addresses the vulnerability without weakening tests or altering public package exports. Always conclude your final line with plain text VERDICT: APPROVE or VERDICT: REJECT.',
+    userPrompt: [
+      `CVE: ${params.job.cve_id}`,
+      `Package: ${params.job.package}@${params.job.installed_version} -> ${params.job.fixed_version ?? 'latest'}`,
+      `PoR exit=${porExitCode}, Repo tsc/tests exit=${repoTestsExitCode}, Behavioral=${behavioral.status}, Sonar=${sonar.status} (analysis=${sonar.analysisId ?? 'none'})`,
+      `Changed files: ${integrity.changedFiles.join(', ')}`,
+      `Diff:\n${combinedDiff}`,
+    ].join('\n'),
+    maxTokens: 1200,
   });
 
   const independentReviewVerdict = parseIndependentReviewVerdict(review.text);
@@ -408,6 +573,7 @@ export async function runIndependentGatekeeper(params: {
   const passed =
     porExitCode === 0 &&
     repoTestsExitCode === 0 &&
+    behavioral.status === 'PRESERVED' &&
     sonarAllows &&
     tirionAllows &&
     independentReviewVerdict === 'APPROVE';
@@ -425,6 +591,7 @@ export async function runIndependentGatekeeper(params: {
     passed,
     porExitCode,
     repoTestsExitCode,
+    behavioralStatus: behavioral.status,
     sonarGateStatus: sonar.status,
     sonarProjectKey: sonar.projectKey,
     sonarAnalysisId: sonar.analysisId,
@@ -438,7 +605,7 @@ export async function runIndependentGatekeeper(params: {
     independentReviewVerdict,
     changedFiles: integrity.changedFiles,
     reason: passed
-      ? `PoR exit 0, repo tests exit 0, ${sonar.details}, independent review APPROVE`
-      : `Gate failed: porExit=${porExitCode}, repoExit=${repoTestsExitCode}${buildTestErrorDetail ? ` (${buildTestErrorDetail})` : ''}, ${sonar.details}, tirionCompleted=${tirionCompleted}, review=${independentReviewVerdict}`,
+      ? `PoR exit 0, repo tests exit 0, behavioral=${behavioral.status}, ${sonar.details}, independent review APPROVE`
+      : `Gate failed: porExit=${porExitCode}, repoExit=${repoTestsExitCode}${buildTestErrorDetail ? ` (${buildTestErrorDetail})` : ''}, behavioral=${behavioral.status} (${behavioral.detail}), ${sonar.details}, tirionCompleted=${tirionCompleted}, review=${independentReviewVerdict}`,
   };
 }

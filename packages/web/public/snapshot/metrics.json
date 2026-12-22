@@ -1,41 +1,41 @@
 {
-  "totalJobs": 60,
-  "unreachableCount": 41,
-  "reachableCount": 19,
-  "noiseReductionPct": 68.3,
-  "draftPrCount": 3,
-  "quarantinedCount": 1,
-  "avgCvssReachable": 8.35,
-  "avgCvssUnreachable": 8.33,
+  "totalJobs": 101,
+  "unreachableCount": 61,
+  "reachableCount": 40,
+  "noiseReductionPct": 60.4,
+  "draftPrCount": 4,
+  "quarantinedCount": 9,
+  "avgCvssReachable": 6.92,
+  "avgCvssUnreachable": 7.41,
   "bySeverity": {
     "critical": 17,
-    "high": 43,
-    "medium": 0,
+    "high": 44,
+    "medium": 40,
     "low": 0
   },
   "byRepo": [
     {
       "repo": "devprashant19/express-typescript-starter",
-      "total": 20,
+      "total": 40,
       "silenced": 16,
-      "reachable": 4,
+      "reachable": 24,
       "patched": 2
     },
     {
       "repo": "devprashant19/fastify-typescript",
-      "total": 20,
-      "silenced": 18,
+      "total": 40,
+      "silenced": 38,
       "reachable": 2,
       "patched": 0
     },
     {
       "repo": "devprashant19/lyricstify",
-      "total": 20,
+      "total": 21,
       "silenced": 7,
-      "reachable": 13,
-      "patched": 1
+      "reachable": 14,
+      "patched": 2
     }
   ],
-  "vortexAuditCount": 14,
-  "receiptCount": 12
+  "vortexAuditCount": 30,
+  "receiptCount": 14
 }

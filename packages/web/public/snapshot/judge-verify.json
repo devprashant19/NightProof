@@ -1,38 +1,38 @@
 {
   "ok": true,
-  "checkedAt": "2026-12-22T12:47:52.469Z",
+  "checkedAt": "2026-12-22T15:53:11.313Z",
   "ledger": {
     "valid": true,
-    "totalEntries": 12,
+    "totalEntries": 14,
     "brokenIndex": null,
-    "reason": "Verified 12 hash-chained Omega Proof Receipts"
+    "reason": "Verified 14 hash-chained Omega Proof Receipts"
   },
   "sonarGate": {
     "status": "OK",
-    "details": "SonarCloud gate=OK project=devprashant19_NightProof conditions=6 analysis=264b714e-3086-4983-adb5-23fe9a02ca72",
+    "details": "SonarCloud gate=OK project=devprashant19_NightProof conditions=6 analysis=31ee5f4e-b102-4d40-a494-01a1ed80cb72",
     "projectKey": "devprashant19_NightProof",
-    "analysisId": "264b714e-3086-4983-adb5-23fe9a02ca72",
-    "commitSha": "0eade4e2e5a957b7fad22a8ddb592a0fd3b7575b"
+    "analysisId": "31ee5f4e-b102-4d40-a494-01a1ed80cb72",
+    "commitSha": "e0f46a92197b8c82c7d1ff0d87441ed2b4be03f1"
   },
   "shift": {
-    "shift_id": "shift-2026-12-21",
-    "started_at": "2026-12-21T19:00:35.121Z",
-    "ended_at": "2026-12-21T19:13:18.423Z",
+    "shift_id": "shift-2026-12-22",
+    "started_at": "2026-12-22T14:47:36.391Z",
+    "ended_at": "2026-12-22T15:52:21.557Z",
     "status": "completed",
-    "crash_count": 1,
-    "recovered_count": 1,
-    "total_usd": 0.006628,
+    "crash_count": 6,
+    "recovered_count": 6,
+    "total_usd": 0.00563,
     "max_run_usd": 8,
-    "token_savings_pct": 23.56
+    "token_savings_pct": 99.05
   },
   "funnel": {
-    "totalAlerts": 60,
-    "unreachableSilenced": 41,
-    "reachableOrEscalated": 19,
-    "draftPrsReady": 3,
-    "quarantinedCount": 1
+    "totalAlerts": 101,
+    "unreachableSilenced": 61,
+    "reachableOrEscalated": 40,
+    "draftPrsReady": 4,
+    "quarantinedCount": 9
   },
-  "receiptCount": 12,
+  "receiptCount": 14,
   "omegaSpecs": {
     "valid": true,
     "filesChecked": [
@@ -64,42 +64,42 @@
     "stageLatencies": [
       {
         "stage": "ShiftAudit",
-        "count": 10,
+        "count": 3,
         "p50Ms": 300000,
         "p95Ms": 300000,
         "maxMs": 300000
       },
       {
         "stage": "ShiftCommander",
-        "count": 10,
+        "count": 9,
         "p50Ms": 3,
         "p95Ms": 109,
         "maxMs": 109
       },
       {
         "stage": "ShiftScheduler",
-        "count": 9,
+        "count": 2,
         "p50Ms": 12,
         "p95Ms": 12,
         "maxMs": 12
       },
       {
         "stage": "STAGE_1_MAPPED",
-        "count": 90,
-        "p50Ms": 820,
-        "p95Ms": 53583,
-        "maxMs": 279297
+        "count": 103,
+        "p50Ms": 2043,
+        "p95Ms": 300000,
+        "maxMs": 300000
       },
       {
         "stage": "STAGE_5B_QUARANTINED",
-        "count": 1,
-        "p50Ms": 202,
+        "count": 3,
+        "p50Ms": 2,
         "p95Ms": 202,
         "maxMs": 202
       }
     ],
-    "totalShiftEvents": 1026,
-    "logSpanHours": 31.55
+    "totalShiftEvents": 1094,
+    "logSpanHours": 32.56
   },
   "verificationLayers": [
     "npm run test:unit",

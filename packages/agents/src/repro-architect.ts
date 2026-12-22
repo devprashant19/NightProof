@@ -72,7 +72,12 @@ import { join } from 'node:path';
 
 const root = process.cwd();
 const lock = JSON.parse(readFileSync(join(root, 'package-lock.json'), 'utf8'));
-const entry = lock.packages?.['node_modules/${job.package}'] ?? lock.dependencies?.['${job.package}'];
+const packagesMap = lock.packages ?? {};
+const nestedEntries = Object.entries(packagesMap)
+  .filter(([k]) => k === 'node_modules/${job.package}' || k.endsWith('/node_modules/${job.package}'))
+  .map(([, v]) => v);
+const vulnEntry = nestedEntries.find((v) => v?.version === '${job.installed_version}');
+const entry = vulnEntry ?? packagesMap['node_modules/${job.package}'] ?? lock.dependencies?.['${job.package}'];
 const currentVersion = entry?.version ?? 'unknown';
 
 // Locked assertions (SHA-256 verified by GatekeeperVerifier)

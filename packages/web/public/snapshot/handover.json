@@ -1,24 +1,38 @@
 {
-  "generatedAt": "2026-12-22T12:47:47.556Z",
+  "generatedAt": "2026-12-22T15:53:06.231Z",
   "shift": {
-    "shift_id": "shift-2026-12-21",
-    "started_at": "2026-12-21T19:00:35.121Z",
-    "ended_at": "2026-12-21T19:13:18.423Z",
+    "shift_id": "shift-2026-12-22",
+    "started_at": "2026-12-22T14:47:36.391Z",
+    "ended_at": "2026-12-22T15:52:21.557Z",
     "status": "completed",
-    "crash_count": 1,
-    "recovered_count": 1,
-    "total_usd": 0.006628,
+    "crash_count": 6,
+    "recovered_count": 6,
+    "total_usd": 0.00563,
     "max_run_usd": 8,
-    "token_savings_pct": 23.56
+    "token_savings_pct": 99.05
   },
   "funnel": {
-    "totalAlerts": 60,
-    "unreachableSilenced": 41,
-    "reachableOrEscalated": 19,
-    "draftPrsReady": 3,
-    "quarantinedCount": 1
+    "totalAlerts": 101,
+    "unreachableSilenced": 61,
+    "reachableOrEscalated": 40,
+    "draftPrsReady": 4,
+    "quarantinedCount": 9
   },
   "greenPrs": [
+    {
+      "jobId": "job-cve-2026-40175-c10b9758ef5d266b",
+      "repo": "devprashant19/lyricstify",
+      "cveId": "CVE-2026-40175",
+      "packageName": "axios",
+      "cvss": 7.9,
+      "prUrl": null,
+      "branchName": "nightproof/job-cve-2026-40175-c10b9758ef5d266b",
+      "receiptIds": [
+        "opr-e41f38eabff352d1",
+        "opr-c604781724625311"
+      ],
+      "approvalStatus": "waiting"
+    },
     {
       "jobId": "job-cve-2026-12590-08ef679da2405dd5",
       "repo": "devprashant19/express-typescript-starter",
@@ -64,6 +78,78 @@
   ],
   "hallOfShame": [
     {
+      "jobId": "job-ghsa-67hx-6x53-jw92-45c542200008cf32",
+      "repo": "devprashant19/express-typescript-starter",
+      "cveId": "GHSA-67hx-6x53-jw92",
+      "packageName": "@babel/traverse",
+      "reason": "Fail-closed: completed headless Tirion session required for production patch",
+      "vortexFindings": 0,
+      "updatedAt": "2026-12-22T15:42:03.622Z"
+    },
+    {
+      "jobId": "job-ghsa-968p-4wvh-cqc8-b1a354fad9a39fcc",
+      "repo": "devprashant19/express-typescript-starter",
+      "cveId": "GHSA-968p-4wvh-cqc8",
+      "packageName": "@babel/helpers",
+      "reason": "Fail-closed: completed headless Tirion session required for production patch",
+      "vortexFindings": 0,
+      "updatedAt": "2026-12-22T15:29:30.353Z"
+    },
+    {
+      "jobId": "job-ghsa-rfgr-cjwv-66j6-77d26d409f6a4f07",
+      "repo": "devprashant19/express-typescript-starter",
+      "cveId": "GHSA-rfgr-cjwv-66j6",
+      "packageName": "semver",
+      "reason": "ReproArchitect quarantined: Expected Red PoR failure on baseline for GHSA-rfgr-cjwv-66j6, but test exited 0",
+      "vortexFindings": 0,
+      "updatedAt": "2026-12-22T15:17:05.144Z"
+    },
+    {
+      "jobId": "job-ghsa-vpq2-c234-7xj6-7474ce7cb9f7050f",
+      "repo": "devprashant19/express-typescript-starter",
+      "cveId": "GHSA-vpq2-c234-7xj6",
+      "packageName": "@tootallnate/once",
+      "reason": "npm --package-lock-only failed (1): npm error code EOVERRIDE\nnpm error Override for @tootallnate/once@1.1.2 conflicts with direct dependency\nnpm error A complete log of this run can be found in: C:\\Users\\u\\AppData\\Local\\npm-cache\\_logs\\2026-12-22T15_14_13_916Z-debug-0.log\n",
+      "vortexFindings": 0,
+      "updatedAt": "2026-12-22T15:14:16.044Z"
+    },
+    {
+      "jobId": "job-ghsa-2g4f-4pwh-qvx6-31b908917ff5547f",
+      "repo": "devprashant19/express-typescript-starter",
+      "cveId": "GHSA-2g4f-4pwh-qvx6",
+      "packageName": "ajv",
+      "reason": "Fail-closed: completed headless Tirion session required for production patch",
+      "vortexFindings": 0,
+      "updatedAt": "2026-12-22T15:06:14.673Z"
+    },
+    {
+      "jobId": "job-ghsa-93q8-gq69-wqmw-dfbfaaae5f3f8fbc",
+      "repo": "devprashant19/express-typescript-starter",
+      "cveId": "GHSA-93q8-gq69-wqmw",
+      "packageName": "ansi-regex",
+      "reason": "Fail-closed: completed headless Tirion session required for production patch",
+      "vortexFindings": 0,
+      "updatedAt": "2026-12-22T15:03:57.111Z"
+    },
+    {
+      "jobId": "job-ghsa-mh99-v99m-4gvg-67e5d1fb6dd66ed5",
+      "repo": "devprashant19/express-typescript-starter",
+      "cveId": "GHSA-mh99-v99m-4gvg",
+      "packageName": "brace-expansion",
+      "reason": "Fail-closed: completed headless Tirion session required for production patch",
+      "vortexFindings": 0,
+      "updatedAt": "2026-12-22T14:50:17.267Z"
+    },
+    {
+      "jobId": "job-ghsa-v422-hmwv-36x6-e81f9bf7fc8bbbd6",
+      "repo": "devprashant19/express-typescript-starter",
+      "cveId": "GHSA-v422-hmwv-36x6",
+      "packageName": "body-parser",
+      "reason": "Fail-closed: completed headless Tirion session required for production patch",
+      "vortexFindings": 0,
+      "updatedAt": "2026-12-22T14:49:11.056Z"
+    },
+    {
       "jobId": "job-cve-2026-84504-9fff2cc928c29f32",
       "repo": "devprashant19/fastify-typescript",
       "cveId": "CVE-2026-84504",
@@ -73,9 +159,9 @@
       "updatedAt": "2026-12-21T19:11:56.743Z"
     }
   ],
-  "vortexBlockedCount": 6,
-  "receiptCount": 12,
-  "briefingScript": "Good morning. Here is your 07:00 AM NightProof security watch briefing. Overnight, ReachabilityScout scanned 60 real CVE advisories across your repositories. Static AST call-graph tracing proved 41 transitive alerts unreachable and sealed them with signed CycloneDX VEX documents. For the 19 reachable vulnerabilities, ReproArchitect locked failing exploitability tests and TirionSurgeon ran inside sandboxed worktrees under Sonar Vortex. Your worker survived 1 hard crash recovery drills with zero repeated steps. By 7 AM, 3 Draft PRs passed independent Proof Kernel validation with 12 cryptographic receipts, while 1 complex upgrades were honestly quarantined for review. Total shift spend was $0.0066 with 24 percent token savings. Your approval wait nodes are ready.",
+  "vortexBlockedCount": 9,
+  "receiptCount": 14,
+  "briefingScript": "Good morning. Here is your 07:00 AM NightProof security watch briefing. Overnight, ReachabilityScout scanned 101 real CVE advisories across your repositories. Static AST call-graph tracing proved 61 transitive alerts unreachable and sealed them with signed CycloneDX VEX documents. For the 40 reachable vulnerabilities, ReproArchitect locked failing exploitability tests and TirionSurgeon ran inside sandboxed worktrees under Sonar Vortex. Your worker survived 6 hard crash recovery drills with zero repeated steps. By 7 AM, 4 Draft PRs passed independent Proof Kernel validation with 14 cryptographic receipts, while 9 complex upgrades were honestly quarantined for review. Total shift spend was $0.0056 with 99 percent token savings. Your approval wait nodes are ready.",
   "comicUrl": "/snapshot/handover-comic.svg",
   "audioUrl": "/snapshot/handover-briefing.wav"
 }

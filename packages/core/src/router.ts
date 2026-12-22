@@ -39,7 +39,7 @@ export interface ChatCompletionResult {
 export const DEFAULT_ROLE_CHAINS: Record<string, ModelEndpoint[]> = {
   ReachabilityScout: [
     { provider: 'gemini', model: 'gemini-2.5-flash', inputPerMillionUsd: 0.3, outputPerMillionUsd: 2.5 },
-    { provider: 'groq', model: 'llama-3.3-70b-versatile', inputPerMillionUsd: 0, outputPerMillionUsd: 0 },
+    { provider: 'groq', model: 'openai/gpt-oss-20b', inputPerMillionUsd: 0, outputPerMillionUsd: 0 },
     { provider: 'openrouter', model: 'openrouter/free', inputPerMillionUsd: 0, outputPerMillionUsd: 0 },
   ],
   TirionSurgeon: [
@@ -48,9 +48,9 @@ export const DEFAULT_ROLE_CHAINS: Record<string, ModelEndpoint[]> = {
     { provider: 'openrouter', model: 'openrouter/free', inputPerMillionUsd: 0, outputPerMillionUsd: 0 },
   ],
   GatekeeperVerifier: [
-    { provider: 'groq', model: 'llama-3.3-70b-versatile', inputPerMillionUsd: 0, outputPerMillionUsd: 0 },
+    { provider: 'groq', model: 'openai/gpt-oss-120b', inputPerMillionUsd: 0, outputPerMillionUsd: 0 },
+    { provider: 'groq', model: 'qwen/qwen3.8-27b', inputPerMillionUsd: 0, outputPerMillionUsd: 0 },
     { provider: 'openrouter', model: 'openrouter/free', inputPerMillionUsd: 0, outputPerMillionUsd: 0 },
-    { provider: 'gemini', model: 'gemini-2.5-flash', inputPerMillionUsd: 0.3, outputPerMillionUsd: 2.5 },
   ],
 };
 

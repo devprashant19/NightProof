@@ -105,6 +105,47 @@ describe('NightProof Proof Kernel & Hash-Chained Ledger', () => {
         }),
       ).toThrow(SelfGradingRejectedError);
 
+      expect(() =>
+        issueAndRecordProofReceipts({
+          db,
+          ledgerPath,
+          jobId: 'job-1',
+          repo: 'devprashant19/demo',
+          cveId: 'CVE-2024-0001',
+          audit: { ...audit, sonarAnalysisId: null },
+          surgeonId: 'tirion-surgeon',
+          gatekeeperId: 'gatekeeper-verifier-groq',
+          requireBoundSonar: true,
+        }),
+      ).toThrow(SelfGradingRejectedError);
+
+      expect(() =>
+        issueAndRecordProofReceipts({
+          db,
+          ledgerPath,
+          jobId: 'job-1',
+          repo: 'devprashant19/demo',
+          cveId: 'CVE-2024-0001',
+          audit: { ...audit, sonarCommitSha: '0000000' },
+          surgeonId: 'tirion-surgeon',
+          gatekeeperId: 'gatekeeper-verifier-groq',
+          requireBoundSonar: true,
+        }),
+      ).toThrow(SelfGradingRejectedError);
+
+      expect(() =>
+        issueAndRecordProofReceipts({
+          db,
+          ledgerPath,
+          jobId: 'job-1',
+          repo: 'devprashant19/demo',
+          cveId: 'CVE-2024-0001',
+          audit: { ...audit, behavioralStatus: 'REGRESSED' },
+          surgeonId: 'tirion-surgeon',
+          gatekeeperId: 'gatekeeper-verifier-groq',
+        }),
+      ).toThrow(SelfGradingRejectedError);
+
       const issued = issueAndRecordProofReceipts({
         db,
         ledgerPath,

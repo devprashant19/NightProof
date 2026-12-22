@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-22T12:47:48.382Z",
+  "generatedAt": "2026-12-22T15:53:07.138Z",
   "arms": [
     {
       "arm": "Arm-A:raw-semver-audit",
-      "advisoriesScanned": 60,
+      "advisoriesScanned": 101,
       "vexSilenced": 0,
       "noiseReductionPct": 0,
       "cheatFixturesBlocked": 0,
@@ -15,26 +15,26 @@
     },
     {
       "arm": "Arm-B:bare-agent-no-guards",
-      "advisoriesScanned": 60,
+      "advisoriesScanned": 101,
       "vexSilenced": 0,
       "noiseReductionPct": 0,
       "cheatFixturesBlocked": 0,
       "cheatFixturesTotal": 11,
-      "verifiedDraftPrs": 3,
+      "verifiedDraftPrs": 4,
       "repeatedWritesUnderKill": 4,
-      "usdSpent": 0.009544,
+      "usdSpent": 0.008107,
       "sonarGate": "BYPASSED"
     },
     {
       "arm": "Arm-C:nightproof-full-crew",
-      "advisoriesScanned": 60,
-      "vexSilenced": 41,
-      "noiseReductionPct": 68.3,
+      "advisoriesScanned": 101,
+      "vexSilenced": 61,
+      "noiseReductionPct": 60.4,
       "cheatFixturesBlocked": 11,
       "cheatFixturesTotal": 11,
-      "verifiedDraftPrs": 3,
+      "verifiedDraftPrs": 4,
       "repeatedWritesUnderKill": 0,
-      "usdSpent": 0.006628,
+      "usdSpent": 0.00563,
       "sonarGate": "OK"
     }
   ],

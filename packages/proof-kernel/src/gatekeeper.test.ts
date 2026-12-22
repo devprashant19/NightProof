@@ -17,6 +17,7 @@ import {
   parseIndependentReviewVerdict,
   resolveTargetSonarProjectKey,
   runIndependentGatekeeper,
+  verifyBehavioralBaseline,
 } from './gatekeeper.js';
 
 const tempDirs: string[] = [];
@@ -463,6 +464,60 @@ describe('GatekeeperVerifier', () => {
       });
       expect(missingTirion.passed).toBe(false);
       expect(missingTirion.tirionCompleted).toBe(false);
+
+      // Fail-closed: missing analysisId or commitSha when requireCommitMatch=true rejects Sonar OK
+      vi.stubGlobal(
+        'fetch',
+        vi.fn().mockResolvedValue({
+          ok: true,
+          json: async () => ({ projectStatus: { status: 'OK', conditions: [1, 2] } }),
+        }),
+      );
+      const missingMeta = await fetchSonarQualityGateStatus('gk-missing-meta', {
+        expectedCommitSha: 'abcdef123456',
+      });
+      expect(missingMeta.status).toBe('NONE');
+      expect(missingMeta.details).toContain('missing_sonar_analysis_metadata');
+
+      // Polling retries when first attempt is NONE and passes once analysisId + commitSha match
+      let pollCall = 0;
+      vi.stubGlobal(
+        'fetch',
+        vi.fn().mockImplementation(async (u: string | URL) => {
+          const urlStr = String(u);
+          if (urlStr.includes('project_analyses/search')) {
+            return {
+              ok: true,
+              json: async () => ({ analyses: [{ key: 'AY_POLL_1', revision: 'deadbeef9999' }] }),
+            };
+          }
+          pollCall += 1;
+          return {
+            ok: true,
+            json: async () => ({
+              projectStatus: { status: pollCall === 1 ? 'NONE' : 'OK', conditions: [1] },
+            }),
+          };
+        }),
+      );
+      const polledOk = await fetchSonarQualityGateStatus('gk-poll-ok', {
+        expectedCommitSha: 'deadbeef9999',
+        pollAttempts: 2,
+        pollIntervalMs: 0,
+      });
+      expect(polledOk.status).toBe('OK');
+      expect(polledOk.analysisId).toBe('AY_POLL_1');
+
+      // Behavioral contract regression check catches stripped main/exports entrypoint
+      expect(verifyBehavioralBaseline(nestedRoot, wtDir).status).toBe('PRESERVED');
+      writeFileSync(join(nestedRoot, 'package.json'), '{"name":"root","main":"dist/index.js","scripts":{"test":"exit 0"}}', 'utf8');
+      writeFileSync(join(wtDir, 'package.json'), '{"name":"root","main":"dist/changed.js","scripts":{"test":"exit 0"}}', 'utf8');
+      const regressed = verifyBehavioralBaseline(nestedRoot, wtDir);
+      expect(regressed.status).toBe('REGRESSED');
+      expect(regressed.detail).toContain('"main"');
+
+      expect(parseIndependentReviewVerdict('**VERDICT:** **APPROVE**')).toBe('APPROVE');
+      expect(parseIndependentReviewVerdict('')).toBe('UNRESOLVED');
     } finally {
       vi.unstubAllGlobals();
       vi.restoreAllMocks();
