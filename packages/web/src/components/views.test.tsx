@@ -90,7 +90,7 @@ describe('NightProof Extracted Page Views & Interactive Controls', () => {
     const firstPrId = handoverData.greenPrs[0]?.jobId ?? null;
 
     const loadedHtml = renderToStaticMarkup(
-      <HandoverView data={handoverData} error={null} initialExpandedPr={firstPrId} />,
+      <HandoverView data={handoverData} source="snapshot" error={null} initialExpandedPr={firstPrId} />,
     );
     const emptyHtml = renderToStaticMarkup(
       <HandoverView
@@ -107,11 +107,15 @@ describe('NightProof Extracted Page Views & Interactive Controls', () => {
     const errorHtml = renderToStaticMarkup(<HandoverView data={null} error="Handover unavailable" />);
 
     expect(loadedHtml).toContain('Morning Engineering Handover');
+    expect(loadedHtml).toContain('RECORDED');
+    expect(loadedHtml).toContain('Across recorded jobs');
+    expect(emptyHtml).toContain('No pending reviews listed');
+    expect(loadedHtml).toContain('Inspect receipts');
     if (firstPrId) {
-      expect(loadedHtml).toContain('package upgraded:');
+      expect(loadedHtml).toContain('proposed package:');
     }
     expect(emptyHtml).toContain('No verified Draft PRs parked yet');
-    expect(emptyHtml).toContain('Zero quarantined jobs in the current shift');
+    expect(emptyHtml).toContain('Zero quarantined jobs in this report');
     expect(errorHtml).toContain('Handover unavailable');
   });
 

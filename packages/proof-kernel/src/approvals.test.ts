@@ -37,7 +37,9 @@ describe('Approval Wait Nodes', () => {
         decideApprovalGate(db, 'wfr-missing', 'rejected', 'judge', 'not found'),
       ).toThrow('Approval wait node not found: wfr-missing');
 
-      const job = {
+      execFileSync(git.command, ['-C', worktreeDir, 'commit', '-am', 'proposal'], { env: git.env });
+    const verifiedCommit = execFileSync(git.command, ['-C', worktreeDir, 'rev-parse', 'HEAD'], { encoding: 'utf8', env: git.env }).trim();
+    const job = {
         job_id: 'job-apr-1',
         shift_id: 'shift-apr',
         repo: 'devprashant19/demo',
@@ -66,6 +68,7 @@ describe('Approval Wait Nodes', () => {
         db,
         fsm,
         job,
+        verifiedCommit,
         worktreePath: worktreeDir,
         branchName: 'nightproof/cve-2025-2222',
         executionReceiptId: 'opr-exec-1',
@@ -97,6 +100,7 @@ describe('Approval Wait Nodes', () => {
         fsm,
         effectDbPath: join(dir, 'effects.db'),
         job,
+        verifiedCommit,
         worktreePath: worktreeDir,
         branchName: 'nightproof/cve-2025-2222',
         executionReceiptId: 'opr-exec-1',
@@ -125,11 +129,19 @@ describe('Approval Wait Nodes', () => {
       db.upsertJob(remoteJob);
       const effectsDb = join(dir, 'remote-effects.db');
 
+      writeFileSync(join(worktreeDir, 'package.json'), 'mutated');
+      expect(() => publishDraftPrAndWaitNode({
+        db, fsm, job: remoteJob, worktreePath: worktreeDir, verifiedCommit,
+        branchName: 'nightproof/cve-2025-2222', executionReceiptId: 'opr-exec-r1', strongReceiptId: 'opr-strong-r1',
+      })).toThrow('mutated verified proposal');
+      execFileSync(git.command, ['-C', worktreeDir, 'restore', 'package.json'], { env: git.env });
+
       const firstPush = await publishDraftPrIdempotent({
         db,
         fsm,
         effectDbPath: effectsDb,
         job: remoteJob,
+        verifiedCommit,
         worktreePath: worktreeDir,
         branchName: 'nightproof/cve-2025-2222',
         executionReceiptId: 'opr-exec-r1',
@@ -145,6 +157,7 @@ describe('Approval Wait Nodes', () => {
         fsm,
         effectDbPath: effectsDb,
         job: remoteJob,
+        verifiedCommit,
         worktreePath: worktreeDir,
         branchName: 'nightproof/cve-2025-2222',
         executionReceiptId: 'opr-exec-r1',

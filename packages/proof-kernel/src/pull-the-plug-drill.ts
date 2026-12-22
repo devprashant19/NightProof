@@ -101,7 +101,7 @@ export async function runEndToEndPullThePlugDrill(): Promise<PullThePlugDrillRep
   );
   runGit(['add', '.'], repoDir);
   runGit(['commit', '-m', 'chore: seed target repo'], repoDir);
-  const repoHeadSha = runGit(['rev-parse', 'HEAD'], repoDir).trim();
+  let proposalPath = repoDir;
   runGit(['remote', 'add', 'origin', remoteGitDir], repoDir);
   runGit(['push', '-u', 'origin', 'main'], repoDir);
 
@@ -290,7 +290,7 @@ export async function runEndToEndPullThePlugDrill(): Promise<PullThePlugDrillRep
       }
       if (u.includes('project_analyses/search')) {
         return new Response(
-          JSON.stringify({ analyses: [{ key: 'AYxDrillAnalysis01', revision: repoHeadSha }] }),
+          JSON.stringify({ analyses: [{ key: 'AYxDrillAnalysis01', revision: runGit(['rev-parse', 'HEAD'], proposalPath).trim() }] }),
           { status: 200 },
         );
       }
@@ -342,6 +342,7 @@ export async function runEndToEndPullThePlugDrill(): Promise<PullThePlugDrillRep
     }
 
     const refreshed = commander.db.getJob(jobId) ?? jobAfterRecovery;
+    proposalPath = surge.worktreePath;
     const audit = await runIndependentGatekeeper({
       db: commander.db,
       fsm: commander.fsm,
@@ -354,6 +355,7 @@ export async function runEndToEndPullThePlugDrill(): Promise<PullThePlugDrillRep
       gatekeeperLineage: 'groq-independent-gatekeeper',
       requireCompletedTirion: false,
       requireCommitMatch: true,
+      scanWorktreeWithSonar: false,
       surgeonMeta: {
         tirionSessionId: surge.tirionSessionId,
         tirionCompleted: true,
@@ -379,15 +381,8 @@ export async function runEndToEndPullThePlugDrill(): Promise<PullThePlugDrillRep
       : null;
 
     const branchName = refreshed.branch_name ?? `nightproof/${jobId}`;
-    runGit(['-C', surge.worktreePath, 'add', '-A', '--', '.', ':!node_modules']);
-    runGit([
-      '-C',
-      surge.worktreePath,
-      'commit',
-      '-m',
-      `fix(security): patch ${refreshed.cve_id} in ${refreshed.package}`,
-    ]);
-    runGit(['-C', surge.worktreePath, 'push', '-u', 'origin', branchName]);
+    if (!receipts || !audit.worktreeHeadSha) throw new Error(audit.reason);
+    runGit(['-C', surge.worktreePath, 'push', 'origin', audit.worktreeHeadSha + ':refs/heads/' + branchName]);
 
     const waitRes = receipts
       ? publishDraftPrAndWaitNode({
@@ -398,6 +393,7 @@ export async function runEndToEndPullThePlugDrill(): Promise<PullThePlugDrillRep
           branchName,
           executionReceiptId: receipts.executionReceiptId,
           strongReceiptId: receipts.strongReceiptId,
+          verifiedCommit: audit.worktreeHeadSha,
           pushRemote: false,
         })
       : null;

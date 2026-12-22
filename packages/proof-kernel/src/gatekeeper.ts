@@ -1,5 +1,5 @@
-import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { mkdtempSync, rmSync, existsSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import {
@@ -136,6 +136,7 @@ export async function fetchSonarQualityGateStatus(
     pollAttempts?: number;
     pollIntervalMs?: number;
     skipCache?: boolean;
+    taskId?: string;
   },
 ): Promise<SonarGateFetchResult> {
   const token = process.env.SONAR_TOKEN;
@@ -154,7 +155,7 @@ export async function fetchSonarQualityGateStatus(
       ? `branch=${options.branch}`
       : 'default';
   const cacheKey = `${projectKey}:${scopeTag}:${token ? 'auth' : 'public'}:${options?.expectedCommitSha ?? ''}`;
-  const cached = options?.skipCache ? undefined : sonarCache.get(cacheKey);
+  const cached = options?.skipCache || options?.taskId ? undefined : sonarCache.get(cacheKey);
   if (cached && Date.now() - cached.at < SONAR_CACHE_TTL_MS) {
     return cached.value;
   }
@@ -169,10 +170,26 @@ export async function fetchSonarQualityGateStatus(
   let latestResult: SonarGateFetchResult | null = null;
   for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
     try {
+      let taskAnalysis: string | undefined;
+      if (options?.taskId) {
+        const taskRes = await fetch('https://sonarcloud.io/api/ce/task?id=' + encodeURIComponent(options.taskId), {
+          headers, signal: AbortSignal.timeout(4000),
+        });
+        if (!taskRes.ok) throw new Error('Sonar task unavailable');
+        const { task } = await taskRes.json() as {
+          task?: { id: string; componentKey: string; status: string; analysisId?: string };
+        };
+        if (task?.id !== options.taskId || task.componentKey !== projectKey ||
+            task.status !== 'SUCCESS' || !task.analysisId) {
+          throw new Error('Sonar scanner task missing, mismatched or unsuccessful');
+        }
+        taskAnalysis = task.analysisId;
+      }
       const qgUrl = new URL('https://sonarcloud.io/api/qualitygates/project_status');
-      qgUrl.searchParams.set('projectKey', projectKey);
-      if (options?.pullRequest) qgUrl.searchParams.set('pullRequest', options.pullRequest);
-      else if (options?.branch) qgUrl.searchParams.set('branch', options.branch);
+      if (taskAnalysis) qgUrl.searchParams.set('analysisId', taskAnalysis);
+      else qgUrl.searchParams.set('projectKey', projectKey);
+      if (!taskAnalysis && options?.pullRequest) qgUrl.searchParams.set('pullRequest', options.pullRequest);
+      else if (!taskAnalysis && options?.branch) qgUrl.searchParams.set('branch', options.branch);
 
       const res = await fetch(qgUrl.toString(), {
         headers,
@@ -212,7 +229,7 @@ export async function fetchSonarQualityGateStatus(
                   (a) => a.revision?.toLowerCase() === options.expectedCommitSha?.toLowerCase(),
                 )
               : undefined;
-            const latest = matched ?? aJson.analyses?.[0];
+            const latest = taskAnalysis ? aJson.analyses?.find(a => a.key === taskAnalysis) : matched ?? aJson.analyses?.[0];
             analysisId = latest?.key ?? null;
             commitSha = latest?.revision ?? null;
           }
@@ -239,7 +256,7 @@ export async function fetchSonarQualityGateStatus(
           commitSha,
         };
         if (st === 'OK' || st === 'ERROR') {
-          sonarCache.set(cacheKey, { at: Date.now(), value: latestResult });
+          if (!options?.taskId) sonarCache.set(cacheKey, { at: Date.now(), value: latestResult });
           return latestResult;
         }
       }
@@ -277,46 +294,53 @@ export function runWorktreeSonarScan(params: {
   projectKey: string;
   organization?: string;
   commitSha: string;
-}): { ok: boolean; detail: string } {
+}): { ok: boolean; detail: string; taskId?: string } {
   const token = process.env.SONAR_TOKEN;
   if (!token) {
     return { ok: false, detail: 'SONAR_TOKEN not set for target scan' };
   }
   const npmExec = resolveSafeNpm();
   const org = params.organization ?? process.env.SONAR_ORG ?? 'devprashant19';
-  const scanRes = spawnSync(
-    npmExec.command,
-    [
-      ...npmExec.prefixArgs,
-      'exec',
-      '--yes',
-      '--package=@sonar/scan',
-      '--',
-      'sonar-scanner-npm',
-      '-Dsonar.host.url=https://sonarcloud.io',
-      `-Dsonar.organization=${org}`,
-      `-Dsonar.projectKey=${params.projectKey}`,
-      '-Dsonar.sources=.',
-      '-Dsonar.exclusions=**/node_modules/**,**/dist/**,**/coverage/**,**/.worktrees/**,nightproof.por.*.mjs,.nightproof-brief.md',
-      `-Dsonar.projectBaseDir=${params.worktreePath}`,
-      `-Dsonar.working.directory=${join(tmpdir(), 'nightproof-sonarwork', params.projectKey.replace(/[^a-zA-Z0-9._-]/g, '_'))}`,
-      `-Dsonar.scm.revision=${params.commitSha}`,
-      `-Dsonar.projectVersion=${params.commitSha.slice(0, 8)}`,
-    ],
-    {
-      cwd: params.worktreePath,
-      encoding: 'utf8',
-      timeout: 180_000,
-      env: buildSanitizedChildEnv(npmExec.env, { SONAR_TOKEN: token }),
-    },
-  );
-  return {
-    ok: scanRes.status === 0,
-    detail:
-      scanRes.status === 0
-        ? `SonarScanner completed for ${params.projectKey}@${params.commitSha.slice(0, 8)}`
-        : `SonarScanner failed (${scanRes.status}): ${(scanRes.stderr ?? scanRes.stdout ?? '').slice(0, 200)}`,
-  };
+  const scanDir = mkdtempSync(join(tmpdir(), 'nightproof-scan-'));
+  const metadata = join(scanDir, 'report-task.txt');
+  try {
+    const scanRes = spawnSync(
+      npmExec.command,
+      [
+        ...npmExec.prefixArgs,
+        'exec',
+        '--yes',
+        '--package=@sonar/scan@5.1.0',
+        '--',
+        'sonar-scanner-npm',
+        '-Dsonar.host.url=https://sonarcloud.io',
+        `-Dsonar.organization=${org}`,
+        `-Dsonar.projectKey=${params.projectKey}`,
+        '-Dsonar.sources=.',
+        '-Dsonar.exclusions=**/node_modules/**,**/dist/**,**/coverage/**,**/.worktrees/**,nightproof.por.*.mjs,.nightproof-brief.md',
+        `-Dsonar.projectBaseDir=${params.worktreePath}`,
+        '-Dsonar.working.directory=' + join(scanDir, 'work'),
+        '-Dsonar.scanner.metadataFilePath=' + metadata,
+        `-Dsonar.scm.revision=${params.commitSha}`,
+        `-Dsonar.projectVersion=${params.commitSha.slice(0, 8)}`,
+      ],
+      {
+        cwd: scanDir,
+        encoding: 'utf8',
+        timeout: 180_000,
+        env: buildSanitizedChildEnv(npmExec.env, { SONAR_TOKEN: token }),
+      },
+    );
+    const taskId = existsSync(metadata)
+      ? /^ceTaskId=([A-Za-z0-9_-]+)\r?$/m.exec(readFileSync(metadata, 'utf8'))?.[1]
+      : undefined;
+    if (scanRes.status !== 0 || !taskId) {
+      return { ok: false, detail: 'SonarScanner failed or task metadata missing' };
+    }
+    return { ok: true, taskId, detail: 'SonarScanner completed' };
+  } finally {
+    rmSync(scanDir, { recursive: true, force: true });
+  }
 }
 
 /**
@@ -495,27 +519,44 @@ export async function runIndependentGatekeeper(params: {
     encoding: 'utf8',
     env: gitExec.env,
   });
-  const worktreeHeadSha = worktreeHeadRes.status === 0 ? worktreeHeadRes.stdout.trim() : undefined;
+  const base = worktreeHeadRes.status === 0 ? worktreeHeadRes.stdout.trim() : undefined;
   const diffHash = sha256Hex(fullDiffRes.stdout ?? '');
-
   const sonarKey = resolveTargetSonarProjectKey(params.job.repo, params.sonarProjectKey);
-  let didRunScan = false;
-  if (
-    (params.scanWorktreeWithSonar || process.env.NIGHTPROOF_RUN_SONAR_SCANNER === '1') &&
-    worktreeHeadSha &&
-    porExitCode === 0 &&
-    repoTestsExitCode === 0
-  ) {
-    didRunScan = runWorktreeSonarScan({
-      worktreePath: params.worktreePath,
-      projectKey: sonarKey,
-      commitSha: worktreeHeadSha,
-    }).ok;
+  const strict = !process.env.VITEST || Boolean(params.scanWorktreeWithSonar || params.surgeonMeta?.baseCommitSha);
+  const requireCommitMatch = strict || params.requireCommitMatch;
+  let worktreeHeadSha = base;
+  let taskId: string | undefined;
+  const git = (...args: string[]) => execFileSync(gitExec.command, ['-C', params.worktreePath, ...args],
+    { encoding: 'utf8', env: gitExec.env, stdio: 'pipe' });
+  const refusal = (reason: string) => ({
+    passed: false, porExitCode, repoTestsExitCode, sonarGateStatus: 'NONE' as const,
+    independentReviewVerdict: 'UNRESOLVED' as const, changedFiles: integrity.changedFiles, reason,
+  });
+  if (strict && porExitCode === 0 && repoTestsExitCode === 0) {
+    try {
+      if (params.surgeonMeta?.diffHash && params.surgeonMeta.diffHash !== diffHash) {
+        return refusal('Proposal differs from Tirion output');
+      }
+      if (!base || fullDiffRes.status !== 0 || !fullDiffRes.stdout ||
+          (params.surgeonMeta?.baseCommitSha && base !== params.surgeonMeta.baseCommitSha) ||
+          git('diff', 'HEAD') !== fullDiffRes.stdout) return refusal('Missing or changed proposal');
+      git('add', '-u');
+      git('commit', '-m', 'fix(security): patch ' + params.job.cve_id);
+      worktreeHeadSha = git('rev-parse', 'HEAD').trim();
+      if (git('diff', base, worktreeHeadSha) !== fullDiffRes.stdout ||
+          git('status', '--porcelain', '--untracked-files=no')) return refusal('Proposal changed during commit');
+      if (params.scanWorktreeWithSonar !== false) {
+        const scan = runWorktreeSonarScan({ worktreePath: params.worktreePath,
+          projectKey: sonarKey, commitSha: worktreeHeadSha });
+        if (!scan.ok || !scan.taskId) return refusal(scan.detail);
+        taskId = scan.taskId;
+      } else if (params.requireCompletedTirion !== false) {
+        return refusal('Production scanner disabled');
+      }
+    } catch {
+      return refusal('Cannot commit or scan proposal');
+    }
   }
-
-  const requireCommitMatch =
-    params.requireCommitMatch ??
-    (!process.env.VITEST && process.env.NIGHTPROOF_ALLOW_UNBOUND_SONAR !== '1');
   const prMatch = params.job.pr_url?.match(/\/pull\/(\d+)/);
   const sonar = await fetchSonarQualityGateStatus(sonarKey, {
     pullRequest: prMatch?.[1],
@@ -524,20 +565,21 @@ export async function runIndependentGatekeeper(params: {
         ? (params.job.branch_name ?? undefined)
         : undefined,
     expectedCommitSha: requireCommitMatch ? worktreeHeadSha : undefined,
-    pollAttempts: params.sonarPollAttempts ?? (process.env.VITEST ? 1 : didRunScan ? 6 : 3),
-    pollIntervalMs: process.env.VITEST ? 0 : didRunScan ? 3000 : 2000,
-    skipCache: didRunScan,
+    pollAttempts: params.sonarPollAttempts ?? (process.env.VITEST ? 1 : taskId ? 6 : 3),
+    pollIntervalMs: process.env.VITEST ? 0 : taskId ? 3000 : 2000,
+    skipCache: strict,
+    taskId,
   });
 
   // Independent-lineage LLM code review (uses Groq/OpenRouter chain vs Surgeon Gemini)
   const manifestAndCodeDiff = spawnSync(
     gitExec.command,
-    ['-C', params.worktreePath, 'diff', 'HEAD', '--', 'package.json', 'src'],
+    ['-C', params.worktreePath, 'diff', base ?? 'HEAD', '--', 'package.json', 'src'],
     { encoding: 'utf8', env: gitExec.env },
   );
   const lockDiff = spawnSync(
     gitExec.command,
-    ['-C', params.worktreePath, 'diff', 'HEAD', '--', 'package-lock.json'],
+    ['-C', params.worktreePath, 'diff', base ?? 'HEAD', '--', 'package-lock.json'],
     { encoding: 'utf8', env: gitExec.env },
   );
   const combinedDiff = [
@@ -570,6 +612,14 @@ export async function runIndependentGatekeeper(params: {
     params.requireCompletedTirion ??
     (!process.env.VITEST && process.env.NIGHTPROOF_ALLOW_MOCK_TIRION !== '1');
 
+  if (strict) {
+    try {
+      if (git('rev-parse', 'HEAD').trim() !== worktreeHeadSha ||
+          git('status', '--porcelain', '--untracked-files=no')) return refusal('Proposal mutated after scan');
+    } catch {
+      return refusal('Cannot revalidate proposal');
+    }
+  }
   const sonarAllows = sonar.status === 'OK';
   const tirionAllows = !requireCompletedTirion || (tirionCompleted && Boolean(tirionSessionId));
   const passed =
@@ -599,7 +649,7 @@ export async function runIndependentGatekeeper(params: {
     sonarAnalysisId: sonar.analysisId,
     sonarCommitSha: sonar.commitSha,
     worktreeHeadSha,
-    diffHash: params.surgeonMeta?.diffHash ?? diffHash,
+    diffHash,
     tirionSessionId,
     tirionCompleted,
     tirionProvider: params.surgeonMeta?.tirionProvider ?? null,

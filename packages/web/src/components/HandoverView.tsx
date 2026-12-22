@@ -2,13 +2,27 @@
 
 import { useRef, useState } from 'react';
 import { CheckCircle, SpeakerHigh, WarningOctagon } from '@phosphor-icons/react';
-import { API_BASE } from '@/lib/api';
+import { API_BASE, type TelemetrySource } from '@/lib/api';
 import { EmptyBanner, ErrorBanner, PageHeader, TelemetrySkeleton } from '@/components/PageState';
 import { ReachabilityFunnel } from '@/components/ReachabilityFunnel';
 import { AudioVisualizer, Spotlight } from '@/components/fx';
 
 export interface HandoverPayload {
+  contract?: {
+    deployedRevision?: string | null;
+    evidenceRevision?: string | null;
+    sourceTimestamp?: string | null;
+    verifiedGateStatus?: string;
+  };
   generatedAt: string;
+  shift?: {
+    shift_id: string;
+    status: string;
+    total_usd: number;
+    max_run_usd: number;
+    crash_count: number;
+    recovered_count: number;
+  } | null;
   funnel: {
     totalAlerts: number;
     unreachableSilenced: number;
@@ -44,22 +58,28 @@ export interface HandoverPayload {
 export function HandoverView({
   data,
   error,
+  source,
   initialExpandedPr = null,
 }: {
   data: HandoverPayload | null;
   error: string | null;
+  source?: TelemetrySource;
   initialExpandedPr?: string | null;
 }) {
   const [playing, setPlaying] = useState(false);
   const [expandedPr, setExpandedPr] = useState<string | null>(initialExpandedPr);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
+  const blocked = data?.hallOfShame[0];
+  const pending = data?.greenPrs.filter(pr => pr.approvalStatus === 'waiting').length ?? 0;
+  const shift = data?.shift;
+
   return (
-    <div>
+    <div className="min-w-0 [overflow-wrap:anywhere]">
       <PageHeader
         eyebrow="07:00 AM Night Watch"
         title="Morning Engineering Handover"
-        subtitle="Radical honesty summary: silenced VEX alerts, proof-gated Draft PRs, Honest Hall of Shame quarantines, 45-second audio briefing, and live telemetry comic."
+        subtitle="Review blocked changes first, then check draft evidence before signing off."
       />
 
       {error ? <ErrorBanner message={error} /> : null}
@@ -67,6 +87,42 @@ export function HandoverView({
 
       {data ? (
         <div className="mt-6 space-y-8">
+          <section aria-label="Review priorities" className="glass space-y-4 p-4 sm:p-6 text-sm text-[#bcd0e7]">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+              <span className={source === 'snapshot' ? 'text-amber-300' : 'text-sky-300'}>
+                {source === 'snapshot' ? 'RECORDED · API unavailable' :
+                  source && source !== 'api' && source !== 'connecting' ? source.toUpperCase() : 'SOURCE UNCONFIRMED'}
+              </span>
+              <time dateTime={data.generatedAt}>Generated {data.generatedAt}</time>
+              {data.contract && source !== 'snapshot' && (
+                <span className="break-words">
+                  Source {data.contract.sourceTimestamp ?? 'unknown'} · Deployment {data.contract.deployedRevision?.slice(0, 8) ?? 'unknown'} · Evidence {data.contract.evidenceRevision?.slice(0, 8) ?? 'unknown'} · Gate {data.contract.verifiedGateStatus ?? 'unknown'}
+                </span>
+              )}
+            </div>
+            <h2 className="text-xl font-semibold text-white">
+              {blocked ? 'Start with ' + blocked.packageName : pending ? 'Review the waiting drafts' : 'No pending reviews listed'}
+            </h2>
+            {blocked && (
+              <p className="border-l-2 border-rose-400 pl-3">
+                {blocked.repo} · {blocked.cveId} · {blocked.reason}
+                <span className="block mt-1 text-white">Inspect the failed check before retrying this change.</span>
+              </p>
+            )}
+            <div className="flex flex-wrap gap-x-6 gap-y-2">
+              <span>Across recorded jobs · {data.hallOfShame.length} quarantined · {pending} awaiting approval</span>
+              <a className="underline underline-offset-4 text-sky-300" href="/proofs">Inspect receipts</a>
+              <a className="underline underline-offset-4 text-sky-300" href="/approvals">Review approvals</a>
+            </div>
+            {shift && (
+              <p className="border-t border-slate-700 pt-3 text-xs leading-6">
+                {shift.shift_id} · {shift.status} · {shift.crash_count} crashes · {shift.recovered_count} recoveries
+                {Number.isFinite(shift.total_usd) && Number.isFinite(shift.max_run_usd) && (
+                  <> · Shift spend ${shift.total_usd.toFixed(6)} of ${shift.max_run_usd.toFixed(2)}</>
+                )}
+              </p>
+            )}
+          </section>
           <ReachabilityFunnel
             totalAlerts={data.funnel.totalAlerts}
             unreachableSilenced={data.funnel.unreachableSilenced}
@@ -80,7 +136,7 @@ export function HandoverView({
               <div className="flex items-center gap-3">
                 <SpeakerHigh size={20} className="text-[#38bdf8]" />
                 <h2 className="text-sm font-semibold text-[#eef6ff]">
-                  45-Second Radio Voice Briefing
+                  {source === 'snapshot' ? 'Archived briefing and comic' : 'Voice briefing'}
                 </h2>
               </div>
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
@@ -99,7 +155,7 @@ export function HandoverView({
               </div>
             </div>
             <p className="mt-4 text-sm text-[#a9c0dc] leading-relaxed max-w-[85ch]">
-              {data.briefingScript}
+              {source === 'snapshot' ? 'Legacy media predates the current checks. Use the recorded job details below for decisions.' : data.briefingScript}
             </p>
           </Spotlight>
 
@@ -143,7 +199,7 @@ export function HandoverView({
                               onClick={() => setExpandedPr(isOpen ? null : pr.jobId)}
                               className="font-mono text-[11px] px-2.5 py-0.5 rounded-full border border-[rgba(56,189,248,0.35)] text-[#7dd3fc] hover:text-white"
                             >
-                              {isOpen ? 'Hide Impact' : 'Show Changes'}
+                              {isOpen ? 'Hide evidence' : 'Show evidence'}
                             </button>
                           </div>
                         </div>
@@ -170,9 +226,9 @@ export function HandoverView({
                         {isOpen ? (
                           <pre className="p-3 rounded-lg bg-[#04070f] border border-[rgba(125,211,252,0.16)] font-mono text-[11px] text-[#bae6fd] overflow-x-auto">
 {`job: ${pr.jobId}
-branch: ${pr.branchName ?? 'nightproof/patch'}
-package upgraded: ${pr.packageName} (CVSS ${pr.cvss} mitigated)
-verified receipts: ${pr.receiptIds.join(' + ')}
+branch: ${pr.branchName ?? 'unavailable'}
+proposed package: ${pr.packageName} (CVSS ${pr.cvss})
+receipt IDs: ${pr.receiptIds.join(' + ')}
 human gate: ${pr.approvalStatus}`}
                           </pre>
                         ) : null}
@@ -187,18 +243,18 @@ human gate: ${pr.approvalStatus}`}
               <div className="px-5 py-3.5 border-b border-[rgba(125,211,252,0.14)] flex items-center gap-2">
                 <WarningOctagon size={18} className="text-[#fb5678]" />
                 <h2 className="text-sm font-semibold text-[#eef6ff]">
-                  Honest Hall of Shame ({data.hallOfShame.length})
+                  Quarantined changes ({data.hallOfShame.length})
                 </h2>
               </div>
               {data.hallOfShame.length === 0 ? (
                 <p className="p-5 text-sm text-[#a9c0dc]">
-                  Zero quarantined jobs in the current shift. Blocked Vortex findings and failed migrations appear here automatically.
+                  Zero quarantined jobs in this report. Blocked Vortex findings and failed migrations appear here automatically.
                 </p>
               ) : (
                 <div className="divide-y divide-[rgba(125,211,252,0.1)]">
                   {data.hallOfShame.map((q) => (
                     <div key={q.jobId} className="p-4 space-y-1">
-                      <div className="flex items-center justify-between">
+                      <div className="flex flex-wrap gap-2 items-center justify-between">
                         <span className="font-mono text-xs text-[#fb5678]">{q.cveId}</span>
                         <span className="font-mono text-[11px] text-[#fb5678]">QUARANTINED</span>
                       </div>

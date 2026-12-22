@@ -75,7 +75,7 @@ export function issueAndRecordProofReceipts(params: {
 
   const requireBoundSonar = params.requireBoundSonar ?? !process.env.VITEST;
   if (requireBoundSonar) {
-    if (!params.audit.sonarAnalysisId || !params.audit.sonarCommitSha) {
+    if (!params.audit.worktreeHeadSha || !params.audit.sonarAnalysisId || !params.audit.sonarCommitSha) {
       throw new SelfGradingRejectedError(
         'SonarQube analysisId and commitSha binding required before issuing production receipt',
       );

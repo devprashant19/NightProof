@@ -98,10 +98,10 @@ export function Shell({ children }: { children: React.ReactNode }) {
             <Link
               href="/command"
               className={`ah-live ${live ? 'on' : ''}`}
-              aria-label={live ? 'Live backend online' : 'Snapshot mode active'}
+              aria-label={live ? 'Live backend online' : 'Live API unconfirmed'}
             >
               <span className="ah-live-dot" aria-hidden />
-              <span className="hidden md:inline">{live ? 'LIVE API' : 'SNAPSHOT'}</span>
+              <span className="hidden md:inline">{live ? 'LIVE API' : 'API UNCONFIRMED'}</span>
             </Link>
 
             <button

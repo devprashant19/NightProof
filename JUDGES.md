@@ -1,6 +1,29 @@
 # For Judges — NightProof Verification Guide
 
-Verify NightProof end-to-end in under 2 minutes without guessing: every claim below maps directly to runnable local checks, committed CI logs, and live HTTPS endpoints.
+## Three ways to inspect NightProof
+
+**Historical evidence.** Use Node 22.18+ and Git in a clean checkout. Install and build once, then inspect without sponsor credentials.
+
+```bash
+npm ci
+npm run build
+node judging/check.mjs
+node --test judging/evaluation.test.mjs
+```
+
+The [index](judging/evidence.json) covers sealed log files and the ledger. The inspector also runs the [benign benchmark](judging/evaluation.mjs). An artifact consistency pass can coexist with classifier errors. The current diagnostic suite still flags two negative fixtures. See [known limits](docs/RELIABILITY.md). An outdated index fails comparison. After reviewing changed inputs, maintainers can run `node judging/check.mjs --generate` and inspect the diff before committing.
+
+**Controlled recovery.** Run `npm run test:pull-the-plug` after building. Inspect the saved stage, first-stage count, recovered job, remote branch list and receipt IDs. Tirion, Git hosting and network dependencies are controlled locally.
+
+**Operational readiness.** Run `npm run judge:verify` with configured tools, then compare the deployed service with [sponsor records](docs/SPONSOR-EVIDENCE.md). Hook trust is workspace-specific. Review changed handlers before enabling them. A present tool cannot prove a historical session ran.
+
+| Criterion | Inspect |
+|---|---|
+| Tirion and SonarQube | [Session records](docs/tirion-runs.md) and [corrections](docs/SPONSOR-EVIDENCE.md) |
+| Omega | [Call sites](docs/omega-map.md) and [historical audit sequences](judging/evidence.json) |
+| Joint workflow | [Body-parser job and receipt IDs](docs/SPONSOR-EVIDENCE.md) |
+| Team trust | [Recovery scope and benchmark failures](docs/RELIABILITY.md) |
+| Demo | [Recording plan](docs/DEMO-RUNBOOK.md). Video and feedback submission unverified |
 
 ---
 
@@ -23,7 +46,7 @@ Requires Node.js `>=22.15.0` and Git:
 ```bash
 git clone https://github.com/devprashant19/NightProof.git
 cd NightProof
-npm install
+npm ci
 npm run build
 bash scripts/judge-kill.sh --seed 12
 npm run test:pull-the-plug
@@ -49,7 +72,7 @@ npm run test:chaos-control  # Negative control (--without-reconcile -> proves du
 
 ```bash
 npm run judge:verify     # Validates .tirion/skills, .tirion/hooks.json, run logs, & 12-entry opr-* hash ledger
-npm run night:verify     # Verifies monotonic timestamps & SHA256SUMS over all 1,026 committed JSONL events
+npm run night:verify     # Verifies monotonic timestamps & SHA256SUMS over all 1,094 committed JSONL events
 npm run test:cheat-guards # Proves 12/12 adversarial cheat-patch fixtures (skip/only/tautology/sonar-edit) behave deterministically
 npm run bench:real       # Recomputes 3-arm ablation (results/bench-ablation.csv) & 5-repo corpus (results/bench-repos.csv)
 npm run verify:ledger    # Recomputes SHA-256 chain across runs/evidence/ledger.json
@@ -59,7 +82,7 @@ npm run test:redteam     # Prompt-injection & sandbox guard suite
 
 See [`docs/omega-map.md`](docs/omega-map.md) for every `@future-agi/omega*` symbol (by exact file & line) and [`docs/EVIDENCE.md`](docs/EVIDENCE.md) for API-generated GitHub Check Runs across all PRs.
 
-On the `Command Center` (`/command`), click **Test Unplug Impact** under **Future AGI Omega**, **Sonar Tirion**, or **SonarQube Cloud** to inspect the exact fail-closed runtime halts when any sponsor tool is removed.
+On the `Command Center` (`/command`), click **Test Unplug Impact** under **Future AGI Omega**, **Sonar Tirion**, or **SonarQube Cloud** to inspect modeled outcomes when any sponsor tool is removed.
 
 ---
 

@@ -537,3 +537,28 @@ describe('GatekeeperVerifier', () => {
     }
   });
 });
+
+it('uses the scanner task analysis even when another revision is newer', async () => {
+  const calls: string[] = [];
+  vi.stubGlobal('fetch', async (url: string) => {
+    calls.push(url);
+    if (url.includes('/ce/task')) return Response.json({
+      task: { id: 'scan', status: 'SUCCESS', componentKey: 'fixture', analysisId: 'specific' },
+    });
+    if (url.includes('project_analyses')) return Response.json({
+      analyses: [{ key: 'newer', revision: 'other' }, { key: 'specific', revision: 'proposal' }],
+    });
+    return Response.json({ projectStatus: { status: 'OK' } });
+  });
+  try {
+    const opts = { allowPublicFallback: true, taskId: 'scan', expectedCommitSha: 'proposal' };
+    expect(await fetchSonarQualityGateStatus('fixture', opts)).toMatchObject({
+      status: 'OK', analysisId: 'specific', commitSha: 'proposal',
+    });
+    expect(calls[1]).toContain('project_status?analysisId=specific');
+    expect((await fetchSonarQualityGateStatus('fixture', { ...opts, expectedCommitSha: 'other' })).status).toBe('NONE');
+    expect((await fetchSonarQualityGateStatus('fixture', { ...opts, taskId: 'missing' })).status).toBe('NONE');
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});

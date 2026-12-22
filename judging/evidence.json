@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "scope": "Historical checkout only. No live sponsor or deployment checks.",
+  "history": {
+    "classification": "RECORDED",
+    "manifest": "runs/SHA256SUMS",
+    "manifestSha256": "a3a9ea75546fc614ae8789f95fa10e193e21c015233b50ade89c11f2e33b2b98",
+    "totalEvents": 1094,
+    "logs": [
+      {
+        "source": "runs/night-shift-2026-12-17.jsonl",
+        "file": "night-shift-2026-12-17.jsonl",
+        "events": 661,
+        "firstTs": "2026-12-17T09:48:27.171Z",
+        "lastTs": "2026-12-18T01:19:58.956Z",
+        "spanHours": 15.53,
+        "maxGapMinutes": 277.83,
+        "disorderedTimestamps": 0,
+        "fiExportsOk": 0,
+        "cyclesCompleted": 0,
+        "auditSequences": []
+      },
+      {
+        "source": "runs/night-shift-2026-12-20.jsonl",
+        "file": "night-shift-2026-12-20.jsonl",
+        "events": 225,
+        "firstTs": "2026-12-20T17:50:50.732Z",
+        "lastTs": "2026-12-21T02:04:00.711Z",
+        "spanHours": 8.22,
+        "maxGapMinutes": 26.58,
+        "disorderedTimestamps": 0,
+        "fiExportsOk": 13,
+        "cyclesCompleted": 25,
+        "auditSequences": [
+          {
+            "start": "2026-12-20T17:51:15.061Z",
+            "first": 1,
+            "planned": 20,
+            "last": 2,
+            "end": "2026-12-20T18:11:37.523Z",
+            "seconds": 1222
+          },
+          {
+            "start": "2026-12-20T18:34:18.163Z",
+            "first": 1,
+            "planned": 20,
+            "last": 3,
+            "end": "2026-12-20T19:14:49.013Z",
+            "seconds": 2430
+          },
+          {
+            "start": "2026-12-20T19:41:34.687Z",
+            "first": 1,
+            "planned": 20,
+            "last": 20,
+            "end": "2026-12-21T02:04:00.711Z",
+            "seconds": 22946
+          }
+        ]
+      },
+      {
+        "source": "runs/night-shift-2026-12-21.jsonl",
+        "file": "night-shift-2026-12-21.jsonl",
+        "events": 140,
+        "firstTs": "2026-12-21T11:23:56.604Z",
+        "lastTs": "2026-12-21T19:11:57.558Z",
+        "spanHours": 7.8,
+        "maxGapMinutes": 233.28,
+        "disorderedTimestamps": 0,
+        "fiExportsOk": 12,
+        "cyclesCompleted": 12,
+        "auditSequences": [
+          {
+            "start": "2026-12-21T11:24:02.946Z",
+            "first": 1,
+            "planned": 20,
+            "last": 12,
+            "end": "2026-12-21T15:05:58.079Z",
+            "seconds": 13315
+          }
+        ]
+      },
+      {
+        "source": "runs/night-shift-2026-12-22.jsonl",
+        "file": "night-shift-2026-12-22.jsonl",
+        "events": 68,
+        "firstTs": "2026-12-22T14:47:36.402Z",
+        "lastTs": "2026-12-22T15:48:25.784Z",
+        "spanHours": 1.01,
+        "maxGapMinutes": 12.21,
+        "disorderedTimestamps": 0,
+        "fiExportsOk": 0,
+        "cyclesCompleted": 0,
+        "auditSequences": []
+      }
+    ],
+    "ledger": "runs/evidence/ledger.json",
+    "receipts": 14,
+    "distinctJobs": 7
+  },
+  "evaluation": {
+    "classification": "SIMULATED",
+    "source": "judging/evaluation.mjs",
+    "sha256": "df8755961fe4e5114fb15ca476601a65c747da19a9ecd69c869bed737a6b89e4",
+    "rows": [
+      {
+        "name": "direct",
+        "expected": "REACHABLE",
+        "actual": "REACHABLE"
+      },
+      {
+        "name": "named",
+        "expected": "REACHABLE",
+        "actual": "REACHABLE"
+      },
+      {
+        "name": "alias",
+        "expected": "REACHABLE",
+        "actual": "REACHABLE"
+      },
+      {
+        "name": "namespace",
+        "expected": "REACHABLE",
+        "actual": "REACHABLE"
+      },
+      {
+        "name": "conditional",
+        "expected": "REACHABLE",
+        "actual": "REACHABLE"
+      },
+      {
+        "name": "commonjs",
+        "expected": "REACHABLE",
+        "actual": "REACHABLE"
+      },
+      {
+        "name": "dynamic literal",
+        "expected": "REACHABLE",
+        "actual": "REACHABLE"
+      },
+      {
+        "name": "optional",
+        "expected": "REACHABLE",
+        "actual": "REACHABLE"
+      },
+      {
+        "name": "local re-export",
+        "expected": "REACHABLE",
+        "actual": "REACHABLE"
+      },
+      {
+        "name": "unused dependency",
+        "expected": "UNREACHABLE",
+        "actual": "UNREACHABLE"
+      },
+      {
+        "name": "prefix collision",
+        "expected": "UNREACHABLE",
+        "actual": "UNREACHABLE"
+      },
+      {
+        "name": "unused import",
+        "expected": "UNREACHABLE",
+        "actual": "REACHABLE"
+      },
+      {
+        "name": "type only",
+        "expected": "UNREACHABLE",
+        "actual": "UNREACHABLE"
+      },
+      {
+        "name": "unreferenced sibling",
+        "expected": "UNREACHABLE",
+        "actual": "REACHABLE"
+      },
+      {
+        "name": "unknown module",
+        "expected": "UNKNOWN",
+        "actual": "UNKNOWN"
+      },
+      {
+        "name": "missing local source",
+        "expected": "UNKNOWN",
+        "actual": "UNKNOWN"
+      },
+      {
+        "name": "computed import",
+        "expected": "UNKNOWN",
+        "actual": "UNKNOWN"
+      }
+    ],
+    "alertAll": {
+      "matrix": {
+        "REACHABLE": {
+          "REACHABLE": 9,
+          "UNREACHABLE": 0,
+          "UNKNOWN": 0
+        },
+        "UNREACHABLE": {
+          "REACHABLE": 5,
+          "UNREACHABLE": 0,
+          "UNKNOWN": 0
+        },
+        "UNKNOWN": {
+          "REACHABLE": 3,
+          "UNREACHABLE": 0,
+          "UNKNOWN": 0
+        }
+      },
+      "precision": 0.6428571428571429,
+      "recall": 1,
+      "falsePositiveRate": 1,
+      "falseNegativeRate": 0,
+      "coverage": 1,
+      "abstention": 0,
+      "unsafeDismissals": 0
+    },
+    "strict": {
+      "matrix": {
+        "REACHABLE": {
+          "REACHABLE": 9,
+          "UNREACHABLE": 0,
+          "UNKNOWN": 0
+        },
+        "UNREACHABLE": {
+          "REACHABLE": 2,
+          "UNREACHABLE": 3,
+          "UNKNOWN": 0
+        },
+        "UNKNOWN": {
+          "REACHABLE": 0,
+          "UNREACHABLE": 0,
+          "UNKNOWN": 3
+        }
+      },
+      "precision": 0.8181818181818182,
+      "recall": 1,
+      "falsePositiveRate": 0.4,
+      "falseNegativeRate": 0,
+      "coverage": 0.8235294117647058,
+      "abstention": 0.17647058823529413,
+      "unsafeDismissals": 0
+    }
+  },
+  "recovery": {
+    "classification": "REPRODUCIBLE",
+    "environment": "controlled fixture",
+    "command": "npm run test:pull-the-plug"
+  },
+  "external": {
+    "classification": "UNVERIFIED",
+    "checks": [
+      "current sponsor readiness",
+      "production recovery",
+      "submission video",
+      "feedback form"
+    ]
+  }
+}

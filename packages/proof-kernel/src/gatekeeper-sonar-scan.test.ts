@@ -73,8 +73,8 @@ describe('Gatekeeper SonarScanner & Behavioral Helpers', () => {
         projectKey: 'devprashant19_demo',
         commitSha: '1234567890abcdef',
       });
-      expect(okScan.ok).toBe(true);
-      expect(okScan.detail).toContain('SonarScanner completed');
+      expect(okScan.ok).toBe(false);
+      expect(okScan.detail).toContain('task metadata missing');
 
       spawnMock.mockReturnValueOnce({ status: 1, stdout: '', stderr: 'scanner-timeout' });
       const errScan = runWorktreeSonarScan({

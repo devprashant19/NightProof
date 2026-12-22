@@ -12,7 +12,7 @@ import {
 import {
   issueAndRecordProofReceipts,
   learnFromNightShiftTrace,
-  publishDraftPrAndWaitNode,
+  publishDraftPrIdempotent,
   runIndependentGatekeeper,
 } from '@nightproof/proof-kernel';
 import {
@@ -220,7 +220,8 @@ async function main(): Promise<void> {
         gatekeeperId: 'gatekeeper-verifier-groq',
       });
 
-      publishDraftPrAndWaitNode({
+      await publishDraftPrIdempotent({
+        effectDbPath: join(runsDir, 'side-effects.db'),
         db: commander.db,
         fsm: commander.fsm,
         job: commander.db.getJob(job.job_id) ?? refreshed,
@@ -228,6 +229,7 @@ async function main(): Promise<void> {
         branchName: refreshed.branch_name ?? `nightproof/${job.job_id}`,
         executionReceiptId: receipts.executionReceiptId,
         strongReceiptId: receipts.strongReceiptId,
+        verifiedCommit: audit.worktreeHeadSha,
         pushRemote,
       });
 

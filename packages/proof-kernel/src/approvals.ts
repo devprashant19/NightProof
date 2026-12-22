@@ -30,36 +30,18 @@ export function publishDraftPrAndWaitNode(params: {
   executionReceiptId: string;
   strongReceiptId: string;
   pushRemote?: boolean;
+  verifiedCommit?: string;
 }): DraftPrWaitResult {
   assertCapability('GatekeeperVerifier', 'git:push_draft_pr');
 
   const gitExec = resolveSafeExecutable('git');
   const ghExec = resolveSafeExecutable('gh');
 
-  try {
-    execFileSync(gitExec.command, ['-C', params.worktreePath, 'add', '-A', '--', '.', ':!node_modules'], {
-      stdio: 'pipe',
-      env: gitExec.env,
-    });
-    const status = execFileSync(gitExec.command, ['-C', params.worktreePath, 'status', '--porcelain'], {
-      encoding: 'utf8',
-      env: gitExec.env,
-    }).trim();
-    if (status.length > 0) {
-      execFileSync(
-        gitExec.command,
-        [
-          '-C',
-          params.worktreePath,
-          'commit',
-          '-m',
-          `fix(security): patch ${params.job.cve_id} in ${params.job.package}`,
-        ],
-        { stdio: 'pipe', env: gitExec.env },
-      );
-    }
-  } catch {
-    // Branch may already hold commit on crash recovery
+  const verified = params.verifiedCommit;
+  const git = (...args: string[]) => execFileSync(gitExec.command, ['-C', params.worktreePath, ...args],
+    { encoding: 'utf8', env: gitExec.env, stdio: 'pipe' }).trim();
+  if (!verified || git('rev-parse', 'HEAD') !== verified || git('status', '--porcelain', '--untracked-files=no')) {
+    throw new Error('Cannot publish missing or mutated verified proposal');
   }
 
   let prUrl: string | null = params.job.pr_url?.startsWith('https://') ? params.job.pr_url : null;
@@ -68,9 +50,10 @@ export function publishDraftPrAndWaitNode(params: {
   if (params.pushRemote) {
     const pushRes = spawnSync(
       gitExec.command,
-      ['-C', params.worktreePath, 'push', '-u', 'origin', params.branchName],
+      ['-C', params.worktreePath, 'push', 'origin', verified + ':refs/heads/' + params.branchName],
       { encoding: 'utf8', timeout: 30_000, env: gitExec.env },
     );
+    if (pushRes.status !== 0) throw new Error('Verified proposal push failed');
     if (pushRes.status === 0) {
       pushedBranch = true;
       if (!prUrl) {
@@ -101,7 +84,7 @@ export function publishDraftPrAndWaitNode(params: {
         if (prRes.status === 0 && prRes.stdout.trim()) {
           prUrl = prRes.stdout.trim().split(/\r?\n/).pop() ?? null;
         } else {
-          prUrl = findExistingRemoteDraftPr(params.job.repo, params.branchName);
+          prUrl = findExistingRemoteDraftPr(params.job.repo, params.branchName, params.verifiedCommit);
         }
       }
     }
@@ -145,17 +128,17 @@ export function publishDraftPrAndWaitNode(params: {
 /**
  * Reconcile whether a remote GitHub Draft PR already exists for a branch before opening one.
  */
-export function findExistingRemoteDraftPr(repo: string, branchName: string): string | null {
+export function findExistingRemoteDraftPr(repo: string, branchName: string, expectedSha?: string): string | null {
   const ghExec = resolveSafeExecutable('gh');
   const res = spawnSync(
     ghExec.command,
-    ['pr', 'list', '--repo', repo, '--head', branchName, '--state', 'all', '--json', 'url'],
+    ['pr', 'list', '--repo', repo, '--head', branchName, '--state', 'open', '--json', 'url,headRefOid,isDraft'],
     { encoding: 'utf8', timeout: 20_000, env: ghExec.env },
   );
   if (res.status !== 0 || !res.stdout.trim()) return null;
   try {
-    const parsed = JSON.parse(res.stdout) as Array<{ url?: string }>;
-    return parsed[0]?.url ?? null;
+    const parsed = JSON.parse(res.stdout) as Array<{ url?: string; headRefOid?: string; isDraft?: boolean }>;
+    return parsed.find(pr => pr.isDraft && (!expectedSha || pr.headRefOid === expectedSha))?.url ?? null;
   } catch {
     return null;
   }
@@ -175,6 +158,7 @@ export async function publishDraftPrIdempotent(params: {
   executionReceiptId: string;
   strongReceiptId: string;
   pushRemote?: boolean;
+  verifiedCommit?: string;
 }): Promise<DraftPrWaitResult & { effectSource: 'ledger' | 'reconciled' | 'performed' | 'local-only' }> {
   if (!params.pushRemote) {
     const localRes = publishDraftPrAndWaitNode({ ...params, pushRemote: false });
@@ -187,6 +171,7 @@ export async function publishDraftPrIdempotent(params: {
       repo: params.job.repo,
       jobId: params.job.job_id,
       branch: params.branchName,
+      revision: params.verifiedCommit,
       action: 'publish_draft_pr',
     });
 
@@ -194,7 +179,7 @@ export async function publishDraftPrIdempotent(params: {
       key,
       action: 'publish_draft_pr',
       reconcile: async () => {
-        const existingUrl = findExistingRemoteDraftPr(params.job.repo, params.branchName);
+        const existingUrl = findExistingRemoteDraftPr(params.job.repo, params.branchName, params.verifiedCommit);
         return existingUrl ? { prUrl: existingUrl, pushedBranch: true } : undefined;
       },
       act: async () => {
@@ -206,6 +191,13 @@ export async function publishDraftPrIdempotent(params: {
       },
     });
 
+    const git = resolveSafeExecutable('git');
+    const remote = execFileSync(git.command, [
+      '-C', params.worktreePath, 'ls-remote', '--heads', 'origin', 'refs/heads/' + params.branchName,
+    ], { encoding: 'utf8', timeout: 30_000, env: git.env });
+    if (remote.split(/\s/)[0] !== params.verifiedCommit) {
+      throw new Error('Remote proposal no longer matches verified revision');
+    }
     const synced = publishDraftPrAndWaitNode({
       ...params,
       job: { ...params.job, pr_url: outcome.result.prUrl },
