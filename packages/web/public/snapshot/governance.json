@@ -55,14 +55,14 @@
     }
   ],
   "costSavings": {
-    "shiftId": "shift-2026-12-21",
+    "shiftId": "shift-2026-12-22",
     "savings": {
-      "totalUsd": 0.006628,
+      "totalUsd": 0.00563,
       "maxRunUsd": 8,
-      "promptTokens": 9538,
-      "completionTokens": 5473,
-      "savedTokens": 2940,
-      "savingsPct": 23.56
+      "promptTokens": 4197,
+      "completionTokens": 4711,
+      "savedTokens": 438582,
+      "savingsPct": 99.05
     },
     "strategiesActiveCount": 41,
     "coreStrategies": [

@@ -136,7 +136,7 @@ export function resolveTirionProviderConfig(): TirionProviderConfig | null {
     return { profile: 'google', model: 'gemini-2.5-flash', envKey: 'GEMINI_API_KEY', envVal: process.env.GEMINI_API_KEY };
   }
   if (process.env.GROQ_API_KEY) {
-    return { profile: 'groq', model: 'llama-3.3-70b-versatile', envKey: 'GROQ_API_KEY', envVal: process.env.GROQ_API_KEY };
+    return { profile: 'groq', model: 'openai/gpt-oss-120b', envKey: 'GROQ_API_KEY', envVal: process.env.GROQ_API_KEY };
   }
   if (process.env.OPENROUTER_API_KEY) {
     return { profile: 'openrouter', model: 'openrouter/free', envKey: 'OPENROUTER_API_KEY', envVal: process.env.OPENROUTER_API_KEY };
@@ -165,29 +165,51 @@ export async function executeHeadlessTirionSession(params: {
   savedTokens: number;
 }> {
   const vortex = checkVortexHealth();
-  const baseArgs = ['--cd', params.worktreePath, '--build-provider-profile', params.providerConfig.profile, '--build-base-model', params.providerConfig.model, '--max-model-requests', '3', '--format', 'result-json'];
-  const promptFlags = ['--mode', 'build', '--prompt', `@${params.briefPath}`, '--prompt-permission-mode', 'fail-on-ask', '--timeout', '60'];
+  const baseArgs = [
+    '--cd',
+    params.worktreePath,
+    '--build-provider-profile',
+    params.providerConfig.profile,
+    '--build-base-model',
+    params.providerConfig.model,
+    '--max-model-requests',
+    '10',
+    '--format',
+    'result-json',
+  ];
+  const promptFlags = [
+    '--mode',
+    'build',
+    '--prompt',
+    `@${params.briefPath}`,
+    '--prompt-permission-mode',
+    'auto-approve-ask',
+    '--allow-network',
+    '--timeout',
+    '120',
+  ];
   const isRealTirionSession = Boolean(params.resumeSessionId?.startsWith('sess_'));
   const args = isRealTirionSession
     ? [...baseArgs, '--resume', params.resumeSessionId!, ...promptFlags]
     : [...baseArgs, ...promptFlags];
 
   const isJs = params.tirionBin.endsWith('.mjs') || params.tirionBin.endsWith('.js');
-  const profile = createShellSubagentProfile({
-    id: 'tirion-surgeon',
-    name: 'TirionSurgeon',
-    runtime: 'code-agent',
-    command: isJs ? process.execPath : params.tirionBin,
-    args: isJs ? [params.tirionBin, ...args] : args,
-    cwd: params.worktreePath,
-    timeoutMs: 90_000,
-    env: buildSanitizedChildEnv(process.env, {
-      NIGHTPROOF_SURGERY_WORKTREE: params.worktreePath,
-      NIGHTPROOF_POR_TEST_CMD: `node ${params.porTestRelPath}`,
-      NIGHTPROOF_VORTEX_ACTIVE: vortex.ok ? '1' : '0',
-      [params.providerConfig.envKey]: params.providerConfig.envVal,
-    }),
-  });
+  const buildProfile = (runArgs: string[]) =>
+    createShellSubagentProfile({
+      id: 'tirion-surgeon',
+      name: 'TirionSurgeon',
+      runtime: 'code-agent',
+      command: isJs ? process.execPath : params.tirionBin,
+      args: isJs ? [params.tirionBin, ...runArgs] : runArgs,
+      cwd: params.worktreePath,
+      timeoutMs: 150_000,
+      env: buildSanitizedChildEnv(process.env, {
+        NIGHTPROOF_SURGERY_WORKTREE: params.worktreePath,
+        NIGHTPROOF_POR_TEST_CMD: `node ${params.porTestRelPath}`,
+        NIGHTPROOF_VORTEX_ACTIVE: vortex.ok ? '1' : '0',
+        [params.providerConfig.envKey]: params.providerConfig.envVal,
+      }),
+    });
 
   const sandbox = new LocalSandbox({
     mode: 'local',
@@ -199,12 +221,12 @@ export async function executeHeadlessTirionSession(params: {
 
   const started = await params.supervisor.start({
     task: `Upgrade ${params.job.package} to fix ${params.job.cve_id}`,
-    profile,
+    profile: buildProfile(args),
     sandbox,
     parent: { runId: params.job.shift_id },
     traceValueFree: true,
   });
-  const subagentRecord = await params.supervisor.wait(started.id);
+  let subagentRecord = await params.supervisor.wait(started.id);
   let sessionId = params.fallbackSessionId;
   let completed = false;
   let provider = params.providerConfig.profile;
@@ -212,21 +234,51 @@ export async function executeHeadlessTirionSession(params: {
   let vortexFindings = 0;
   let savedTokens = params.defaultSavedTokens;
 
-  const stdoutText = subagentRecord.result?.stdout ?? '';
-  if (stdoutText) {
-    const parsed = parseTirionResultJson(stdoutText);
-    if (parsed) {
-      if (parsed.session_id) sessionId = parsed.session_id;
-      completed =
-        parsed.outcome?.status === 'completed' &&
-        (parsed.exit_code === undefined || parsed.exit_code === 0);
-      if (parsed.provider) provider = parsed.provider;
-      if (parsed.effective_model || parsed.configured_model) {
-        model = parsed.effective_model ?? parsed.configured_model ?? model;
-      }
-      vortexFindings = parsed.vortex?.analysis?.findings ?? 0;
-      savedTokens = parsed.cost_savings?.saved_tokens ?? parsed.usage?.turn?.cached_input_tokens ?? savedTokens;
+  const applyParsed = (parsed: TirionResultJsonPayload | null): TirionResultJsonPayload | null => {
+    if (!parsed) return null;
+    if (parsed.session_id) sessionId = parsed.session_id;
+    completed =
+      parsed.outcome?.status === 'completed' &&
+      (parsed.exit_code === undefined || parsed.exit_code === 0);
+    if (parsed.provider) provider = parsed.provider;
+    if (parsed.effective_model || parsed.configured_model) {
+      model = parsed.effective_model ?? parsed.configured_model ?? model;
     }
+    vortexFindings = parsed.vortex?.analysis?.findings ?? vortexFindings;
+    savedTokens =
+      parsed.cost_savings?.saved_tokens ?? parsed.usage?.turn?.cached_input_tokens ?? savedTokens;
+    return parsed;
+  };
+
+  let parsed = applyParsed(
+    subagentRecord.result?.stdout ? parseTirionResultJson(subagentRecord.result.stdout) : null,
+  );
+  if (!completed && parsed?.outcome?.status === 'incomplete' && parsed.incomplete?.reason === 'step_limit' && parsed.session_id) {
+    const resumeArgs = [
+      ...baseArgs,
+      '--resume',
+      parsed.session_id,
+      '--mode',
+      'build',
+      '--prompt',
+      `Continue and finalize verification for ${params.job.package} in ${params.worktreePath} without modifying assertions in ${params.porTestRelPath}.`,
+      '--prompt-permission-mode',
+      'auto-approve-ask',
+      '--allow-network',
+      '--timeout',
+      '120',
+    ];
+    const resumed = await params.supervisor.start({
+      task: `Resume ${parsed.session_id} for ${params.job.package} (${params.job.cve_id})`,
+      profile: buildProfile(resumeArgs),
+      sandbox,
+      parent: { runId: params.job.shift_id },
+      traceValueFree: true,
+    });
+    subagentRecord = await params.supervisor.wait(resumed.id);
+    parsed = applyParsed(
+      subagentRecord.result?.stdout ? parseTirionResultJson(subagentRecord.result.stdout) : null,
+    );
   }
   return { subagentRecord, sessionId, completed, provider, model, vortexFindings, savedTokens };
 }
@@ -234,6 +286,7 @@ export async function executeHeadlessTirionSession(params: {
 interface TirionResultJsonPayload {
   session_id?: string;
   outcome?: { status?: string };
+  incomplete?: { reason?: string };
   exit_code?: number;
   provider?: string;
   effective_model?: string;
@@ -337,7 +390,8 @@ export async function runTirionSurgeon(params: {
     `- CVE: ${params.job.cve_id} (CVSS ${params.job.cvss})`,
     `- Package: ${params.job.package}@${params.job.installed_version} -> ${targetVer}`,
     `- Locked PoR Test: ${params.porTestRelPath} (repro_hash=${params.reproHash})`,
-    `- Rules: Do NOT modify assertions in ${params.porTestRelPath}. Follow Vortex Guide -> Verify -> Solve.`,
+    `- Task: Read package.json and prepare the ${params.job.package}@${targetVer} remediation cleanly (update dependencies/devDependencies if direct, or set package.json overrides for ${params.job.package} if transitive).`,
+    `- Rules: Do NOT modify assertions in ${params.porTestRelPath} and do NOT run git commit (GatekeeperVerifier inspects the uncommitted diff before publishDraftPrAndWaitNode commits). Lockfile resolution (npm install --package-lock-only) and Jest/tsc verification with parent NODE_PATH execute in the subsequent verification stage — do not run npm test without NODE_PATH.`,
   ];
   const briefCheck = scanTextForPromptInjection(briefLines.join('\n'), params.job.job_id);
   const briefPath = join(params.worktreePath, '.nightproof-brief.md');
@@ -352,7 +406,7 @@ export async function runTirionSurgeon(params: {
   const tirionBin = resolveTirionBinary();
   const ownsSupervisor = !params.supervisor;
   const sessionStore = new FileSubagentSessionStore(params.sessionStorePath);
-  const runner = new CommandSubagentRunner({ defaultTimeoutMs: 300_000, previewChars: 4000 });
+  const runner = new CommandSubagentRunner({ defaultTimeoutMs: 360_000, previewChars: 4000 });
   const supervisor =
     params.supervisor ??
     new SubagentSupervisor({
@@ -405,6 +459,11 @@ export async function runTirionSurgeon(params: {
       tirionModel = headless.model;
       tirionVortexFindings = headless.vortexFindings;
       savedTokens = headless.savedTokens;
+      params.db.upsertJob({
+        ...(params.db.getJob(params.job.job_id) ?? params.job),
+        tirion_session_id: sessionId,
+        updated_at: new Date().toISOString(),
+      });
     }
   } finally {
     if (ownsSupervisor) {
@@ -442,6 +501,23 @@ export async function runTirionSurgeon(params: {
     userPrompt: `Repo: ${params.job.repo}\nCVE: ${params.job.cve_id}\nUpgrade: ${params.job.package}@${params.job.installed_version} -> ${targetVer}`,
     maxTokens: 350,
   });
+
+  // Normalize any commit created by headless Tirion back onto baseCommitSha so
+  // GatekeeperVerifier inspects the full diff relative to HEAD before PR push.
+  const currentHeadSha = readWorktreeGitInfo(params.worktreePath).headSha;
+  if (
+    baseCommitSha &&
+    baseCommitSha !== 'unknown' &&
+    currentHeadSha &&
+    currentHeadSha !== 'unknown' &&
+    currentHeadSha !== baseCommitSha
+  ) {
+    const gitExec = resolveSafeExecutable('git');
+    spawnSync(gitExec.command, ['-C', params.worktreePath, 'reset', '--mixed', baseCommitSha], {
+      encoding: 'utf8',
+      env: gitExec.env,
+    });
+  }
 
   const resolvedVersion = targetVer !== 'latest' ? targetVer : params.job.installed_version;
   const offlineLockMode = Boolean(process.env.VITEST) || process.env.NIGHTPROOF_OFFLINE_LOCKFILE === '1';
@@ -601,8 +677,24 @@ export function applyWorktreePackageUpgrade(params: {
   const pkg = JSON.parse(readFileSync(pkgPath, 'utf8')) as {
     dependencies?: Record<string, string>;
     devDependencies?: Record<string, string>;
+    overrides?: Record<string, string>;
   };
+  const hasDirectDep = Boolean(
+    pkg.dependencies?.[params.packageName] || pkg.devDependencies?.[params.packageName],
+  );
+  let hasOverride = Boolean(pkg.overrides?.[params.packageName]);
+  const lockRaw = !hasDirectDep && existsSync(lockPath) ? readFileSync(lockPath, 'utf8') : '';
+  const isTransitiveInLock =
+    !hasDirectDep &&
+    (lockRaw.includes(`"node_modules/${params.packageName}"`) ||
+      lockRaw.includes(`/node_modules/${params.packageName}"`));
   const isDevOnly = !pkg.dependencies?.[params.packageName] && Boolean(pkg.devDependencies?.[params.packageName]);
+  if (!hasDirectDep && !hasOverride && isTransitiveInLock) {
+    pkg.overrides = { ...(pkg.overrides ?? {}), [params.packageName]: `^${params.resolvedVersion}` };
+    writeFileSync(pkgPath, JSON.stringify(pkg, null, 2) + '\n', 'utf8');
+    hasOverride = true;
+  }
+  const useOverrideOnly = !hasDirectDep && hasOverride;
   const installArgs = [
     ...npmExec.prefixArgs,
     'install',
@@ -611,30 +703,52 @@ export function applyWorktreePackageUpgrade(params: {
     '--no-audit',
     '--no-fund',
     ...(params.extraNpmFlags ?? []),
-    ...(isDevOnly ? ['--save-dev'] : []),
-    `${params.packageName}@${params.resolvedVersion}`,
+    ...(isDevOnly && hasDirectDep ? ['--save-dev'] : []),
+    ...(!useOverrideOnly ? [`${params.packageName}@${params.resolvedVersion}`] : []),
   ];
-  const installRes = spawnSync(npmExec.command, installArgs, {
+  let installRes = spawnSync(npmExec.command, installArgs, {
     cwd: params.worktreePath,
     encoding: 'utf8',
     timeout: 60_000,
     env: buildSanitizedChildEnv(npmExec.env),
   });
+  let usedLegacyPeerDeps = false;
+  if (installRes.status !== 0 && (installRes.stderr ?? '').includes('ERESOLVE')) {
+    usedLegacyPeerDeps = true;
+    installRes = spawnSync(npmExec.command, [...installArgs, '--legacy-peer-deps'], {
+      cwd: params.worktreePath,
+      encoding: 'utf8',
+      timeout: 60_000,
+      env: buildSanitizedChildEnv(npmExec.env),
+    });
+  }
   if (installRes.status !== 0) {
     return `npm --package-lock-only failed (${installRes.status}): ${(installRes.stderr ?? '').slice(0, 260)}`;
   }
 
   if (params.materializeModules) {
-    const ciRes = spawnSync(
-      npmExec.command,
-      [...npmExec.prefixArgs, 'ci', '--ignore-scripts', '--no-audit', '--no-fund'],
-      {
+    const ciArgs = [
+      ...npmExec.prefixArgs,
+      'ci',
+      '--ignore-scripts',
+      '--no-audit',
+      '--no-fund',
+      ...(usedLegacyPeerDeps ? ['--legacy-peer-deps'] : []),
+    ];
+    let ciRes = spawnSync(npmExec.command, ciArgs, {
+      cwd: params.worktreePath,
+      encoding: 'utf8',
+      timeout: 120_000,
+      env: buildSanitizedChildEnv(npmExec.env),
+    });
+    if (ciRes.status !== 0 && !usedLegacyPeerDeps && (ciRes.stderr ?? '').includes('ERESOLVE')) {
+      ciRes = spawnSync(npmExec.command, [...ciArgs, '--legacy-peer-deps'], {
         cwd: params.worktreePath,
         encoding: 'utf8',
         timeout: 120_000,
         env: buildSanitizedChildEnv(npmExec.env),
-      },
-    );
+      });
+    }
     if (ciRes.status !== 0) {
       return `npm ci failed after major upgrade: ${(ciRes.stderr ?? '').slice(0, 260)}`;
     }

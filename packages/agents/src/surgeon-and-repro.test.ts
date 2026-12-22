@@ -372,6 +372,52 @@ describe('ReproArchitect & TirionSurgeon Pipeline', () => {
       });
       expect(headlessFallback.sessionId).toBe('sess-fallback');
       expect(headlessFallback.savedTokens).toBe(420);
+
+      const resumeSupervisor = {
+        start: vi.fn().mockResolvedValueOnce({ id: 'sub-step-1' }).mockResolvedValueOnce({ id: 'sub-step-2' }),
+        wait: vi
+          .fn()
+          .mockResolvedValueOnce({
+            id: 'sub-step-1',
+            result: {
+              stdout: JSON.stringify({
+                session_id: 'sess_step_limit_1',
+                outcome: { status: 'incomplete' },
+                incomplete: { reason: 'step_limit' },
+                exit_code: 1,
+                provider: 'google',
+              }),
+            },
+          })
+          .mockResolvedValueOnce({
+            id: 'sub-step-2',
+            result: {
+              stdout: JSON.stringify({
+                session_id: 'sess_step_limit_1',
+                outcome: { status: 'completed' },
+                exit_code: 0,
+                provider: 'google',
+                effective_model: 'gemini-2.5-flash',
+                cost_savings: { saved_tokens: 777 },
+              }),
+            },
+          }),
+      };
+      const resumed = await executeHeadlessTirionSession({
+        tirionBin: 'mock-tirion.mjs',
+        providerConfig: { profile: 'google', model: 'gemini-2.5-flash', envKey: 'GEMINI_API_KEY', envVal: 'test' },
+        supervisor: resumeSupervisor as unknown as Parameters<typeof executeHeadlessTirionSession>[0]['supervisor'],
+        worktreePath: stateDir,
+        briefPath: join(stateDir, 'brief.md'),
+        porTestRelPath: 'nightproof.por.test.mjs',
+        job,
+        fallbackSessionId: 'sess-fallback',
+        defaultSavedTokens: 420,
+      });
+      expect(resumed.completed).toBe(true);
+      expect(resumed.sessionId).toBe('sess_step_limit_1');
+      expect(resumed.savedTokens).toBe(777);
+      expect(resumeSupervisor.start).toHaveBeenCalledTimes(2);
     } finally {
       db.close();
     }

@@ -10,6 +10,118 @@
           "version": "1.0.0",
           "rules": [
             {
+              "id": "CVE-2026-40175",
+              "name": "ReachableCVE_axios",
+              "shortDescription": {
+                "text": "CVE-2026-40175 in axios@1.6.8 (CVSS 7.9)"
+              }
+            },
+            {
+              "id": "GHSA-67hx-6x53-jw92",
+              "name": "ReachableCVE_@babel/traverse",
+              "shortDescription": {
+                "text": "GHSA-67hx-6x53-jw92 in @babel/traverse@7.15.4 (CVSS 5.5)"
+              }
+            },
+            {
+              "id": "GHSA-968p-4wvh-cqc8",
+              "name": "ReachableCVE_@babel/helpers",
+              "shortDescription": {
+                "text": "GHSA-968p-4wvh-cqc8 in @babel/helpers@7.15.4 (CVSS 5.5)"
+              }
+            },
+            {
+              "id": "GHSA-rfgr-cjwv-66j6",
+              "name": "ReachableCVE_semver",
+              "shortDescription": {
+                "text": "GHSA-rfgr-cjwv-66j6 in semver@6.3.0 (CVSS 5.5)"
+              }
+            },
+            {
+              "id": "GHSA-vpq2-c234-7xj6",
+              "name": "ReachableCVE_@tootallnate/once",
+              "shortDescription": {
+                "text": "GHSA-vpq2-c234-7xj6 in @tootallnate/once@1.1.2 (CVSS 5.5)"
+              }
+            },
+            {
+              "id": "GHSA-2g4f-4pwh-qvx6",
+              "name": "ReachableCVE_ajv",
+              "shortDescription": {
+                "text": "GHSA-2g4f-4pwh-qvx6 in ajv@6.12.6 (CVSS 5.5)"
+              }
+            },
+            {
+              "id": "GHSA-93q8-gq69-wqmw",
+              "name": "ReachableCVE_ansi-regex",
+              "shortDescription": {
+                "text": "GHSA-93q8-gq69-wqmw in ansi-regex@4.1.0 (CVSS 5.5)"
+              }
+            },
+            {
+              "id": "GHSA-mh99-v99m-4gvg",
+              "name": "ReachableCVE_brace-expansion",
+              "shortDescription": {
+                "text": "GHSA-mh99-v99m-4gvg in brace-expansion@1.1.11 (CVSS 5.5)"
+              }
+            },
+            {
+              "id": "GHSA-v422-hmwv-36x6",
+              "name": "ReachableCVE_body-parser",
+              "shortDescription": {
+                "text": "GHSA-v422-hmwv-36x6 in body-parser@1.19.0 (CVSS 5.5)"
+              }
+            },
+            {
+              "id": "GHSA-f886-m6hf-6m8v",
+              "name": "ReachableCVE_brace-expansion",
+              "shortDescription": {
+                "text": "GHSA-f886-m6hf-6m8v in brace-expansion@1.1.11 (CVSS 5.5)"
+              }
+            },
+            {
+              "id": "GHSA-6j4f-fj2g-mc7p",
+              "name": "ReachableCVE_brace-expansion",
+              "shortDescription": {
+                "text": "GHSA-6j4f-fj2g-mc7p in brace-expansion@1.1.11 (CVSS 5.5)"
+              }
+            },
+            {
+              "id": "GHSA-3jxr-9vmj-r5cp",
+              "name": "ReachableCVE_brace-expansion",
+              "shortDescription": {
+                "text": "GHSA-3jxr-9vmj-r5cp in brace-expansion@1.1.11 (CVSS 5.5)"
+              }
+            },
+            {
+              "id": "GHSA-qwcr-r2fm-qrc7",
+              "name": "ReachableCVE_body-parser",
+              "shortDescription": {
+                "text": "GHSA-qwcr-r2fm-qrc7 in body-parser@1.19.0 (CVSS 5.5)"
+              }
+            },
+            {
+              "id": "GHSA-27r3-jxmh-p828",
+              "name": "ReachableCVE_body-parser",
+              "shortDescription": {
+                "text": "GHSA-27r3-jxmh-p828 in body-parser@1.19.0 (CVSS 5.5)"
+              }
+            },
+            {
+              "id": "GHSA-c2qf-rxjj-qqgw",
+              "name": "ReachableCVE_semver",
+              "shortDescription": {
+                "text": "GHSA-c2qf-rxjj-qqgw in semver@6.3.0 (CVSS 5.5)"
+              }
+            },
+            {
+              "id": "GHSA-4x5r-pxfx-6jf8",
+              "name": "ReachableCVE_@babel/core",
+              "shortDescription": {
+                "text": "GHSA-4x5r-pxfx-6jf8 in @babel/core@7.15.5 (CVSS 5.5)"
+              }
+            },
+            {
               "id": "CVE-2024-45590",
               "name": "ReachableCVE_body-parser",
               "shortDescription": {
@@ -167,6 +279,405 @@
         }
       },
       "results": [
+        {
+          "ruleId": "CVE-2026-40175",
+          "level": "error",
+          "message": {
+            "text": "[STAGE_5A_PR_WAITING] CVE-2026-40175 (axios@1.6.8) -> 1.15.0"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "devprashant19/lyricstify/package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GHSA-67hx-6x53-jw92",
+          "level": "warning",
+          "message": {
+            "text": "[STAGE_5B_QUARANTINED] GHSA-67hx-6x53-jw92 (@babel/traverse@7.15.4) -> manual-review"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "devprashant19/express-typescript-starter/package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GHSA-968p-4wvh-cqc8",
+          "level": "warning",
+          "message": {
+            "text": "[STAGE_5B_QUARANTINED] GHSA-968p-4wvh-cqc8 (@babel/helpers@7.15.4) -> manual-review"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "devprashant19/express-typescript-starter/package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GHSA-rfgr-cjwv-66j6",
+          "level": "warning",
+          "message": {
+            "text": "[STAGE_5B_QUARANTINED] GHSA-rfgr-cjwv-66j6 (semver@7.3.5) -> manual-review"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "devprashant19/express-typescript-starter/package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GHSA-vpq2-c234-7xj6",
+          "level": "warning",
+          "message": {
+            "text": "[STAGE_5B_QUARANTINED] GHSA-vpq2-c234-7xj6 (@tootallnate/once@1.1.2) -> manual-review"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "devprashant19/express-typescript-starter/package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GHSA-2g4f-4pwh-qvx6",
+          "level": "warning",
+          "message": {
+            "text": "[STAGE_5B_QUARANTINED] GHSA-2g4f-4pwh-qvx6 (ajv@6.12.6) -> manual-review"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "devprashant19/express-typescript-starter/package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GHSA-93q8-gq69-wqmw",
+          "level": "warning",
+          "message": {
+            "text": "[STAGE_5B_QUARANTINED] GHSA-93q8-gq69-wqmw (ansi-regex@5.0.0) -> manual-review"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "devprashant19/express-typescript-starter/package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GHSA-mh99-v99m-4gvg",
+          "level": "warning",
+          "message": {
+            "text": "[STAGE_5B_QUARANTINED] GHSA-mh99-v99m-4gvg (brace-expansion@1.1.11) -> manual-review"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "devprashant19/express-typescript-starter/package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GHSA-v422-hmwv-36x6",
+          "level": "warning",
+          "message": {
+            "text": "[STAGE_5B_QUARANTINED] GHSA-v422-hmwv-36x6 (body-parser@1.19.0) -> manual-review"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "devprashant19/express-typescript-starter/package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GHSA-f886-m6hf-6m8v",
+          "level": "warning",
+          "message": {
+            "text": "[STAGE_1_MAPPED] GHSA-f886-m6hf-6m8v (brace-expansion@1.1.11) -> manual-review"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "devprashant19/express-typescript-starter/package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GHSA-6j4f-fj2g-mc7p",
+          "level": "warning",
+          "message": {
+            "text": "[STAGE_1_MAPPED] GHSA-6j4f-fj2g-mc7p (brace-expansion@1.1.11) -> manual-review"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "devprashant19/express-typescript-starter/package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GHSA-3jxr-9vmj-r5cp",
+          "level": "warning",
+          "message": {
+            "text": "[STAGE_1_MAPPED] GHSA-3jxr-9vmj-r5cp (brace-expansion@1.1.11) -> manual-review"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "devprashant19/express-typescript-starter/package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GHSA-qwcr-r2fm-qrc7",
+          "level": "warning",
+          "message": {
+            "text": "[STAGE_1_MAPPED] GHSA-qwcr-r2fm-qrc7 (body-parser@1.19.0) -> manual-review"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "devprashant19/express-typescript-starter/package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GHSA-27r3-jxmh-p828",
+          "level": "warning",
+          "message": {
+            "text": "[STAGE_1_MAPPED] GHSA-27r3-jxmh-p828 (body-parser@1.19.0) -> manual-review"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "devprashant19/express-typescript-starter/package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GHSA-93q8-gq69-wqmw",
+          "level": "warning",
+          "message": {
+            "text": "[STAGE_1_MAPPED] GHSA-93q8-gq69-wqmw (ansi-regex@4.1.0) -> manual-review"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "devprashant19/express-typescript-starter/package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GHSA-c2qf-rxjj-qqgw",
+          "level": "warning",
+          "message": {
+            "text": "[STAGE_1_MAPPED] GHSA-c2qf-rxjj-qqgw (semver@7.3.5) -> manual-review"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "devprashant19/express-typescript-starter/package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GHSA-rfgr-cjwv-66j6",
+          "level": "warning",
+          "message": {
+            "text": "[STAGE_1_MAPPED] GHSA-rfgr-cjwv-66j6 (semver@7.3.4) -> manual-review"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "devprashant19/express-typescript-starter/package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GHSA-c2qf-rxjj-qqgw",
+          "level": "warning",
+          "message": {
+            "text": "[STAGE_1_MAPPED] GHSA-c2qf-rxjj-qqgw (semver@7.3.4) -> manual-review"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "devprashant19/express-typescript-starter/package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GHSA-rfgr-cjwv-66j6",
+          "level": "warning",
+          "message": {
+            "text": "[STAGE_1_MAPPED] GHSA-rfgr-cjwv-66j6 (semver@6.3.0) -> manual-review"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "devprashant19/express-typescript-starter/package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GHSA-c2qf-rxjj-qqgw",
+          "level": "warning",
+          "message": {
+            "text": "[STAGE_1_MAPPED] GHSA-c2qf-rxjj-qqgw (semver@6.3.0) -> manual-review"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "devprashant19/express-typescript-starter/package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "GHSA-4x5r-pxfx-6jf8",
+          "level": "warning",
+          "message": {
+            "text": "[STAGE_1_MAPPED] GHSA-4x5r-pxfx-6jf8 (@babel/core@7.15.5) -> manual-review"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "devprashant19/express-typescript-starter/package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
         {
           "ruleId": "CVE-2024-45590",
           "level": "error",
@@ -520,6 +1031,310 @@
               "physicalLocation": {
                 "artifactLocation": {
                   "uri": "devprashant19/express-typescript-starter/package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VORTEX_VERIFY_CLEAN",
+          "level": "note",
+          "message": {
+            "text": "Sonar Vortex [verify] VORTEX_VERIFY_CLEAN (INFO)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "typescript:S5604",
+          "level": "error",
+          "message": {
+            "text": "Sonar Vortex [guide] typescript:S5604 (CRITICAL)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VORTEX_GUIDE_OK",
+          "level": "note",
+          "message": {
+            "text": "Sonar Vortex [guide] VORTEX_GUIDE_OK (INFO)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VORTEX_VERIFY_CLEAN",
+          "level": "note",
+          "message": {
+            "text": "Sonar Vortex [verify] VORTEX_VERIFY_CLEAN (INFO)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "typescript:S5604",
+          "level": "error",
+          "message": {
+            "text": "Sonar Vortex [guide] typescript:S5604 (CRITICAL)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VORTEX_GUIDE_OK",
+          "level": "note",
+          "message": {
+            "text": "Sonar Vortex [guide] VORTEX_GUIDE_OK (INFO)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VORTEX_VERIFY_CLEAN",
+          "level": "note",
+          "message": {
+            "text": "Sonar Vortex [verify] VORTEX_VERIFY_CLEAN (INFO)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "typescript:S5604",
+          "level": "error",
+          "message": {
+            "text": "Sonar Vortex [guide] typescript:S5604 (CRITICAL)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VORTEX_VERIFY_CLEAN",
+          "level": "note",
+          "message": {
+            "text": "Sonar Vortex [verify] VORTEX_VERIFY_CLEAN (INFO)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VORTEX_GUIDE_OK",
+          "level": "note",
+          "message": {
+            "text": "Sonar Vortex [guide] VORTEX_GUIDE_OK (INFO)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VORTEX_VERIFY_CLEAN",
+          "level": "note",
+          "message": {
+            "text": "Sonar Vortex [verify] VORTEX_VERIFY_CLEAN (INFO)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VORTEX_GUIDE_OK",
+          "level": "note",
+          "message": {
+            "text": "Sonar Vortex [guide] VORTEX_GUIDE_OK (INFO)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VORTEX_GUIDE_OK",
+          "level": "note",
+          "message": {
+            "text": "Sonar Vortex [guide] VORTEX_GUIDE_OK (INFO)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VORTEX_GUIDE_OK",
+          "level": "note",
+          "message": {
+            "text": "Sonar Vortex [guide] VORTEX_GUIDE_OK (INFO)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VORTEX_GUIDE_OK",
+          "level": "note",
+          "message": {
+            "text": "Sonar Vortex [guide] VORTEX_GUIDE_OK (INFO)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "VORTEX_GUIDE_OK",
+          "level": "note",
+          "message": {
+            "text": "Sonar Vortex [guide] VORTEX_GUIDE_OK (INFO)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json"
                 },
                 "region": {
                   "startLine": 1

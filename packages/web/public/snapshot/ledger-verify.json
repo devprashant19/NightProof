@@ -1,14 +1,14 @@
 {
   "verification": {
     "valid": true,
-    "totalEntries": 12,
+    "totalEntries": 14,
     "brokenIndex": null,
-    "reason": "Verified 12 hash-chained Omega Proof Receipts"
+    "reason": "Verified 14 hash-chained Omega Proof Receipts"
   },
   "merkle": {
     "algorithm": "SHA-256",
-    "leafCount": 12,
-    "merkleRoot": "eabcf6c6956b58bab64090ab8f4dbddd5458abebb1d8c67213e653746c637db2",
+    "leafCount": 14,
+    "merkleRoot": "46069d566e29822281261413e81adb92880dddb819ea96b568a677a2d0629a3f",
     "leaves": [
       "cce9368bb8fd469d0f8aecb4a524a563683864d9ffe1806eda9a159d31853dcb",
       "a7eb2565b79c0c0c7d446e9698b9a961221ba2cc783c862e1a1b15f86aa2f314",
@@ -21,7 +21,9 @@
       "61a2006e7bb3f595a0caedf165d4b6970738eec5b29cb5e075ebbb16a9b8b47f",
       "60ea7b2d0c71610d5e8f5bf5935eefa901c93825c86b9d60416ba3949a2661ba",
       "4ddb7131fc17e8a87a106e1574e6800c28569619cc8e4cc576f0e2ecf3fa1e74",
-      "596a4b08f58a2d25201a17bf693c0eec1b1d13e2ae198fe09e834c8e869b4e15"
+      "596a4b08f58a2d25201a17bf693c0eec1b1d13e2ae198fe09e834c8e869b4e15",
+      "d1ff1c8b303f0748dbe341d07b6cba009a9e7405ad657ea10c39bb749c2fe15f",
+      "4c1c22543fcde1e20772ceede5e44c8058b1df1027e454b79ecfc54d7e74b739"
     ]
   }
 }

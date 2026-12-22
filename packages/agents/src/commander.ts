@@ -342,10 +342,31 @@ export class ShiftCommander {
     const porTestRelPath = `nightproof.por.${safeId}.mjs`;
 
     if (!this.fsm.isStageCompleted(job, 'STAGE_2_REPRO_RED') || !worktreePath || !reproHash) {
-      const repro = prepareWorktreeAndRedRepro(repoDir, job, astReport, this.fsm);
-      worktreePath = repro.worktreePath;
-      branchName = repro.branchName;
-      reproHash = repro.reproHash;
+      try {
+        const repro = prepareWorktreeAndRedRepro(repoDir, job, astReport, this.fsm);
+        worktreePath = repro.worktreePath;
+        branchName = repro.branchName;
+        reproHash = repro.reproHash;
+      } catch (err) {
+        const reason = err instanceof Error ? err.message : String(err);
+        executeSagaQuarantine(this.db, this.fsm, {
+          jobId: job.job_id,
+          repoDir,
+          worktreePath: worktreePath ?? join(repoDir, '.worktrees', safeId),
+          branchName: branchName ?? `nightproof/${safeId}`,
+          reason: `ReproArchitect quarantined: ${reason}`,
+          actor: 'ReproArchitect',
+        });
+        return {
+          patched: false,
+          worktreePath: worktreePath ?? repoDir,
+          porTestRelPath,
+          tirionSessionId: job.tirion_session_id ?? `repro-quarantined-${job.job_id}`,
+          tirionCompleted: false,
+          tirionProvider: null,
+          tirionModel: null,
+        };
+      }
     }
 
     const updatedJob = this.db.getJob(job.job_id) ?? job;

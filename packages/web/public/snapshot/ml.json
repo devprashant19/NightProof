@@ -208,736 +208,8 @@
   },
   "jobPredictions": [
     {
-      "jobId": "job-cve-2024-45590-f52358bf397d8de0",
-      "cveId": "CVE-2024-45590",
-      "repo": "devprashant19/express-typescript-starter",
-      "package": "body-parser",
-      "installedVersion": "1.19.0",
-      "fixedVersion": "1.20.3",
-      "cvss": 7.9,
-      "reachable": true,
-      "priority": {
-        "rawScore": 0.020214,
-        "calibratedProb": 0.000639,
-        "priorityScore": 0.06,
-        "latencyMs": 2.251,
-        "topDrivers": [
-          {
-            "feature": "cve_age_years",
-            "weight": 0.289,
-            "value": 2
-          },
-          {
-            "feature": "epss_prob",
-            "weight": 0.2876,
-            "value": 0.00956
-          },
-          {
-            "feature": "cvss_base",
-            "weight": 0.2205,
-            "value": 7.9
-          }
-        ]
-      },
-      "breakage": {
-        "breakingProbability": 0.247998,
-        "recommendTaskTree": false,
-        "estimatedLocDelta": 57,
-        "latencyMs": 0.718,
-        "topDrivers": [
-          {
-            "feature": "summary_log_len",
-            "weight": 0.408,
-            "value": 4.290459441148391
-          },
-          {
-            "feature": "ref_count",
-            "weight": 0.1691,
-            "value": 1.6094379124341003
-          },
-          {
-            "feature": "intro_major",
-            "weight": 0.1649,
-            "value": 1
-          }
-        ]
-      }
-    },
-    {
-      "jobId": "job-cve-2026-84504-9fff2cc928c29f32",
-      "cveId": "CVE-2026-84504",
-      "repo": "devprashant19/fastify-typescript",
-      "package": "fastify",
-      "installedVersion": "4.28.1",
-      "fixedVersion": "5.12.2",
-      "cvss": 8,
-      "reachable": true,
-      "priority": {
-        "rawScore": 0.002395,
-        "calibratedProb": 0,
-        "priorityScore": 0,
-        "latencyMs": 0.389,
-        "topDrivers": [
-          {
-            "feature": "cve_age_years",
-            "weight": 0.289,
-            "value": 0
-          },
-          {
-            "feature": "epss_prob",
-            "weight": 0.2876,
-            "value": 0.00262
-          },
-          {
-            "feature": "cvss_base",
-            "weight": 0.2205,
-            "value": 8
-          }
-        ]
-      },
-      "breakage": {
-        "breakingProbability": 0.310863,
-        "recommendTaskTree": false,
-        "estimatedLocDelta": 66,
-        "latencyMs": 3.133,
-        "topDrivers": [
-          {
-            "feature": "summary_log_len",
-            "weight": 0.408,
-            "value": 4.477336814478207
-          },
-          {
-            "feature": "ref_count",
-            "weight": 0.1691,
-            "value": 1.9459101490553132
-          },
-          {
-            "feature": "intro_major",
-            "weight": 0.1649,
-            "value": 4
-          }
-        ]
-      }
-    },
-    {
-      "jobId": "job-cve-2026-42033-a8bd1e7f97bd854d",
-      "cveId": "CVE-2026-42033",
-      "repo": "devprashant19/lyricstify",
-      "package": "axios",
-      "installedVersion": "1.6.8",
-      "fixedVersion": "1.15.1",
-      "cvss": 9,
-      "reachable": true,
-      "priority": {
-        "rawScore": 0.065856,
-        "calibratedProb": 0.000639,
-        "priorityScore": 0.06,
-        "latencyMs": 0.351,
-        "topDrivers": [
-          {
-            "feature": "cve_age_years",
-            "weight": 0.289,
-            "value": 0
-          },
-          {
-            "feature": "epss_prob",
-            "weight": 0.2876,
-            "value": 0.00919
-          },
-          {
-            "feature": "cvss_base",
-            "weight": 0.2205,
-            "value": 9
-          }
-        ]
-      },
-      "breakage": {
-        "breakingProbability": 0.546093,
-        "recommendTaskTree": true,
-        "estimatedLocDelta": 108,
-        "latencyMs": 0.206,
-        "topDrivers": [
-          {
-            "feature": "summary_log_len",
-            "weight": 0.408,
-            "value": 4.584967478670572
-          },
-          {
-            "feature": "ref_count",
-            "weight": 0.1691,
-            "value": 1.3862943611198906
-          },
-          {
-            "feature": "intro_major",
-            "weight": 0.1649,
-            "value": 1
-          }
-        ]
-      }
-    },
-    {
-      "jobId": "job-cve-2026-12590-08ef679da2405dd5",
-      "cveId": "CVE-2026-12590",
-      "repo": "devprashant19/express-typescript-starter",
-      "package": "body-parser",
-      "installedVersion": "1.19.0",
-      "fixedVersion": "1.20.6",
-      "cvss": 7.9,
-      "reachable": true,
-      "priority": {
-        "rawScore": 0.009859,
-        "calibratedProb": 0.000639,
-        "priorityScore": 0.06,
-        "latencyMs": 0.439,
-        "topDrivers": [
-          {
-            "feature": "cve_age_years",
-            "weight": 0.289,
-            "value": 0
-          },
-          {
-            "feature": "epss_prob",
-            "weight": 0.2876,
-            "value": 0.00376
-          },
-          {
-            "feature": "cvss_base",
-            "weight": 0.2205,
-            "value": 7.9
-          }
-        ]
-      },
-      "breakage": {
-        "breakingProbability": 0.435989,
-        "recommendTaskTree": true,
-        "estimatedLocDelta": 93,
-        "latencyMs": 2.742,
-        "topDrivers": [
-          {
-            "feature": "summary_log_len",
-            "weight": 0.408,
-            "value": 4.6443908991413725
-          },
-          {
-            "feature": "ref_count",
-            "weight": 0.1691,
-            "value": 2.3978952727983707
-          },
-          {
-            "feature": "intro_major",
-            "weight": 0.1649,
-            "value": 1
-          }
-        ]
-      }
-    },
-    {
-      "jobId": "job-cve-2026-92081-aced341901a1b718",
-      "cveId": "CVE-2026-92081",
-      "repo": "devprashant19/fastify-typescript",
-      "package": "fastify",
-      "installedVersion": "4.28.1",
-      "fixedVersion": "5.12.5",
-      "cvss": 9,
-      "reachable": true,
-      "priority": {
-        "rawScore": 0.042561,
-        "calibratedProb": 0.000639,
-        "priorityScore": 0.06,
-        "latencyMs": 1.811,
-        "topDrivers": [
-          {
-            "feature": "cve_age_years",
-            "weight": 0.289,
-            "value": 0
-          },
-          {
-            "feature": "epss_prob",
-            "weight": 0.2876,
-            "value": 0.00423
-          },
-          {
-            "feature": "cvss_base",
-            "weight": 0.2205,
-            "value": 9
-          }
-        ]
-      },
-      "breakage": {
-        "breakingProbability": 0.247109,
-        "recommendTaskTree": false,
-        "estimatedLocDelta": 57,
-        "latencyMs": 0.749,
-        "topDrivers": [
-          {
-            "feature": "summary_log_len",
-            "weight": 0.408,
-            "value": 4.5217885770490405
-          },
-          {
-            "feature": "ref_count",
-            "weight": 0.1691,
-            "value": 2.0794415416798357
-          },
-          {
-            "feature": "intro_major",
-            "weight": 0.1649,
-            "value": 4
-          }
-        ]
-      }
-    },
-    {
-      "jobId": "job-cve-2026-42264-016e144604153a14",
-      "cveId": "CVE-2026-42264",
-      "repo": "devprashant19/lyricstify",
-      "package": "axios",
-      "installedVersion": "1.6.8",
-      "fixedVersion": "1.15.2",
-      "cvss": 9,
-      "reachable": true,
-      "priority": {
-        "rawScore": 0.059404,
-        "calibratedProb": 0.000639,
-        "priorityScore": 0.06,
-        "latencyMs": 0.244,
-        "topDrivers": [
-          {
-            "feature": "cve_age_years",
-            "weight": 0.289,
-            "value": 0
-          },
-          {
-            "feature": "epss_prob",
-            "weight": 0.2876,
-            "value": 0.00826
-          },
-          {
-            "feature": "cvss_base",
-            "weight": 0.2205,
-            "value": 9
-          }
-        ]
-      },
-      "breakage": {
-        "breakingProbability": 0.293889,
-        "recommendTaskTree": false,
-        "estimatedLocDelta": 63,
-        "latencyMs": 1.698,
-        "topDrivers": [
-          {
-            "feature": "summary_log_len",
-            "weight": 0.408,
-            "value": 4.770684624465665
-          },
-          {
-            "feature": "ref_count",
-            "weight": 0.1691,
-            "value": 1.9459101490553132
-          },
-          {
-            "feature": "intro_major",
-            "weight": 0.1649,
-            "value": 1
-          }
-        ]
-      }
-    },
-    {
-      "jobId": "job-cve-2019-18413-ee002eea1d857345",
-      "cveId": "CVE-2019-18413",
-      "repo": "devprashant19/express-typescript-starter",
-      "package": "class-validator",
-      "installedVersion": "0.13.1",
-      "fixedVersion": "0.14.0",
-      "cvss": 9.8,
-      "reachable": true,
-      "priority": {
-        "rawScore": 0.005999,
-        "calibratedProb": 0.000639,
-        "priorityScore": 0.06,
-        "latencyMs": 0.468,
-        "topDrivers": [
-          {
-            "feature": "cve_age_years",
-            "weight": 0.289,
-            "value": 7
-          },
-          {
-            "feature": "epss_prob",
-            "weight": 0.2876,
-            "value": 0.01987
-          },
-          {
-            "feature": "cvss_base",
-            "weight": 0.2205,
-            "value": 9.8
-          }
-        ]
-      },
-      "breakage": {
-        "breakingProbability": 0.814411,
-        "recommendTaskTree": true,
-        "estimatedLocDelta": 136,
-        "latencyMs": 0.334,
-        "topDrivers": [
-          {
-            "feature": "summary_log_len",
-            "weight": 0.408,
-            "value": 4.060443010546419
-          },
-          {
-            "feature": "ref_count",
-            "weight": 0.1691,
-            "value": 2.0794415416798357
-          },
-          {
-            "feature": "intro_major",
-            "weight": 0.1649,
-            "value": 0
-          }
-        ]
-      }
-    },
-    {
-      "jobId": "job-cve-2026-101902-766786c73f27fc2d",
-      "cveId": "CVE-2026-101902",
-      "repo": "devprashant19/lyricstify",
-      "package": "axios",
-      "installedVersion": "1.6.8",
-      "fixedVersion": "1.20.0",
-      "cvss": 7.9,
-      "reachable": true,
-      "priority": {
-        "rawScore": 0.009142,
-        "calibratedProb": 0.000639,
-        "priorityScore": 0.06,
-        "latencyMs": 0.197,
-        "topDrivers": [
-          {
-            "feature": "cve_age_years",
-            "weight": 0.289,
-            "value": 0
-          },
-          {
-            "feature": "epss_prob",
-            "weight": 0.2876,
-            "value": 0.00414
-          },
-          {
-            "feature": "cvss_base",
-            "weight": 0.2205,
-            "value": 7.9
-          }
-        ]
-      },
-      "breakage": {
-        "breakingProbability": 0.683232,
-        "recommendTaskTree": true,
-        "estimatedLocDelta": 128,
-        "latencyMs": 0.148,
-        "topDrivers": [
-          {
-            "feature": "summary_log_len",
-            "weight": 0.408,
-            "value": 4.812184355372417
-          },
-          {
-            "feature": "ref_count",
-            "weight": 0.1691,
-            "value": 2.0794415416798357
-          },
-          {
-            "feature": "intro_major",
-            "weight": 0.1649,
-            "value": 1
-          }
-        ]
-      }
-    },
-    {
-      "jobId": "job-cve-2026-44490-a4d2fd99d47f3446",
-      "cveId": "CVE-2026-44490",
-      "repo": "devprashant19/lyricstify",
-      "package": "axios",
-      "installedVersion": "1.6.8",
-      "fixedVersion": "1.16.0",
-      "cvss": 7.9,
-      "reachable": true,
-      "priority": {
-        "rawScore": 0.006746,
-        "calibratedProb": 0.000639,
-        "priorityScore": 0.06,
-        "latencyMs": 0.164,
-        "topDrivers": [
-          {
-            "feature": "cve_age_years",
-            "weight": 0.289,
-            "value": 0
-          },
-          {
-            "feature": "epss_prob",
-            "weight": 0.2876,
-            "value": 0.00283
-          },
-          {
-            "feature": "cvss_base",
-            "weight": 0.2205,
-            "value": 7.9
-          }
-        ]
-      },
-      "breakage": {
-        "breakingProbability": 0.543139,
-        "recommendTaskTree": true,
-        "estimatedLocDelta": 108,
-        "latencyMs": 0.147,
-        "topDrivers": [
-          {
-            "feature": "summary_log_len",
-            "weight": 0.408,
-            "value": 4.605170185988092
-          },
-          {
-            "feature": "ref_count",
-            "weight": 0.1691,
-            "value": 1.6094379124341003
-          },
-          {
-            "feature": "intro_major",
-            "weight": 0.1649,
-            "value": 1
-          }
-        ]
-      }
-    },
-    {
-      "jobId": "job-cve-2026-67319-fffcba08498372b4",
-      "cveId": "CVE-2026-67319",
-      "repo": "devprashant19/lyricstify",
-      "package": "axios",
-      "installedVersion": "1.6.8",
-      "fixedVersion": "1.18.0",
-      "cvss": 7.9,
-      "reachable": true,
-      "priority": {
-        "rawScore": 0.003689,
-        "calibratedProb": 0,
-        "priorityScore": 0,
-        "latencyMs": 0.182,
-        "topDrivers": [
-          {
-            "feature": "cve_age_years",
-            "weight": 0.289,
-            "value": 0
-          },
-          {
-            "feature": "epss_prob",
-            "weight": 0.2876,
-            "value": 0.00238
-          },
-          {
-            "feature": "cvss_base",
-            "weight": 0.2205,
-            "value": 7.9
-          }
-        ]
-      },
-      "breakage": {
-        "breakingProbability": 0.456515,
-        "recommendTaskTree": true,
-        "estimatedLocDelta": 96,
-        "latencyMs": 1.26,
-        "topDrivers": [
-          {
-            "feature": "summary_log_len",
-            "weight": 0.408,
-            "value": 4.290459441148391
-          },
-          {
-            "feature": "ref_count",
-            "weight": 0.1691,
-            "value": 2.4849066497880004
-          },
-          {
-            "feature": "intro_major",
-            "weight": 0.1649,
-            "value": 1
-          }
-        ]
-      }
-    },
-    {
-      "jobId": "job-cve-2026-42039-265672c99f458a0b",
-      "cveId": "CVE-2026-42039",
-      "repo": "devprashant19/lyricstify",
-      "package": "axios",
-      "installedVersion": "1.6.8",
-      "fixedVersion": "1.15.1",
-      "cvss": 7.9,
-      "reachable": true,
-      "priority": {
-        "rawScore": 0.012333,
-        "calibratedProb": 0.000639,
-        "priorityScore": 0.06,
-        "latencyMs": 0.153,
-        "topDrivers": [
-          {
-            "feature": "cve_age_years",
-            "weight": 0.289,
-            "value": 0
-          },
-          {
-            "feature": "epss_prob",
-            "weight": 0.2876,
-            "value": 0.0082
-          },
-          {
-            "feature": "cvss_base",
-            "weight": 0.2205,
-            "value": 7.9
-          }
-        ]
-      },
-      "breakage": {
-        "breakingProbability": 0.668161,
-        "recommendTaskTree": true,
-        "estimatedLocDelta": 126,
-        "latencyMs": 0.391,
-        "topDrivers": [
-          {
-            "feature": "summary_log_len",
-            "weight": 0.408,
-            "value": 4.418840607796598
-          },
-          {
-            "feature": "ref_count",
-            "weight": 0.1691,
-            "value": 1.791759469228055
-          },
-          {
-            "feature": "intro_major",
-            "weight": 0.1649,
-            "value": 1
-          }
-        ]
-      }
-    },
-    {
-      "jobId": "job-cve-2025-58754-0d45a4b68efcd2e1",
-      "cveId": "CVE-2025-58754",
-      "repo": "devprashant19/lyricstify",
-      "package": "axios",
-      "installedVersion": "1.6.8",
-      "fixedVersion": "1.12.0",
-      "cvss": 7.9,
-      "reachable": true,
-      "priority": {
-        "rawScore": 0.015383,
-        "calibratedProb": 0.000639,
-        "priorityScore": 0.06,
-        "latencyMs": 0.314,
-        "topDrivers": [
-          {
-            "feature": "cve_age_years",
-            "weight": 0.289,
-            "value": 1
-          },
-          {
-            "feature": "epss_prob",
-            "weight": 0.2876,
-            "value": 0.01342
-          },
-          {
-            "feature": "cvss_base",
-            "weight": 0.2205,
-            "value": 7.9
-          }
-        ]
-      },
-      "breakage": {
-        "breakingProbability": 0.600441,
-        "recommendTaskTree": true,
-        "estimatedLocDelta": 116,
-        "latencyMs": 0.178,
-        "topDrivers": [
-          {
-            "feature": "summary_log_len",
-            "weight": 0.408,
-            "value": 4.189654742026425
-          },
-          {
-            "feature": "ref_count",
-            "weight": 0.1691,
-            "value": 2.3978952727983707
-          },
-          {
-            "feature": "intro_major",
-            "weight": 0.1649,
-            "value": 1
-          }
-        ]
-      }
-    },
-    {
-      "jobId": "job-cve-2026-25639-20c92b37ab8f73a1",
-      "cveId": "CVE-2026-25639",
-      "repo": "devprashant19/lyricstify",
-      "package": "axios",
-      "installedVersion": "1.6.8",
-      "fixedVersion": "1.13.5",
-      "cvss": 7.9,
-      "reachable": true,
-      "priority": {
-        "rawScore": 0.200604,
-        "calibratedProb": 0.004673,
-        "priorityScore": 0.47,
-        "latencyMs": 0.2,
-        "topDrivers": [
-          {
-            "feature": "cve_age_years",
-            "weight": 0.289,
-            "value": 0
-          },
-          {
-            "feature": "epss_prob",
-            "weight": 0.2876,
-            "value": 0.02759
-          },
-          {
-            "feature": "cvss_base",
-            "weight": 0.2205,
-            "value": 7.9
-          }
-        ]
-      },
-      "breakage": {
-        "breakingProbability": 0.38713,
-        "recommendTaskTree": true,
-        "estimatedLocDelta": 86,
-        "latencyMs": 0.144,
-        "topDrivers": [
-          {
-            "feature": "summary_log_len",
-            "weight": 0.408,
-            "value": 4.304065093204169
-          },
-          {
-            "feature": "ref_count",
-            "weight": 0.1691,
-            "value": 2.302585092994046
-          },
-          {
-            "feature": "intro_major",
-            "weight": 0.1649,
-            "value": 1
-          }
-        ]
-      }
-    },
-    {
-      "jobId": "job-cve-2025-62718-4c0c812c4e665c75",
-      "cveId": "CVE-2025-62718",
+      "jobId": "job-cve-2026-40175-c10b9758ef5d266b",
+      "cveId": "CVE-2026-40175",
       "repo": "devprashant19/lyricstify",
       "package": "axios",
       "installedVersion": "1.6.8",
@@ -945,20 +217,20 @@
       "cvss": 7.9,
       "reachable": true,
       "priority": {
-        "rawScore": 0.010722,
-        "calibratedProb": 0.000639,
-        "priorityScore": 0.06,
-        "latencyMs": 0.143,
+        "rawScore": 0.003689,
+        "calibratedProb": 0,
+        "priorityScore": 0,
+        "latencyMs": 5.532,
         "topDrivers": [
           {
             "feature": "cve_age_years",
             "weight": 0.289,
-            "value": 1
+            "value": 0
           },
           {
             "feature": "epss_prob",
             "weight": 0.2876,
-            "value": 0.01251
+            "value": 0
           },
           {
             "feature": "cvss_base",
@@ -968,20 +240,20 @@
         ]
       },
       "breakage": {
-        "breakingProbability": 0.466203,
-        "recommendTaskTree": true,
-        "estimatedLocDelta": 97,
-        "latencyMs": 0.146,
+        "breakingProbability": 0.311738,
+        "recommendTaskTree": false,
+        "estimatedLocDelta": 56,
+        "latencyMs": 0.536,
         "topDrivers": [
           {
             "feature": "summary_log_len",
             "weight": 0.408,
-            "value": 4.248495242049359
+            "value": 0
           },
           {
             "feature": "ref_count",
             "weight": 0.1691,
-            "value": 2.4849066497880004
+            "value": 0
           },
           {
             "feature": "intro_major",
@@ -992,52 +264,780 @@
       }
     },
     {
-      "jobId": "job-cve-2026-44495-72d8af566271a6b5",
-      "cveId": "CVE-2026-44495",
-      "repo": "devprashant19/lyricstify",
-      "package": "axios",
-      "installedVersion": "1.6.8",
-      "fixedVersion": "1.15.2",
-      "cvss": 7.9,
+      "jobId": "job-ghsa-67hx-6x53-jw92-45c542200008cf32",
+      "cveId": "GHSA-67hx-6x53-jw92",
+      "repo": "devprashant19/express-typescript-starter",
+      "package": "@babel/traverse",
+      "installedVersion": "7.15.4",
+      "fixedVersion": null,
+      "cvss": 5.5,
       "reachable": true,
       "priority": {
-        "rawScore": 0.008588,
-        "calibratedProb": 0.000639,
-        "priorityScore": 0.06,
-        "latencyMs": 0.143,
+        "rawScore": 0.001061,
+        "calibratedProb": 0,
+        "priorityScore": 0,
+        "latencyMs": 0.352,
         "topDrivers": [
           {
             "feature": "cve_age_years",
             "weight": 0.289,
-            "value": 0
+            "value": 1
           },
           {
             "feature": "epss_prob",
             "weight": 0.2876,
-            "value": 0.00822
+            "value": 0
           },
           {
             "feature": "cvss_base",
             "weight": 0.2205,
-            "value": 7.9
+            "value": 5.5
           }
         ]
       },
       "breakage": {
-        "breakingProbability": 0.502214,
-        "recommendTaskTree": true,
-        "estimatedLocDelta": 102,
-        "latencyMs": 0.141,
+        "breakingProbability": 0.145507,
+        "recommendTaskTree": false,
+        "estimatedLocDelta": 32,
+        "latencyMs": 0.242,
         "topDrivers": [
           {
             "feature": "summary_log_len",
             "weight": 0.408,
-            "value": 4.672828834461906
+            "value": 0
           },
           {
             "feature": "ref_count",
             "weight": 0.1691,
-            "value": 1.3862943611198906
+            "value": 0
+          },
+          {
+            "feature": "intro_major",
+            "weight": 0.1649,
+            "value": 7
+          }
+        ]
+      }
+    },
+    {
+      "jobId": "job-ghsa-968p-4wvh-cqc8-b1a354fad9a39fcc",
+      "cveId": "GHSA-968p-4wvh-cqc8",
+      "repo": "devprashant19/express-typescript-starter",
+      "package": "@babel/helpers",
+      "installedVersion": "7.15.4",
+      "fixedVersion": null,
+      "cvss": 5.5,
+      "reachable": true,
+      "priority": {
+        "rawScore": 0.001061,
+        "calibratedProb": 0,
+        "priorityScore": 0,
+        "latencyMs": 0.161,
+        "topDrivers": [
+          {
+            "feature": "cve_age_years",
+            "weight": 0.289,
+            "value": 1
+          },
+          {
+            "feature": "epss_prob",
+            "weight": 0.2876,
+            "value": 0
+          },
+          {
+            "feature": "cvss_base",
+            "weight": 0.2205,
+            "value": 5.5
+          }
+        ]
+      },
+      "breakage": {
+        "breakingProbability": 0.145507,
+        "recommendTaskTree": false,
+        "estimatedLocDelta": 32,
+        "latencyMs": 0.123,
+        "topDrivers": [
+          {
+            "feature": "summary_log_len",
+            "weight": 0.408,
+            "value": 0
+          },
+          {
+            "feature": "ref_count",
+            "weight": 0.1691,
+            "value": 0
+          },
+          {
+            "feature": "intro_major",
+            "weight": 0.1649,
+            "value": 7
+          }
+        ]
+      }
+    },
+    {
+      "jobId": "job-ghsa-hrr3-gc8f-f4qj-2d67aa28ac464a85",
+      "cveId": "GHSA-hrr3-gc8f-f4qj",
+      "repo": "devprashant19/fastify-typescript",
+      "package": "fast-uri",
+      "installedVersion": "3.0.1",
+      "fixedVersion": null,
+      "cvss": 5.5,
+      "reachable": false,
+      "priority": {
+        "rawScore": 0.001061,
+        "calibratedProb": 0,
+        "priorityScore": 0,
+        "latencyMs": 0.292,
+        "topDrivers": [
+          {
+            "feature": "cve_age_years",
+            "weight": 0.289,
+            "value": 1
+          },
+          {
+            "feature": "epss_prob",
+            "weight": 0.2876,
+            "value": 0
+          },
+          {
+            "feature": "cvss_base",
+            "weight": 0.2205,
+            "value": 5.5
+          }
+        ]
+      },
+      "breakage": {
+        "breakingProbability": 0.17675,
+        "recommendTaskTree": false,
+        "estimatedLocDelta": 37,
+        "latencyMs": 0.159,
+        "topDrivers": [
+          {
+            "feature": "summary_log_len",
+            "weight": 0.408,
+            "value": 0
+          },
+          {
+            "feature": "ref_count",
+            "weight": 0.1691,
+            "value": 0
+          },
+          {
+            "feature": "intro_major",
+            "weight": 0.1649,
+            "value": 3
+          }
+        ]
+      }
+    },
+    {
+      "jobId": "job-ghsa-f65p-4m7j-42xc-071a1ae8158f4bd1",
+      "cveId": "GHSA-f65p-4m7j-42xc",
+      "repo": "devprashant19/fastify-typescript",
+      "package": "fast-uri",
+      "installedVersion": "3.0.1",
+      "fixedVersion": null,
+      "cvss": 5.5,
+      "reachable": false,
+      "priority": {
+        "rawScore": 0.001061,
+        "calibratedProb": 0,
+        "priorityScore": 0,
+        "latencyMs": 0.12,
+        "topDrivers": [
+          {
+            "feature": "cve_age_years",
+            "weight": 0.289,
+            "value": 1
+          },
+          {
+            "feature": "epss_prob",
+            "weight": 0.2876,
+            "value": 0
+          },
+          {
+            "feature": "cvss_base",
+            "weight": 0.2205,
+            "value": 5.5
+          }
+        ]
+      },
+      "breakage": {
+        "breakingProbability": 0.17675,
+        "recommendTaskTree": false,
+        "estimatedLocDelta": 37,
+        "latencyMs": 0.137,
+        "topDrivers": [
+          {
+            "feature": "summary_log_len",
+            "weight": 0.408,
+            "value": 0
+          },
+          {
+            "feature": "ref_count",
+            "weight": 0.1691,
+            "value": 0
+          },
+          {
+            "feature": "intro_major",
+            "weight": 0.1649,
+            "value": 3
+          }
+        ]
+      }
+    },
+    {
+      "jobId": "job-ghsa-7p8r-x3mc-p8w7-64013434cf9635a6",
+      "cveId": "GHSA-7p8r-x3mc-p8w7",
+      "repo": "devprashant19/fastify-typescript",
+      "package": "fast-uri",
+      "installedVersion": "3.0.1",
+      "fixedVersion": null,
+      "cvss": 5.5,
+      "reachable": false,
+      "priority": {
+        "rawScore": 0.001061,
+        "calibratedProb": 0,
+        "priorityScore": 0,
+        "latencyMs": 0.184,
+        "topDrivers": [
+          {
+            "feature": "cve_age_years",
+            "weight": 0.289,
+            "value": 1
+          },
+          {
+            "feature": "epss_prob",
+            "weight": 0.2876,
+            "value": 0
+          },
+          {
+            "feature": "cvss_base",
+            "weight": 0.2205,
+            "value": 5.5
+          }
+        ]
+      },
+      "breakage": {
+        "breakingProbability": 0.17675,
+        "recommendTaskTree": false,
+        "estimatedLocDelta": 37,
+        "latencyMs": 0.109,
+        "topDrivers": [
+          {
+            "feature": "summary_log_len",
+            "weight": 0.408,
+            "value": 0
+          },
+          {
+            "feature": "ref_count",
+            "weight": 0.1691,
+            "value": 0
+          },
+          {
+            "feature": "intro_major",
+            "weight": 0.1649,
+            "value": 3
+          }
+        ]
+      }
+    },
+    {
+      "jobId": "job-ghsa-4c8g-83qw-93j6-b6b141af99c69682",
+      "cveId": "GHSA-4c8g-83qw-93j6",
+      "repo": "devprashant19/fastify-typescript",
+      "package": "fast-uri",
+      "installedVersion": "3.0.1",
+      "fixedVersion": null,
+      "cvss": 5.5,
+      "reachable": false,
+      "priority": {
+        "rawScore": 0.001061,
+        "calibratedProb": 0,
+        "priorityScore": 0,
+        "latencyMs": 0.107,
+        "topDrivers": [
+          {
+            "feature": "cve_age_years",
+            "weight": 0.289,
+            "value": 1
+          },
+          {
+            "feature": "epss_prob",
+            "weight": 0.2876,
+            "value": 0
+          },
+          {
+            "feature": "cvss_base",
+            "weight": 0.2205,
+            "value": 5.5
+          }
+        ]
+      },
+      "breakage": {
+        "breakingProbability": 0.17675,
+        "recommendTaskTree": false,
+        "estimatedLocDelta": 37,
+        "latencyMs": 0.103,
+        "topDrivers": [
+          {
+            "feature": "summary_log_len",
+            "weight": 0.408,
+            "value": 0
+          },
+          {
+            "feature": "ref_count",
+            "weight": 0.1691,
+            "value": 0
+          },
+          {
+            "feature": "intro_major",
+            "weight": 0.1649,
+            "value": 3
+          }
+        ]
+      }
+    },
+    {
+      "jobId": "job-ghsa-333x-w4r6-6crp-190fc061195bfdbe",
+      "cveId": "GHSA-333x-w4r6-6crp",
+      "repo": "devprashant19/fastify-typescript",
+      "package": "fast-uri",
+      "installedVersion": "3.0.1",
+      "fixedVersion": null,
+      "cvss": 5.5,
+      "reachable": false,
+      "priority": {
+        "rawScore": 0.001061,
+        "calibratedProb": 0,
+        "priorityScore": 0,
+        "latencyMs": 0.103,
+        "topDrivers": [
+          {
+            "feature": "cve_age_years",
+            "weight": 0.289,
+            "value": 1
+          },
+          {
+            "feature": "epss_prob",
+            "weight": 0.2876,
+            "value": 0
+          },
+          {
+            "feature": "cvss_base",
+            "weight": 0.2205,
+            "value": 5.5
+          }
+        ]
+      },
+      "breakage": {
+        "breakingProbability": 0.17675,
+        "recommendTaskTree": false,
+        "estimatedLocDelta": 37,
+        "latencyMs": 0.101,
+        "topDrivers": [
+          {
+            "feature": "summary_log_len",
+            "weight": 0.408,
+            "value": 0
+          },
+          {
+            "feature": "ref_count",
+            "weight": 0.1691,
+            "value": 0
+          },
+          {
+            "feature": "intro_major",
+            "weight": 0.1649,
+            "value": 3
+          }
+        ]
+      }
+    },
+    {
+      "jobId": "job-ghsa-2g4f-4pwh-qvx6-e536d2aeb8536a88",
+      "cveId": "GHSA-2g4f-4pwh-qvx6",
+      "repo": "devprashant19/fastify-typescript",
+      "package": "ajv",
+      "installedVersion": "8.17.1",
+      "fixedVersion": null,
+      "cvss": 5.5,
+      "reachable": false,
+      "priority": {
+        "rawScore": 0.001061,
+        "calibratedProb": 0,
+        "priorityScore": 0,
+        "latencyMs": 0.105,
+        "topDrivers": [
+          {
+            "feature": "cve_age_years",
+            "weight": 0.289,
+            "value": 1
+          },
+          {
+            "feature": "epss_prob",
+            "weight": 0.2876,
+            "value": 0
+          },
+          {
+            "feature": "cvss_base",
+            "weight": 0.2205,
+            "value": 5.5
+          }
+        ]
+      },
+      "breakage": {
+        "breakingProbability": 0.163615,
+        "recommendTaskTree": false,
+        "estimatedLocDelta": 35,
+        "latencyMs": 0.116,
+        "topDrivers": [
+          {
+            "feature": "summary_log_len",
+            "weight": 0.408,
+            "value": 0
+          },
+          {
+            "feature": "ref_count",
+            "weight": 0.1691,
+            "value": 0
+          },
+          {
+            "feature": "intro_major",
+            "weight": 0.1649,
+            "value": 8
+          }
+        ]
+      }
+    },
+    {
+      "jobId": "job-ghsa-7r86-cg39-jmmj-15cbfd1cd4d9fea5",
+      "cveId": "GHSA-7r86-cg39-jmmj",
+      "repo": "devprashant19/fastify-typescript",
+      "package": "minimatch",
+      "installedVersion": "3.1.2",
+      "fixedVersion": null,
+      "cvss": 5.5,
+      "reachable": false,
+      "priority": {
+        "rawScore": 0.001061,
+        "calibratedProb": 0,
+        "priorityScore": 0,
+        "latencyMs": 0.14,
+        "topDrivers": [
+          {
+            "feature": "cve_age_years",
+            "weight": 0.289,
+            "value": 1
+          },
+          {
+            "feature": "epss_prob",
+            "weight": 0.2876,
+            "value": 0
+          },
+          {
+            "feature": "cvss_base",
+            "weight": 0.2205,
+            "value": 5.5
+          }
+        ]
+      },
+      "breakage": {
+        "breakingProbability": 0.17675,
+        "recommendTaskTree": false,
+        "estimatedLocDelta": 37,
+        "latencyMs": 0.128,
+        "topDrivers": [
+          {
+            "feature": "summary_log_len",
+            "weight": 0.408,
+            "value": 0
+          },
+          {
+            "feature": "ref_count",
+            "weight": 0.1691,
+            "value": 0
+          },
+          {
+            "feature": "intro_major",
+            "weight": 0.1649,
+            "value": 3
+          }
+        ]
+      }
+    },
+    {
+      "jobId": "job-ghsa-3ppc-4f35-3m26-7f166ef0330b54a3",
+      "cveId": "GHSA-3ppc-4f35-3m26",
+      "repo": "devprashant19/fastify-typescript",
+      "package": "minimatch",
+      "installedVersion": "3.1.2",
+      "fixedVersion": null,
+      "cvss": 5.5,
+      "reachable": false,
+      "priority": {
+        "rawScore": 0.001061,
+        "calibratedProb": 0,
+        "priorityScore": 0,
+        "latencyMs": 0.102,
+        "topDrivers": [
+          {
+            "feature": "cve_age_years",
+            "weight": 0.289,
+            "value": 1
+          },
+          {
+            "feature": "epss_prob",
+            "weight": 0.2876,
+            "value": 0
+          },
+          {
+            "feature": "cvss_base",
+            "weight": 0.2205,
+            "value": 5.5
+          }
+        ]
+      },
+      "breakage": {
+        "breakingProbability": 0.17675,
+        "recommendTaskTree": false,
+        "estimatedLocDelta": 37,
+        "latencyMs": 0.096,
+        "topDrivers": [
+          {
+            "feature": "summary_log_len",
+            "weight": 0.408,
+            "value": 0
+          },
+          {
+            "feature": "ref_count",
+            "weight": 0.1691,
+            "value": 0
+          },
+          {
+            "feature": "intro_major",
+            "weight": 0.1649,
+            "value": 3
+          }
+        ]
+      }
+    },
+    {
+      "jobId": "job-ghsa-23c5-xmqv-rm74-2527cc2105a217a5",
+      "cveId": "GHSA-23c5-xmqv-rm74",
+      "repo": "devprashant19/fastify-typescript",
+      "package": "minimatch",
+      "installedVersion": "3.1.2",
+      "fixedVersion": null,
+      "cvss": 5.5,
+      "reachable": false,
+      "priority": {
+        "rawScore": 0.001061,
+        "calibratedProb": 0,
+        "priorityScore": 0,
+        "latencyMs": 0.108,
+        "topDrivers": [
+          {
+            "feature": "cve_age_years",
+            "weight": 0.289,
+            "value": 1
+          },
+          {
+            "feature": "epss_prob",
+            "weight": 0.2876,
+            "value": 0
+          },
+          {
+            "feature": "cvss_base",
+            "weight": 0.2205,
+            "value": 5.5
+          }
+        ]
+      },
+      "breakage": {
+        "breakingProbability": 0.17675,
+        "recommendTaskTree": false,
+        "estimatedLocDelta": 37,
+        "latencyMs": 0.102,
+        "topDrivers": [
+          {
+            "feature": "summary_log_len",
+            "weight": 0.408,
+            "value": 0
+          },
+          {
+            "feature": "ref_count",
+            "weight": 0.1691,
+            "value": 0
+          },
+          {
+            "feature": "intro_major",
+            "weight": 0.1649,
+            "value": 3
+          }
+        ]
+      }
+    },
+    {
+      "jobId": "job-ghsa-v6h2-p8h4-qcjw-6073a79cb13dc85c",
+      "cveId": "GHSA-v6h2-p8h4-qcjw",
+      "repo": "devprashant19/fastify-typescript",
+      "package": "brace-expansion",
+      "installedVersion": "1.1.11",
+      "fixedVersion": null,
+      "cvss": 5.5,
+      "reachable": false,
+      "priority": {
+        "rawScore": 0.001061,
+        "calibratedProb": 0,
+        "priorityScore": 0,
+        "latencyMs": 0.091,
+        "topDrivers": [
+          {
+            "feature": "cve_age_years",
+            "weight": 0.289,
+            "value": 1
+          },
+          {
+            "feature": "epss_prob",
+            "weight": 0.2876,
+            "value": 0
+          },
+          {
+            "feature": "cvss_base",
+            "weight": 0.2205,
+            "value": 5.5
+          }
+        ]
+      },
+      "breakage": {
+        "breakingProbability": 0.11866,
+        "recommendTaskTree": false,
+        "estimatedLocDelta": 29,
+        "latencyMs": 0.088,
+        "topDrivers": [
+          {
+            "feature": "summary_log_len",
+            "weight": 0.408,
+            "value": 0
+          },
+          {
+            "feature": "ref_count",
+            "weight": 0.1691,
+            "value": 0
+          },
+          {
+            "feature": "intro_major",
+            "weight": 0.1649,
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "jobId": "job-ghsa-rgw5-rvv9-x895-b3e0eed50eb23642",
+      "cveId": "GHSA-rgw5-rvv9-x895",
+      "repo": "devprashant19/fastify-typescript",
+      "package": "brace-expansion",
+      "installedVersion": "1.1.11",
+      "fixedVersion": null,
+      "cvss": 5.5,
+      "reachable": false,
+      "priority": {
+        "rawScore": 0.001061,
+        "calibratedProb": 0,
+        "priorityScore": 0,
+        "latencyMs": 0.091,
+        "topDrivers": [
+          {
+            "feature": "cve_age_years",
+            "weight": 0.289,
+            "value": 1
+          },
+          {
+            "feature": "epss_prob",
+            "weight": 0.2876,
+            "value": 0
+          },
+          {
+            "feature": "cvss_base",
+            "weight": 0.2205,
+            "value": 5.5
+          }
+        ]
+      },
+      "breakage": {
+        "breakingProbability": 0.11866,
+        "recommendTaskTree": false,
+        "estimatedLocDelta": 29,
+        "latencyMs": 0.087,
+        "topDrivers": [
+          {
+            "feature": "summary_log_len",
+            "weight": 0.408,
+            "value": 0
+          },
+          {
+            "feature": "ref_count",
+            "weight": 0.1691,
+            "value": 0
+          },
+          {
+            "feature": "intro_major",
+            "weight": 0.1649,
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "jobId": "job-ghsa-qhr7-859c-m2p7-de573b35f3bb86b8",
+      "cveId": "GHSA-qhr7-859c-m2p7",
+      "repo": "devprashant19/fastify-typescript",
+      "package": "brace-expansion",
+      "installedVersion": "1.1.11",
+      "fixedVersion": null,
+      "cvss": 5.5,
+      "reachable": false,
+      "priority": {
+        "rawScore": 0.001061,
+        "calibratedProb": 0,
+        "priorityScore": 0,
+        "latencyMs": 0.09,
+        "topDrivers": [
+          {
+            "feature": "cve_age_years",
+            "weight": 0.289,
+            "value": 1
+          },
+          {
+            "feature": "epss_prob",
+            "weight": 0.2876,
+            "value": 0
+          },
+          {
+            "feature": "cvss_base",
+            "weight": 0.2205,
+            "value": 5.5
+          }
+        ]
+      },
+      "breakage": {
+        "breakingProbability": 0.11866,
+        "recommendTaskTree": false,
+        "estimatedLocDelta": 29,
+        "latencyMs": 0.107,
+        "topDrivers": [
+          {
+            "feature": "summary_log_len",
+            "weight": 0.408,
+            "value": 0
+          },
+          {
+            "feature": "ref_count",
+            "weight": 0.1691,
+            "value": 0
           },
           {
             "feature": "intro_major",

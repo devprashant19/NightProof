@@ -222,6 +222,23 @@ describe('ShiftCommander', () => {
       commander.db.upsertJob(secondFailJob);
       const secondFail = await commander.processReachableJob(secondFailJob, targetDir);
       expect(secondFail.patched).toBe(false);
+
+      // Baseline Red PoR test failure (exit 0 when vulnerable version absent from lockfile) quarantines cleanly
+      const reproThrowJob = {
+        ...reachableJob,
+        job_id: 'job-repro-throw',
+        cve_id: 'CVE-2026-BASELINE0',
+        installed_version: '99.9.9',
+        stage: 'STAGE_1_MAPPED' as const,
+        tirion_session_id: null,
+        worktree_path: null,
+        branch_name: null,
+        repro_hash: null,
+      };
+      commander.db.upsertJob(reproThrowJob);
+      const reproFail = await commander.processReachableJob(reproThrowJob, targetDir);
+      expect(reproFail.patched).toBe(false);
+      expect(commander.db.getJob('job-repro-throw')?.stage).toBe('STAGE_5B_QUARANTINED');
     } finally {
       commander.close();
       globalThis.fetch = origFetch;

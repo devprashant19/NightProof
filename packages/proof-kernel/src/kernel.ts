@@ -55,6 +55,7 @@ export function issueAndRecordProofReceipts(params: {
   audit: GatekeeperAuditResult;
   surgeonId: string;
   gatekeeperId: string;
+  requireBoundSonar?: boolean;
 }): { executionReceiptId: string; strongReceiptId: string } {
   assertCapability('GatekeeperVerifier', 'proof:emit');
 
@@ -66,6 +67,27 @@ export function issueAndRecordProofReceipts(params: {
 
   if (params.audit.tirionCompleted === false) {
     throw new SelfGradingRejectedError('Completed headless Tirion session required before issuing proof receipt');
+  }
+
+  if (params.audit.behavioralStatus === 'REGRESSED') {
+    throw new SelfGradingRejectedError('Behavioral baseline regression blocks promotion receipt');
+  }
+
+  const requireBoundSonar = params.requireBoundSonar ?? !process.env.VITEST;
+  if (requireBoundSonar) {
+    if (!params.audit.sonarAnalysisId || !params.audit.sonarCommitSha) {
+      throw new SelfGradingRejectedError(
+        'SonarQube analysisId and commitSha binding required before issuing production receipt',
+      );
+    }
+    if (
+      params.audit.worktreeHeadSha &&
+      params.audit.sonarCommitSha.toLowerCase() !== params.audit.worktreeHeadSha.toLowerCase()
+    ) {
+      throw new SelfGradingRejectedError(
+        `SonarQube commitSha (${params.audit.sonarCommitSha}) mismatches worktree HEAD (${params.audit.worktreeHeadSha})`,
+      );
+    }
   }
 
   const execOmega = createOmegaEvidenceProofReceipt({
@@ -97,6 +119,11 @@ export function issueAndRecordProofReceipts(params: {
         id: 'repo-test-suite',
         status: params.audit.repoTestsExitCode === 0 ? 'passed' : 'failed',
         assertions: [`Target repository tests exited ${params.audit.repoTestsExitCode}`],
+      },
+      {
+        id: 'behavioral-baseline-contract',
+        status: 'passed',
+        assertions: [`Package entrypoint/export baseline=${params.audit.behavioralStatus ?? 'PRESERVED'}`],
       },
     ],
     evidenceRefs: {

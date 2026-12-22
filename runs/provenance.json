@@ -1,34 +1,34 @@
 {
   "project": "NightProof",
-  "shiftId": "shift-2026-12-21",
-  "completedAt": "2026-12-21T19:13:38.400Z",
+  "shiftId": "shift-2026-12-22",
+  "completedAt": "2026-12-22T15:52:44.119Z",
   "targets": [
     {
       "repo": "devprashant19/express-typescript-starter",
-      "totalAdvisories": 57,
+      "totalAdvisories": 58,
       "unreachableCount": 16,
       "reachableCount": 4,
-      "vexPath": "runs/vex/devprashant19_express-typescript-starter-shift-2026-12-21.cdx.json"
+      "vexPath": "runs/vex/devprashant19_express-typescript-starter-shift-2026-12-22.cdx.json"
     },
     {
       "repo": "devprashant19/fastify-typescript",
       "totalAdvisories": 92,
       "unreachableCount": 18,
       "reachableCount": 2,
-      "vexPath": "runs/vex/devprashant19_fastify-typescript-shift-2026-12-21.cdx.json"
+      "vexPath": "runs/vex/devprashant19_fastify-typescript-shift-2026-12-22.cdx.json"
     },
     {
       "repo": "devprashant19/lyricstify",
       "totalAdvisories": 90,
       "unreachableCount": 7,
       "reachableCount": 13,
-      "vexPath": "runs/vex/devprashant19_lyricstify-shift-2026-12-21.cdx.json"
+      "vexPath": "runs/vex/devprashant19_lyricstify-shift-2026-12-22.cdx.json"
     }
   ],
-  "patchedCount": 3,
-  "patchedInRunCount": 2,
-  "quarantinedCount": 1,
-  "dreamId": "dream_6baaa2dc-550b-48a7-8037-837c728532fa",
+  "patchedCount": 1,
+  "patchedInRunCount": 1,
+  "quarantinedCount": 0,
+  "dreamId": "dream_227f6b05-f360-4aa9-9793-a7dd2721442f",
   "ttsProvider": "gemini-tts",
   "webhook": {
     "channel": "none",

@@ -1,6 +1,18 @@
 {
   "gates": [
     {
+      "workflow_run_id": "wfr-job-cve-2026-40175-c10b9758ef5d266b",
+      "job_id": "job-cve-2026-40175-c10b9758ef5d266b",
+      "repo": "devprashant19/lyricstify",
+      "cve_id": "CVE-2026-40175",
+      "pr_url": null,
+      "status": "waiting",
+      "approver": null,
+      "reason": null,
+      "decided_at": null,
+      "created_at": "2026-12-22T15:52:21.389Z"
+    },
+    {
       "workflow_run_id": "wfr-job-cve-2026-12590-08ef679da2405dd5",
       "job_id": "job-cve-2026-12590-08ef679da2405dd5",
       "repo": "devprashant19/express-typescript-starter",

@@ -1,7 +1,7 @@
 {
   "protocol": "nightproof-proof-ledger/v1",
   "genesisHash": "0000000000000000000000000000000000000000000000000000000000000000",
-  "updatedAt": "2026-12-21T19:13:11.408Z",
+  "updatedAt": "2026-12-22T15:52:20.836Z",
   "entries": [
     {
       "receiptId": "opr-a2138b2bf873abc6",
@@ -578,6 +578,123 @@
       "prevHash": "4ddb7131fc17e8a87a106e1574e6800c28569619cc8e4cc576f0e2ecf3fa1e74",
       "entryHash": "596a4b08f58a2d25201a17bf693c0eec1b1d13e2ae198fe09e834c8e869b4e15",
       "createdAt": "2026-12-21T19:13:11.406Z"
+    },
+    {
+      "receiptId": "opr-e41f38eabff352d1",
+      "jobId": "job-cve-2026-40175-c10b9758ef5d266b",
+      "trustTier": "execution",
+      "oracleKind": "por-and-test-suite",
+      "passed": true,
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "passed",
+        "generatedAt": "2026-12-22T15:52:20.828Z",
+        "surface": "nightproof-execution-gate",
+        "subject": {
+          "kind": "cve-job",
+          "id": "job-cve-2026-40175-c10b9758ef5d266b",
+          "ref": "CVE-2026-40175",
+          "metadata": {
+            "repo": "devprashant19/lyricstify",
+            "issuer": "gatekeeper-verifier-groq",
+            "worktreeHeadSha": "3d6543f03768572b90b3de6591dda085db2a343d",
+            "diffHash": "f847f3f5334a8b7f6c0e7838dbbd9d578115c105500b03a2a1efb09463509ab5",
+            "tirionSessionId": "sess_a85211053b406e6c",
+            "tirionCompleted": true,
+            "tirionProvider": "google",
+            "tirionModel": "gemini-3.5-flash-lite"
+          }
+        },
+        "checks": [
+          {
+            "id": "por-green-assertion-lock",
+            "status": "passed",
+            "assertions": [
+              "PoR repro test exited 0 with locked SHA-256 assertions"
+            ]
+          },
+          {
+            "id": "repo-test-suite",
+            "status": "passed",
+            "assertions": [
+              "Target repository tests exited 0"
+            ]
+          },
+          {
+            "id": "behavioral-baseline-contract",
+            "status": "passed",
+            "assertions": [
+              "Package entrypoint/export baseline=PRESERVED"
+            ]
+          }
+        ],
+        "evidenceRefs": {
+          "changedFiles": [
+            "package-lock.json",
+            "package.json"
+          ]
+        },
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "eb82b40dc72df5d99e9a23740021be068adbe85aae75e9d61d8493348465b1fd"
+        }
+      },
+      "prevHash": "596a4b08f58a2d25201a17bf693c0eec1b1d13e2ae198fe09e834c8e869b4e15",
+      "entryHash": "d1ff1c8b303f0748dbe341d07b6cba009a9e7405ad657ea10c39bb749c2fe15f",
+      "createdAt": "2026-12-22T15:52:20.832Z"
+    },
+    {
+      "receiptId": "opr-c604781724625311",
+      "jobId": "job-cve-2026-40175-c10b9758ef5d266b",
+      "trustTier": "strong",
+      "oracleKind": "sonarqube-and-independent-review",
+      "passed": true,
+      "receipt": {
+        "protocol": "omega-evidence-proof/v0",
+        "status": "passed",
+        "generatedAt": "2026-12-22T15:52:20.828Z",
+        "surface": "nightproof-strong-sonar-gate",
+        "subject": {
+          "kind": "cve-job",
+          "id": "job-cve-2026-40175-c10b9758ef5d266b",
+          "ref": "CVE-2026-40175",
+          "metadata": {
+            "repo": "devprashant19/lyricstify",
+            "issuer": "gatekeeper-verifier-groq",
+            "sonarProjectKey": "devprashant19_lyricstify",
+            "sonarAnalysisId": "1f05fc40-e5ae-4217-ad69-a870503e15c3",
+            "sonarCommitSha": "3d6543f03768572b90b3de6591dda085db2a343d",
+            "worktreeHeadSha": "3d6543f03768572b90b3de6591dda085db2a343d",
+            "diffHash": "f847f3f5334a8b7f6c0e7838dbbd9d578115c105500b03a2a1efb09463509ab5",
+            "tirionSessionId": "sess_a85211053b406e6c",
+            "tirionProvider": "google",
+            "tirionModel": "gemini-3.5-flash-lite"
+          }
+        },
+        "checks": [
+          {
+            "id": "sonarqube-quality-gate",
+            "status": "passed",
+            "assertions": [
+              "SonarQube Cloud quality gate status=OK project=devprashant19_lyricstify analysis=1f05fc40-e5ae-4217-ad69-a870503e15c3 commit=3d6543f03768572b90b3de6591dda085db2a343d"
+            ]
+          },
+          {
+            "id": "independent-lineage-review",
+            "status": "passed",
+            "assertions": [
+              "Independent-lineage review=APPROVE"
+            ]
+          }
+        ],
+        "integrity": {
+          "algorithm": "sha256",
+          "digest": "0d56f8e644c51acfb83dd55207155e6a6940071fc1050336d4c59157d793084b"
+        }
+      },
+      "prevHash": "d1ff1c8b303f0748dbe341d07b6cba009a9e7405ad657ea10c39bb749c2fe15f",
+      "entryHash": "4c1c22543fcde1e20772ceede5e44c8058b1df1027e454b79ecfc54d7e74b739",
+      "createdAt": "2026-12-22T15:52:20.835Z"
     }
   ]
 }
