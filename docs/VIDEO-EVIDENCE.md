@@ -25,6 +25,14 @@ The [20-kill soak](../results/chaos.csv) recorded zero repeated effects. The [si
 
 The recorded backend identifies itself as `f10fc563`. The [comparison with the pre-clarification main branch](https://github.com/devprashant19/NightProof/compare/f10fc56304fd...168a71d3d539) shows documentation, license and ignore-file edits. The evidence writer omitted the source commit, so “Evidence unknown” is accurate. The handover omits the Sonar result, so its gate says “UNKNOWN”. The [judge endpoint](https://night-proof.vercel.app/api/judge/verify) checks the project gate separately. A passing main gate cannot prove an individual historical patch passed.
 
+### Package details
+
+Both videos show Fastify 4.28.1 → 5.12.5 beside TS2769. The [job snapshot](../packages/web/public/snapshot/reachability.json) and [public job list](https://night-proof.vercel.app/api/reachability) identify the quarantined job as CVE-2026-84504 with `fixed_version` 5.12.2. The snapshot lists 5.12.5 for CVE-2026-92081, a separate mapped job. The [December 21 log](../runs/night-shift-2026-12-21.jsonl) confirms the compiler failure. An advisory's fixed version alone does not establish the exact version installed in the discarded worktree.
+
+The same log records two sibling advisories alongside the primary body-parser advisory for Express #6. For Lyricstify #3, the “12” graphic counts **12 siblings** alongside primary CVE-2026-42264. The [queue](../packages/agents/src/queue.ts) groups jobs by repository and package. The PR bodies list the primary CVEs. Grouping does not individually verify each sibling.
+
+The December 23 [live comparison](https://night-proof.vercel.app/api/ablation) showed $0 for the current shift, while [governance](https://night-proof.vercel.app/api/governance) read the saved December 22 summary ($0.005630, 99.05% estimated input savings). Neither replaces the December 21 measurement used in the videos. These readings come from different records and do not establish a cost improvement.
+
 ## What the checks establish
 
 - **Models, walkthrough 0:50.** The [evaluation report](../ml/eval_report.json) covers 387,557 priority records, including 232,146 training and 155,411 held-out rows. ROC-AUC was 0.969918, Brier score 0.002173 and calibration error 0.001336. These are corpus metrics. The shift did not scan 387,557 application alerts. The breakage model used 19,471 total records, including 11,258 held out, with ROC-AUC 0.712617. Its [major-version labels](../ml/train_breakage_model.py) approximate risk. They do not represent 19,471 observed build failures. The report documents isotonic calibration for priority only.
