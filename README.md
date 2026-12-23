@@ -19,9 +19,11 @@
 
 ## Inspect the evidence
 
+**[Submission guide](SUBMISSION.md)** · The demo uses December 21 alert counts. Live totals change as later runs accumulate. The animated terminal at 1:11 illustrates a controlled recovery drill. [Inspect the actual CI run](https://github.com/devprashant19/NightProof/actions/runs/51136072626/job/157919162789).
+
 [Offline check](JUDGES.md) · [Trace a draft PR](docs/SPONSOR-EVIDENCE.md) · [Reproduce the benchmark](docs/RELIABILITY.md) · [Recording guide](docs/DEMO-RUNBOOK.md)
 
-The [December 20 audit sequence](judging/evidence.json) spans 6h 22m. The [December 21 handover](packages/web/public/snapshot/handover.json) lists three drafts and one quarantine. The 41 of 60 suppression count describes classifier decisions. The 17-case diagnostic suite found all nine positives, escalated three unknowns and raised two false alarms.
+The [December 20 audit sequence](judging/evidence.json) spans 6h 22m. The [December 21 handover](https://github.com/devprashant19/NightProof/blob/e0f46a92197b8c82c7d1ff0d87441ed2b4be03f1/packages/web/public/snapshot/handover.json) lists three drafts and one quarantine. The 41 of 60 suppression count describes classifier decisions. The 17-case diagnostic suite found all nine positives, escalated three unknowns and raised two false alarms.
 
 **Jump to:** [For judges (`JUDGES.md`)](JUDGES.md) · [Run it](#run-it-in-2-minutes) · [What it looks like](#what-it-looks-like) · [Why Tirion + Omega](#why-tirion--omega-are-load-bearing) · [Architecture](#architecture) · [What is verified](#what-is-verified-and-what-is-not) · [Docs](docs/README.md) · [Testing guide](TESTING.md)
 
@@ -30,7 +32,7 @@ The [December 20 audit sequence](judging/evidence.json) spans 6h 22m. The [Decem
 > - **The problem:** Automated dependency bots open 80 pull requests at 2:00 AM without checking whether your application ever imports the vulnerable symbol. Blind LLM autofixers either burn overnight tokens chasing unreachable packages or rewrite failing assertions to report a false green build.
 > - **What NightProof does:** **Omega** schedules unattended vulnerability shifts with SQLite WAL persistence, **`ts-morph` + ONNX** silence unreachable CVEs using signed CycloneDX VEX 1.6 documents, **Sonar Tirion** patches reachable flaws inside shallow `git worktree` sandboxes under immutable SHA-256 test locks + 12 adversarial cheat guards, and **SonarQube Cloud** gates every `opr-*` Proof Receipt before human morning sign-off.
 > - **What it is not:** A self-merging dependency bot. Zero patches push directly to `main`; every verified branch stops at an Omega Recipe 35 Wait Node.
-> - **Proof:** Across GCP VM runs (`1,094` committed JSONL events across Dec 17, Dec 20 `8h 13m` span including an uninterrupted `6h 22m` final sequence of `20` cycles, Dec 21 and Dec 22, sealed in `runs/SHA256SUMS` with LF line-endings via `.gitattributes`), `41` of `60` real OSV.dev advisories across `3` forked TypeScript repositories were classified unreachable (`68.3%` noise silenced), `3` coalesced `npm --package-lock-only` worktree patches passed all gates with `12` hash-chained receipts and live GitHub Draft PRs (`1` breaking `fastify@4->5` major upgrade caught by `tsc --noEmit` `TS2769` and honestly quarantined in Hall of Shame), ONNX triage scored `0.969918` ROC-AUC on `155,411` held-out 2025-2026 CVEs, and SonarCloud passed `6/6` conditions (`90.0%` overall / `91.2%` new-code coverage, `0` issues).
+> - **Evidence:** The [sealed index](judging/evidence.json) covers 1,094 events across four logs. The [ledger](runs/evidence/ledger.json) contains 14 receipts across seven jobs. The recorded handover shows three drafts and a Fastify upgrade held for TypeScript error TS2769.
 
 **If you have 60 seconds:**
 
