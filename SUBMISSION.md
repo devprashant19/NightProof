@@ -6,6 +6,8 @@ NightProof reviews dependency alerts overnight. Omega coordinates the work, Tiri
 
 **[Watch the submission demo (2:28)](https://youtu.be/q8OAeOIBFag)** · [Technical walkthrough (6:41)](https://youtu.be/DFEhEBZSy24) · [Console](https://night-proof.vercel.app) · [SonarCloud](https://sonarcloud.io/summary/new_code?id=devprashant19_NightProof)
 
+**[Video claims and supporting records](docs/VIDEO-EVIDENCE.md)** covers both recordings, including the illustrated terminal sequences, the limits of static analysis, the comparison baselines and the two-second fallback chime currently served by the public briefing endpoint.
+
 ## Follow the demo
 
 | Demo time | What to verify | Evidence |
@@ -34,7 +36,7 @@ Inspect the recovered stage, one first-stage execution, one local draft branch, 
 
 ### Reading the numbers
 
-The recording combines dated evidence. On December 20, two earlier cycle sequences restarted. The final 20 audit entries span 19:41:34–02:04:00 UTC, about **6h 22m**. The **1,094 events** cover four committed logs. The sub-cent cost is from [December 21](runs/cost-savings.json).
+The recording combines dated evidence. On December 20, two earlier cycle sequences restarted. The final 20 audit entries span 19:41:34–02:04:00 UTC, about **6h 22m**. The **1,094 events** cover four committed logs. The [December 21 cost record](https://github.com/devprashant19/NightProof/blob/39cce29052abfad65b6e3c0489e9cca5d423b4ee/runs/cost-savings.json) reports $0.006628 against an $8 budget. The [December 22 record](runs/cost-savings.json) reports $0.005630 for a different shift.
 
 The [live handover](https://night-proof.vercel.app/api/handover) aggregates subsequent work. On December 23 it showed 71 of 116 alerts classified unreachable. The recorded 41 of 60 is a historical classification count, not a measured accuracy rate.
 

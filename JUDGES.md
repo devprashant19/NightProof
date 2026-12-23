@@ -38,8 +38,8 @@ The [index](judging/evidence.json) covers sealed log files and the ledger. The i
 - **Unmodified SonarCloud Quality Gate (`OK`, `0` open issues):** [https://sonarcloud.io/summary/new_code?id=devprashant19_NightProof](https://sonarcloud.io/summary/new_code?id=devprashant19_NightProof)
 - **Live Verified Open Draft PRs (`3` real coalesced lockfile-verified PRs) + `1` Honest Quarantine (`fastify@4->5 TS2769`):**
   - `express-typescript-starter` [#5 (`class-validator@0.13.1 -> 0.14.0`)](https://github.com/devprashant19/express-typescript-starter/pull/5), [#6 (`body-parser@1.19.0 -> 1.20.6` coalescing 3 CVEs)](https://github.com/devprashant19/express-typescript-starter/pull/6)
-  - `lyricstify` [#3 (`axios@1.6.8 -> 1.15.2` coalescing 12 CVEs)](https://github.com/devprashant19/lyricstify/pull/3)
-  - `fastify-typescript` (`CVE-2026-84504`, `fastify@4.28.1 -> 5.12.5`): **Honestly quarantined** by `GatekeeperVerifier` (`tsc --noEmit` failed with `src/main.ts(18,5): error TS2769`) -> visible in `/handover` Honest Hall of Shame.
+  - `lyricstify` [#3 (`axios@1.6.8 -> 1.15.2` with 12 sibling advisories alongside the primary)](https://github.com/devprashant19/lyricstify/pull/3)
+  - `fastify-typescript` (`CVE-2026-84504`, Fastify 4 to 5) was quarantined after `tsc --noEmit` failed at `src/main.ts(18,5)` with TS2769. [Compare the two Fastify versions and the grouped advisory counts](docs/VIDEO-EVIDENCE.md#package-details).
 
 ---
 
@@ -77,7 +77,7 @@ npm run test:chaos-control  # Negative control (--without-reconcile -> proves du
 ```bash
 npm run judge:verify     # Validates .tirion/skills, .tirion/hooks.json, run logs, & 12-entry opr-* hash ledger
 npm run night:verify     # Verifies monotonic timestamps & SHA256SUMS over all 1,094 committed JSONL events
-npm run test:cheat-guards # Proves 12/12 adversarial cheat-patch fixtures (skip/only/tautology/sonar-edit) behave deterministically
+npm run test:cheat-guards # Proves 12/12 checks including one allowed patch and 11 adversarial fixtures (skip/only/tautology/sonar-edit) behave deterministically
 npm run bench:real       # Recomputes 3-arm ablation (results/bench-ablation.csv) & 5-repo corpus (results/bench-repos.csv)
 npm run verify:ledger    # Recomputes SHA-256 chain across runs/evidence/ledger.json
 npm run check:run-logs   # Asserts 0 OMEGA_WORKFLOW_TOOL_JOURNAL_ABSENT violations
