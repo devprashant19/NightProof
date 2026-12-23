@@ -77,7 +77,7 @@ npm run test:chaos-control  # Negative control (--without-reconcile -> proves du
 ```bash
 npm run judge:verify     # Validates .tirion/skills, .tirion/hooks.json, run logs, & 12-entry opr-* hash ledger
 npm run night:verify     # Verifies monotonic timestamps & SHA256SUMS over all 1,094 committed JSONL events
-npm run test:cheat-guards # Proves 12/12 adversarial cheat-patch fixtures (skip/only/tautology/sonar-edit) behave deterministically
+npm run test:cheat-guards # Proves 12/12 checks including one allowed patch and 11 adversarial fixtures (skip/only/tautology/sonar-edit) behave deterministically
 npm run bench:real       # Recomputes 3-arm ablation (results/bench-ablation.csv) & 5-repo corpus (results/bench-repos.csv)
 npm run verify:ledger    # Recomputes SHA-256 chain across runs/evidence/ledger.json
 npm run check:run-logs   # Asserts 0 OMEGA_WORKFLOW_TOOL_JOURNAL_ABSENT violations

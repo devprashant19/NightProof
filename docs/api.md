@@ -22,7 +22,7 @@ Implemented in `packages/api/src/server.ts` (Fastify on port `4000`). Mutations 
 | `GET` | `/api/handover` | Draft PRs, Hall of Shame quarantines, briefing script, comic & WAV URLs |
 | `GET` | `/api/handover/comic` | Generated 4-panel SVG comic (`runs/handover-comic.svg`) |
 | `GET` | `/api/handover/audio` | Generated 45s WAV voice briefing (`runs/handover-briefing.wav`) |
-| `GET` | `/api/reachability` | Scanned CVEs, AST reachability verdicts, debates, signed CycloneDX VEX documents |
+| `GET` | `/api/reachability` | Scanned CVEs, AST reachability verdicts, debates, SHA-256-checksummed CycloneDX VEX documents |
 | `GET` | `/api/surgery` | Reachable worktree jobs, Sonar Vortex audits, forged tools, replay diffs |
 | `GET` | `/api/sarif` | SARIF 2.1.0 JSON report |
 | `GET` | `/api/vex/bundle` | Aggregated CycloneDX VEX 1.6 compliance bundle |
