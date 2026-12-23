@@ -1,6 +1,6 @@
 # Documentation Index (`docs/`)
 
-Reference pages for NightProof architecture, operations, API routes, deployment, and security (Team **JustCode** · [3-min Demo (`2:28`)](https://youtu.be/q8OAeOIBFag) · [7-min Deep Dive (`6:41`)](https://youtu.be/DFEhEBZSy24) · [Live Console](https://night-proof.vercel.app)). Start with [README](../README.md) for measured test and runtime results.
+Reference pages for NightProof architecture, operations, API routes, deployment, and security (Team **JustCode** · [3-min Demo (`2:28`)](https://youtu.be/q8OAeOIBFag) · [7-min Deep Dive (`6:41`)](https://youtu.be/DFEhEBZSy24) · [Live Console](https://night-proof.vercel.app) · [X](https://x.com/devprashant19/status/2135726834918777208) · [LinkedIn](https://lnkd.in/p/gprsyCi8)). Start with [README](../README.md) for measured test and runtime results.
 
 | Page | Questions Answered |
 | :--- | :--- |

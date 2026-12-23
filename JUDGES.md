@@ -1,6 +1,6 @@
 # For Judges — NightProof Verification Guide
 
-> **Team JustCode (`@devprashant19`)** · [3-Min Demo (`2:28`)](https://youtu.be/q8OAeOIBFag) · [7-Min Architecture Walkthrough (`6:41`)](https://youtu.be/DFEhEBZSy24) · [Live Console](https://night-proof.vercel.app)
+> **Team JustCode (`@devprashant19`)** · [3-Min Demo (`2:28`)](https://youtu.be/q8OAeOIBFag) · [7-Min Architecture Walkthrough (`6:41`)](https://youtu.be/DFEhEBZSy24) · [Live Console](https://night-proof.vercel.app) · [X Post](https://x.com/devprashant19/status/2135726834918777208) · [LinkedIn Post](https://lnkd.in/p/gprsyCi8)
 
 **[Submission guide](SUBMISSION.md)** · The demo uses December 21 alert counts. Live totals change as later runs accumulate. The animated terminal at 1:11 illustrates a controlled recovery drill. [Inspect the actual CI run](https://github.com/devprashant19/NightProof/actions/runs/51136072626/job/157919162789).
 

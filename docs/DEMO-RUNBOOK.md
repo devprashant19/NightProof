@@ -5,6 +5,7 @@ The finished demo runs 2:28. See the [published timestamps, recovery disclosure 
 > **Recorded Deliverables (Team JustCode):**
 > - **3-Minute Submission Demo (`2:28`):** [https://youtu.be/q8OAeOIBFag](https://youtu.be/q8OAeOIBFag)
 > - **In-Depth Architecture Walkthrough (`6:41`):** [https://youtu.be/DFEhEBZSy24](https://youtu.be/DFEhEBZSy24)
+> - **Social Showcase:** [X Post](https://x.com/devprashant19/status/2135726834918777208) · [LinkedIn Post](https://lnkd.in/p/gprsyCi8)
 
 Build first using [JUDGES](../JUDGES.md). Record a real drill locally and check the output before narration. Use the local console if the public deployment is behind. Hide credentials and private paths. Label archived footage and fixture substitutes on screen.
 

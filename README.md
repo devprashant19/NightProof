@@ -16,6 +16,7 @@
 - **Sealed overnight run logs (`1,094` events, `SHA256SUMS`):** [`runs/night-shift-2026-12-20.jsonl`](runs/night-shift-2026-12-20.jsonl) · [`runs/night-shift-2026-12-21.jsonl`](runs/night-shift-2026-12-21.jsonl) · [`runs/SHA256SUMS`](runs/SHA256SUMS)
 - **Sponsor evidence & Omega map:** [`docs/EVIDENCE.md`](docs/EVIDENCE.md) · [`docs/omega-map.md`](docs/omega-map.md) · [`docs/tirion-runs.md`](docs/tirion-runs.md)
 - **Demo video (< 3 min · 2:28):** [youtu.be/q8OAeOIBFag](https://youtu.be/q8OAeOIBFag) · **Full walkthrough (6:41):** [youtu.be/DFEhEBZSy24](https://youtu.be/DFEhEBZSy24) · **Team:** JustCode (`@devprashant19`)
+- **Social posts (`#NightShift`):** [X Post](https://x.com/devprashant19/status/2135726834918777208) · [LinkedIn Post](https://lnkd.in/p/gprsyCi8)
 
 ## Inspect the evidence
 

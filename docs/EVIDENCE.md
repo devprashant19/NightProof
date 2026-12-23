@@ -3,6 +3,7 @@
 - **Team:** JustCode (`@devprashant19`)
 - **3-Min Submission Demo (`2:28`):** [https://youtu.be/q8OAeOIBFag](https://youtu.be/q8OAeOIBFag)
 - **7-Min Architecture Walkthrough (`6:41`):** [https://youtu.be/DFEhEBZSy24](https://youtu.be/DFEhEBZSy24)
+- **Social Showcase (`#NightShift`):** [X Post](https://x.com/devprashant19/status/2135726834918777208) · [LinkedIn Post](https://lnkd.in/p/gprsyCi8)
 
 Generated automatically on `2026-12-22T14:46:46.088Z` directly from the GitHub Check Runs API for [`devprashant19/NightProof`](https://github.com/devprashant19/NightProof) and its target repositories.
 
