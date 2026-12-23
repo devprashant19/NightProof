@@ -1,4 +1,6 @@
-# Recording plan • 2m 55s
+# Original recording plan • 2m 55s
+
+The finished demo runs 2:28. See the [published timestamps, recovery disclosure and sources](../SUBMISSION.md). The table below is the original storyboard.
 
 > **Recorded Deliverables (Team JustCode):**
 > - **3-Minute Submission Demo (`2:28`):** [https://youtu.be/q8OAeOIBFag](https://youtu.be/q8OAeOIBFag)
@@ -22,7 +24,7 @@ Build first using [JUDGES](../JUDGES.md). Record a real drill locally and check 
 ## Claims to verify before recording
 
 - [December 20](../runs/night-shift-2026-12-20.jsonl) final cycle 1 through 20 spans 19:41:34–02:04:00 UTC. Two earlier resets. No claim of continuous CPU use.
-- [December 21 snapshot](../packages/web/public/snapshot/handover.json) lists three draft links and one quarantine. The aggregate funnel labels 41 of 60 unreachable. Do not claim verified accuracy or signed VEX from this count.
+- [December 21 snapshot](https://github.com/devprashant19/NightProof/blob/e0f46a92197b8c82c7d1ff0d87441ed2b4be03f1/packages/web/public/snapshot/handover.json) lists three draft links and one quarantine. The aggregate funnel labels 41 of 60 unreachable. Do not claim verified accuracy or signed VEX from this count.
 - [Ledger](../runs/evidence/ledger.json) contains 14 receipts across seven jobs. Count draft PRs separately.
 - Check the current target URLs and sponsor tools before recording. If unavailable, show dated records and disclose the limitation. Never simulate a successful live result.
 - Recorded videos published ([`2:28` submission demo](https://youtu.be/q8OAeOIBFag), [`6:41` deep dive](https://youtu.be/DFEhEBZSy24)); final WeMakeDevs feedback form submission pending final submit.

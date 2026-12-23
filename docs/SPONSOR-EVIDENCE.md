@@ -1,13 +1,13 @@
 # Follow one decision
 
-The [December 21 handover](../packages/web/public/snapshot/handover.json) records the body-parser job `job-cve-2026-12590-08ef679da2405dd5` as waiting for approval. Compare its [target PR #6](https://github.com/devprashant19/express-typescript-starter/pull/6) with [the archived chain](../runs/evidence/ledger.json). Search for `opr-661f38da55edd68c` and `opr-3be8a0214fb27d7e`. Read both check lists and the job ID. The chain records execution and independent review outcomes. It cannot establish which exact Sonar revision or Tirion session produced that historical result.
+The [December 21 handover](https://github.com/devprashant19/NightProof/blob/e0f46a92197b8c82c7d1ff0d87441ed2b4be03f1/packages/web/public/snapshot/handover.json) records the body-parser job `job-cve-2026-12590-08ef679da2405dd5` as waiting for approval. Compare its [target PR #6](https://github.com/devprashant19/express-typescript-starter/pull/6) with [the archived chain](../runs/evidence/ledger.json). Search for `opr-661f38da55edd68c` and `opr-3be8a0214fb27d7e`. Read both check lists and the job ID. The chain records execution and independent review outcomes. It cannot establish which exact Sonar revision or Tirion session produced that historical result.
 
 | Question | Inspect | Evidence boundary |
 |---|---|---|
 | Who coordinates work? | [Omega call sites](omega-map.md), [commander](../packages/agents/src/commander.ts) | Implementation |
 | Where does the coding session run? | [Tirion surgeon](../packages/agents/src/tirion-surgeon.ts), [session register](tirion-runs.md) | Development session IDs cannot be substituted for a missing production session |
 | What holds a change? | [Gatekeeper](../packages/proof-kernel/src/gatekeeper.ts), [approval logic](../packages/proof-kernel/src/approvals.ts) | Inspect the production caller as well as verifier options |
-| What stopped in practice? | [Handover](../packages/web/public/snapshot/handover.json) | Fastify upgrade quarantined on a TypeScript failure. This was a build failure, not a Sonar rejection |
+| What stopped in practice? | [Handover](https://github.com/devprashant19/NightProof/blob/e0f46a92197b8c82c7d1ff0d87441ed2b4be03f1/packages/web/public/snapshot/handover.json) | Fastify upgrade quarantined on a TypeScript failure. This was a build failure, not a Sonar rejection |
 
 ## Development trail
 
