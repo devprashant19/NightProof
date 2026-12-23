@@ -15,7 +15,7 @@
 - **SonarQube Cloud project:** [sonarcloud.io/summary/new_code?id=devprashant19_NightProof](https://sonarcloud.io/summary/new_code?id=devprashant19_NightProof)
 - **Sealed overnight run logs (`1,094` events, `SHA256SUMS`):** [`runs/night-shift-2026-12-20.jsonl`](runs/night-shift-2026-12-20.jsonl) · [`runs/night-shift-2026-12-21.jsonl`](runs/night-shift-2026-12-21.jsonl) · [`runs/SHA256SUMS`](runs/SHA256SUMS)
 - **Sponsor evidence & Omega map:** [`docs/EVIDENCE.md`](docs/EVIDENCE.md) · [`docs/omega-map.md`](docs/omega-map.md) · [`docs/tirion-runs.md`](docs/tirion-runs.md)
-- **Demo video (< 3 min):** submission link pending
+- **Demo video (< 3 min · 2:28):** [youtu.be/q8OAeOIBFag](https://youtu.be/q8OAeOIBFag) · **Full walkthrough (6:41):** [youtu.be/DFEhEBZSy24](https://youtu.be/DFEhEBZSy24) · **Team:** JustCode (`@devprashant19`)
 
 ## Inspect the evidence
 
@@ -54,7 +54,7 @@ The [December 20 audit sequence](judging/evidence.json) spans 6h 22m. The [Decem
 
 ## For judges
 
-Built for the **WeMakeDevs Night Shift Hackathon** (sponsored by **Sonar** and **Future AGI**). **Sonar Tirion**, **SonarQube Cloud**, and **Future AGI Omega** are load-bearing core dependencies: unplugging any one halts pipeline promotion cleanly rather than degrading into mocked approvals.
+Built by Team **JustCode** (`@devprashant19`) for the **WeMakeDevs Night Shift Hackathon** (sponsored by **Sonar** and **Future AGI**). **Sonar Tirion**, **SonarQube Cloud**, and **Future AGI Omega** are load-bearing core dependencies: unplugging any one halts pipeline promotion cleanly rather than degrading into mocked approvals.
 
 | Criterion | How NightProof satisfies it | Where to inspect |
 | :--- | :--- | :--- |
@@ -196,7 +196,7 @@ flowchart TD
 
 **What is not verified, and honest engineering limits:**
 
-1. **Final <= 3-minute submission video & WeMakeDevs feedback form:** Pending recording of the live pull-the-plug walkthrough and submission form completion prior to deadline.
+1. **WeMakeDevs feedback & submission form:** Both demo videos are published ([2:28 submission demo](https://youtu.be/q8OAeOIBFag) & [6:41 deep dive](https://youtu.be/DFEhEBZSy24)); final hackathon feedback form submission is pending before deadline.
 2. **External Production Org Diversity & VEX Precision Ceiling:** Target repositories (`express-typescript-starter`, `fastify-typescript`, `lyricstify`) are self-owned TypeScript repositories under `devprashant19` rather than multi-language external orgs; the `41/60` real-target unreachable VEX classifications rely on static `ts-morph` rules verified against our 7-case labeled unit corpus rather than external manual triage across third-party repos.
 3. **Target Repo SonarCloud Binding & Fail-Closed Quarantine:** `devprashant19_NightProof` passes SonarCloud live, while separate target repos without an active SonarCloud project (`devprashant19_express-typescript-starter`, etc.) resolve to `NONE` unless configured via `SONAR_TARGET_PROJECTS_JSON`—and `GatekeeperVerifier` now strictly fails closed whenever `sonar.status !== 'OK'`, `tirionCompleted === false`, or reviewer output is `'UNRESOLVED'`.
 4. **Linux `bubblewrap` namespaces on Windows hosts & Hook Trust:** OS namespace sandboxing (`deploy/nightproof-worker.service`) runs on Ubuntu Linux; after cloning or modifying `.tirion/hooks.json`, run `tirion hooks trust` so all 3 hooks remain active.

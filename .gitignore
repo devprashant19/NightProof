@@ -3,7 +3,9 @@ phases/
 memory.md
 nightproof-complete-*.md
 exposcope*
+video/
 *.mkv
+*.mp4
 *.ui
 *.kv
 

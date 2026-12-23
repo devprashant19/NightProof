@@ -1,5 +1,7 @@
 # For Judges — NightProof Verification Guide
 
+> **Team JustCode (`@devprashant19`)** · [3-Min Demo (`2:28`)](https://youtu.be/q8OAeOIBFag) · [7-Min Architecture Walkthrough (`6:41`)](https://youtu.be/DFEhEBZSy24) · [Live Console](https://night-proof.vercel.app)
+
 ## Three ways to inspect NightProof
 
 **Historical evidence.** Use Node 22.18+ and Git in a clean checkout. Install and build once, then inspect without sponsor credentials.
@@ -23,7 +25,7 @@ The [index](judging/evidence.json) covers sealed log files and the ledger. The i
 | Omega | [Call sites](docs/omega-map.md) and [historical audit sequences](judging/evidence.json) |
 | Joint workflow | [Body-parser job and receipt IDs](docs/SPONSOR-EVIDENCE.md) |
 | Team trust | [Recovery scope and benchmark failures](docs/RELIABILITY.md) |
-| Demo | [Recording plan](docs/DEMO-RUNBOOK.md). Video and feedback submission unverified |
+| Demo | [3-min submission demo (`2:28`)](https://youtu.be/q8OAeOIBFag) · [7-min walkthrough (`6:41`)](https://youtu.be/DFEhEBZSy24) · [Recording plan](docs/DEMO-RUNBOOK.md) (feedback form pending final submit) |
 
 ---
 

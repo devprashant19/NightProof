@@ -1,5 +1,9 @@
 # NightProof Evidence: GitHub Check Runs & Live Target Draft PRs
 
+- **Team:** JustCode (`@devprashant19`)
+- **3-Min Submission Demo (`2:28`):** [https://youtu.be/q8OAeOIBFag](https://youtu.be/q8OAeOIBFag)
+- **7-Min Architecture Walkthrough (`6:41`):** [https://youtu.be/DFEhEBZSy24](https://youtu.be/DFEhEBZSy24)
+
 Generated automatically on `2026-12-22T14:46:46.088Z` directly from the GitHub Check Runs API for [`devprashant19/NightProof`](https://github.com/devprashant19/NightProof) and its target repositories.
 
 ## 1. Repository Pull Requests & Quality Gate Checks
